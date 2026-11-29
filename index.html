@@ -57928,18 +57928,85 @@ function _gdaPlayers() {
     if (!r.name || ['nhl', 'nba', 'nfl', 'mlb'].indexOf(sp) === -1) { continue; }
     try { if (r.leagueKey && _skIsDone(r.leagueKey)) { continue; } } catch (eD) {}
     k = sp + '|' + String(r.name).toLowerCase();
-    if (!by[k]) { by[k] = { n: String(r.name), t: String(r.teamAbbr || '').toUpperCase(), s: sp, c: 0 }; out.push(by[k]); }
+    if (!by[k]) { by[k] = { n: String(r.name), t: String(r.teamAbbr || '').toUpperCase(), s: sp, c: 0, l: [] }; out.push(by[k]); }
     by[k].c++;
+    var lgN = String(r.teamName || r.leagueName || '');   // GDNOTE -- which of his teams has him, for the alert
+    if (lgN && by[k].l.indexOf(lgN) < 0) { by[k].l.push(lgN); }
   }
   return out;
 }
+var _gdaJsyBusy = false;
+function _gdaNameKey(n) {
+  var s0 = String(n || '');
+  try { if (s0.normalize) { s0 = s0.normalize('NFD'); } } catch (e) {}
+  return s0.replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').replace(/[^a-z]/g, '');
+}
+function _gdaJsyBuild(list) {
+  if (_gdaJsyBusy || !('caches' in window)) { return; }
+  _gdaJsyBusy = true;
+  var todo = [], i;
+  for (i = 0; i < list.length; i++) { if (list[i].s === 'nhl' || list[i].s === 'nba' || list[i].s === 'nfl') { todo.push(list[i]); } }
+  caches.open('gd-jsy-v1').then(function (cache) {
+    var n = 0, next = function () {
+      if (n >= todo.length) { _gdaJsyBusy = false; return; }
+      var p = todo[n++], key = './__jsy/' + encodeURIComponent(p.s + '|' + _gdaNameKey(p.n));
+      cache.match(key).then(function (hit) {
+        if (hit && hit.headers.get('X-Team') === p.t) { setTimeout(next, 0); return; }
+        _gdaJsyPng(p, function (blob, col) {
+          if (!blob) { setTimeout(next, 30); return; }
+          cache.put(key, new Response(blob, { headers: { 'Content-Type': 'image/png', 'X-Team': p.t, 'X-Col': col || '' } }))['catch'](function () {}).then(function () { setTimeout(next, 60); });
+        });
+      })['catch'](function () { setTimeout(next, 30); });
+    };
+    next();
+  })['catch'](function () { _gdaJsyBusy = false; });
+}
+function _gdaJsyPng(p, cb) {
+  try {
+    var LG = p.s.toUpperCase(), svg = _skRvJersey(LG, p.t, p.n) || '';
+    if (!svg) { cb(null); return; }
+    if (svg.indexOf('xmlns=') < 0) { svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'); }
+    var col = ''; try { col = _ftxColorFor(p.t, LG) || ''; } catch (eC) { col = ''; }
+    var url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), img = new Image();
+    img.onload = function () {
+      try {
+        var W = 240, H = Math.round(240 * (img.naturalHeight || 1) / (img.naturalWidth || 1)) || 240, cv = document.createElement('canvas');
+        cv.width = W; cv.height = H; cv.getContext('2d').drawImage(img, 0, 0, W, H);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function (b) { cb(b, col); }, 'image/png');
+      } catch (e) { URL.revokeObjectURL(url); cb(null); }
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); cb(null); };
+    img.src = url;
+  } catch (e) { cb(null); }
+}
+function _gdaOpenGame(gid) {
+  if (!gid) { return; }
+  var tries = 0, go = function () {
+    tries++;
+    var g = null; try { g = (typeof _lrFindGame === 'function') ? _lrFindGame(gid) : null; } catch (e) { g = null; }
+    if (g || tries > 40) { try { if (typeof cvrClose === 'function') { cvrClose(); } } catch (e0) {} try { _lrOpen(gid); } catch (e2) {} return; }
+    setTimeout(go, 750);
+  };
+  go();
+}
+try {
+  (function () {
+    var m = String(location.search || '').match(/[?&]gdgame=([^&]+)/);
+    if (m) { var gid = decodeURIComponent(m[1]); try { history.replaceState(null, '', location.pathname); } catch (eH) {} setTimeout(function () { _gdaOpenGame(gid); }, 1500); }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.addEventListener('message', function (ev) { var d = ev && ev.data; if (d && d.type === 'gd-open' && d.gid) { _gdaOpenGame(String(d.gid)); } });
+    }
+  })();
+} catch (eGo) {}
 function _gdaRoster(force) {
   try {
     var s = _gdaState();
     if (!s.on) { return; }
     var list = _gdaPlayers();
     if (!list.length) { return; }
-    var sig = String(list.length) + ':' + list.map(function (p) { return p.s + p.n + p.c; }).join(',').length;
+    var sig = 'v2:' + String(list.length) + ':' + list.map(function (p) { return p.s + p.n + p.c + p.l.join('|'); }).join(',').length;
+    try { _gdaJsyBuild(list); } catch (eJ) {}   // GDNOTE
     if (!force && s.rSig === sig && (Date.now() - (s.rAt || 0)) < 6 * 3600000) { return; }
     _gdaPost('roster', { players: list }).then(function (j) {
       if (j && j.ok) { var s2 = _gdaState(); s2.rSig = sig; s2.rAt = Date.now(); s2.rN = j.players; _gdaSave(s2); }
