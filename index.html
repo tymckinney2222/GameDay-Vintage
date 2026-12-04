@@ -19244,6 +19244,7 @@
   .acc-dr.bad span { color: #fff; font-weight: 800; } .acc-dr.bad { background: rgba(255,255,255,0.03); }
   .acc-dh { border-top: 0; font-size: 8.5px; letter-spacing: 0.1em; color: #8b93a6; } .acc-dh em, .acc-dh b { font: 700 8.5px Arial, Helvetica, sans-serif; color: #8b93a6; }
   .acc-dt { font-weight: 800; border-top: 1px solid rgba(255,255,255,0.25); }
+  .skb-pills.acc-sp { padding: 4px 0 12px; border-bottom: 0; }
   .acc-empty { padding: 44px 16px; text-align: center; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.55); }
   .acc-foot { margin-top: 14px; font-size: 10px; line-height: 1.45; color: #7d8699; }
   /* LOCKERROOM -- the binder's sheets are rooms, its pockets wooden stalls */
@@ -55813,7 +55814,7 @@ function toggleDrawerTools() {
   if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', String(nowOpen));
 }
 
-var SK_BUILD = 'bo585 ACCDETAIL';
+var SK_BUILD = 'bo587 ACCNFL';
 
 function makeDrawerItem(key, icon, name, count, hasLive, logo, muteable) {
   var isActive = activeLeague === key;
@@ -206440,6 +206441,20 @@ function _stkRoom(pi) {
 }
 
 var _ACC_KEY = 'gd_acc_v2', _acc = null, _accTm = null, _accBusy = false;
+var _accWk = {};   // ACCNFL -- Yahoo's week, a league: { at, raw, m: { name: points } }
+function _accWkLoad(lk, wk, tk) {
+  var key = lk + '|' + wk, c = _accWk[key];
+  if (c && Date.now() - c.at < 300000) { return null; }
+  if (typeof fetchTeamFpForWeek !== 'function' || !tk) { return null; }
+  var cw = wk; try { var L = _skNflWeekLeague(lk); if (L && parseInt(L.current_week, 10)) { cw = parseInt(L.current_week, 10); } } catch (e) {}
+  return Promise.resolve(fetchTeamFpForWeek(tk, wk, cw)).then(function (r) {
+    if (!r) { return null; }
+    var m = {}, pk;
+    for (pk in r) { if (r.hasOwnProperty(pk) && r[pk] && typeof r[pk] === 'object' && r[pk].name && typeof r[pk].fp === 'number') { m[_pmNameKey(r[pk].name)] = r[pk].fp; } }
+    _accWk[key] = { at: Date.now(), raw: r, m: m };
+    return null;
+  }, function () { return null; });
+}
 function _accLoad() {
   if (_acc) { return _acc; }
   _acc = null;
@@ -206459,7 +206474,7 @@ function _accSave() {
       while (ds.length > 21) { delete A.days[ds.shift()]; }
       var oi, ok2;
       for (oi = 0; oi < ds.length - 4; oi++) {
-        for (ok2 in A.days[ds[oi]]) { if (A.days[ds[oi]].hasOwnProperty(ok2) && A.days[ds[oi]][ok2].length > 4) { A.days[ds[oi]][ok2].length = 4; } }
+        for (ok2 in A.days[ds[oi]]) { if (A.days[ds[oi]].hasOwnProperty(ok2) && A.days[ds[oi]][ok2].length > 4) { A.days[ds[oi]][ok2][4] = null; A.days[ds[oi]][ok2][5] = null; } }
       }
       localStorage.setItem(_ACC_KEY, JSON.stringify(A));
     } catch (e) {}
@@ -206486,8 +206501,16 @@ function _accNote(lk, name, ours, site, ap, team, g, lf) {
   var A = _accLoad(), day = A.days[d] || (A.days[d] = {}), k = String(lk) + '|' + _pmNameKey(name);
   var v = [Math.round(Number(ours) * 100) / 100, site == null ? null : Math.round(Number(site) * 100) / 100, ap ? 1 : 0, String(name)], was = day[k];
   if (team && A.nm[lk] !== team) { A.nm[lk] = String(team); }
-  if (pts) { v[4] = pts; if (mis) { v[5] = mis; } }
-  if (was && was[0] === v[0] && was[1] === v[1] && (!pts || was[4])) { return; }
+  try { var gl = String((g && g.league) || '').toLowerCase(); if (gl === 'nba' || gl === 'nhl' || gl === 'wnba' || gl === 'nfl') { if (!A.sp) { A.sp = {}; } A.sp[lk] = gl; } } catch (eGl) {}
+  v[4] = pts || null; v[5] = mis || null;
+  if (String((g && g.league) || '').toUpperCase() === 'NFL') {
+    var wk = null;
+    try { var w0 = _skWeekForDate(lk, d); wk = (w0 && w0.week) ? parseInt(w0.week, 10) : null; } catch (eW) { wk = null; }
+    if (!wk) { try { var L0 = _skNflWeekLeague(lk); wk = L0 ? parseInt(L0.current_week, 10) : null; } catch (eW2) { wk = null; } }
+    if (!wk || isNaN(wk)) { return; }
+    v[6] = wk;
+  }
+  if (was && was[0] === v[0] && was[1] === v[1] && (!pts || was[4]) && (v[6] == null || was[6] === v[6])) { return; }
   day[k] = v;
   _accSave();
 }
@@ -206499,6 +206522,14 @@ function _accRows() {
     for (k in A.days[d]) {
       if (!A.days[d].hasOwnProperty(k)) { continue; }
       var r = A.days[d][k], lk = k.split('|')[0], act = null, prov = false;
+      if (r[6] != null) {   // ACCNFL -- the week's figure, once it has been read
+        var wm = _accWk[lk + '|' + r[6]], wv = wm ? wm.m[_pmNameKey(r[3])] : null;
+        if (wv == null) { pend++; continue; }
+        if (!wv && !r[0]) { continue; }
+        if (!wv && r[0] && d === today) { pend++; continue; }
+        out.push({ d: d, lk: lk, name: r[3], ours: r[0], act: Number(wv), ap: !!r[2], prov: d === today, parts: r[4] || null, miss: r[5] || null, wk: r[6] });
+        continue;
+      }
       try {
         var ser = _skSparkSeries(r[3], lk, 1, d) || [];
         if (ser.length && ser[ser.length - 1].d === d && ser[ser.length - 1].fp != null) { act = Number(ser[ser.length - 1].fp); }
@@ -206530,6 +206561,20 @@ function _accSettle() {
       jobs.push(Promise.resolve(fetchTeamFpForDate(tk[lk], ds[i]))['catch'](function () { return null; }));
     }
   }
+  try {   // ACCNFL
+    var wkSeen = {};
+    for (d in A.days) {
+      if (!A.days.hasOwnProperty(d)) { continue; }
+      for (k in A.days[d]) {
+        if (!A.days[d].hasOwnProperty(k) || A.days[d][k][6] == null) { continue; }
+        var lkW = k.split('|')[0], wkK = lkW + '|' + A.days[d][k][6];
+        if (wkSeen[wkK] || !tk[lkW]) { continue; }
+        wkSeen[wkK] = 1;
+        var jw = _accWkLoad(lkW, A.days[d][k][6], tk[lkW]);
+        if (jw) { jobs.push(jw); }
+      }
+    }
+  } catch (eWk) {}
   if (!jobs.length) { return; }
   _accBusy = true;
   Promise.all(jobs).then(function () {
@@ -206538,21 +206583,34 @@ function _accSettle() {
     if (ov && ov.classList.contains('open')) { _accRender(); }
   }, function () { _accBusy = false; });
 }
-var _ACC_CU_KEY = 'gd_acc_cu_v2', _accCu = { busy: false, done: '' };
+var _ACC_CU_KEY = 'gd_acc_cu_v3', _accCu = { busy: false, done: '' };
+function _accCuDays() {
+  var m = {}; try { m = JSON.parse(localStorage.getItem(_ACC_CU_KEY) || '{}') || {}; } catch (e) { m = {}; }
+  return (m && typeof m === 'object') ? m : {};
+}
 function _accCatchUp(then) {
   if (_accCu.busy) { return; }
   var today = ''; try { today = _todayDateString(); } catch (e0) { return; }
   if (_accCu.done === today) { return; }
-  try { if (localStorage.getItem(_ACC_CU_KEY) === today) { _accCu.done = today; return; } } catch (e1) {}
   var mine = []; try { mine = (typeof _skSearchAllRosters === 'function') ? (_skSearchAllRosters() || []) : []; } catch (e2) { mine = []; }
   if (!mine.length || typeof LEAGUES === 'undefined' || typeof parseGames !== 'function' || typeof allGames === 'undefined') { return; }
-  var y = new Date(); y.setDate(y.getDate() - 1);
-  var ds = ''; try { ds = formatDateParam(y); } catch (e3) { return; }
-  var sports = ['nba', 'nhl'], slate = {}, okN = 0, left = sports.length;
+  var doneMap = _accCuDays(), todo = [], back;
+  for (back = 3; back >= 1; back--) {
+    var y = new Date(); y.setDate(y.getDate() - back);
+    var ds = ''; try { ds = formatDateParam(y); } catch (e3) { return; }
+    if (!doneMap[ds]) { todo.push(ds); }
+  }
+  if (!todo.length) { _accCu.done = today; return; }
+  var sports = ['nba', 'nhl', 'nfl'], anyFail = false;
   _accCu.busy = true;
-  var finish = function (ok) {
+  var finish = function () {
     _accCu.busy = false;
-    if (ok) { _accCu.done = today; try { localStorage.setItem(_ACC_CU_KEY, today); } catch (eF) {} }
+    if (!anyFail) { _accCu.done = today; }
+    try {
+      var keys = [], kq; for (kq in doneMap) { if (doneMap.hasOwnProperty(kq)) { keys.push(kq); } }
+      keys.sort(); while (keys.length > 10) { delete doneMap[keys.shift()]; }
+      localStorage.setItem(_ACC_CU_KEY, JSON.stringify(doneMap));
+    } catch (eF) {}
     try { _accSave(); } catch (eS) {}
     try {
       var ov = document.getElementById('skAccOv');
@@ -206560,91 +206618,108 @@ function _accCatchUp(then) {
     } catch (eR) {}
     if (then) { try { then(); } catch (eT) {} }
   };
-  var work = function () {
-    if (okN < sports.length) { finish(false); return; }   // a scoreboard did not answer: try again later
-    var scan = [], keep = {}, b, i, j, need = [], seen = {}, sums = {};
-    try {
-      for (b in slate) { if (slate.hasOwnProperty(b)) { keep[b] = allGames[b]; allGames[b] = slate[b]; } }
-      scan = _allInScan() || [];
-    } catch (eSc) { scan = []; }
-    for (b in keep) { if (keep.hasOwnProperty(b)) { allGames[b] = keep[b]; } }
-    for (i = 0; i < scan.length; i++) {
-      if (scan[i].sport !== 'nba' && scan[i].sport !== 'nhl') { continue; }
-      for (j = 0; j < (scan[i].hits || []).length; j++) {
-        var g0 = scan[i].hits[j].gm && scan[i].hits[j].gm.g;
-        if (!g0 || g0.state !== 'post' || seen[g0.id]) { continue; }
-        seen[g0.id] = 1; need.push({ g: g0, sp: scan[i].sport });
-      }
-    }
-    var compute = function () {
-      var espIdx = null, extIdx = null, k;
-      try { espIdx = _espFhubIndex(); } catch (eE) {}
-      try { extIdx = _extFhubIndex(); } catch (eX) {}
+  var runDay = function (ds, next) {
+    var slate = {}, okN = 0, left = sports.length;
+    var dayDone = function (ok) { if (ok) { doneMap[ds] = 1; } else { anyFail = true; } next(); };
+    var work = function () {
+      if (okN < sports.length) { dayDone(false); return; }   // a scoreboard did not answer: try again later
+      var scan = [], keep = {}, b, i, j, need = [], seen = {}, sums = {};
+      try {
+        for (b in slate) { if (slate.hasOwnProperty(b)) { keep[b] = allGames[b]; allGames[b] = slate[b]; } }
+        scan = _allInScan() || [];
+      } catch (eSc) { scan = []; }
+      for (b in keep) { if (keep.hasOwnProperty(b)) { allGames[b] = keep[b]; } }
+      var okSp = function (sp) { return sp === 'nba' || sp === 'nhl' || sp === 'nfl'; };
       for (i = 0; i < scan.length; i++) {
-        var sp = scan[i].sport;
-        if (sp !== 'nba' && sp !== 'nhl') { continue; }
+        if (!okSp(scan[i].sport)) { continue; }
         for (j = 0; j < (scan[i].hits || []).length; j++) {
-          try {
-            var hit = scan[i].hits[j], g = hit.gm && hit.gm.g, d = g ? sums[g.id] : null;
-            if (!g || g.state !== 'post' || !d) { continue; }
-            var rows = _fhubRowsForAthlete({ name: hit.name, espnId: hit.espnId || null, gameId: g.id }, espIdx, extIdx, sp) || [];
-            if (!rows.length) { continue; }
-            var id = String(hit.espnId || '');
-            if (!id || !_spStats(d, id)) { id = _ldvFindId(d, hit.name) || id; }
-            var st = id ? _spStats(d, id) : null;
-            if (!st) { continue; }
-            var M = _lfMaps({ sport: sp, lg: sp.toUpperCase(), name: hit.name, id: id, gid: g.id, what: '', text: '', box: st, _data: d, _game: g });
-            if (!M) { continue; }
-            for (k = 0; k < rows.length; k++) {
-              var fr = rows[k] || {};
-              if (fr.provider !== 'yahoo' || !fr.leagueKey) { continue; }
-              var lf = _lfLeague(fr, { _game: g }, M);
-              if (!lf || lf.pts === false || lf.fp == null) { continue; }
-              _accNote(fr.leagueKey, hit.name, lf.fp, null, !!(lf.miss && lf.miss.length), fr.teamName || fr.leagueName || '', g, lf);
-            }
-          } catch (eH) {}
+          var g0 = scan[i].hits[j].gm && scan[i].hits[j].gm.g;
+          if (!g0 || g0.state !== 'post' || seen[g0.id]) { continue; }
+          seen[g0.id] = 1; need.push({ g: g0, sp: scan[i].sport });
         }
       }
-      finish(true);
+      var compute = function () {
+        var espIdx = null, extIdx = null, k;
+        try { espIdx = _espFhubIndex(); } catch (eE) {}
+        try { extIdx = _extFhubIndex(); } catch (eX) {}
+        for (i = 0; i < scan.length; i++) {
+          var sp = scan[i].sport;
+          if (!okSp(sp)) { continue; }
+          for (j = 0; j < (scan[i].hits || []).length; j++) {
+            try {
+              var hit = scan[i].hits[j], g = hit.gm && hit.gm.g, d = g ? sums[g.id] : null;
+              if (!g || g.state !== 'post' || !d) { continue; }
+              var rows = _fhubRowsForAthlete({ name: hit.name, espnId: hit.espnId || null, gameId: g.id }, espIdx, extIdx, sp) || [];
+              if (!rows.length) { continue; }
+              var id = String(hit.espnId || '');
+              if (!id || !_spStats(d, id)) { id = _ldvFindId(d, hit.name) || id; }
+              var st = id ? _spStats(d, id) : null;
+              if (!st && sp !== 'nfl') { continue; }
+              var M = _lfMaps({ sport: sp, lg: sp.toUpperCase(), name: hit.name, id: id, gid: g.id, what: '', text: '', box: sp === 'nfl' ? null : st, _data: d, _game: g });
+              if (!M) { continue; }
+              var gN = g; if (!gN.league) { gN = _lfCopy(g); gN.league = sp.toUpperCase(); }
+              for (k = 0; k < rows.length; k++) {
+                var fr = rows[k] || {};
+                if (fr.provider !== 'yahoo' || !fr.leagueKey) { continue; }
+                var lf = _lfLeague(fr, { _game: g }, M);
+                if (!lf || lf.pts === false || lf.fp == null) { continue; }
+                _accNote(fr.leagueKey, hit.name, lf.fp, null, !!(lf.miss && lf.miss.length), fr.teamName || fr.leagueName || '', gN, lf);
+              }
+            } catch (eH) {}
+          }
+        }
+        dayDone(true);
+      };
+      if (!need.length) { dayDone(true); return; }
+      var at = 0, open = 0, failed = 0, ended = false;
+      var end = function () { if (ended) { return; } ended = true; if (failed > need.length / 2) { dayDone(false); } else { compute(); } };
+      var pump = function () {
+        while (open < 4 && at < need.length) {
+          (function (N) {
+            var cfg = LEAGUES[String(N.g.league || N.sp || '').toUpperCase()] || LEAGUES[String(N.sp).toUpperCase()];
+            if (!cfg) { failed++; return; }
+            open++;
+            fetch('https://site.api.espn.com/apis/site/v2/sports/' + cfg.sport + '/' + cfg.slug + '/summary?event=' + encodeURIComponent(N.g.id))
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (dd) { if (dd) { sums[N.g.id] = dd; } else { failed++; } open--; pump(); })
+              ['catch'](function () { failed++; open--; pump(); });
+          })(need[at++]);
+        }
+        if (at >= need.length && open === 0) { end(); }
+      };
+      pump();
     };
-    if (!need.length) { finish(true); return; }
-    var at = 0, open = 0, failed = 0;
-    var pump = function () {
-      if (at >= need.length && open === 0) { if (failed > need.length / 2) { finish(false); } else { compute(); } return; }
-      while (open < 4 && at < need.length) {
-        (function (N) {
-          var cfg = LEAGUES[String(N.g.league || N.sp || '').toUpperCase()] || LEAGUES[String(N.sp).toUpperCase()];
-          open++;
-          if (!cfg) { open--; failed++; return; }
-          fetch('https://site.api.espn.com/apis/site/v2/sports/' + cfg.sport + '/' + cfg.slug + '/summary?event=' + encodeURIComponent(N.g.id))
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (dd) { if (dd) { sums[N.g.id] = dd; } else { failed++; } open--; pump(); })
-            ['catch'](function () { failed++; open--; pump(); });
-        })(need[at++]);
-      }
-      if (at >= need.length && open === 0) { if (failed > need.length / 2) { finish(false); } else { compute(); } }
+    var one = function (sp) {
+      var bucket = sp.toUpperCase(), cfg = LEAGUES[bucket];
+      if (!cfg) { okN++; slate[bucket] = []; if (--left <= 0) { work(); } return; }
+      fetch('https://site.api.espn.com/apis/site/v2/sports/' + cfg.sport + '/' + cfg.slug + '/scoreboard?dates=' + ds + '&limit=300')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data) { try { slate[bucket] = parseGames(data.events || [], bucket) || []; okN++; } catch (eP) {} }
+          if (--left <= 0) { work(); }
+        })
+        ['catch'](function () { if (--left <= 0) { work(); } });
     };
-    pump();
+    var q;
+    for (q = 0; q < sports.length; q++) { one(sports[q]); }
   };
-  var one = function (sp) {
-    var bucket = sp.toUpperCase(), cfg = LEAGUES[bucket];
-    if (!cfg) { if (--left <= 0) { work(); } return; }
-    fetch('https://site.api.espn.com/apis/site/v2/sports/' + cfg.sport + '/' + cfg.slug + '/scoreboard?dates=' + ds + '&limit=300')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (data) { try { slate[bucket] = parseGames(data.events || [], bucket) || []; okN++; } catch (eP) {} }
-        if (--left <= 0) { work(); }
-      })
-      ['catch'](function () { if (--left <= 0) { work(); } });
-  };
-  var q;
-  for (q = 0; q < sports.length; q++) { one(sports[q]); }
+  var di = 0;
+  var step = function () { if (di >= todo.length) { finish(); return; } runDay(todo[di++], step); };
+  step();
 }
 try { setInterval(function () { try { _accCatchUp(); } catch (eI) {} }, 60000); } catch (eIv) {}
 var _accSel = -1, _accTop = [], _accY = {};
+var _accF = { d: '', sp: 'all' }, _accNights = [];
+function _accNightTap(i) {
+  var d = _accNights[i]; if (!d) { return; }
+  var cur = _accF.d || _accNights[_accNights.length - 1];
+  _accF.d = (cur === d) ? 'ALL' : d; _accSel = -1;
+  try { _accRender(); } catch (e) {}
+}
+function _accSport(sp) { _accF.sp = sp; _accSel = -1; try { _accRender(); } catch (e) {} }
 function _accTap(i) { _accSel = (_accSel === i) ? -1 : i; try { _accRender(); } catch (e) {} }
 function _accYahoo(t) {
-  var yk = t.d + '|' + t.lk;
+  var yk = (t.wk != null ? 'w' + t.wk : t.d) + '|' + t.lk;
   if (_accY[yk] !== undefined) { return _accY[yk]; }
   _accY[yk] = null;
   var tk = '', i;
@@ -206655,7 +206730,14 @@ function _accYahoo(t) {
     if (ov && ov.classList.contains('open')) { try { _accRender(); } catch (eR) {} }
   };
   if (!tk || typeof fetchTeamFpForDate !== 'function') { _accY[yk] = false; return false; }
-  var go = function () { Promise.resolve(fetchTeamFpForDate(tk, t.d)).then(done, function () { done(false); }); };
+  var go = function () {
+    if (t.wk != null) {   // ACCNFL
+      var cw = t.wk; try { var L = _skNflWeekLeague(t.lk); if (L && parseInt(L.current_week, 10)) { cw = parseInt(L.current_week, 10); } } catch (eL) {}
+      Promise.resolve(fetchTeamFpForWeek(tk, t.wk, cw)).then(done, function () { done(false); });
+      return;
+    }
+    Promise.resolve(fetchTeamFpForDate(tk, t.d)).then(done, function () { done(false); });
+  };
   try { Promise.resolve((typeof ensureLeagueSettings === 'function') ? ensureLeagueSettings(t.lk) : null).then(go, go); } catch (e2) { go(); }
   return null;
 }
@@ -206675,6 +206757,16 @@ function _accDetail(t) {
       var m = meta[k], pt = Number(m.pointModifier) || 0, v = parseFloat(rec.stats[k]);
       if (!pt || m.enabled === false || m.isOnlyDisplayStat || isNaN(v)) { continue; }
       var lab = String(m.abbr || m.displayName || m.display_name || m.name || k), code = _fxCodeNorm(m.abbr || m.display_name || m.name);
+      if (t.wk != null) {   // ACCNFL -- the same reading of a football stat's name that the scoring makes
+        var ptp = String(m.positionType || ''), pre = ptp === 'DP' ? 'D:' : (ptp === 'K' ? 'K:' : ''), cand = [m.displayName, m.name, m.abbr], ci, pick = '';
+        for (ci = 0; ci < cand.length; ci++) {
+          if (!cand[ci]) { continue; }
+          var cc = pre + _fxCodeNorm(cand[ci]); if (!pick) { pick = cc; }
+          if (_lfTarget('NFL', cc)) { pick = cc; break; }
+          if (!pre && _lfTarget('NFL', 'O:' + cc)) { pick = 'O:' + cc; break; }
+        }
+        code = pick || code; lab = String(m.displayName || m.name || m.abbr || k);
+      }
       if (!v && !by[code]) { continue; }
       var y = slot(code, lab); y.yv = (y.yv || 0) + v; y.yf += v * pt; y.ypt = pt;
     }
@@ -206708,6 +206800,49 @@ function _accRender() {
 'then set beside Yahoo’s own figure here. Games that end while the app is shut are gone back over the next day.' + (R.pend ? '<br><br>' + R.pend + ' player-nights are waiting on Yahoo’s figure.' : '') + '</div></div>';
     ov.innerHTML = h; return;
   }
+  var spOf = {}, q;
+  try { for (q in (A.sp || {})) { if (A.sp.hasOwnProperty(q)) { spOf[q] = A.sp[q]; } } } catch (eSp0) {}
+  try { for (q = 0; q < (fyFullRosters || []).length; q++) { if (fyFullRosters[q] && fyFullRosters[q].leagueKey && fyFullRosters[q].sport) { spOf[fyFullRosters[q].leagueKey] = String(fyFullRosters[q].sport).toLowerCase(); } } } catch (eSp) {}
+  var sps = {}, spN = 0;
+  for (i = 0; i < rows.length; i++) { var s0 = spOf[rows[i].lk] || ''; if (s0 && !sps[s0]) { sps[s0] = 1; spN++; } }
+  if (_accF.sp !== 'all' && !sps[_accF.sp]) { _accF.sp = 'all'; }
+  var rowsS = [], nts = {}, nights = [];
+  for (i = 0; i < rows.length; i++) {
+    if (_accF.sp !== 'all' && spOf[rows[i].lk] !== _accF.sp) { continue; }
+    rowsS.push(rows[i]);
+    if (!nts[rows[i].d]) { nts[rows[i].d] = { d: rows[i].d, n: 0, w: 0 }; nights.push(nts[rows[i].d]); }
+    nts[rows[i].d].n++; if (Math.abs(rows[i].ours - rows[i].act) <= 0.5) { nts[rows[i].d].w++; }
+  }
+  nights.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
+  var sel = _accF.d;
+  if (sel !== 'ALL' && (!sel || !nts[sel])) { sel = nights.length ? nights[nights.length - 1].d : 'ALL'; }
+  _accNights = [];
+  if (nights.length) {
+    var lo = 100, cw = 388 / Math.max(nights.length, 6), bw = Math.min(46, cw - 6), oc = '<line x1="0" y1="74" x2="388" y2="74" stroke="#2a3040"/>';
+    for (i = 0; i < nights.length; i++) { nights[i].p = nights[i].w * 100 / nights[i].n; if (nights[i].p < lo) { lo = nights[i].p; } _accNights.push(nights[i].d); }
+    lo = Math.max(0, Math.min(90, Math.floor((lo - 5) / 10) * 10));
+    var few = nights.length <= 8, step = Math.max(1, Math.ceil(nights.length / 6));
+    for (i = 0; i < nights.length; i++) {
+      var N = nights[i], on = (sel === N.d), bh = Math.max(3, (N.p - lo) / (100 - lo) * 58), bx = i * cw + (cw - bw) / 2;
+      oc += '<rect x="' + bx.toFixed(1) + '" y="' + (74 - bh).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + (on ? '#f5d547' : '#4f8ef7') + '" opacity="' + ((on || sel === 'ALL') ? 1 : 0.5) + '"/>';
+      if (on || few) { oc += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (74 - bh - 4).toFixed(1) + '" fill="#fff" font-size="9" font-weight="700" text-anchor="middle">' + Math.round(N.p) + '%</text>'; }
+      if (on || few || i % step === 0) { oc += '<text x="' + (bx + bw / 2).toFixed(1) + '" y="88" fill="' + (on ? '#f5d547' : '#8b93a6') + '" font-size="8.5" font-weight="' + (on ? 700 : 400) + '" text-anchor="middle">' + _accDay(N.d) + '</text>'; }
+      oc += '<rect x="' + (i * cw).toFixed(1) + '" y="0" width="' + cw.toFixed(1) + '" height="96" fill="transparent" style="cursor:pointer" onclick="_accNightTap(' + i + ')"/>';
+    }
+    h += '<div class="acc-ct">Share within 0.5 FP, by night</div><div class="acc-cs">showing <b style="color:#fff">' + (sel === 'ALL' ? 'all ' + nights.length + (nights.length === 1 ? ' night' : ' nights') : _accDay(sel)) + '</b> · ' +
+      (sel === 'ALL' ? 'tap a bar for one night' : 'tap a bar to change, tap it again for all') + ' · bars start at ' + lo + '%</div>' +
+      '<svg viewBox="0 0 388 96" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">' + oc + '</svg>';
+  }
+  if (spN > 1) {
+    var SPN = { nhl: 'HOCKEY', nba: 'BASKETBALL', wnba: 'WNBA', nfl: 'FOOTBALL' }, sk;
+    h += '<div class="skb-pills acc-sp"><button type="button" class="' + (_accF.sp === 'all' ? 'on' : '') + '" onclick="_accSport(\'all\')">ALL</button>';
+    for (sk in sps) { if (sps.hasOwnProperty(sk)) { h += '<button type="button" class="' + (_accF.sp === sk ? 'on' : '') + '" onclick="_accSport(\'' + esc(sk) + '\')">' + esc(SPN[sk] || sk.toUpperCase()) + '</button>'; } }
+    h += '</div>';
+  }
+  var rowsF = [];
+  for (i = 0; i < rowsS.length; i++) { if (sel === 'ALL' || rowsS[i].d === sel) { rowsF.push(rowsS[i]); } }
+  rows = rowsF;
+  if (!rows.length) { ov.innerHTML = h + '<div class="acc-empty">Nothing on record for that choice.</div></div>'; return; }
   var n = rows.length, within = 0, sumAbs = 0, byL = {}, ordL = [], byD = {}, ordD = [];
   for (i = 0; i < n; i++) {
     var r = rows[i], df = r.ours - r.act, ad = Math.abs(df);
@@ -206747,23 +206882,6 @@ function _accRender() {
   h += '<div class="acc-ct">Average miss by league</div><div class="acc-cs">FP a player-night over ' + ordD.length + (ordD.length === 1 ? ' night' : ' nights') + ' · right of the line we run high, left we run low</div>' +
     '<svg viewBox="0 0 388 ' + H + '" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">' + o + '</svg>' +
     '<div class="acc-lg"><span><i style="background:#4f8ef7"></i>we run high</span><span><i style="background:#f08c3a"></i>we run low</span><span><i style="background:#3a4152"></i>within 0.25</span></div>';
-  if (ordD.length >= 2) {
-    var lo = 100, pts = [], o2 = '', gx, sh;
-    for (i = 0; i < ordD.length; i++) { ordD[i].p = ordD[i].w * 100 / ordD[i].n; if (ordD[i].p < lo) { lo = ordD[i].p; } }
-    lo = Math.max(0, Math.floor((lo - 2) / 10) * 10);
-    var yOf = function (p) { return 92 - (p - lo) / Math.max(1, 100 - lo) * 80; };
-    for (gx = lo; gx <= 100; gx += Math.max(5, Math.round((100 - lo) / 2 / 5) * 5)) {
-      o2 += '<line x1="34" y1="' + yOf(gx).toFixed(1) + '" x2="384" y2="' + yOf(gx).toFixed(1) + '" stroke="#232838"/><text x="30" y="' + (yOf(gx) + 3).toFixed(1) + '" fill="#8b93a6" font-size="9" text-anchor="end">' + gx + '%</text>';
-    }
-    for (i = 0; i < ordD.length; i++) { pts.push((40 + i * (340 / (ordD.length - 1))).toFixed(1) + ',' + yOf(ordD[i].p).toFixed(1)); }
-    sh = pts[pts.length - 1].split(',');
-    o2 += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#4f8ef7" stroke-width="2" stroke-linejoin="round"/>' +
-      '<circle cx="' + sh[0] + '" cy="' + sh[1] + '" r="4" fill="#4f8ef7" stroke="#07090e" stroke-width="2"/>' +
-      '<text x="' + (Number(sh[0]) - 7) + '" y="' + (Number(sh[1]) - 8) + '" fill="#fff" font-size="10" font-weight="700" text-anchor="end">' + Math.round(ordD[ordD.length - 1].p) + '% ' + _accDay(ordD[ordD.length - 1].d) + '</text>' +
-      '<text x="40" y="106" fill="#8b93a6" font-size="9">' + _accDay(ordD[0].d) + '</text><text x="380" y="106" fill="#8b93a6" font-size="9" text-anchor="end">' + _accDay(ordD[ordD.length - 1].d) + '</text>';
-    h += '<div class="acc-ct">Share of player-nights within 0.5 FP, by night</div><div class="acc-cs">all leagues together</div>' +
-      '<svg viewBox="0 0 388 110" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">' + o2 + '</svg>';
-  }
   if (worst && Math.abs(worst.m) > 0.25) {
     h += '<div class="acc-cs" style="margin-top:10px"><b style="color:#fff">Biggest drift:</b> ' + esc(nm(worst.lk)) + ' runs ' + Math.abs(worst.m).toFixed(2) + (worst.m > 0 ? ' high' : ' low') + ' a player-night over ' + worst.n + '.' +
       (worst.ap ? ' ' + worst.ap + ' of those nights carry a scoring item the box score does not show.' : '') + '</div>';
@@ -206780,8 +206898,8 @@ function _accRender() {
     if (_accSel === i) { try { h += _accDetail(t); } catch (eDt) { h += '<div class="acc-det"><div class="acc-cs">The working could not be drawn.</div></div>'; } }
   }
   if (i === 0) { h += '<div class="acc-cs">None. Every figure matched.</div>'; }
-  h += '<div class="acc-foot">Yahoo points leagues in basketball and hockey. A night is noted when its game goes final with the app open, or gone back over the next day, ' +
-    'and compared with the figure Yahoo settled on for that day; tonight’s are set against Yahoo’s latest and marked not settled.' +
+  h += '<div class="acc-foot">Yahoo points leagues in basketball, hockey and football. A night is noted when its game goes final with the app open, or gone back over within three days, ' +
+    'and compared with the figure Yahoo settled on for that day (football: for that week); tonight’s are set against Yahoo’s latest and marked not settled.' +
     (R.pend ? ' ' + R.pend + ' player-nights are still waiting on Yahoo’s figure.' : '') + '</div></div>';
   ov.innerHTML = h;
 }
@@ -243370,7 +243488,7 @@ function _ldvCompute(scan) {
         if (!lf && (fr.isCats || (M && fr.fp == null))) { continue; }   // a man yet to play still counts as to come
         var o = { lk: lk, parts: lf ? (lf.parts || []) : [], prov: fr.provider || '', fp: lf ? lf.fp : null, site: fr.fp != null && !isNaN(Number(fr.fp)) ? Number(fr.fp) : null, bench: bench, ap: !!(lf && lf.miss && lf.miss.length) };
         pe.L.push(o); pe.any = true;
-        try { if (g.state === 'post' && o.fp != null && fr.provider === 'yahoo' && sp !== 'nfl' && fr.leagueKey) { _accNote(fr.leagueKey, hit.name, o.fp, o.site, o.ap, fr.teamName || fr.leagueName || '', g, lf); } } catch (eAc) {}   // ACCURACY
+        try { if (g.state === 'post' && o.fp != null && fr.provider === 'yahoo' && fr.leagueKey) { _accNote(fr.leagueKey, hit.name, o.fp, o.site, o.ap, fr.teamName || fr.leagueName || '', (g.league ? g : { league: sp.toUpperCase(), date: g.date }), lf); } } catch (eAc) {}   // ACCURACY
         if (!bench && o.fp != null && (pe.best == null || o.fp > pe.best)) { pe.best = o.fp; }
         if (!bench) { (byLk[lk] = byLk[lk] || []).push({ p: pe, o: o }); }
         var mk = pk + '|' + lk;
