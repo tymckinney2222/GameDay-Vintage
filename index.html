@@ -55847,7 +55847,7 @@ function toggleDrawerTools() {
   if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', String(nowOpen));
 }
 
-var SK_BUILD = 'bo599 NOBRIGHT';
+var SK_BUILD = 'bo601 SPARKWIPE';
 
 function makeDrawerItem(key, icon, name, count, hasLive, logo, muteable) {
   var isActive = activeLeague === key;
@@ -124371,6 +124371,18 @@ var SK_PSPARK_IDS_KEY = 'sk_pspark_ids_v2';
 var _skSparkIdsMem = null;
 var _skSparkInvMem = null;
 var _skSparkMigratedRun = false;
+(function () {
+  try {
+    if (localStorage.getItem('sk_sparkwipe_v1')) { return; }
+    var kill = [], i, k;
+    for (i = 0; i < localStorage.length; i++) {
+      k = localStorage.key(i);
+      if (k && (k.indexOf('sk_pspark_') === 0)) { kill.push(k); }
+    }
+    for (i = 0; i < kill.length; i++) { try { localStorage.removeItem(kill[i]); } catch (e1) {} }
+    localStorage.setItem('sk_sparkwipe_v1', '1');
+  } catch (e) {}
+})();
 
 function _skSparkIds() {
   if (_skSparkIdsMem) return _skSparkIdsMem;
@@ -124516,7 +124528,7 @@ function _skSparkWrite(teamKey, date, fpMap) {
     wrote = true;
   }
   if (!wrote) return;
-  if (fresh && !_skSparkIdsSave(t)) return;
+  if (fresh && !_skSparkIdsSave(t)) { _skSparkIdsMem = null; _skSparkInvMem = null; return; }
   try { localStorage.setItem(k, JSON.stringify(bucket)); } catch (e4) { return; }
   _skSparkMem = null;
   _skSparkPrune();
@@ -207173,8 +207185,9 @@ function _ssFill(avail, slots, sport) {
   for (i = 0; i < slots.length; i++) { if (taken[i] >= 0) { slotOf[avail[taken[i]].key] = slots[i]; sum += avail[taken[i]].v; } }
   return { sum: sum, slotOf: slotOf };
 }
-function _ssBuild(L, season, G, def, yday) {
-  var sport = L.sport, slate = _allInSlate(sport), gpIds = _tgGpIds(L.key), teamGp = (G && G.teamGp) || {}, slots = _tgSlots(L.key), P = [], pk, i, today = _todayDateString();
+function _ssBuild(L, season, G, def, yday, month, gpId) {
+  var sport = L.sport, slate = _allInSlate(sport), gpIds = _tgGpIds(L.key).slice(0), teamGp = (G && G.teamGp) || {}, slots = _tgSlots(L.key), P = [], pk, i, today = _todayDateString();
+  if (gpId != null && gpId !== '') { var gi, gHas = false; for (gi = 0; gi < gpIds.length; gi++) { if (String(gpIds[gi]) === String(gpId)) { gHas = true; } } if (!gHas) { gpIds.push(String(gpId)); } }
   for (pk in (season || {})) {
     if (!season.hasOwnProperty(pk) || pk.charAt(0) === '_' || !season[pk] || !season[pk].name) { continue; }
     var p = season[pk], sl = String(p.selectedPos || '').toUpperCase(), stt = String(p.status || '').toUpperCase();
@@ -207182,7 +207195,7 @@ function _ssBuild(L, season, G, def, yday) {
     var el = [], q; for (q = 0; q < (p.elig || []).length; q++) { el.push(String(p.elig[q]).toUpperCase()); }
     var o = { key: pk, name: p.name, slot: sl, start: !!sl && sl !== 'BN' && !res, res: res, el: el, goalie: goalie, ab: p.teamAbbr || '', why: [], v: 0, avg: null, gm: null, lock: false, out: false };
     var val = _tgVal(p, sport, gpIds, teamGp);
-    if (val) { o.avg = val.v; }
+    if (val) { o.avg = val.v; o.how = val.how; }
     var hit = slate.byAbbr[_allInCanon(String(p.teamAbbr || ''), sport)] || null;
     if (hit && hit.g) {
       var g = hit.g, home = hit.side === 'home', opp = home ? g.away : g.home, oa = _allInCanon(String((opp && opp.abbr) || ''), sport), tm = '';
@@ -207192,9 +207205,14 @@ function _ssBuild(L, season, G, def, yday) {
       if (o.avg != null) {
         var base = o.avg, f = 1, rec = null;
         try {
-          var ser = _skSparkSeries(p.name, L.key, 14) || [], sm = 0, n = 0;
-          for (q = 0; q < ser.length; q++) { if (ser[q].d === today || ser[q].fp == null || ser[q].ng) { continue; } sm += Number(ser[q].fp); n++; }
-          if (n >= 3 && !goalie) { rec = sm / n; base = 0.65 * o.avg + 0.35 * rec; if (Math.abs(rec - o.avg) >= Math.max(1, 0.08 * o.avg)) { o.why.push({ g: rec > o.avg, t: (rec > o.avg ? 'hot: +' : 'cold: −') + Math.abs(rec - o.avg).toFixed(1) + ' a game, last ' + n }); } }
+          var mp = month ? month[pk] : null, mg = 0, n = 0;
+          if (mp && mp.fp != null && !isNaN(mp.fp) && mp.stats) { for (q = 0; q < gpIds.length; q++) { var mv0 = mp.stats[gpIds[q]]; if (mv0 > 0) { mg = mv0; break; } } }
+          if (mg >= 3 && !goalie && o.how === 'gp') {
+            rec = mp.fp / mg; n = mg;
+            if (rec > 3 * o.avg + 2) { rec = null; }
+          }
+          if (rec != null) { base = 0.65 * o.avg + 0.35 * rec; if (Math.abs(rec - o.avg) >= Math.max(1, 0.08 * o.avg)) { o.why.push({ g: rec > o.avg, t: (rec > o.avg ? 'hot: +' : 'cold: −') + Math.abs(rec - o.avg).toFixed(1) + ' a game, last ' + n + ' games' }); } }
+          else if (o.how === 'club' && !goalie) { o.why.push({ g: false, t: 'no games-played count: averaged over his club\u2019s games' }); }
         } catch (eS) {}
         var dd = def && def[oa];
         if (dd) {
@@ -207280,6 +207298,19 @@ function _ssBuild(L, season, G, def, yday) {
   gain = best.sum - cur; if (!calls.length) { gain = 0; }
   return { P: P, calls: calls, close: close, gain: gain, cur: cur, best: best.sum, anyGame: anyGame, noDef: !def, shifts: calls.length ? shifts : [], at: Date.now() };
 }
+var _ssMonthMem = {};
+var _ssMonth = function (teamKey) {
+  var c = _ssMonthMem[teamKey];
+  if (c && c.map && Date.now() - c.t < 900000) { return Promise.resolve(c.map); }
+  if (c && c.p) { return c.p; }
+  var pr = fyApi('/team/' + teamKey + '/roster/players/stats;type=lastmonth').then(function (data) {
+    var map = _parseTeamFpResponse(data, { type: 'lastmonth' }) || {};
+    _ssMonthMem[teamKey] = { t: Date.now(), map: map };
+    return map;
+  })['catch'](function () { _ssMonthMem[teamKey] = { t: Date.now() - 780000, map: null }; return null; });
+  _ssMonthMem[teamKey] = { t: Date.now(), map: c ? c.map : null, p: pr };
+  return pr;
+};
 function _ssLoad(L) {
   var c = _ss.L[L.key];
   if (c && (c.busy || (c.res && Date.now() - c.at < 120000))) { return; }
@@ -207287,10 +207318,11 @@ function _ssLoad(L) {
   var fin = function () { var ov = document.getElementById('skSsOv'); if (ov && ov.classList.contains('open')) { try { _ssRender(); } catch (e) {} } };
   var settle = Promise.resolve(null); try { settle = Promise.resolve(ensureLeagueSettings(L.key)); } catch (e0) {}
   var go = function () {
-    Promise.all([_tgSeason(L.tk), Promise.resolve(skGamesPerWeek(L.sport, 0))['catch'](function () { return null; }), _ssDefLoad(L.sport), _ssYdayLoad(L.sport)]).then(function (a) {
+    var gpP = Promise.resolve(null); try { gpP = Promise.resolve(_skGpStatId(L.key))['catch'](function () { return null; }); } catch (eG) {}
+    Promise.all([_tgSeason(L.tk), Promise.resolve(skGamesPerWeek(L.sport, 0))['catch'](function () { return null; }), _ssDefLoad(L.sport), _ssYdayLoad(L.sport), _ssMonth(L.tk), gpP]).then(function (a) {
       c.busy = false; c.at = Date.now();
       if (!a[0]) { c.err = 'Yahoo did not return this roster.'; fin(); return; }
-      try { c.res = _ssBuild(L, a[0], a[1], a[2], a[3]); c.err = ''; } catch (eB) { c.err = 'This league could not be worked out: ' + String((eB && eB.message) || eB); }
+      try { c.res = _ssBuild(L, a[0], a[1], a[2], a[3], a[4], a[5]); c.err = ''; } catch (eB) { c.err = 'This league could not be worked out: ' + String((eB && eB.message) || eB); }
       fin();
     }, function () { c.busy = false; c.err = 'This league could not be loaded.'; fin(); });
   };
