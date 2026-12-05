@@ -55847,7 +55847,7 @@ function toggleDrawerTools() {
   if (btn && btn.setAttribute) btn.setAttribute('aria-expanded', String(nowOpen));
 }
 
-var SK_BUILD = 'bo594 GROUNDS';
+var SK_BUILD = 'bo596 PARKS30';
 
 function makeDrawerItem(key, icon, name, count, hasLive, logo, muteable) {
   var isActive = activeLeague === key;
@@ -88953,6 +88953,7 @@ function renderFieldStadium() {
   body.innerHTML = html;
   try { _fbsMomentArm(); } catch (eMa) {}   // TDMOMENT
   try { _fbrAfter(); } catch (eFra) {}   // FBREPLAY
+  try { _dirAfter('field'); } catch (eDir) {}   // DIRECTOR
   if (typeof _fhubAllUpdateBtn === 'function') _fhubAllUpdateBtn('fieldFhubBtn', 'fieldFhubBtnCount');
   scoreboardClick();
 }
@@ -92136,6 +92137,7 @@ function renderRinkStadium() {
   body.innerHTML = html;
   try { csApply(); } catch (eCSA) {}   // COURTSIDE
   try { _csHoldEnd(_hold); } catch (eHE) {}
+  try { _dirAfter('rink'); } catch (eDir) {}   // DIRECTOR
   try { if (typeof _c3MqSync === 'function') _c3MqSync(); } catch (eMq) {}
   body.style.background = theme.bg;
   body.style.backgroundImage = grainSvg + (theme.bgImage ? ', ' + theme.bgImage : '');
@@ -95904,6 +95906,284 @@ var SECTION_REG = {
   ]
 };
 
+var _dir = { on: false, mode: '', gid: '', snap: null, q: [], cur: null, curEnd: 0, hold: false,
+  userUntil: 0, liveSince: 0, tour: 0, timer: null, lock: null, bound: {} };
+var _DIR_IDS = { gym: ['gymOverlay', 'gymBody'], rink: ['rinkOverlay', 'rinkBody'], field: ['fieldOverlay', 'fieldBody'] };
+var _DIR_LIVE = { gym: 'floor', rink: 'arena', field: 'field' };
+var _DIR_LIVE_NAME = { gym: 'LIVE FLOOR', rink: 'LIVE ICE', field: 'LIVE FIELD' };
+var _DIR_TOUR = { gym: ['winprob', 'flow', 'shotchart', 'tape'], rink: ['shotchart', 'skaters', 'winprob', 'goalies'],
+  field: ['drive', 'drivechart', 'winprob', 'tape'] };
+var _DIR_BREAK = { gym: ['periods', 'box', 'lead', 'factors', 'bench', 'shotchart'],
+  rink: ['arena', 'scoring', 'goalies', 'shotchart', 'skaters', 'stars'],
+  field: ['drivechart', 'timeline', 'tape', 'winprob', 'box'] };
+var _DIR_TO = { gym: ['factors', 'bench'], rink: ['goalies', 'tape'], field: ['situation', 'tape'] };
+function _dirEsc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _dirGame(mode) {
+  try {
+    if (mode === 'gym') { return { g: gymGame, d: gymData }; }
+    if (mode === 'rink') { return { g: rinkGame, d: rinkData }; }
+    if (mode === 'field') { return { g: fieldGame, d: fieldData }; }
+  } catch (e) {}
+  return { g: null, d: null };
+}
+function _dirName(mode, id) {
+  if (id === _DIR_LIVE[mode]) { return _DIR_LIVE_NAME[mode]; }
+  var n = id;
+  try { n = _gsLabel(mode, id); } catch (e) {}
+  return String(n).toUpperCase();
+}
+function _dirAnchor(mode, id) {
+  var b = document.getElementById(_DIR_IDS[mode][1]), l, i;
+  if (!b) { return null; }
+  l = b.querySelectorAll('i.gsa');
+  for (i = 0; i < l.length; i++) { if (l[i].getAttribute('data-gs') === id) { return l[i]; } }
+  return null;
+}
+function _dirHas(mode, id) {
+  var a = _dirAnchor(mode, id), n;
+  if (!a) { return false; }
+  n = a.nextElementSibling;
+  while (n && n.className !== 'gsa') {
+    if (n.getBoundingClientRect().height > 8) { return true; }
+    n = n.nextElementSibling;
+  }
+  return false;
+}
+function _dirPlay(mode, d) {
+  var p = null, r;
+  try {
+    if (mode === 'field') { r = _fwLastPlayRef(d); p = r && r.play; }
+    else if (d && d.plays && d.plays.length) { p = d.plays[d.plays.length - 1]; }
+  } catch (e) { p = null; }
+  if (!p) { return { k: '', t: '' }; }
+  return { k: String(p.id != null ? p.id : (p.sequenceNumber != null ? p.sequenceNumber : (p.text || ''))), t: String(p.text || '') };
+}
+function _dirSnap(mode, g, d) {
+  var pl = _dirPlay(mode, d);
+  return { a: parseInt(g.away && g.away.score, 10) || 0, h: parseInt(g.home && g.home.score, 10) || 0,
+    st: g.state || '', det: String(g.statusDetail || ''), pk: pl.k, pt: pl.t };
+}
+function _dirIsBreak(sn) { return sn.st !== 'in' || /end of|halftime|intermission|delay/i.test(sn.det); }
+function _dirShot(id, secs, tag, txt) { return { id: id, secs: secs, tag: tag || '', txt: txt || '' }; }
+function _dirDetect(mode, g, d, was, now) {
+  var out = [], i, dA = now.a - was.a, dH = now.h - was.h, who, pts, live = _DIR_LIVE[mode], to;
+  var line = g.away.abbr + ' ' + now.a + ', ' + g.home.abbr + ' ' + now.h;
+  if (now.st === 'post' && was.st !== 'post') {
+    out.push(_dirShot(live, 8, 'FINAL', line));
+    out.push(_dirShot('box', 12, 'FINAL', line));
+    return out;
+  }
+  if (now.st !== 'in') { return out; }
+  if (dA > 0 || dH > 0) {
+    who = (dA >= dH) ? g.away.abbr : g.home.abbr; pts = Math.max(dA, dH);
+    if (mode === 'rink') {
+      out.push(_dirShot('arena', 9, 'GOAL', now.pt || (who + ' score. ' + line)));
+      out.push(_dirShot('scoring', 8, 'GOAL', line));
+    } else if (mode === 'field') {
+      out.push(_dirShot('field', 8, pts >= 6 ? 'TOUCHDOWN' : (pts === 3 ? 'FIELD GOAL' : (pts === 2 ? 'SAFETY' : 'SCORE')), now.pt || line));
+      if (pts >= 3) { out.push(_dirShot('timeline', 8, 'SCORING', line)); }
+    } else {
+      if (pts === 3) { out.push(_dirShot('floor', 7, 'THREE', now.pt || (who + ' from deep'))); }
+      try {
+        var run = _gymRunNow(d, g);
+        if (run && run.pts >= 8 && run.pts - pts < 8) { out.push(_dirShot('runs', 7, 'RUN', run.abbr + ' on a ' + run.pts + '-0 run')); }
+      } catch (eR) {}
+      var ld = (now.a > now.h) ? 'a' : (now.h > now.a ? 'h' : '');
+      if (ld && _dir.lead && ld !== _dir.lead) { out.push(_dirShot('lead', 7, 'LEAD CHANGE', line)); }
+      if (ld) { _dir.lead = ld; }
+    }
+  }
+  if (/end of|halftime|intermission/i.test(now.det) && !/end of|halftime|intermission/i.test(was.det)) {
+    out.push(_dirShot(live, mode === 'rink' ? 14 : 6, now.det.toUpperCase(), line));
+    return out;
+  }
+  if (now.pk && now.pk !== was.pk && !out.length) {
+    if (/timeout/i.test(now.pt)) {
+      to = _DIR_TO[mode];
+      for (i = 0; i < to.length; i++) { out.push(_dirShot(to[i], 7, 'TIMEOUT', i === 0 ? now.pt : '')); }
+    } else if (mode === 'rink' && /penalty/i.test(now.pt)) {
+      out.push(_dirShot('powerplay', 8, 'PENALTY', now.pt));
+    } else if (mode === 'field' && /intercept|fumble/i.test(now.pt)) {
+      out.push(_dirShot('lastplay', 8, 'TURNOVER', now.pt));
+    }
+  }
+  return out;
+}
+function _dirEnsure(mode) {
+  var ov = document.getElementById(_DIR_IDS[mode][0]), el;
+  if (!ov) { return; }
+  if (!document.getElementById('dirCss')) {
+    el = document.createElement('style'); el.id = 'dirCss';
+    el.textContent = 'i.gsa{display:block;height:0;margin:0;padding:0;border:0}' +
+      '.dir-fab{position:absolute;left:10px;bottom:14px;z-index:60;font:800 10px Arial,Helvetica,sans-serif;letter-spacing:.08em;color:#fff;background:rgba(14,17,26,.88);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 12px}' +
+      '.dir-strip{position:absolute;left:0;right:0;bottom:0;z-index:61;display:flex;align-items:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(8,10,16,.94);border-top:1px solid rgba(255,255,255,.14);font:800 10px Arial,Helvetica,sans-serif;letter-spacing:.06em;color:#9aa3b5}' +
+      '.dir-strip span,.dir-strip button{padding:7px 9px;border-radius:6px;background:#1c2030;color:#c7cede;border:0;font:inherit;letter-spacing:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.dir-strip .dir-on{background:#d33;color:#fff;flex:0 0 auto}.dir-strip .dir-you{background:#f5c518;color:#111;flex:1 1 auto}.dir-strip button{flex:0 0 auto}' +
+      'body.dir-live .sp-strip{bottom:calc(60px + env(safe-area-inset-bottom))}.dir-lower.up{bottom:calc(156px + env(safe-area-inset-bottom))}' +
+      '.dir-strip .dir-nx{flex:1 1 auto;min-width:0}.dir-strip .dir-hd.is{background:#f5c518;color:#111}' +
+      '.dir-lower{position:absolute;left:8px;right:8px;bottom:calc(52px + env(safe-area-inset-bottom));z-index:61;display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.6);transform:translateY(140%);opacity:0;transition:transform .35s ease,opacity .35s ease;pointer-events:none}' +
+      '.dir-lower.show{transform:none;opacity:1}' +
+      '.dir-lower b{background:#d33;color:#fff;font:900 11px Arial,Helvetica,sans-serif;letter-spacing:.1em;padding:10px;display:flex;align-items:center}' +
+      '.dir-lower u{text-decoration:none;flex:1;min-width:0;background:rgba(10,12,20,.96);color:#fff;font:700 12px Arial,Helvetica,sans-serif;padding:8px 10px;line-height:1.3}' +
+      '.dir-cut{animation:dirCut .32s ease}@keyframes dirCut{0%{opacity:.15}100%{opacity:1}}';
+    document.head.appendChild(el);
+  }
+  if (!document.getElementById('dirFab_' + mode)) {
+    el = document.createElement('button'); el.id = 'dirFab_' + mode; el.className = 'dir-fab';
+    el.setAttribute('onclick', "event.stopPropagation();skDirToggle('" + mode + "')");
+    el.innerHTML = '🎬 DIRECTOR';
+    ov.appendChild(el);
+    el = document.createElement('div'); el.id = 'dirLower_' + mode; el.className = 'dir-lower'; ov.appendChild(el);
+    el = document.createElement('div'); el.id = 'dirStrip_' + mode; el.className = 'dir-strip'; el.style.display = 'none'; ov.appendChild(el);
+  }
+  var fab = document.getElementById('dirFab_' + mode), on = (_dir.on && _dir.mode === mode);
+  if (fab) { fab.style.display = on ? 'none' : ''; }
+}
+function _dirPaint() {
+  var mode = _dir.mode, st = document.getElementById('dirStrip_' + mode), now = Date.now(), nx, h;
+  if (!st) { return; }
+  if (!_dir.on) { st.style.display = 'none'; return; }
+  st.style.display = 'flex';
+  nx = _dir.q.length ? _dirName(mode, _dir.q[0].id) : (_dir.cur && _dir.cur.id !== _DIR_LIVE[mode] ? _DIR_LIVE_NAME[mode] : '');
+  if (now < _dir.userUntil) {
+    h = '<button class="dir-you" onclick="skDirBack()">YOU HAVE THE CAMERA · TAP TO HAND BACK</button>';
+  } else {
+    h = '<span class="dir-on">● ON AIR · ' + _dirEsc(_dir.cur ? _dirName(mode, _dir.cur.id) : _DIR_LIVE_NAME[mode]) + '</span>' +
+      '<span class="dir-nx">' + (nx ? 'NEXT · ' + _dirEsc(nx) : '') + '</span>' +
+      '<button class="dir-hd' + (_dir.hold ? ' is' : '') + '" onclick="skDirHold()">' + (_dir.hold ? '▶ RESUME' : '❚❚ HOLD') + '</button>';
+  }
+  h += '<button onclick="skDirToggle(\'' + mode + '\')" aria-label="Stop director">✕</button>';
+  if (st._h !== h) { st.innerHTML = h; st._h = h; }
+  try {
+    var sp = document.getElementById('spStrip'), lo = document.getElementById('dirLower_' + mode);
+    if (lo) { if (sp && sp.classList.contains('on')) { lo.classList.add('up'); } else { lo.classList.remove('up'); } }
+  } catch (eSp) {}
+}
+function _dirStuck(b) {
+  var k = b.children, i, h = 0, cs;
+  for (i = 0; i < k.length && i < 80; i++) {
+    try {
+      cs = window.getComputedStyle(k[i]);
+      if (cs && cs.position === 'sticky') { h = Math.max(h, k[i].getBoundingClientRect().height + (parseFloat(cs.top) || 0)); }
+    } catch (e) {}
+  }
+  return h;
+}
+function _dirScroll(mode, id) {
+  var b = document.getElementById(_DIR_IDS[mode][1]), a = _dirAnchor(mode, id), top;
+  if (!b || !a) { return false; }
+  top = b.scrollTop + a.getBoundingClientRect().top - b.getBoundingClientRect().top - 4 - _dirStuck(b);
+  _dir.self = Date.now();
+  b.scrollTop = Math.max(0, top);
+  return true;
+}
+function _dirCut(sh) {
+  var mode = _dir.mode, b = document.getElementById(_DIR_IDS[mode][1]), lo = document.getElementById('dirLower_' + mode);
+  var changed = !_dir.cur || _dir.cur.id !== sh.id;
+  _dir.cur = sh; _dir.curEnd = Date.now() + sh.secs * 1000;
+  if (sh.id === _DIR_LIVE[mode] && !sh.tag) { _dir.liveSince = Date.now(); }
+  _dirScroll(mode, sh.id);
+  if (b && changed) {
+    b.classList.remove('dir-cut');
+    try { void b.offsetWidth; } catch (e) {}
+    b.classList.add('dir-cut');
+  }
+  if (lo) {
+    if (sh.tag && sh.txt) { lo.innerHTML = '<b>' + _dirEsc(sh.tag) + '</b><u>' + _dirEsc(sh.txt) + '</u>'; lo.classList.add('show'); }
+    else { lo.classList.remove('show'); }
+  }
+  _dirPaint();
+}
+function _dirNext() {
+  var mode = _dir.mode, sh, gd = _dirGame(mode), brk, list, i, id;
+  while (_dir.q.length) {
+    sh = _dir.q.shift();
+    if (_dirHas(mode, sh.id)) { _dirCut(sh); return; }
+  }
+  brk = !!(gd.g && _dir.snap && _dirIsBreak(_dir.snap));
+  list = brk ? _DIR_BREAK[mode] : _DIR_TOUR[mode];
+  if (brk || (_dir.cur && _dir.cur.id === _DIR_LIVE[mode] && Date.now() - _dir.liveSince > 40000)) {
+    for (i = 0; i < list.length; i++) {
+      id = list[(_dir.tour + i) % list.length];
+      if (_dirHas(mode, id)) { _dir.tour = (_dir.tour + i + 1) % list.length; _dirCut(_dirShot(id, brk ? 10 : 7, '', '')); return; }
+    }
+  }
+  if (!_dir.cur || _dir.cur.id !== _DIR_LIVE[mode] || _dir.cur.tag) { _dirCut(_dirShot(_DIR_LIVE[mode], 40, '', '')); }
+  else { _dir.curEnd = Date.now() + 5000; }
+}
+function _dirTick() {
+  if (!_dir.on) { return; }
+  var ov = document.getElementById(_DIR_IDS[_dir.mode][0]), now = Date.now(), gd = _dirGame(_dir.mode);
+  if (!ov || !ov.classList.contains('open') || !gd.g || String(gd.g.id) !== _dir.gid) { _dirStop(); return; }
+  if (now < _dir.userUntil) { _dirPaint(); return; }
+  if (_dir.userWas) { _dir.userWas = false; if (_dir.cur) { _dirScroll(_dir.mode, _dir.cur.id); } }
+  if (!_dir.hold && (now >= _dir.curEnd || (_dir.q.length && _dir.cur && !_dir.cur.tag && _dir.q[0].tag))) { _dirNext(); }
+  _dirPaint();
+}
+function _dirAfter(mode) {
+  try {
+    _dirEnsure(mode);
+    if (!_dir.on || _dir.mode !== mode) { return; }
+    var gd = _dirGame(mode), now, ev, i;
+    if (!gd.g || String(gd.g.id) !== _dir.gid) { return; }
+    now = _dirSnap(mode, gd.g, gd.d || {});
+    if (_dir.snap) {
+      ev = _dirDetect(mode, gd.g, gd.d || {}, _dir.snap, now);
+      if (ev.length) { _dir.q = ev; }
+    }
+    _dir.snap = now;
+    if (Date.now() >= _dir.userUntil && _dir.cur) { _dirScroll(mode, _dir.cur.id); }
+    _dirPaint();
+  } catch (e) {}
+}
+function _dirTouch() {
+  if (!_dir.on) { return; }
+  _dir.userUntil = Date.now() + 25000; _dir.userWas = true;
+  var lo = document.getElementById('dirLower_' + _dir.mode);
+  if (lo) { lo.classList.remove('show'); }
+  _dirPaint();
+}
+function _dirStop() {
+  _dir.on = false;
+  try { document.body.classList.remove('dir-live'); } catch (eB) {}
+  if (_dir.timer) { clearInterval(_dir.timer); _dir.timer = null; }
+  try { if (_dir.lock && _dir.lock.release) { _dir.lock.release(); } } catch (e) {}
+  _dir.lock = null;
+  var lo = document.getElementById('dirLower_' + _dir.mode), b = document.getElementById(_DIR_IDS[_dir.mode] ? _DIR_IDS[_dir.mode][1] : '');
+  if (lo) { lo.classList.remove('show'); }
+  if (b) { b.style.paddingBottom = ''; }
+  _dirPaint();
+  try { _dirEnsure(_dir.mode); } catch (e2) {}
+}
+function skDirToggle(mode) {
+  try {
+    if (_dir.on) { _dirStop(); return; }
+    var gd = _dirGame(mode), b = document.getElementById(_DIR_IDS[mode][1]);
+    if (!gd.g || !b) { return; }
+    _dir.on = true; _dir.mode = mode; _dir.gid = String(gd.g.id); _dir.q = []; _dir.cur = null; _dir.hold = false;
+    _dir.userUntil = 0; _dir.userWas = false; _dir.tour = 0; _dir.liveSince = Date.now();
+    _dir.snap = _dirSnap(mode, gd.g, gd.d || {});
+    _dir.lead = (_dir.snap.a > _dir.snap.h) ? 'a' : (_dir.snap.h > _dir.snap.a ? 'h' : '');
+    if (!_dir.bound[mode]) {
+      _dir.bound[mode] = true;
+      b.addEventListener('touchstart', _dirTouch, { passive: true });
+      b.addEventListener('wheel', _dirTouch, { passive: true });
+    }
+    b.style.paddingBottom = '110px';
+    try { document.body.classList.add('dir-live'); } catch (eB) {}
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request('screen').then(function (l) { if (_dir.on) { _dir.lock = l; } else { try { l.release(); } catch (e3) {} } }, function () {});
+      }
+    } catch (eW) {}
+    _dirEnsure(mode);
+    _dirNext();
+    _dir.timer = setInterval(_dirTick, 1000);
+  } catch (e) { _dir.on = false; }
+}
+function skDirHold() { _dir.hold = !_dir.hold; if (!_dir.hold) { _dir.curEnd = Date.now() + 3000; } _dirPaint(); }
+function skDirBack() { _dir.userUntil = 0; _dirTick(); }
+
 function _gsMark(id) { return '<!--GS:' + id + '-->'; }
 
 function _gsDefOrder(mode) {
@@ -95971,13 +96251,13 @@ function _gsArrange(mode, html) {
       id = order[k];
       if (id === '__tail' || used[id] || seg[id] == null) { continue; }
       used[id] = 1;
-      if (!pr.hidden[id]) { out += seg[id]; }
+      if (!pr.hidden[id]) { out += '<i class="gsa" data-gs="' + id + '"></i>' + seg[id]; }
     }
     for (k = 0; k < seen.length; k++) {
       id = seen[k];
       if (id === '__tail' || used[id]) { continue; }
       used[id] = 1;
-      if (!pr.hidden[id]) { out += seg[id]; }
+      if (!pr.hidden[id]) { out += '<i class="gsa" data-gs="' + id + '"></i>' + seg[id]; }
     }
     if (seg.__tail != null) { out += seg.__tail; }
     return out;
@@ -97503,6 +97783,7 @@ function renderGymStadium() {
   body.innerHTML = html;
   try { csApply(); } catch (eCSA) {}   // COURTSIDE
   try { _csHoldEnd(_hold); } catch (eHE) {}
+  try { _dirAfter('gym'); } catch (eDir) {}   // DIRECTOR
   try { if (typeof _c3MqSync === 'function') _c3MqSync(); } catch (eMq) {}
   body.style.background = theme.bg;
   body.style.backgroundImage = grainSvg + (theme.bgImage ? ', ' + theme.bgImage : '') +
@@ -136822,6 +137103,129 @@ function _bpAbHtml(o, accent, flash) {
   return s;
 }
 
+var _GP_KEYS = ['ARI', 'ATH', 'ATL', 'BAL', 'BOS', 'CHC', 'CWS', 'CIN', 'CLE', 'COL', 'DET', 'HOU', 'KC', 'LAA', 'LAD',
+  'MIA', 'MIL', 'MIN', 'NYM', 'NYY', 'PHI', 'PIT', 'SD', 'SEA', 'SF', 'STL', 'TB', 'TEX', 'TOR', 'WSH'];
+var _gp = { h: null, home: '', sel: '' };
+function _gpAll(h) {
+  var out = { n: 0, total: 0, list: [] }, i, p, w, wh, t, at, gone;
+  if (!h) { return out; }
+  for (i = 0; i < _GP_KEYS.length; i++) {
+    p = _bpPark(_GP_KEYS[i]);
+    if (!p) { continue; }
+    try {
+      w = _bpWallAt(p, h.a); wh = _bpWallH(p, h.a + 45); gone = _bpGone(p, h);
+      t = w / h.dist; at = (h.dist > w) ? 4 * _bpApex(h) * t * (1 - t) : null;
+    } catch (e) { continue; }
+    out.total++; if (gone) { out.n++; }
+    out.list.push({ k: _GP_KEYS[i], park: p.park, gone: gone, wall: w, wh: wh, at: at });
+  }
+  return out;
+}
+function _gpWorth(h) {
+  if (!h || !h.fromDistance || Math.abs(h.a) > 45 || !(h.dist >= 300)) { return false; }
+  try { return _bpApex(h) >= 25; } catch (e) { return false; }
+}
+function _gpChip(o, park) {
+  var h = o && o.hit, r, here;
+  if (!_gpWorth(h)) { return ''; }
+  r = _gpAll(h);
+  if (r.total < 20) { return ''; }
+  here = _bpGone(park, h);
+  _gp.h = h; _gp.home = String((o && o.homeAbbr) || '').toUpperCase();
+  try { _gpCss(); } catch (eC) {}
+  return '<button type="button" class="gp-chip' + (r.n === r.total ? ' all' : (r.n === 0 ? ' none' : '')) + '" onclick="event.stopPropagation();skGpOpen()">' +
+    (here ? 'GONE HERE' : 'IN PLAY HERE') + ' · GONE IN <b>' + r.n + '</b> OF ' + r.total + ' PARKS ›</button>';
+}
+function _gpMini(k, h, gone, big) {
+  var p = _bpPark(k), S = big ? 0.36 : 0.09, W = big ? 340 : 84, H = big ? 190 : 50, cx = W / 2, cy = H - (big ? 10 : 3), a, d, r, pts = '', s;
+  var X = function (ang, dist) { return (cx + dist * S * Math.sin(ang * Math.PI / 180)).toFixed(1); };
+  var Y = function (ang, dist) { return (cy - dist * S * Math.cos(ang * Math.PI / 180)).toFixed(1); };
+  for (a = -45; a <= 45; a += 3) { pts += ' L' + X(a, _bpWallAt(p, a)) + ' ' + Y(a, _bpWallAt(p, a)); }
+  d = gone ? h.dist : Math.min(h.dist, _bpWallAt(p, h.a));
+  s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="display:block">' +
+    '<path d="M' + cx + ' ' + cy + pts + ' Z" fill="' + (gone ? '#1e6a40' : '#3a4a3c') + '" stroke="' + (gone ? '#5fe0a2' : '#ff8088') + '" stroke-width="' + (big ? 2.4 : 1.3) + '" stroke-linejoin="round"/>' +
+    '<path d="M' + cx + ' ' + cy + ' L' + X(45, 127) + ' ' + Y(45, 127) + ' L' + X(0, 155) + ' ' + Y(0, 155) + ' L' + X(-45, 127) + ' ' + Y(-45, 127) + ' Z" fill="#b9774c" opacity="0.9"/>' +
+    '<path d="M' + cx + ' ' + cy + ' L' + X(h.a, d) + ' ' + Y(h.a, d) + '" stroke="#fff" stroke-width="' + (big ? 1.6 : 0.9) + '" stroke-dasharray="' + (big ? '4 3' : '2 2') + '" fill="none"/>' +
+    '<circle cx="' + X(h.a, d) + '" cy="' + Y(h.a, d) + '" r="' + (big ? 5 : 2.6) + '" fill="#f5c518" stroke="#111" stroke-width="' + (big ? 1.5 : 0.8) + '"/>';
+  if (big) {
+    r = _bpWallAt(p, h.a);
+    s += '<circle cx="' + X(h.a, r) + '" cy="' + Y(h.a, r) + '" r="3" fill="none" stroke="#fff" stroke-width="1.2"/>';
+  }
+  return s + '</svg>';
+}
+function _gpWhy(it, h) {
+  var w = Math.round(it.wall), wh = Math.round(it.wh);
+  if (it.at == null) { return 'Lands ' + Math.round(it.wall - h.dist) + ' ft short of the ' + w + ' ft wall on that line.'; }
+  if (it.gone) { return 'Clears the ' + wh + ' ft wall at ' + w + ' ft with about ' + Math.max(1, Math.round(it.at - it.wh)) + ' ft to spare.'; }
+  return 'Carries ' + w + ' ft but is only about ' + Math.round(it.at) + ' ft up when it gets there: off the ' + wh + ' ft wall.';
+}
+function _gpRender() {
+  var ov = document.getElementById('gpOv'), h = _gp.h, r, i, it, sel = null, here = null, g = '', head, sub = [];
+  if (!ov || !h) { return; }
+  r = _gpAll(h);
+  for (i = 0; i < r.list.length; i++) {
+    if (r.list[i].k === _gp.sel) { sel = r.list[i]; }
+    if (_bpPark(_gp.home) && _bpPark(_gp.home) === _bpPark(r.list[i].k)) { here = r.list[i]; }
+  }
+  if (!sel) { sel = here || r.list[0]; _gp.sel = sel.k; }
+  if (r.n === r.total) { head = 'Gone everywhere. <i>' + r.n + ' of ' + r.total + '.</i>'; }
+  else if (r.n === 0) { head = 'Stays in everywhere. <i class="no">0 of ' + r.total + '.</i>'; }
+  else { head = (here ? (here.gone ? 'Gone here. ' : 'In play here. ') : '') + '<i' + (r.n * 2 < r.total ? ' class="no"' : '') + '>Gone in ' + r.n + ' of ' + r.total + '.</i>'; }
+  if (h.batter) { sub.push(_dirEsc(h.batter)); }
+  if (h.result) { sub.push(_dirEsc(String(h.result).toUpperCase())); }
+  sub.push(Math.round(h.dist) + ' FT');
+  if (h.ev) { sub.push(Math.round(h.ev) + ' MPH'); }
+  if (h.launchAngle != null) { sub.push(Math.round(h.launchAngle) + ' DEG'); }
+  for (i = 0; i < r.list.length; i++) {
+    it = r.list[i];
+    g += '<button type="button" class="gp-cell' + (it.gone ? ' y' : ' n') + (it.k === _gp.sel ? ' sel' : '') + (here && it.k === here.k ? ' home' : '') + '" onclick="skGpPick(\'' + it.k + '\')">' +
+      _gpMini(it.k, h, it.gone, false) + '<b>' + it.k + '</b><s>' + Math.round(it.wall) + '</s></button>';
+  }
+  ov.innerHTML = '<div class="gp-top"><div class="gp-ttl">GONE IN HOW MANY PARKS?</div><button type="button" class="gp-x" onclick="skGpClose()">✕</button></div>' +
+    '<div class="gp-body"><div class="gp-kv">' + sub.join(' · ') + '</div><div class="gp-big">' + head + '</div>' +
+    '<div class="gp-card"><div class="gp-pk">' + _dirEsc(String(sel.park).toUpperCase()) + (here && sel.k === here.k ? ' · THIS GAME' : '') + '<span class="' + (sel.gone ? 'y' : 'n') + '">' + (sel.gone ? 'GONE' : 'IN PLAY') + '</span></div>' +
+    _gpMini(sel.k, h, sel.gone, true) + '<div class="gp-why">' + _gpWhy(sel, h) + '</div></div>' +
+    '<div class="gp-grid">' + g + '</div>' +
+    '<div class="gp-note">Green: it clears that park\'s wall on the line it was hit. Red: it stays in. The number is how far that wall is on that line. Same flight in every park: no wind, altitude or roof.</div></div>';
+}
+function skGpPick(k) { _gp.sel = k; try { _gpRender(); } catch (e) {} }
+function _gpCss() {
+  var st;
+  if (!document.getElementById('gpCss')) {
+    st = document.createElement('style'); st.id = 'gpCss';
+    st.textContent = '.gp-chip{display:block;margin:6px 0 2px;padding:7px 10px;border-radius:7px;border:1px solid rgba(245,197,24,.5);background:rgba(245,197,24,.1);color:#f5c518;font:800 10px Arial,Helvetica,sans-serif;letter-spacing:.08em}' +
+      '.gp-chip b{font-size:13px;color:#fff}.gp-chip.all{border-color:#5fe0a2;color:#5fe0a2;background:rgba(95,224,162,.1)}.gp-chip.none{border-color:#ff8088;color:#ff8088;background:rgba(255,128,136,.08)}' +
+      '#gpOv{position:fixed;inset:0;z-index:9660;display:none;flex-direction:column;background:#07090e;color:#f5f5f0;font-family:Arial,Helvetica,sans-serif}#gpOv.open{display:flex}' +
+      '.gp-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 10px;border-bottom:1px solid #232838}.gp-ttl{font:900 13px Arial;letter-spacing:.14em;color:#f5c518}' +
+      '.gp-x{background:#1c2030;color:#fff;border:0;border-radius:8px;width:36px;height:36px;font-size:15px}' +
+      '.gp-body{flex:1;overflow-y:auto;padding:12px 12px 28px}.gp-kv{font:700 10px monospace;color:#8b93a6;letter-spacing:.08em}' +
+      '.gp-big{font:900 22px Arial;margin:4px 0 10px}.gp-big i{font-style:normal;color:#5fe0a2}.gp-big i.no{color:#ff8088}' +
+      '.gp-card{background:#11141d;border:1px solid #232838;border-radius:12px;padding:10px;margin-bottom:10px}' +
+      '.gp-pk{display:flex;justify-content:space-between;align-items:center;font:800 10px Arial;letter-spacing:.1em;color:#c7cede;margin-bottom:6px}' +
+      '.gp-pk span{padding:3px 7px;border-radius:5px;font-size:9px}.gp-pk span.y{background:#1e7a44;color:#fff}.gp-pk span.n{background:#7a2630;color:#fff}' +
+      '.gp-why{font-size:12px;color:#c7cede;margin-top:6px;line-height:1.35}' +
+      '.gp-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}' +
+      '.gp-cell{background:#11141d;border:1px solid #232838;border-radius:8px;padding:4px 2px 3px;color:#c7cede;text-align:center;font:inherit}' +
+      '.gp-cell b{display:block;font:800 9px Arial;letter-spacing:.06em;margin-top:1px}.gp-cell s{display:block;text-decoration:none;font:700 8px monospace;color:#8b93a6}' +
+      '.gp-cell.sel{border-color:#f5c518;background:#1a1d28}.gp-cell.home b{color:#f5c518}' +
+      '.gp-note{font-size:10px;color:#667086;margin-top:12px;line-height:1.4}';
+    document.head.appendChild(st);
+  }
+}
+function skGpOpen() {
+  if (!_gp.h) { return; }
+  var ov = document.getElementById('gpOv');
+  try { _gpCss(); } catch (eC) {}
+  if (!ov) { ov = document.createElement('div'); ov.id = 'gpOv'; document.body.appendChild(ov); }
+  _gp.sel = '';
+  ov.classList.add('open');
+  try { _gpRender(); } catch (e) { ov.innerHTML = '<div class="gp-top"><div class="gp-ttl">GONE IN HOW MANY PARKS?</div><button type="button" class="gp-x" onclick="skGpClose()">✕</button></div>'; }
+}
+function skGpClose() {
+  var ov = document.getElementById('gpOv');
+  if (ov) { ov.classList.remove('open'); ov.innerHTML = ''; }
+}
+
 function _bpResultHtml(o, park) {
   var ab = o && o.ab;
   var h = o && o.hit;
@@ -136867,6 +137271,7 @@ function _bpResultHtml(o, park) {
       s += '<div class="bp-ab-hit' + (mine ? '' : ' old') + '">' + chips +
         (wall ? '<div class="c3-note">' + wall + '</div>' : '') + '</div>';
     }
+    try { s += _gpChip(o, park); } catch (eGp) {}   // PARKS30
   }
   return s;
 }
