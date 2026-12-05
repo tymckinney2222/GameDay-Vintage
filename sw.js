@@ -9,10 +9,11 @@
 // To force every existing user to get a clean cache after deploying
 // these changes, bump CACHE_NAME below. (The version suffix is what
 // triggers the SW to install fresh and clean out the old cache.)
-const CACHE_NAME = 'gameday-vintage-v3';
+const CACHE_NAME = 'gameday-vintage-v4';
 const PRECACHE = [
   './',
   './index.html',
+  './jerseys.js',   // JSYSPLIT -- the jersey art, kept beside the page
   'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Caveat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
@@ -73,6 +74,7 @@ self.addEventListener('fetch', event => {
     request.mode === 'navigate' ||
     request.destination === 'document' ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/jerseys.js') ||   // JSYSPLIT -- fetched fresh like the page, so the two stay in step
     url.pathname === '/' ||
     url.pathname.endsWith('/');
 
@@ -185,8 +187,13 @@ async function gdOptions(d) {
 self.addEventListener('push', event => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch (err) { d = { title: 'GameDay', body: event.data ? event.data.text() : '' }; }
-  event.waitUntil(gdOptions(d).catch(() => ({ body: d.body || '', icon: 'icon-192v2.png', badge: 'badge-96.png', data: { url: d.url || './' } }))
-    .then(o => self.registration.showNotification(d.title || 'GameDay', o)));
+  // GDSHOWSAFE -- the jersey art gets 5 seconds; if it stalls, or the phone turns the rich alert down,
+  // a plain one goes up instead. An alert that silently shows nothing is the one outcome not allowed.
+  const plain = { body: d.body || '', icon: 'icon-192v2.png', badge: 'badge-96.png', tag: d.tag || undefined, data: { url: d.url || './', k: d.k, gid: d.gid, sp: d.sp } };
+  const art = Promise.race([gdOptions(d), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 5000))]).catch(() => plain);
+  event.waitUntil(art
+    .then(o => self.registration.showNotification(d.title || 'GameDay', o))
+    .catch(() => self.registration.showNotification(d.title || 'GameDay', plain)));
 });
 self.addEventListener('notificationclick', event => {
   const n = event.notification, data = n.data || {};
