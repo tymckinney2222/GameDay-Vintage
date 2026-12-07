@@ -9,11 +9,13 @@
 // To force every existing user to get a clean cache after deploying
 // these changes, bump CACHE_NAME below. (The version suffix is what
 // triggers the SW to install fresh and clean out the old cache.)
-const CACHE_NAME = 'gameday-vintage-v4';
+const CACHE_NAME = 'gameday-vintage-v5';
 const PRECACHE = [
   './',
   './index.html',
   './jerseys.js',   // JSYSPLIT -- the jersey art, kept beside the page
+  './jerseys-cbb.js',   // CBBSPLIT -- college jerseys
+  './floors-cbb.js',   // CBBSPLIT -- college floors
   'https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;800&family=Caveat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap',
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
@@ -74,7 +76,8 @@ self.addEventListener('fetch', event => {
     request.mode === 'navigate' ||
     request.destination === 'document' ||
     url.pathname.endsWith('.html') ||
-    url.pathname.endsWith('/jerseys.js') ||   // JSYSPLIT -- fetched fresh like the page, so the two stay in step
+    url.pathname.endsWith('/jerseys.js') ||
+    url.pathname.endsWith('/jerseys-cbb.js') || url.pathname.endsWith('/floors-cbb.js') ||   // CBBSPLIT   // JSYSPLIT -- fetched fresh like the page, so the two stay in step
     url.pathname === '/' ||
     url.pathname.endsWith('/');
 
