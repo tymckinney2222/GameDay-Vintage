@@ -49248,6 +49248,160 @@ function _ld2SpreadHtml(L, CL, shw) {   // every matchup as one bar: right and g
   return h + '<div class="ldv-note">Biggest lead on top, biggest deficit at the bottom. Category leagues are measured by categories won against lost.' + (out ? ' ' + out + (out === 1 ? ' league is' : ' leagues are') + ' left off: season-points leagues and leagues with nothing on the board yet.' : '') + ((_ldv.day || 'today') === 'today' && _ld2Hid.length ? ' ' + _ld2Hid.length + (_ld2Hid.length === 1 ? ' league is' : ' leagues are') + ' not playing today and hidden; switch the last picker to All days to chart them.' : '') + ' Tap a bar for the league.</div>';
 }
 
+/* BACKALL -- every screen answers the back button. The screens Skipper already wired keep their own handling; any other
+   full-screen layer or sheet that opens is put on the same back stack here, and taken off it when it is closed some other way.
+   Three ways a screen can appear are watched: it gains the open/show class, it is added to the page, or its display is switched on. */
+var _bk = { list: [], n: 0, ext: 0, mo: null, mo2: null, push: null };
+var _BK_INNER = {   // a screen with a second level steps back inside itself first
+  ldvOverlay: function () { if (!(_ldv && _ldv.lg)) { return false; } try { _ldvSet('lg', ''); } catch (e) { _ldv.lg = ''; } return true; }
+};
+function _bkCls(el) { try { return el.classList.contains('open') || el.classList.contains('show'); } catch (e) { return false; } }
+function _bkOn(el) {
+  try {
+    if (el.__bkDyn) { return document.body.contains(el) && el.style.display !== 'none' && !el.__bkOff; }
+    return _bkCls(el);
+  } catch (e) { return false; }
+}
+function _bkIsScreen(el) {
+  try {
+    if (!el || el.nodeType !== 1 || el === document.body) { return false; }
+    var cs = getComputedStyle(el);
+    if (cs.position !== 'fixed' || cs.display === 'none') { return false; }   // not visibility: a fading backdrop still reads hidden on its first frame
+    var r = el.getBoundingClientRect(), vw = window.innerWidth || 1, vh = window.innerHeight || 1;
+    if (r.width >= vw * 0.6 && r.height >= vh * 0.4) { return true; }
+    var nm = String(el.className && el.className.baseVal != null ? el.className.baseVal : el.className) + ' ' + String(el.id || '');
+    return /overlay|modal|backdrop|sheet|drawer|(^|[-_ ])ov($|[-_ ])/i.test(nm) && r.width >= vw * 0.5 && r.height >= vh * 0.2;
+  } catch (e) { return false; }
+}
+function _bkFind(el) { var i; for (i = 0; i < _bk.list.length; i++) { if (_bk.list[i].els.indexOf(el) >= 0) { return i; } } return -1; }
+var _BK_P1 = /^\s*(?:event\.stopPropagation\(\)\s*;\s*)?(?:return\s+)?[\w$.]*[cC]lose[\w$]*\(\s*(?:event|this|'[^']*')?\s*\)\s*;?\s*$/;
+var _BK_P2 = /^\s*(?:this\.closest\([^)]*\)|this(?:\.parentNode|\.parentElement)+|document\.getElementById\([^)]*\))\.remove\(\)\s*;?\s*$/;
+var _BK_P3 = /^\s*if\s*\(\s*event\.target\s*={2,3}\s*this\s*\)\s*\{?\s*(?:[\w$.]*[cC]lose[\w$]*\(\s*\)|this\.remove\(\))\s*;?\s*\}?\s*;?\s*$/;
+function _bkCtl(el) {   // the control that closes this layer: its close button, or its own tap-to-close
+  var btn = el.querySelector('.pp-close, .whp-x, .set-x, .modal-close, .sheet-close, [aria-label="Close"], [aria-label="close"], [data-close]'), i, oc;
+  if (btn) { return btn; }
+  var all = el.querySelectorAll('[onclick]');
+  for (i = 0; i < all.length && i < 60; i++) { oc = String(all[i].getAttribute('onclick') || ''); if (_BK_P1.test(oc) || _BK_P2.test(oc)) { return all[i]; } }
+  oc = String(el.getAttribute('onclick') || '');
+  return (_BK_P1.test(oc) || _BK_P3.test(oc)) ? el : null;
+}
+function _bkCloseRec(rec) {   // close it the way its own close button would
+  var els = rec.els.filter(function (e) { return e && document.body.contains(e) && _bkOn(e); }), btn = null, i;
+  if (!els.length) { return; }
+  for (i = 0; i < els.length && !btn; i++) { try { btn = _bkCtl(els[i]); } catch (e) { btn = null; } }
+  if (btn) { try { btn.click(); } catch (eC) {} }
+  setTimeout(function () {
+    var q, e2;
+    for (q = 0; q < els.length; q++) {
+      e2 = els[q];
+      try {
+        if (!_bkOn(e2)) { continue; }
+        if (!e2.__bkDyn) { e2.classList.remove('open'); e2.classList.remove('show'); }
+        else if (e2.__bkDyn === 'add') { if (e2.parentNode) { e2.parentNode.removeChild(e2); } }
+        else { e2.style.display = 'none'; }
+      } catch (eR) {}
+    }
+  }, btn ? 450 : 0);
+}
+function _bkCloser(rec) {
+  return function () {
+    var inner = _BK_INNER[String((rec.els[0] && rec.els[0].id) || '')], kept = false;
+    try { if (inner && _bkOn(rec.els[0]) && inner()) { kept = true; } } catch (e) { kept = false; }
+    if (kept) { setTimeout(function () { try { _bk.push(rec.key, rec.fn); } catch (e2) {} }, 0); return; }   // stepped back inside the screen: it goes back on the stack once this back press is over
+    rec.gone = true;
+    try { _bkCloseRec(rec); } catch (e3) {}
+  };
+}
+function _bkOpenedBatch(els) {   // everything that opened in one breath is one screen: a panel and its backdrop, a sheet and its shade
+  var c = [], i, j;
+  for (i = 0; i < els.length; i++) { if (_bkFind(els[i]) < 0 && _bkOn(els[i]) && _bkIsScreen(els[i])) { c.push(els[i]); } }
+  if (!c.length) { return; }
+  for (i = 0; i < _bk.list.length; i++) {   // a sheet that opens a beat after its backdrop joins it
+    var R = _bk.list[i];
+    if (Date.now() - R.at > 400) { continue; }
+    for (j = c.length - 1; j >= 0; j--) { if (R.els.some(function (o) { return o.contains(c[j]) || c[j].contains(o); })) { R.els.push(c[j]); c.splice(j, 1); } }
+  }
+  if (!c.length) { return; }
+  var rec = { els: c, key: 'bk:' + (++_bk.n) + ':' + String(c[0].id || ''), at: Date.now(), ext: false, gone: false, fn: null };
+  if (_bk.ext > 0) { rec.ext = true; }   // its own code put it on the back stack in the same breath: leave that alone
+  else { rec.fn = _bkCloser(rec); try { _bk.push(rec.key, rec.fn); } catch (e) { return; } }
+  _bk.list.push(rec);
+}
+function _bkDynOpened(el, how) {   // a layer that was added to the page or switched on by display: only if it is plainly a closable screen
+  try {
+    if (!el || el.nodeType !== 1 || _bkFind(el) >= 0 || _bkCls(el)) { return; }
+    if (!_bkIsScreen(el) || getComputedStyle(el).pointerEvents === 'none' || !_bkCtl(el)) { return; }
+    el.__bkDyn = how; el.__bkOff = false;
+    _bkOpenedBatch([el]);
+    if (_bkFind(el) < 0) { el.__bkDyn = null; }
+  } catch (e) {}
+}
+function _bkClosed(el) {
+  var ix = _bkFind(el);
+  if (ix < 0 || _bkOn(el)) { return; }
+  var rec = _bk.list[ix], i;
+  if (rec.els.some(function (o) { return o !== el && _bkOn(o); }) && rec.els[0] !== el) { rec.els.splice(rec.els.indexOf(el), 1); return; }   // only its shade went away
+  _bk.list.splice(ix, 1);
+  for (i = 0; i < rec.els.length; i++) { try { rec.els[i].__bkDyn = null; } catch (eD) {} }
+  if (rec.ext || rec.gone) { return; }
+  for (i = skNavStack.length - 1; i >= 0; i--) {
+    if (skNavStack[i].type !== rec.key) { continue; }
+    if (i === skNavStack.length - 1) { skSheetClose(rec.key, null); }   // closed with its own button: drop its place in the back stack
+    else { skNavStack[i].closeFn = function () {}; }
+    break;
+  }
+}
+function _bkDisp(txt) { var m = /(?:^|;)\s*display\s*:\s*([^;!]+)/i.exec(String(txt || '')); return m ? m[1].replace(/\s+/g, '').toLowerCase() : ''; }
+function _bkStart() {
+  if (_bk.mo || typeof MutationObserver === 'undefined' || !document.body) { return; }
+  if (typeof skNavPush !== 'function' || typeof skSheetClose !== 'function') { setTimeout(_bkStart, 400); return; }
+  try {
+    _bk.push = skNavPush;
+    skNavPush = function (type, closeFn) {   // remember that a screen wired itself, for the length of this turn only
+      _bk.ext++;
+      setTimeout(function () { _bk.ext = 0; }, 0);
+      return _bk.push(type, closeFn);
+    };
+    _bk.mo = new MutationObserver(function (recs) {
+      var opened = [], closed = [], shown = [], i, t, was, now;
+      for (i = 0; i < recs.length; i++) {
+        t = recs[i].target;
+        if (recs[i].attributeName === 'style') {
+          was = _bkDisp(recs[i].oldValue); now = String(t.style.display || '').toLowerCase();
+          if (was === now) { continue; }
+          if (_bkFind(t) >= 0) { if (!_bkOn(t) && closed.indexOf(t) < 0) { closed.push(t); } }
+          else if (now && now !== 'none' && shown.indexOf(t) < 0) { shown.push(t); }
+          continue;
+        }
+        was = /(^|\s)(open|show)(\s|$)/.test(String(recs[i].oldValue || '')); now = _bkCls(t);
+        if (now && !was) { if (opened.indexOf(t) < 0) { opened.push(t); } }
+        else if (!now && was) { if (t.__bkDyn) { t.__bkOff = true; } if (closed.indexOf(t) < 0) { closed.push(t); } }
+      }
+      for (i = 0; i < closed.length; i++) { try { _bkClosed(closed[i]); } catch (e) {} }
+      try { _bkOpenedBatch(opened); } catch (e2) {}
+      for (i = 0; i < shown.length; i++) { _bkDynOpened(shown[i], 'sty'); }
+      _bk.ext = 0;
+    });
+    _bk.mo.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class', 'style'], attributeOldValue: true });
+    _bk.mo2 = new MutationObserver(function (recs) {   // layers added to, or taken off, the page itself
+      var add = [], i, j, k, n;
+      for (i = 0; i < recs.length; i++) { for (j = 0; j < recs[i].addedNodes.length; j++) { n = recs[i].addedNodes[j]; if (n.nodeType === 1 && document.body.contains(n)) { add.push(n); } } }
+      for (i = _bk.list.length - 1; i >= 0; i--) {
+        var R = _bk.list[i], e0 = R.els[0], swapped = false;
+        if (!e0 || document.body.contains(e0)) { continue; }
+        for (k = 0; k < add.length && e0.id; k++) {   // redrawn in place (same screen, new node): keep its place on the stack
+          if (add[k].id === e0.id) { add[k].__bkDyn = 'add'; add[k].__bkOff = false; R.els = [add[k]]; add.splice(k, 1); swapped = true; break; }
+        }
+        if (!swapped) { try { _bkClosed(e0); } catch (e) {} }
+      }
+      for (k = 0; k < add.length; k++) { _bkDynOpened(add[k], 'add'); }
+      _bk.ext = 0;
+    });
+    _bk.mo2.observe(document.body, { childList: true });
+  } catch (e) { _bk.mo = null; }
+}
+try { if (document.body) { _bkStart(); } else { window.addEventListener('DOMContentLoaded', _bkStart); } } catch (eBk) {}
+
 function _sbRenderBoard() {
   var el = document.getElementById('cardsGrid');
   if (!el) { return; }
@@ -54939,25 +55093,113 @@ function prefetchStarredTeams() {
   });
 }
 
-async function fetchAll() {
-  document.getElementById('statusDot').style.background = '#f6ad55';
-  document.getElementById('statusDot').style.animation = 'pulse 1s infinite';
-  document.getElementById('statusText').textContent = 'UPDATING';
-
-  for (const league of Object.keys(LEAGUES)) {
-    allGames[league] = await fetchLeague(league);
+/* FASTBOARD -- the scoreboards are read four at a time instead of one after another; on a cold start each sport is drawn as it lands,
+   and the last board seen today is shown at once while the fresh one is fetched. Only the public scoreboard feeds are read here:
+   nothing in this block calls Yahoo, and the Yahoo pacer is untouched. */
+var _fa = { seq: 0, loadedKey: null, rT: null, dbP: null, POOL: 4 };
+function _faKey() { try { return String(formatDateParam(currentDate)); } catch (e) { return ''; } }
+function _faStatus(busy) {
+  try {
+    var dot = document.getElementById('statusDot'), tx = document.getElementById('statusText');
+    if (dot) { dot.style.background = busy ? '#f6ad55' : (isToday() ? '#48bb78' : '#4a5568'); dot.style.animation = busy ? 'pulse 1s infinite' : 'none'; }
+    if (tx) { tx.textContent = busy ? 'UPDATING' : (isToday() ? 'LIVE' : 'HISTORY'); }
+  } catch (e) {}
+}
+function _faRenderSoon() {
+  if (_fa.rT) { return; }
+  _fa.rT = setTimeout(function () { _fa.rT = null; try { render(); } catch (e) {} }, 500);
+}
+function _faDb() {   // a small store of its own, apart from Skipper's
+  if (_fa.dbP) { return _fa.dbP; }
+  _fa.dbP = new Promise(function (res, rej) {
+    try {
+      var rq = indexedDB.open('gd_fastboard', 1);
+      rq.onupgradeneeded = function () { try { rq.result.createObjectStore('kv'); } catch (e) {} };
+      rq.onsuccess = function () { res(rq.result); };
+      rq.onerror = function () { rej(rq.error || new Error('open failed')); };
+    } catch (e) { rej(e); }
+  });
+  return _fa.dbP;
+}
+function _faSave(dkey) {
+  try {
+    var txt = JSON.stringify({ d: dkey, t: Date.now(), g: allGames });
+    _faDb().then(function (db) { try { db.transaction('kv', 'readwrite').objectStore('kv').put(txt, 'board'); } catch (e) {} }, function () {});
+  } catch (e) {}
+}
+function _faRestore(dkey) {
+  return _faDb().then(function (db) {
+    return new Promise(function (res) {
+      try {
+        var rq = db.transaction('kv', 'readonly').objectStore('kv').get('board');
+        rq.onsuccess = function () {
+          var o = null; try { o = rq.result ? JSON.parse(rq.result) : null; } catch (e) { o = null; }
+          res((o && o.d === dkey && o.g && (Date.now() - Number(o.t || 0)) < 18 * 3600000) ? o.g : null);
+        };
+        rq.onerror = function () { res(null); };
+      } catch (e) { res(null); }
+    });
+  }, function () { return null; });
+}
+function _faRun() {
+  var dkey = _faKey(), first = !window._initialLoadDone, swap = !first && _fa.loadedKey !== dkey, temp = {}, keys = [], at = 0, live = 0, finished = false;
+  try { keys = Object.keys(LEAGUES); } catch (eK) { keys = []; }
+  _fa.seq++;
+  _faStatus(true);
+  if (first) {   // the last board seen today, while the fresh one is on its way
+    try {
+      if (isToday()) {
+        _faRestore(dkey).then(function (m) {
+          if (!m || window._initialLoadDone || _faKey() !== dkey) { return; }
+          var k, n = 0;
+          for (k in m) { if (Object.prototype.hasOwnProperty.call(m, k) && LEAGUES[k] && allGames[k] === undefined && m[k] && m[k].length) { allGames[k] = m[k]; n++; } }
+          if (n) { try { render(); } catch (eR) {} }
+        }, function () {});
+      }
+    } catch (eC) {}
   }
-
-  window._initialLoadDone = true;
-
-  const dotColor = isToday() ? '#48bb78' : '#4a5568';
-  document.getElementById('statusDot').style.background = dotColor;
-  document.getElementById('statusDot').style.animation = 'none';
-  document.getElementById('statusText').textContent = isToday() ? 'LIVE' : 'HISTORY';
-
-  render();
-
-  if (isToday()) setTimeout(prefetchStarredTeams, 2000);
+  return new Promise(function (resolve) {
+    var done = function () {
+      if (finished) { return; }
+      finished = true;
+      if (_faKey() !== dkey) { resolve(); return; }   // the day was changed while this was in flight: the newer read owns the screen
+      if (swap) { var k; for (k in temp) { if (Object.prototype.hasOwnProperty.call(temp, k)) { allGames[k] = temp[k]; } } }
+      _fa.loadedKey = dkey;
+      window._initialLoadDone = true;
+      if (_fa.rT) { clearTimeout(_fa.rT); _fa.rT = null; }
+      _faStatus(false);
+      try { render(); } catch (eR2) {}
+      try { if (isToday()) { setTimeout(prefetchStarredTeams, 2000); _faSave(dkey); } } catch (eP) {}
+      resolve();
+    };
+    var take = function () {
+      if (at >= keys.length) { if (live === 0) { done(); } return; }
+      var lg = keys[at++], landed = false;
+      live++;
+      var land = function (arr) {
+        if (landed) { return; }
+        landed = true; live--;
+        try {
+          if (_faKey() === dkey) {
+            arr = (arr && arr.length != null) ? arr : [];
+            if (swap) { temp[lg] = arr; }
+            else if (arr.length || !(allGames[lg] && allGames[lg].length)) { allGames[lg] = arr; }   // a read that failed does not wipe a sport already on the board
+            if (first) { _faRenderSoon(); }
+          }
+        } catch (eL) {}
+        take();
+      };
+      var pr = null;
+      try { pr = fetchLeague(lg); } catch (eF) { pr = null; }
+      if (pr && pr.then) { pr.then(land, function () { land(null); }); } else { setTimeout(function () { land(null); }, 0); }
+    };
+    var n;
+    if (!keys.length) { done(); return; }
+    for (n = 0; n < _fa.POOL && n < keys.length; n++) { take(); }
+  });
+}
+async function fetchAll() {
+  return _faRun();
 }
 
 function manualRefresh() {
