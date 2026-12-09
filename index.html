@@ -45609,6 +45609,24 @@ function _idbAll() {
   return _idbTx('readonly').then(function (st) {
     return new Promise(function (resolve, reject) {
       var out = {}, req;
+      try {   // FASTREAD: the whole store in two requests instead of one trip per row; the row-by-row walk below stays as the fallback
+        if (typeof st.getAll === 'function' && typeof st.getAllKeys === 'function') {
+          var rk = st.getAllKeys(), rv = st.getAll(), ks = null, vs = null, dead = false;
+          var fin = function () {
+            if (dead || ks === null || vs === null) { return; }
+            if (ks.length !== vs.length) { dead = true; reject(new Error('read mismatch')); return; }
+            var i;
+            for (i = 0; i < ks.length; i++) { out[ks[i]] = vs[i]; }
+            dead = true;
+            resolve(out);
+          };
+          var bad = function () { if (dead) { return; } dead = true; reject(rk.error || rv.error || new Error('read failed')); };
+          rk.onsuccess = function () { ks = rk.result || []; fin(); };
+          rv.onsuccess = function () { vs = rv.result || []; fin(); };
+          rk.onerror = bad; rv.onerror = bad;
+          return;
+        }
+      } catch (eFast) { out = {}; }
       try { req = st.openCursor(); } catch (e) { reject(e); return; }
       req.onsuccess = function () {
         var c = req.result;
@@ -46043,6 +46061,7 @@ function _skIdbFlushOnHide() {
 var _idbBooted = false;
 function _skIdbBoot() {
   if (_idbBooted) return;
+  if (!_skReadyDone) { _skWhenReady(function () { setTimeout(_skIdbBoot, 1500); }); return; }   // FASTREAD: the tidy-up waits its turn behind the launch read
   _idbBooted = true;
   try {
     _skIdbPersist();
@@ -209837,8 +209856,7 @@ function cvrRender() {
   h += _cvrNextHtml(p.next);
   h += '<div class="cvr-go"><button type="button" onclick="cvrClose()">Scoreboard</button>' +
     '<button type="button" class="gd" onclick="cvrGo(\'skipper\')">Skipper</button></div>';
-  h += '<button type="button" class="cvr-auto" onclick="cvrToggleAuto()">OPENS AT LAUNCH · ' +
-    (_cvrAutoOn() ? 'ON' : 'OFF') + '</button>';
+
   el.innerHTML = h;
 }
 
@@ -209886,6 +209904,7 @@ function cvrGo(what) {
 }
 
 function _cvrLaunch() {
+  return;   // NOCOVER: Tonight opens only from the title now
   try {
     if (!_cvrAutoOn()) { return; }
     if (localStorage.getItem('gdhq_cover_day') === _cvrToday()) { return; }
