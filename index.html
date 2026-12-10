@@ -49874,6 +49874,251 @@ function _ltCatHtml(R) {
   return h;
 }
 
+/* FANPLAYOFFS -- every league's playoff bracket as the standings sit today, drawn as a tree, with the consolation side where the
+   league has one. Built only from what is already loaded: the standings and each league's playoff settings. No reads of its own. */
+var _fpo = { tab: 'today', lg: 'all', L: [], tx: 0, ty: 0 };
+function _fpoRec(o) { var r = _poRec(o.record); o.w = r.w; o.l = r.l; o.t = r.t; return o; }
+function _fpoLeagues() {
+  var out = [], i, j;
+  try {
+    var YL = (typeof fyLeagues !== 'undefined' && fyLeagues) ? fyLeagues : [];
+    for (i = 0; i < YL.length; i++) {
+      var lg = YL[i], ld = lg && skLeagueData[lg.league_key];
+      if (!lg || !ld || !ld.team || !_poKind(lg) || ld.is_guillotine) { continue; }
+      try { if (_skIsDone(lg.league_key)) { continue; } } catch (eD) {}
+      var po = (leagueSettingsCache[lg.league_key] || {}).playoff || {}, seats = Number(po.numTeams) || 0, so = null;
+      try { so = _ptSeedOrder(lg, ld, 'actual'); } catch (eS) { so = null; }
+      if (!seats || !so || !so.order || so.order.length < 2) { continue; }
+      var o = { id: 'y:' + lg.league_key, name: lg.name || '', team: ld.team.name || '', sport: String(lg.sport || '').toUpperCase(), plat: 'Yahoo', seats: Math.min(seats, so.order.length), n: so.order.length, cons: Math.max(0, Number(po.consolation) || 0), reseed: !!po.reseeding,
+        startWk: Number(po.startWeek) || 0, cur: parseInt(lg.current_week, 10) || 0, order: [], my: -1, started: false, oppName: (ld.matchup && ld.matchup.oppName) || '' };
+      for (j = 0; j < so.order.length; j++) { var e = so.order[j]; o.order.push(_fpoRec({ key: String(e.teamKey), name: e.name || '?', seed: j + 1, record: e.record || '', me: e.teamKey === ld.team.team_key, div: !!e.divWinner })); if (e.teamKey === ld.team.team_key) { o.my = j; } }
+      o.started = !!(o.startWk && o.cur && o.cur >= o.startWk);
+      if (o.my >= 0) { out.push(o); }
+    }
+  } catch (eY) {}
+  try {
+    var XL = (typeof extSyncedLeaguesAll === 'function') ? (extSyncedLeaguesAll() || []) : [];
+    for (i = 0; i < XL.length; i++) {
+      var r = XL[i], st = (r && r.standingsAll) || [], ids = null, o2 = null;
+      if (!r || st.length < 2) { continue; }
+      if (r.provider === 'espn') {
+        var ps = null; try { ps = espPlayoffSettings(r); } catch (eP) { ps = null; }
+        if (!ps) { continue; }
+        try { if (typeof _mrEspIsKo === 'function' && _mrEspIsKo(r)) { continue; } } catch (eK) {}
+        var curE = null; try { curE = espCurrentMatchupPeriod(r); } catch (eC) { curE = null; }
+        o2 = { id: String(r.key), name: r.name || '', sport: String(r.sport || '').toUpperCase(), plat: 'ESPN', seats: Math.min(ps.teams, st.length), n: st.length, cons: ps.consolation ? Math.max(0, st.length - ps.teams) : 0, reseed: !!ps.reseed, startWk: ps.startPeriod, cur: curE || 0, order: [], my: -1, started: (curE != null && curE > ps.lastRegular), oppName: '' };
+        ids = r.myTeamIds || {};
+      } else if (r.provider === 'fantrax') {
+        var P = r._fxPo;
+        if (!P || !P.used || !P.teams) { continue; }
+        o2 = { id: String(r.key), name: r.name || '', sport: String(r.sport || '').toUpperCase(), plat: 'Fantrax', seats: Math.min(P.teams, st.length), n: st.length, cons: 0, reseed: false, startWk: (P.first || (P.last ? P.last + 1 : 0)), cur: r._fxPoCurP || 0, order: [], my: -1, started: (r._fxPoCurP != null && P.last != null && r._fxPoCurP > P.last), oppName: '' };
+        try { ids = (typeof _extMyIds === 'function') ? _extMyIds(r) : (r.myTeamIds || {}); } catch (eI) { ids = r.myTeamIds || {}; }
+      } else { continue; }
+      for (j = 0; j < st.length; j++) {
+        var mine = !!(ids && (ids[st[j].teamId] || ids[String(st[j].teamId)]));
+        o2.order.push(_fpoRec({ key: String(st[j].teamId), name: st[j].teamName || '?', seed: j + 1, record: st[j].record || '', me: mine, div: false }));
+        if (mine) { o2.my = j; o2.team = st[j].teamName || ''; }
+      }
+      if (o2.my >= 0) { out.push(o2); }
+    }
+  } catch (eX) {}
+  return out;
+}
+function _fpoShort(nm, n) { nm = String(nm || ''); return nm.length > n ? nm.slice(0, n - 1) + '…' : nm; }
+function _fpoTree(teams, reseed) {   // teams in seed order; returns { svg, w, first: [[a,b]...], rounds }
+  var n = teams.length, size = 1, i, r;
+  if (n < 2) { return null; }
+  while (size < n) { size *= 2; }
+  var pos = [1];
+  while (pos.length < size) { var nx = [], m = pos.length * 2 + 1; for (i = 0; i < pos.length; i++) { nx.push(pos[i]); nx.push(m - pos[i]); } pos = nx; }
+  var rounds = 0, q = size; while (q > 1) { q /= 2; rounds++; }
+  var W = rounds <= 3 ? 400 : rounds * 134, colW = W / rounds, bw = colW - 18, H = 26, GAP = 14, top = 6, esc = skEscape;
+  var nodes = [], first = [];
+  nodes[0] = [];
+  for (i = 0; i < size / 2; i++) {
+    var a = pos[2 * i] <= n ? teams[pos[2 * i] - 1] : null, b = pos[2 * i + 1] <= n ? teams[pos[2 * i + 1] - 1] : null;
+    nodes[0].push({ a: a, b: b, c: top + i * (2 * H + 2 + GAP) + H + 1, bye: !(a && b) });
+    first.push([a, b]);
+  }
+  for (r = 1; r < rounds; r++) {
+    nodes[r] = [];
+    for (i = 0; i < nodes[r - 1].length / 2; i++) { var c1 = nodes[r - 1][2 * i], c2 = nodes[r - 1][2 * i + 1]; nodes[r].push({ k1: c1, k2: c2, c: (c1.c + c2.c) / 2 }); }
+  }
+  var hgt = top + (size / 2) * (2 * H + 2 + GAP), s = '', nmLen = rounds <= 3 ? 13 : 12;
+  var box = function (x, y, h, t, txt, dash) {
+    var me = t && t.me, o = '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h + '" rx="6" fill="' + (me ? '#3a2f08' : (dash ? '#121a2b' : '#1a2338')) + '" stroke="' + (me ? '#f5c518' : '#2a3550') + '"' + (dash && !me ? ' stroke-dasharray="3 3"' : '') + '/>';
+    if (t) {
+      o += '<text x="' + (x + 6).toFixed(1) + '" y="' + (y + h / 2 + 3.5).toFixed(1) + '" font-size="9" font-weight="800" fill="#8a94a8">' + t.seed + '</text>' +
+        '<text x="' + (x + 20).toFixed(1) + '" y="' + (y + h / 2 + 3.5).toFixed(1) + '" font-size="10.5" font-weight="700" fill="' + (me ? '#f5c518' : '#e8ecf4') + '">' + esc(me ? 'YOU' : _fpoShort(t.name, (txt && txt !== 'bye') ? nmLen - 3 : nmLen)) + '</text>' +
+        (txt ? '<text x="' + (x + bw - 5).toFixed(1) + '" y="' + (y + h / 2 + 3.5).toFixed(1) + '" font-size="9" text-anchor="end" fill="#8a94a8">' + esc(txt) + '</text>' : '');
+    } else if (txt) { o += '<text x="' + (x + 7).toFixed(1) + '" y="' + (y + h / 2 + 3.5).toFixed(1) + '" font-size="9.5" fill="#8a94a8">' + esc(txt) + '</text>'; }
+    return o;
+  };
+  var line = function (x1, y1, x2, y2) { var mx = x1 + (x2 - x1) / 2; return '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' H' + mx.toFixed(1) + ' V' + y2.toFixed(1) + ' H' + x2.toFixed(1) + '" fill="none" stroke="#3a4662" stroke-width="1.5"/>'; };
+  for (i = 0; i < nodes[0].length; i++) {
+    var N = nodes[0][i];
+    if (N.bye) { var bt = N.a || N.b; if (bt) { s += box(4, N.c - H / 2, H, bt, rounds > 1 ? 'bye' : bt.record, true); } }
+    else { s += box(4, N.c - H - 1, H, N.a, String(N.a.record || '').replace(/-0$/, ''), false) + box(4, N.c + 1, H, N.b, String(N.b.record || '').replace(/-0$/, ''), false); }
+  }
+  var h2 = 22;
+  for (r = 1; r < rounds; r++) {
+    var x = r * colW + 4;
+    for (i = 0; i < nodes[r].length; i++) {
+      var M = nodes[r][i], kids = [M.k1, M.k2], k;
+      for (k = 0; k < 2; k++) {
+        var K = kids[k], y = k ? M.c + 1 : M.c - h2 - 1, t2 = null, lab = '';
+        if (r === 1 && K.bye) { t2 = K.a || K.b; }
+        else if (reseed) { lab = 'reseeded'; }
+        else if (r === 1) { lab = 'winner of ' + K.a.seed + ' v ' + K.b.seed; }
+        else { lab = (r === rounds - 1 ? (rounds - r === 1 && r - 1 >= 1 ? 'semifinal winner' : 'winner') : 'winner'); }
+        s += line((r - 1) * colW + 4 + bw, K.c, x, y + h2 / 2);
+        s += box(x, y, h2, t2, lab, !t2);
+      }
+    }
+  }
+  var fin = nodes[rounds - 1][0];
+  s += '<text x="' + ((rounds - 1) * colW + 4 + bw / 2).toFixed(1) + '" y="' + Math.max(14, fin.c - (rounds > 1 ? h2 : H) - 8).toFixed(1) + '" text-anchor="middle" font-size="15">🏆</text>';
+  return { svg: '<svg viewBox="0 0 ' + W + ' ' + Math.round(hgt) + '" width="100%" style="display:block;font-family:Arial,Helvetica,sans-serif">' + s + '</svg>', w: W, rounds: rounds, first: first, colW: colW };
+}
+function _fpoRoundHead(T) {
+  var RN = ['FIRST ROUND', 'QUARTERFINALS', 'SEMIFINALS', 'FINAL'], h = '', c;
+  for (c = 0; c < T.rounds; c++) { h += '<span>' + RN[Math.max(0, 4 - T.rounds + c)] + '</span>'; }
+  return '<div class="fpo-rh" style="grid-template-columns:repeat(' + T.rounds + ',1fr)">' + h + '</div>';
+}
+function _fpoStatus(o) {
+  var sd = o.my + 1;
+  if (sd <= o.seats) { return sd === o.seats ? { t: 'LAST SEAT · ' + _phOrd(sd).toUpperCase(), c: 'b', k: 1 } : { t: 'IN · ' + _phOrd(sd).toUpperCase(), c: '', k: 0 }; }
+  return { t: 'OUT · ' + _phOrd(sd).toUpperCase(), c: 'o', k: 2 };
+}
+function _fpoBack(a, b) { return ((a.w - b.w) + (b.l - a.l)) / 2; }   // games b is behind a
+function _fpoPath(o, T) {   // what the bracket means for him, in words
+  var me = o.order[o.my], i;
+  if (o.my >= o.seats) {
+    var edge = o.order[o.seats - 1], gb = _fpoBack(edge, me);
+    return (gb > 0 ? (Math.round(gb * 10) / 10) + (gb === 1 ? ' game' : ' games') + ' back of the ' + _phOrd(o.seats) + ' seat' : 'level with the ' + _phOrd(o.seats) + ' seat, behind on the tiebreak');
+  }
+  for (i = 0; i < T.first.length; i++) {
+    var a = T.first[i][0], b = T.first[i][1];
+    if (a !== me && b !== me) { continue; }
+    if (!(a && b)) {
+      var sib = T.first[i % 2 ? i - 1 : i + 1];
+      return 'bye' + ((sib && sib[0] && sib[1] && !o.reseed) ? ', then the winner of ' + sib[0].seed + ' v ' + sib[1].seed : (o.reseed ? ', then the lowest seed left' : ''));
+    }
+    var opp = a === me ? b : a;
+    return 'would play ' + opp.seed + ' ' + opp.name;
+  }
+  return '';
+}
+function _fpoLeagueHtml(o) {
+  var esc = skEscape, st = _fpoStatus(o), field = o.order.slice(0, o.seats), T = _fpoTree(field, o.reseed), h = '', i;
+  h += '<div class="fpo-lg"><div class="fpo-lgh"><div><b>' + esc(o.name) + '</b><small>' + esc(o.sport + ' · ' + o.plat + ' · ' + o.seats + ' of ' + o.n + ' make it' + (o.startWk ? ' · playoffs start week ' + o.startWk : '')) + '</small></div><span class="fpo-pill ' + st.c + '">' + (st.k === 0 ? 'YOU’RE ' : '') + st.t + '</span></div>';
+  if (o.started) { h += '<div class="fpo-note">The playoffs have started in this league, so this is how the seeds stood going in.</div>'; }
+  if (T) {
+    h += _fpoRoundHead(T) + '<div class="fpo-sc"><div style="min-width:' + (T.w > 400 ? T.w : 0) + 'px">' + T.svg + '</div></div>';
+    if (o.reseed) { h += '<div class="fpo-note">This league reseeds each round: the best seed left plays the worst seed left, so later rounds cannot be drawn ahead of time.</div>'; }
+    var outs = [];
+    for (i = o.seats; i < o.order.length && i < o.seats + 2; i++) { var gb = _fpoBack(o.order[o.seats - 1], o.order[i]); outs.push(o.order[i].seed + ' ' + (o.order[i].me ? 'YOU' : o.order[i].name) + ' ' + o.order[i].record + (gb > 0 ? ', ' + (Math.round(gb * 10) / 10) + ' back' : ', lost the tiebreak')); }
+    h += '<div class="fpo-out">' + (outs.length ? '<b>First out:</b> ' + esc(outs.join(' · ')) + '<br>' : '') + '<b>Your path:</b> ' + esc(_fpoPath(o, T) || '—') + '</div>';
+  } else { h += '<div class="fpo-note">This league’s field is too small to draw.</div>'; }
+  if (o.cons >= 2 && o.order.length - o.seats >= 2) {
+    var cf = o.order.slice(o.seats, o.seats + o.cons), TC = _fpoTree(cf, false);
+    if (TC) { h += '<div class="fpo-sub">CONSOLATION BRACKET <span>' + cf.length + ' TEAMS</span></div>' + _fpoRoundHead(TC) + '<div class="fpo-sc"><div style="min-width:' + (TC.w > 400 ? TC.w : 0) + 'px">' + TC.svg + '</div></div>'; }
+  }
+  return h + '</div>';
+}
+function _fpoAllHtml(L) {
+  var esc = skEscape, rows = [], i, h = '';
+  for (i = 0; i < L.length; i++) { var o = L[i], st = _fpoStatus(o), T = _fpoTree(o.order.slice(0, o.seats), o.reseed); rows.push({ o: o, st: st, p: T ? _fpoPath(o, T) : '' }); }
+  rows.sort(function (a, b) { return a.st.k - b.st.k || a.o.my - b.o.my; });
+  h += '<div class="fpo-lg">';
+  for (i = 0; i < rows.length; i++) {
+    var R = rows[i];
+    h += '<div class="fpo-row' + (i ? '' : ' first') + '" onclick="_fpoSet(\'lg\',\'' + esc(R.o.id).replace(/'/g, '') + '\')"><span class="s ' + R.st.c + '">' + (R.o.my + 1) + '</span><div class="a"><b>' + esc(R.o.name) + '</b><em>' + esc(R.o.sport + (R.p ? ' · ' + R.p : '')) + '</em></div><span class="fpo-pill ' + R.st.c + '">' + R.st.t.split(' · ')[0] + '</span></div>';
+  }
+  return h + '</div>';
+}
+function _fpoActualHtml(L) {
+  var esc = skEscape, h = '', i, list = (_fpo.lg === 'all') ? L : L.filter(function (x) { return x.id === _fpo.lg; });
+  for (i = 0; i < list.length; i++) {
+    var o = list[i];
+    if (!o.started) {
+      var wk = (o.startWk && o.cur) ? Math.max(0, o.startWk - o.cur) : null;
+      h += '<div class="fpo-ph"><b>' + esc(o.name) + '</b>' + (o.startWk ? 'Playoffs start in week ' + o.startWk + (wk != null ? (wk === 0 ? ', this week' : (wk === 1 ? ', next week' : ', ' + wk + ' weeks from now')) : '') + '.' : 'The start week is not set yet.') + '<br>The real bracket fills in here as the results come in.</div>';
+    } else {
+      h += '<div class="fpo-ph on"><b>' + esc(o.name) + '</b>The playoffs are under way.' + (o.oppName ? '<br>Your game this week: v ' + esc(o.oppName) + '.' : '') + '<br>The full bracket with every result is still to be built.</div>';
+    }
+  }
+  return h || '<div class="fpo-ph">No leagues with playoffs were found.</div>';
+}
+function _fpoCss() {
+  if (document.getElementById('fpoCss')) { return; }
+  var st = document.createElement('style'); st.id = 'fpoCss';
+  st.textContent = '#fpoOverlay{z-index:610}#fpoBody{padding:12px 14px calc(110px + env(safe-area-inset-bottom,0px));overflow-y:auto;flex:1 1 auto}' +
+    '.fpo-tabs{display:flex;gap:8px;margin-bottom:10px}.fpo-tabs span{flex:1;text-align:center;font-weight:800;font-size:11px;letter-spacing:.08em;padding:10px 0;border-radius:10px;border:1px solid #2a3550;color:#8a94a8;cursor:pointer}.fpo-tabs span.on{background:#f5c518;color:#1a1400;border-color:#f5c518}' +
+    '.fpo-chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.fpo-chips::-webkit-scrollbar{display:none}.fpo-chips span{white-space:nowrap;font-weight:700;font-size:11px;padding:7px 11px;border-radius:14px;border:1px solid #2a3550;color:#c9d1e0;cursor:pointer}.fpo-chips span.on{border-color:#f5c518;color:#f5c518}' +
+    '.fpo-lg{background:#121a2b;border:1px solid #2a3550;border-radius:14px;padding:12px;margin-top:8px}' +
+    '.fpo-lgh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.fpo-lgh b{font-weight:800;font-size:15px}.fpo-lgh small{display:block;font-weight:600;font-size:11px;color:#8a94a8;margin-top:3px;line-height:1.35}' +
+    '.fpo-pill{flex:0 0 auto;font-weight:800;font-size:10px;padding:4px 8px;border-radius:6px;background:rgba(72,209,122,.16);color:#48d17a;white-space:nowrap}.fpo-pill.o{background:rgba(255,107,107,.16);color:#ff6b6b}.fpo-pill.b{background:rgba(245,197,24,.16);color:#f5c518}' +
+    '.fpo-rh{display:grid;font-weight:800;font-size:9px;letter-spacing:.12em;color:#56617a;margin:12px 0 4px;text-align:center}' +
+    '.fpo-sc{overflow-x:auto;-webkit-overflow-scrolling:touch}' +
+    '.fpo-out{font-weight:600;font-size:11px;line-height:1.55;color:#8a94a8;margin-top:8px;border-top:1px solid #1e2740;padding-top:8px}.fpo-out b{color:#c9d1e0}' +
+    '.fpo-note{font-weight:600;font-size:11px;line-height:1.45;color:#8a94a8;margin-top:8px}' +
+    '.fpo-sub{font-weight:800;font-size:10px;letter-spacing:.14em;color:#f5c518;margin-top:14px;border-top:1px solid #1e2740;padding-top:10px}.fpo-sub span{color:#56617a;margin-left:6px}' +
+    '.fpo-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid #1e2740;cursor:pointer}.fpo-row.first{border-top:0}.fpo-row .a{flex:1;min-width:0}.fpo-row .a b{display:block;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fpo-row .a em{font-style:normal;font-weight:600;font-size:11px;color:#8a94a8}' +
+    '.fpo-row .s{font-weight:900;font-size:18px;width:34px;text-align:center;color:#48d17a}.fpo-row .s.o{color:#ff6b6b}.fpo-row .s.b{color:#f5c518}' +
+    '.fpo-ph{border:1px dashed #3a4662;border-radius:12px;padding:16px;text-align:center;font-weight:600;font-size:12px;line-height:1.5;color:#8a94a8;margin-top:8px}.fpo-ph b{display:block;color:#c9d1e0;font-weight:800;font-size:13px;margin-bottom:4px}.fpo-ph.on{border-style:solid;border-color:#f5c518}';
+  document.head.appendChild(st);
+}
+function _fpoRender() {
+  var body = document.getElementById('fpoBody');
+  if (!body) { return; }
+  var esc = skEscape, L = [], i, h = '';
+  try { L = _fpoLeagues(); } catch (e) { L = []; }
+  _fpo.L = L;
+  if (_fpo.lg !== 'all') { var ok = false; for (i = 0; i < L.length; i++) { if (L[i].id === _fpo.lg) { ok = true; } } if (!ok) { _fpo.lg = 'all'; } }
+  h += '<div class="fpo-tabs"><span class="' + (_fpo.tab === 'today' ? 'on' : '') + '" onclick="_fpoSet(\'tab\',\'today\')">IF IT ENDED TODAY</span><span class="' + (_fpo.tab === 'actual' ? 'on' : '') + '" onclick="_fpoSet(\'tab\',\'actual\')">ACTUAL</span></div>';
+  h += '<div class="fpo-chips" id="fpoChips"><span class="' + (_fpo.lg === 'all' ? 'on' : '') + '" onclick="_fpoSet(\'lg\',\'all\')">All ' + L.length + '</span>';
+  for (i = 0; i < L.length; i++) { h += '<span class="' + (_fpo.lg === L[i].id ? 'on' : '') + '" onclick="_fpoSet(\'lg\',\'' + esc(L[i].id).replace(/'/g, '') + '\')">' + esc(L[i].name) + '</span>'; }
+  h += '</div>';
+  if (!L.length) { h += '<div class="fpo-ph"><b>Nothing to draw yet</b>Open Skipper once so your leagues and standings load, then come back.</div>'; }
+  else if (_fpo.tab === 'actual') { h += _fpoActualHtml(L); }
+  else if (_fpo.lg === 'all') { h += _fpoAllHtml(L); }
+  else { for (i = 0; i < L.length; i++) { if (L[i].id === _fpo.lg) { try { h += _fpoLeagueHtml(L[i]); } catch (e2) { h += '<div class="fpo-ph">This league’s bracket could not be drawn.</div>'; } } } }
+  if (L.length && _fpo.tab === 'today') { h += '<div class="fpo-note" style="margin:10px 2px 0">Seeds come from the standings as they are right now and each league’s own playoff settings. Tap a league, or swipe left and right, to move between brackets.</div>'; }
+  body.innerHTML = h;
+  try { var on = body.querySelector('.fpo-chips .on'); if (on && on.scrollIntoView) { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } } catch (e3) {}
+}
+function _fpoSet(k, v) { _fpo[k] = v; _fpoRender(); try { if (k === 'lg') { document.getElementById('fpoBody').scrollTop = 0; } } catch (e) {} }
+function _fpoStep(d) {   // swipe: the next or the previous league
+  var ids = ['all'], i, at = 0;
+  for (i = 0; i < _fpo.L.length; i++) { ids.push(_fpo.L[i].id); }
+  for (i = 0; i < ids.length; i++) { if (ids[i] === _fpo.lg) { at = i; } }
+  at += d;
+  if (at < 0 || at >= ids.length) { return; }
+  _fpoSet('lg', ids[at]);
+}
+function openFanPlayoffs() {
+  var ov = document.getElementById('fpoOverlay');
+  _fpoCss();
+  if (!ov) {
+    ov = document.createElement('div'); ov.className = 'pw-overlay'; ov.id = 'fpoOverlay';
+    ov.innerHTML = '<div class="pp-header"><div><div class="pp-eyebrow">Every league · as the standings sit</div><h2 class="pp-title">Fantasy Playoffs</h2></div>' +
+      '<button class="pp-close" onclick="closeFanPlayoffs()" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="pw-body" id="fpoBody"></div>';
+    document.body.appendChild(ov);
+    var bd = ov.querySelector('#fpoBody');
+    bd.addEventListener('touchstart', function (ev) { var t = ev.touches && ev.touches[0]; if (t) { _fpo.tx = t.clientX; _fpo.ty = t.clientY; _fpo.inSc = !!(ev.target && ev.target.closest && ev.target.closest('.fpo-sc, .fpo-chips')); } }, { passive: true });
+    bd.addEventListener('touchend', function (ev) {
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t || _fpo.inSc || _fpo.tab !== 'today') { return; }
+      var dx = t.clientX - _fpo.tx, dy = t.clientY - _fpo.ty;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 45) { _fpoStep(dx < 0 ? 1 : -1); }
+    }, { passive: true });
+  }
+  ov.classList.add('open');
+  _fpoRender();
+}
+function closeFanPlayoffs() { var ov = document.getElementById('fpoOverlay'); if (ov) { ov.classList.remove('open'); } }
+
 function _sbRenderBoard() {
   var el = document.getElementById('cardsGrid');
   if (!el) { return; }
@@ -58168,7 +58413,7 @@ var LG_SPORT_GROUPS = [
 var _ldbSel = '';
 var _LDB_TOOLS = [
   ['FANTASY', '📋', 'The Briefing', "closeLeagueDrawer(); try { openFantasy(); } catch (e) {} setTimeout(function () { openBriefing(); }, 250);"],
-  ['FANTASY', '👕', 'Today’s Lineups', "closeLeagueDrawer(); try { openFantasy(); } catch (e) {} setTimeout(function () { tvOpen(); }, 250);"],
+  ['FANTASY', '👑', 'Fantasy Playoffs', "openFanPlayoffs(); closeLeagueDrawer();"],
   ['FANTASY', '📈', 'Live Scoring', "openLiveDash(); closeLeagueDrawer();"],
   ['FANTASY', '🔭', 'All-In Fantasy', "openAllInHub(); closeLeagueDrawer();"],
   ['FANTASY', '👥', 'My Players', "openPlayerAxis(); closeLeagueDrawer();"],
@@ -108557,7 +108802,7 @@ function _c3BenchArt(league, abbr) {
   var ab = String(abbr || '').toUpperCase();
   if (String(league || '').toUpperCase() === 'WNBA') {   // WNBAJSY -- the floor table's keys (GS/GSV -> GV, LA -> LAS, ...)
     try { if (typeof _WNBA_ABBR_MAP !== 'undefined' && _WNBA_ABBR_MAP.hasOwnProperty(ab)) { ab = _WNBA_ABBR_MAP[ab]; } } catch (eWm) {}
-  } else if (C3_BENCH_ALIAS.hasOwnProperty(ab)) { ab = C3_BENCH_ALIAS[ab]; }
+  } else if (String(league || '').toUpperCase().indexOf('NCAA') !== 0 && C3_BENCH_ALIAS.hasOwnProperty(ab)) { ab = C3_BENCH_ALIAS[ab]; }   // NBAALIAS: the NBA's spellings (UTA = the Jazz) are not for colleges, where UTA is UT Arlington
   if (String(league || '').toUpperCase() === 'NCAAMB') {   // CBBJERSEYS -- what ESPN's list taught, then the guesses
     var cl = _cbbLearned();
     if (cl.hasOwnProperty(ab)) { ab = cl[ab]; } else if (C3_CBB_ALIAS.hasOwnProperty(ab)) { ab = C3_CBB_ALIAS[ab]; }
