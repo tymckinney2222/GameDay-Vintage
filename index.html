@@ -2,6 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+/* READYFIRST: the saved data is asked for before anything else on the page, so it is in hand by the time the app starts. */
+(function () {
+  try {
+    if (localStorage.getItem('sk_idb_cut_v1') !== '1' || typeof indexedDB === 'undefined' || !indexedDB || typeof Promise === 'undefined') { return; }
+    var box = { p: null, t0: Date.now(), ms: -1 };
+    box.p = new Promise(function (res) {
+      var done = false, fin = function (v) { if (done) { return; } done = true; box.ms = Date.now() - box.t0; res(v); };
+      var rq = indexedDB.open('gdhq_store', 1);
+      rq.onupgradeneeded = function () { try { rq.transaction.abort(); } catch (e) {} };
+      rq.onerror = function () { fin(null); };
+      rq.onblocked = function () { fin(null); };
+      rq.onsuccess = function () {
+        var db = rq.result, shut = function () { try { db.close(); } catch (e) {} };
+        try {
+          var st = db.transaction('kv', 'readonly').objectStore('kv');
+          if (typeof st.getAll !== 'function' || typeof st.getAllKeys !== 'function') { shut(); fin(null); return; }
+          var rk = st.getAllKeys(), rv = st.getAll(), ks = null, vs = null;
+          var both = function () {
+            if (ks === null || vs === null) { return; }
+            shut();
+            if (ks.length !== vs.length) { fin(null); return; }
+            var o = {}, i;
+            for (i = 0; i < ks.length; i++) { o[ks[i]] = vs[i]; }
+            fin(o);
+          };
+          rk.onsuccess = function () { ks = rk.result || []; both(); };
+          rv.onsuccess = function () { vs = rv.result || []; both(); };
+          rk.onerror = function () { shut(); fin(null); };
+          rv.onerror = function () { shut(); fin(null); };
+        } catch (e2) { shut(); fin(null); }
+      };
+      setTimeout(function () { fin(null); }, 20000);
+    });
+    window.__skEarly = box;
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#1c1810" id="themeColorMeta">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -45502,6 +45540,7 @@ var _SK_LOCAL_ONLY = [
   /^gdhq_fav_teams$/,
   /^gdhq_sk_type$/,              // Skipper's typeface, wanted before anything paints
   /^gdhq_muted_leagues$/,        // MUTEHOME: the hidden leagues, wanted before the board paints
+  /^sk_sparkwipe_v1$/,           // READYFIRST: a one-time flag that is checked while the page is still loading
   /^gdhq_vintage_teams?$/,
   /^gdhq_sleeper_/, /^gdhq_fantrax_/,
   /^sk_(atbat|fy_alerts)_enabled_v1$/,
@@ -45863,9 +45902,15 @@ function _skMemKeys() {
 
 function _skMemDirty() { _SK_MEMD = true; }
 
+function _skHydrateSrc() {   // READYFIRST: the read that was started at the top of the page, or a fresh one
+  var box = null;
+  try { box = window.__skEarly; window.__skEarly = null; } catch (e) { box = null; }
+  if (!box || !box.p) { return _idbAll(); }
+  return box.p.then(function (o) { try { _idbState.earlyMs = box.ms; } catch (e2) {} return o || _idbAll(); }, function () { return _idbAll(); });
+}
 function _skHydrate() {
   if (_SK_HYDRATED && _SK_MEM) return Promise.resolve(_SK_MEM);
-  return _idbAll().then(function (have) {
+  return _skHydrateSrc().then(function (have) {
     var m = {}, k, n = 0;
     for (k in have) {
       if (!have.hasOwnProperty(k)) continue;
@@ -46256,6 +46301,19 @@ function _skInstallWriteGuard() {
 }
 _skInstallWriteGuard();
 _skStoreBoot();
+var _skShieldOn = false;
+function _skShieldStart() {   // READYFIRST: for the moment before the saved data is in, taps do nothing, so no screen can open on half-read data
+  try {
+    if (_skReadyDone || _skRawGet(SK_IDB_CUT_KEY) !== '1') { return; }
+    _skShieldOn = true;
+    var off = function () { _skShieldOn = false; };
+    window.addEventListener('click', function (ev) { if (_skShieldOn) { try { ev.stopImmediatePropagation(); ev.preventDefault(); } catch (e) {} } }, true);
+    window.addEventListener('pointerdown', function (ev) { if (_skShieldOn) { try { ev.stopImmediatePropagation(); } catch (e) {} } }, true);
+    _skWhenReady(off);
+    setTimeout(off, 15000);
+  } catch (e) {}
+}
+_skShieldStart();
 
 var _skExtScripts = [];
 function _skExtScriptNote(what) {
@@ -55302,6 +55360,16 @@ function _faPaint() {   // MUTEHOME: draw the board, but not before the hidden-l
   try { _skWhenReady(function () { _fa.held = false; try { render(); } catch (eR2) {} }); } catch (e2) { _fa.held = false; }
 }
 function _faRun() {
+  try {   // READYFIRST
+    if (!_fa.noWait && typeof _skReadyDone !== 'undefined' && !_skReadyDone && _skRawGet(SK_IDB_CUT_KEY) === '1') {
+      _faStatus(true);
+      return new Promise(function (res) {
+        var gone = false, go = function () { if (gone) { return; } gone = true; _faRun().then(res, res); };
+        _skWhenReady(go);
+        setTimeout(function () { if (!gone) { _fa.noWait = true; go(); } }, 15000);
+      });
+    }
+  } catch (eW) {}
   var dkey = _faKey(), first = !window._initialLoadDone, swap = !first && _fa.loadedKey !== dkey, temp = {}, keys = [], at = 0, live = 0, finished = false;
   try { keys = Object.keys(LEAGUES); } catch (eK) { keys = []; }
   _fa.seq++;
@@ -147334,8 +147402,15 @@ function _skTodayRepaintSoon() {
 }
 
 var _skEnsureState = 0;   // 0 idle, 1 waiting on the league list, 2 started
+var _skEnsureHeld = false;
 function skEnsureHydrated() {
   if (_skEnsureState === 2) { return; }
+  try {   // READYFIRST
+    if (typeof _skReadyDone !== 'undefined' && !_skReadyDone) {
+      if (!_skEnsureHeld) { _skEnsureHeld = true; _skWhenReady(function () { _skEnsureHeld = false; skEnsureHydrated(); }); }
+      return;
+    }
+  } catch (eRf) {}
   try {
     if (typeof fyTokens === 'undefined' || !fyTokens) { return; }
     if (typeof fyIsPaused === 'function' && fyIsPaused()) { return; }
@@ -211327,15 +211402,68 @@ function _skbPlaying() {
 }
 
 var _skbNums = null, SKB_NUM_KEY = 'gdhq_jsy_nums_v1';
-function _skbNumsLoad() {
+var _skbNumsEarly = null, _skbWarm = { busy: false, asked: {} };
+function _skbNumsLoad() {   // NUMSAFE: the saved numbers live in the store, which is not readable for the first seconds of a launch
   if (_skbNums) { return _skbNums; }
-  _skbNums = {};
-  try { _skbNums = JSON.parse(localStorage.getItem(SKB_NUM_KEY) || '{}') || {}; } catch (e) { _skbNums = {}; }
+  var o = {}, k, grew = false;
+  try { o = JSON.parse(localStorage.getItem(SKB_NUM_KEY) || '{}') || {}; } catch (e) { o = {}; }
+  try {
+    if (typeof _skReadyDone !== 'undefined' && !_skReadyDone) {   // too early: answer from a scratch copy and do not settle on it
+      if (!_skbNumsEarly) { _skbNumsEarly = o; }
+      return _skbNumsEarly;
+    }
+  } catch (eR) {}
+  if (_skbNumsEarly) {   // anything fetched during those first seconds is kept
+    for (k in _skbNumsEarly) { if (_skbNumsEarly.hasOwnProperty(k) && _skbNumsEarly[k] && _skbNumsEarly[k].m && (!o[k] || (o[k].t || 0) < (_skbNumsEarly[k].t || 0))) { o[k] = _skbNumsEarly[k]; grew = true; } }
+    _skbNumsEarly = null;
+  }
+  _skbNums = o;
+  if (grew) { _skbNumsSave(); }
   return _skbNums;
 }
 function _skbNumsSave() {
+  if (!_skbNums) { return; }   // NUMSAFE: never write the scratch copy over the saved numbers
   try { localStorage.setItem(SKB_NUM_KEY, JSON.stringify(_skbNums || {})); } catch (e) {}
 }
+function _skbNumsWarm() {   // NUMSAFE: fill in the numbers for every club on his rosters, in the background, without a visit to each roster tab
+  if (_skbWarm.busy) { return; }
+  try { if (typeof _skReadyDone !== 'undefined' && !_skReadyDone) { return; } } catch (e0) {}
+  var rows = [], store = _skbNumsLoad(), want = [], seen = {}, i;
+  try { rows = _skSearchAllRosters() || []; } catch (e) { rows = []; }
+  for (i = 0; i < rows.length; i++) {
+    var lg = String(rows[i].sport || '').toUpperCase();
+    if (lg !== 'NBA' && lg !== 'NHL' && lg !== 'NFL') { continue; }
+    var ab = _skbAbbr(lg, rows[i].teamAbbr), k = lg + ':' + ab;
+    if (!ab || seen[k]) { continue; }
+    seen[k] = 1;
+    if ((store[k] && store[k].m) || _skbWarm.asked[k]) { continue; }
+    want.push([lg, ab, k]);
+  }
+  if (!want.length) { return; }
+  _skbWarm.busy = true;
+  var at = 0, got = 0;
+  var step = function () {
+    if (at >= want.length) {
+      _skbWarm.busy = false;
+      if (!got) { return; }
+      try { _skbNumsSave(); } catch (e2) {}
+      try { renderCards(); } catch (e3) {}
+      try { var ov = document.getElementById('skOverlay'); if (ov && ov.classList.contains('open') && typeof skRenderTodayCards === 'function') { skRenderTodayCards(); } } catch (e4) {}
+      return;
+    }
+    var pair = want.slice(at, at + 2), ps = [], q; at += 2;
+    for (q = 0; q < pair.length; q++) { _skbWarm.asked[pair[q][2]] = 1; ps.push(_skbNumsFetch(pair[q][0], pair[q][1]).then(function (ok) { if (ok) { got++; } }, function () {})); }
+    Promise.all(ps).then(function () { setTimeout(step, 250); }, function () { setTimeout(step, 250); });
+  };
+  step();
+}
+try {
+  _skWhenReady(function () {
+    _skbNums = null;
+    setTimeout(function () { try { renderCards(); } catch (e) {} }, 300);   // the board that was drawn early gets its numbers
+    setTimeout(_skbNumsWarm, 6000); setTimeout(_skbNumsWarm, 25000); setTimeout(_skbNumsWarm, 70000);
+  });
+} catch (eNw) {}
 function _skbNumFor(lg, ab, name) {
   try {
     var t = _skbNumsLoad()[lg + ':' + _skbAbbr(lg, ab)];
