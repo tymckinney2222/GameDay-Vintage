@@ -50776,6 +50776,129 @@ function _vcBallUp() {
     '<circle cx="' + n(bp[0]) + '" cy="' + n(bp[1]) + '" r="1.25" fill="#f6f3e6" stroke="#2a3a66" stroke-width="0.2"/><path d="M' + n(bp[0] - 1.2) + ' ' + n(bp[1]) + ' q1.2 -0.9 2.4 0 M' + n(bp[0]) + ' ' + n(bp[1] - 1.2) + ' q0.9 1.2 0 2.4" fill="none" stroke="#2a3a66" stroke-width="0.25"/>';
 }
 
+/* LDOUTLOOK -- a fourth tab on Live Scoring: every league with a weekly opponent, where it stands now against where
+   it is projected to finish, sorted by which way it is heading. The projections are the ones each league's own
+   outlook already works out; this tab asks for them one league at a time. */
+var _lo = { wait: 0 };
+function _loSign(v) { return v > 0 ? 1 : (v < 0 ? -1 : 0); }
+function _loFmtM(v) { var r = Math.round(v * 10) / 10; return (r > 0 ? '+' : (r < 0 ? '−' : '')) + Math.abs(r).toFixed(1); }
+function _loRows() {
+  var out = [], L = _ldv.L || [], CL = (_lc && _lc.C) || [], i, k, o, C, O, PN = { espn: 'ESPN', fantrax: 'Fantrax', yahoo: 'Yahoo' };
+  for (i = 0; i < CL.length; i++) {
+    C = CL[i];
+    try { if (!_ld2SportOn(C.sport)) { continue; } } catch (eS) {}
+    o = { key: C.key, name: C.name, prov: C.prov, cat: true, now: C.w + '-' + C.l + (C.t ? '-' + C.t : ''), ns: _loSign(C.w - C.l), proj: '', ps: null, note: '', wait: false };
+    if (C.prov === 'yahoo' && C.yk) {
+      if (!C.liveOk) { o.wait = true; o.note = 'reading both lineups'; }
+      else {
+        O = null; try { O = _lcOutlook(C); } catch (eO) { O = { fail: true }; }
+        if (!O) { o.wait = true; o.note = 'working out the rest of the week'; }
+        else if (O.fail) { o.note = 'Yahoo did not send the season figures'; }
+        else {
+          var reach = 0; for (k = 0; k < O.rows.length; k++) { if (O.rows[k].grp === 'reach') { reach++; } }
+          o.proj = O.w + '-' + O.l + (O.t ? '-' + O.t : ''); o.ps = _loSign(O.w - O.l);
+          o.note = (reach ? reach + ' in reach · ' : '') + 'games left ' + O.gMe + ' v ' + O.gOp;
+        }
+      }
+    } else { o.note = 'no projection for ' + (PN[C.prov] || 'these') + ' category leagues yet'; }
+    out.push(o);
+  }
+  for (i = 0; i < L.length; i++) {
+    var l = L[i];
+    if (l.season || l.my == null || l.opp == null) { continue; }
+    try { if (!_ld2SportOn(l.sport)) { continue; } } catch (eS2) {}
+    o = { key: l.key, name: l.name, prov: l.prov, cat: false, now: _loFmtM(l.my - l.opp), ns: _loSign(Math.round((l.my - l.opp) * 10)), proj: '', ps: null, note: '', wait: false };
+    if (l.prov === 'yahoo') {
+      var st = _tgSt[l.key], R = st && st.res;
+      if (R && R.my != null && R.op != null) {
+        o.proj = _loFmtM(R.my - R.op); o.ps = _loSign(Math.round((R.my - R.op) * 10));
+        o.note = ((R.gMy != null && R.gOp != null) ? 'games left ' + R.gMy + ' v ' + R.gOp : '') + (R.p != null ? ((R.gMy != null && R.gOp != null) ? ' · ' : '') + Math.max(1, Math.min(99, Math.round(R.p * 100))) + '% to win' : '');
+      } else if (st && st.none) { o.note = 'Yahoo gave no projection'; }
+      else { o.wait = true; o.note = 'working out the week'; }
+    } else { o.note = 'no projection for ' + (PN[l.prov] || 'these') + ' points leagues yet'; }
+    out.push(o);
+  }
+  return out;
+}
+function _loPump() {   // one league's projection at a time; the next starts when this one lands
+  var CL = (_lc && _lc.C) || [], L = _ldv.L || [], i, k;
+  for (k in _lcOut) { if (_lcOut.hasOwnProperty(k) && _lcOut[k] && _lcOut[k].busy) { return; } }
+  for (k in _tgSt) { if (_tgSt.hasOwnProperty(k) && _tgSt[k] && _tgSt[k].busy) { _loWatch(); return; } }
+  for (i = 0; i < CL.length; i++) {
+    var C = CL[i], c = _lcOut[C.key];
+    if (C.prov !== 'yahoo' || !C.yk || !C.liveOk) { continue; }
+    if (!c || Date.now() - c.at >= _LCO_TTL) { _lcOutLoad(C); return; }
+  }
+  for (i = 0; i < L.length; i++) {
+    var l = L[i], st = _tgSt[l.key];
+    if (l.prov !== 'yahoo' || l.season || l.my == null || l.opp == null) { continue; }
+    if (st && st.t && Date.now() - st.t < _TG_TTL) { continue; }
+    st = _tgSt[l.key] || (_tgSt[l.key] = {}); st.busy = true;
+    (function (lk, sp, S) { setTimeout(function () { try { _tgCompute(lk, { sp: sp }); } catch (e) { S.busy = false; S.t = Date.now(); } }, 0); })(l.key, l.sport, st);
+    _loWatch(); return;
+  }
+}
+function _loWatch() {   // the points projection does not repaint this screen itself, so look in on it
+  if (_lo.wait) { return; }
+  var n = 0;
+  _lo.wait = setInterval(function () {
+    var k, busy = false; n++;
+    for (k in _tgSt) { if (_tgSt.hasOwnProperty(k) && _tgSt[k] && _tgSt[k].busy) { busy = true; } }
+    if (!busy || n > 60) { clearInterval(_lo.wait); _lo.wait = 0; try { if (_ldv.open && _ldv.tab === 'out' && !_ldv.lg) { _ldvRender(); } } catch (e) {} }
+  }, 700);
+}
+function _loGo(key, cat) { if (cat) { _ldv.cv = 'out'; } _ldvSet('lg', key); }
+function _loCss() {
+  if (document.getElementById('loCss')) { return; }
+  var st = document.createElement('style'); st.id = 'loCss';
+  st.textContent = '.ldv-tabs span{padding:8px 7px;letter-spacing:.04em;font-size:10.5px}.ldv-lv{white-space:nowrap}.lo-sum{margin:10px 0;border:1px solid #26304a;border-radius:12px;padding:10px 12px;background:#111827;display:flex;align-items:center;gap:10px}.lo-sum div{flex:1;min-width:0}' +
+    '.lo-sum small{display:block;font-weight:700;font-size:9px;letter-spacing:.1em;color:#8a94a8}.lo-sum b{font-weight:800;font-size:20px;font-family:"Courier New",monospace;color:#e8ecf3}.lo-sum .ar{flex:0 0 auto;color:#f5c518;font-size:20px}' +
+    '.lo-y{color:#f5c518!important}.lo-g{color:#4ade80!important}.lo-r{color:#f87171!important}' +
+    '.lo-gh{font-weight:800;font-size:10px;letter-spacing:.12em;padding:10px 2px 5px;color:#9aa3b5}' +
+    '.lo-row{display:flex;align-items:center;gap:7px;margin:0 0 6px;padding:9px 9px;border-radius:10px;background:#111827;border-left:3px solid #3a4358;cursor:pointer}.lo-row.g{border-left-color:#4ade80}.lo-row.r{border-left-color:#f87171}' +
+    '.lo-nm{flex:1;min-width:0}.lo-nm b{display:block;font-size:12.5px;color:#e8ecf3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lo-nm small{display:block;font-size:10px;color:#8a94a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.lo-pv{display:inline-block;width:14px;height:14px;border-radius:4px;font-weight:800;font-size:9px;line-height:14px;text-align:center;color:#fff;margin-right:5px;vertical-align:1px}.lo-pv.yahoo{background:#7c3aed}.lo-pv.espn{background:#dc2626}.lo-pv.fantrax{background:#16a34a}' +
+    '.lo-c{flex:0 0 54px;text-align:right}.lo-c small{display:block;font-weight:700;font-size:8px;letter-spacing:.1em;color:#6c768c}.lo-c b{font-weight:800;font-size:12.5px;font-family:"Courier New",monospace;color:#e8ecf3}' +
+    '.lo-chip{flex:0 0 64px;text-align:center;font-weight:800;font-size:8px;letter-spacing:.06em;padding:5px 0;border-radius:999px;background:#1a2233;color:#9aa3b5}.lo-chip.g{background:#0f2a1c;color:#4ade80}.lo-chip.r{background:#2a1215;color:#f87171}.lo-chip.y{background:#2b2410;color:#f5c518}';
+  document.head.appendChild(st);
+}
+function _loHtml() {
+  _loCss();
+  var rows = _loRows(), esc = skEscape, i, h = '', G = { back: [], slip: [], hold: [], behind: [], level: [], none: [] };
+  var nw = 0, nl = 0, nt = 0, pw = 0, pl = 0, pt = 0, np = 0, up = 0, dn = 0;
+  for (i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (r.ns > 0) { nw++; } else if (r.ns < 0) { nl++; } else { nt++; }
+    if (r.ps == null) { r.chip = r.wait ? 'WORKING' : 'NOW ONLY'; r.cc = r.wait ? 'y' : ''; G.none.push(r); continue; }
+    np++;
+    if (r.ps > 0) { pw++; } else if (r.ps < 0) { pl++; } else { pt++; }
+    if (r.ps > r.ns) { up++; } else if (r.ps < r.ns) { dn++; }
+    if (r.ns <= 0 && r.ps > 0) { r.chip = r.ns < 0 ? 'COMEBACK' : 'EDGING IT'; r.cc = 'g'; r.rc = 'g'; G.back.push(r); }
+    else if (r.ns >= 0 && r.ps < 0) { r.chip = 'SLIPPING'; r.cc = 'r'; r.rc = 'r'; G.slip.push(r); }
+    else if (r.ns > 0 && r.ps > 0) { r.chip = 'HOLDING'; r.cc = ''; G.hold.push(r); }
+    else if (r.ns < 0 && r.ps < 0) { r.chip = 'BEHIND'; r.cc = ''; G.behind.push(r); }
+    else { r.chip = r.ns > 0 ? 'TIGHTENING' : (r.ns < 0 ? 'CLOSING' : 'LEVEL'); r.cc = r.ns > 0 ? 'r' : (r.ns < 0 ? 'g' : ''); G.level.push(r); }
+  }
+  try { _loPump(); } catch (eP) {}
+  if (!rows.length) { return '<div class="slb-empty">No league with a weekly opponent is on the board yet.</div>'; }
+  h += '<div class="lo-sum"><div><small>RIGHT NOW</small><b>' + nw + '-' + nl + (nt ? '-' + nt : '') + '</b></div><span class="ar">→</span>' +
+    '<div><small>' + (np < rows.length ? 'PROJ \u00b7 ' + np + ' OF ' + rows.length : 'PROJECTED') + '</small><b class="lo-y">' + (np ? pw + '-' + pl + (pt ? '-' + pt : '') : '—') + '</b></div>' +
+    '<div><small>SWINGS</small><b><span class="lo-g">+' + up + '</span> <span class="lo-r">−' + dn + '</span></b></div></div>';
+  var D = [['back', 'COMING BACK', 'lo-g'], ['slip', 'SLIPPING', 'lo-r'], ['level', 'ON A KNIFE EDGE', 'lo-y'], ['hold', 'HOLDING', ''], ['behind', 'STILL BEHIND', ''], ['none', 'NO PROJECTION', '']], d, cl = function (s2) { return s2 > 0 ? 'lo-g' : (s2 < 0 ? 'lo-r' : ''); };
+  for (d = 0; d < D.length; d++) {
+    var list = G[D[d][0]];
+    if (!list.length) { continue; }
+    h += '<div class="lo-gh ' + D[d][2] + '">' + D[d][1] + ' · ' + list.length + '</div>';
+    for (i = 0; i < list.length; i++) {
+      var x = list[i];
+      h += '<div class="lo-row ' + (x.rc || '') + '" onclick="_loGo(\'' + esc(x.key) + '\',' + (x.cat ? 'true' : 'false') + ')"><div class="lo-nm"><b><span class="lo-pv ' + esc(x.prov) + '">' + esc(String(x.prov || '?').charAt(0).toUpperCase()) + '</span>' + esc(x.name) + '</b><small>' + esc(x.note) + '</small></div>' +
+        '<div class="lo-c"><small>NOW</small><b class="' + cl(x.ns) + '">' + esc(x.now) + '</b></div><div class="lo-c"><small>PROJ</small><b class="' + (x.ps == null ? '' : cl(x.ps)) + '">' + (x.ps == null ? '—' : esc(x.proj)) + '</b></div>' +
+        '<span class="lo-chip ' + x.cc + '">' + x.chip + '</span></div>';
+    }
+  }
+  return h + '<div class="ldv-note">Now against the projected finish, for every league with a weekly opponent. Category leagues count categories; points leagues show your margin. Projections come from each league’s own outlook and fill in one league at a time. Tap a league for the detail.</div>';
+}
+
 function _sbRenderBoard() {
   var el = document.getElementById('cardsGrid');
   if (!el) { return; }
@@ -248688,7 +248811,51 @@ var _lcEspn = function (xr) {
     var my = _lcNum(r.mine), op = _lcNum(r.opp), mb = _lcNum(r.preMine), ob = _lcNum(r.preOpp), na = !!r.inel;
     C.rows.push({ lab: nm, low: low, ratio: ratio, dec: 3, eid: r.id, game: gm2, na: na, my: my, op: op, myB: mb, opB: ob, myT: (!ratio && my != null && mb != null) ? my - mb : null, opT: (!ratio && op != null && ob != null) ? op - ob : null, site: false, res: na ? 'T' : rs(r.result), was: (na || !r.wasResult) ? null : rs(r.wasResult) });
   }
+  try { _lcEspnSides(C, xr); } catch (eEs) { C.me = []; C.op = []; }   // ESPNCATLIVE
   return C;
+};
+/* ESPNCATLIVE -- an ESPN category league now knows who is playing: both starting lineups, each man with his game and
+   ESPN's own line for today. Without it the league sat under "not playing today" with nobody listed. */
+var _lcEspnSides = function (C, xr) {
+  var ros = xr.rosters && xr.rosters.byTeam;
+  if (!ros) { return; }
+  var myIds = xr.myTeamIds || {}, meId = null, opId = null, k, i, sp = C.sport, SP = String(xr.sport || '').toUpperCase(), sl = _allInSlate(sp);
+  for (k in ros) { if (ros.hasOwnProperty(k) && myIds[k]) { meId = k; break; } }
+  if (meId == null) { return; }
+  try {
+    var j = xr._espScoreJson, per = j && j.status && j.status.currentMatchupPeriod, sc = (j && j.schedule) || [];
+    for (i = 0; i < sc.length; i++) {
+      var m = sc[i] || {}, a = m.away || {}, h = m.home || {};
+      if (Number(m.matchupPeriodId) !== Number(per)) { continue; }
+      if (String(a.teamId) === String(meId)) { opId = h.teamId; } else if (String(h.teamId) === String(meId)) { opId = a.teamId; }
+    }
+  } catch (eOp) { opId = null; }
+  var side = function (tid, into) {
+    var t = ros[String(tid)], items = (t && t.items) || [], q, r2;
+    for (q = 0; q < items.length; q++) {
+      var it = items[q] || {};
+      if (!it.starter) { continue; }
+      var res = null; try { res = _extRosterItemName(it, SP); } catch (eN) { res = null; }
+      var nm = (res && res.name) || it.name || '';
+      if (!nm || nm === '?') { continue; }
+      try { var fl = _ftxDisplayName(nm); if (fl) { nm = fl; } } catch (eF) {}
+      var ab = (res && res.team) || ''; if (!ab) { try { ab = _extProAbbr(xr, it) || ''; } catch (eA) { ab = ''; } }
+      var e = ab ? sl.byAbbr[_allInCanon(ab, sp)] : null, g = e ? e.g : null;
+      if (!g) { continue; }
+      var w = it.windows && it.windows.today, bits = [];
+      if (w && w.stats && (g.state === 'in' || g.state === 'post')) {
+        for (r2 = 0; r2 < C.rows.length && bits.length < 6; r2++) {
+          var row = C.rows[r2], v = w.stats[row.eid];
+          if (row.ratio || v == null || typeof v === 'object' || isNaN(Number(v))) { continue; }
+          bits.push((Math.round(Number(v) * 10) / 10) + ' ' + String(row.lab).toUpperCase());
+        }
+      }
+      into.push({ key: 'e' + String(it.playerId || nm), name: nm, abbr: ab, site: null, g: g, side: e.side, m: null, pos: '', line: bits.join(' \u00b7 ') });
+    }
+  };
+  side(meId, C.me);
+  if (opId != null) { side(opId, C.op); }
+  for (i = 0; i < C.me.length; i++) { var gs = C.me[i].g.state; if (gs === 'in') { C.live++; } else if (gs === 'post') { C.fin++; } else { C.pre++; } }
 };
 var _lcFantrax = function (xr) {
   var lp = xr.liveScores, ids = xr.myTeamIds || _fxMyTeamIds(xr.raw || {}), g = null, i;
@@ -248758,7 +248925,7 @@ var _lcTile = function (C) {
 };
 var _lcCard = function (pl, opp, C) {
   var esc = skEscape, g = pl.g || {}, st = g.state || 'none', tapN = -1;
-  try { if (C) { tapN = _ltRegCat(pl, C.key, opp); } } catch (eTp) { tapN = -1; }   // LDTAPCAT
+  try { if (C && C.prov === 'yahoo') { tapN = _ltRegCat(pl, C.key, opp); } } catch (eTp) { tapN = -1; }   // LDTAPCAT, ESPNCATLIVE
   return '<div class="ldv-c2 ' + (st === 'in' ? 'lv' : (st === 'post' ? 'fn' : 'up')) + (opp ? ' o' : '') + '"' + (tapN >= 0 ? ' onclick="_ltOpen(' + tapN + ')"' : '') + '><div class="t">' + _ldvJz((g.league || ''), (g[pl.side] || {}).abbr, pl.name, g.id) + '<span class="nm">' + esc(pl.name) + '</span></div>' +
     '<small>' + esc(_ldvClock(g) + (pl.line ? ' · ' + pl.line : '')) + '</small></div>';
 };
@@ -249274,8 +249441,10 @@ function _ldvRender() {
   }
   for (i = 0; i < P.length; i++) { if (P[i].g.state === 'in' && (spF === 'all' || P[i].sport === spF)) { liveG[P[i].g.id] = 1; } }
   var nLive = 0; for (z in liveG) { if (liveG.hasOwnProperty(z)) { nLive++; } }
-  h += '<div class="ldv-top"><div class="ldv-tabs"><span class="' + (_ldv.tab === 'board' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'board\')">SCOREBOARD</span><span class="' + (_ldv.tab === 'spread' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'spread\')">SPREAD</span><span class="' + (_ldv.tab === 'players' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'players\')">PLAYERS</span></div>' +
+  h += '<div class="ldv-top"><div class="ldv-tabs"><span class="' + (_ldv.tab === 'board' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'board\')">SCOREBOARD</span><span class="' + (_ldv.tab === 'spread' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'spread\')">SPREAD</span><span class="' + (_ldv.tab === 'players' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'players\')">PLAYERS</span><span class="' + (_ldv.tab === 'out' ? 'on' : '') + '" onclick="_ldvSet(\'tab\',\'out\')">OUTLOOK</span></div>' +
     '<span class="ldv-lv' + (nLive ? '' : ' z') + '">' + (nLive ? '● ' + nLive + ' LIVE' : 'NOTHING LIVE') + '</span></div>';
+  try { _loCss(); } catch (eLc) {}
+  if (_ldv.tab === 'out') { var _loH = ''; try { _loH = _loHtml(); } catch (eLo) { _loH = '<div class="slb-empty">The outlook could not be worked out.</div>'; } b.innerHTML = h + _loH; return; }   // LDOUTLOOK
   if (onB) {   // LD2BOARD -- the headline counts: who is in a fight, and how much is still to come
     var st2 = { close: 0, toPlay: 0 }; try { st2 = _ld2Stats(L, CL, shw, P, spF); } catch (eSt) {}
     h += '<div class="ldv-big ld2-big"><div><b class="g">' + win + '</b><i>WINNING</i></div><div><b class="r">' + lose + '</b><i>LOSING</i></div><div><b class="y">' + st2.close + '</b><i>CLOSE</i></div><div><b>' + st2.toPlay + '</b><i>STILL TO PLAY</i></div></div>';
