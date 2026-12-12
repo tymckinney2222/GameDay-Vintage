@@ -53326,6 +53326,94 @@ function _mpgBoot() {   // the app opens here, unless he has switched that off
 }
 try { if (document.readyState === 'complete') { _mpgBoot(); } else { window.addEventListener('load', _mpgBoot); } } catch (eMb) {}
 
+
+// CSLASTPLAY: sideways, the last play decides who stands on the court -- everyone it names, each where he was or somewhere sensible
+function _csParts(d, g) {
+  var plays = (d && d.plays) || [], i, j, p = null, out = [];
+  for (i = plays.length - 1; i >= 0 && i >= plays.length - 12; i--) {
+    var q = plays[i];
+    if (q && q.participants && q.participants.length && _tmPcRole(q, 0)) { p = q; break; }
+  }
+  if (!p) { return null; }
+  var add = function (pp, k, dim) {
+    var a = pp.participants[k] && pp.participants[k].athlete, id = (a && a.id != null) ? String(a.id) : '', role = _tmPcRole(pp, k);
+    if (!id || !role) { return; }
+    for (j = 0; j < out.length; j++) { if (out[j].id === id) { return; } }
+    var home = !!(g && g.home && pp.team && String(pp.team.id) === String(g.home.id));
+    if (k > 0 && /steal|block|fouled/.test(String(role.tag).toLowerCase())) { home = !home; }
+    out.push({ id: id, role: role, home: home, pp: pp, k: k, dim: !!dim });
+  };
+  if (/rebound/i.test(String(p.text || '')) && i > 0) {   // a miss and its rebound are one moment
+    var pm = plays[i - 1];
+    if (pm && (pm.shootingPlay || /free throw/i.test(String(pm.text || ''))) && !pm.scoringPlay && pm.participants && pm.participants.length) { add(pm, 0, true); }
+  }
+  for (j = 0; j < Math.min(3, p.participants.length); j++) { add(p, j, false); }
+  return out.length ? { p: p, parts: out } : null;
+}
+function _csLast(data, game, all) {
+  var R = _csParts(data, game); if (!R) { return null; }
+  var out = { away: null, home: null, extra: [] }, idx = {}, i, first = null;
+  try { idx = _c3PlayerIdx(data) || {}; } catch (e) { idx = {}; }
+  var place = function (o) { var side = o.isHome ? 'home' : 'away'; if (!out[side]) { out[side] = o; } else { out.extra.push(o); } if (!first) { first = o; } };
+  var pin = function (v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); };
+  for (i = 0; i < R.parts.length; i++) {
+    var pt = R.parts[i], pp = pt.pp, txt = String(pp.text || ''), per = (pp.period && pp.period.number) || null, clk = (pp.clock && pp.clock.displayValue) || '';
+    var tag = String(pt.role.tag || ''), ft = /free throw/i.test(txt), isShot = (pt.k === 0) && (pp.shootingPlay === true || ft), sh = null, q;
+    if (!idx[pt.id]) { continue; }
+    if (pt.k > 0 && tag === 'ASSIST') { continue; }   // the play art already stands the passer next to his shooter
+    if (isShot && !ft) {
+      for (q = all.length - 1; q >= 0; q--) { if (String(all[q].athleteId) === pt.id && all[q].per === per && all[q].clock === clk && all[q].text === txt) { sh = all[q]; break; } }
+    }
+    if (sh) {
+      var c = {}, kk; for (kk in sh) { if (Object.prototype.hasOwnProperty.call(sh, kk)) { c[kk] = sh[kk]; } }
+      c.dim = pt.dim; c.lab = tag; place(c); continue;
+    }
+    var rimX = _c3RimAt(pt.home), inw = rimX < _C3_LEN / 2 ? 1 : -1, cx = _C3_LEN / 2 + (pt.home ? 6 : -6), cy = 25, np = true;
+    if (isShot) { cx = rimX + inw * (ft ? 13.75 : 10); cy = 25; np = false; }
+    else if (pt.k > 0 && first) { cx = first.cx + (first.cx < _C3_LEN / 2 ? 8 : -8); cy = first.cy + (first.cy < 25 ? 10 : -10); }
+    else if (/REB/.test(tag)) { var off = /OFF/.test(tag), tg = _c3RimAt(off ? pt.home : !pt.home), in2 = tg < _C3_LEN / 2 ? 1 : -1; cx = tg + in2 * 5; cy = off ? 19 : 31; }
+    else if (tag === 'TURNOVER') { cx = rimX + inw * 27; cy = 21; }
+    else if (tag === 'FOUL' || tag === 'TECH' || tag === 'BLOCK') { var tg2 = _c3RimAt(!pt.home), in3 = tg2 < _C3_LEN / 2 ? 1 : -1; cx = tg2 + in3 * (tag === 'BLOCK' ? 6 : 12); cy = 21; }
+    place({ key: 'cs|' + String(pp.id || '') + '|' + pt.id + '|' + tag, cx: pin(cx, 3, _C3_LEN - 3), cy: pin(cy, 4, _C3_WID - 4), made: pp.scoringPlay === true, isHome: pt.home, athleteId: pt.id, three: /three point/i.test(txt),
+      per: per, clock: clk, text: txt, who: idx[pt.id].full || idx[pt.id].name || '', np: np, lab: tag, dim: pt.dim });
+  }
+  out.parts = R.parts;
+  return (out.away || out.home) ? out : null;
+}
+var _csCorn = null;
+function _csCornCss() {
+  if (document.getElementById('csCornCss')) { return; }
+  var st = document.createElement('style'); st.id = 'csCornCss';
+  st.textContent = '.cs-corn{position:fixed;top:max(6px,env(safe-area-inset-top));z-index:9503;width:160px;display:none;flex-direction:column;gap:4px;pointer-events:none}.cs-corn.l{left:max(8px,env(safe-area-inset-left))}.cs-corn.r{right:max(8px,env(safe-area-inset-right))}' +
+    '.cs-cd{background:rgba(11,18,32,.94);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:5px 9px 6px}.cs-cd.dim{opacity:.72}.cs-cd.mine{border-color:#ffd24a}' +
+    '.cs-cd .t{display:flex;align-items:center;gap:6px;font:800 14px "Barlow Condensed",Arial,sans-serif;letter-spacing:.04em;color:#fff}.cs-cd .t u{flex:none;width:4px;height:14px;border-radius:2px}.cs-cd .t span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}' +
+    '.cs-cd .t b{flex:none;font:800 9px Arial,Helvetica,sans-serif;letter-spacing:.06em;padding:2px 6px;border-radius:999px;background:rgba(255,210,74,.14);color:#ffd24a}.cs-cd .t b.r{color:#ff9a9a;background:rgba(255,90,90,.16)}.cs-cd .t b.g{color:#c9d1de;background:rgba(255,255,255,.1)}' +
+    '.cs-cd .l{font:800 13px ui-monospace,Menlo,monospace;color:#fff;margin-top:3px;white-space:nowrap;overflow:hidden}.cs-cd .l i{font:700 8px Arial,Helvetica,sans-serif;font-style:normal;color:#9aa6bd;margin:0 6px 0 2px;letter-spacing:.06em}.cs-cd .l em{font-style:normal;color:#ffd24a}.cs-cd .l sup{font-size:8px}';
+  document.head.appendChild(st);
+}
+function _csCorners() {   // each player's line in his own club's top corner: visitors left, home right
+  var gym = document.getElementById('gymOverlay'), L = document.getElementById('csCornL'), Rr = document.getElementById('csCornR'), co = document.querySelector('#gymOverlay .tm-co');
+  var on = false; try { on = csOn(); } catch (e) { on = false; }
+  var live = on && _csCorn && _csCorn.parts && _csCorn.parts.length && gym && gym.classList.contains('open') && !!document.getElementById('tmHostgym');
+  if (!live) { if (L) { L.style.display = 'none'; } if (Rr) { Rr.style.display = 'none'; } if (co && co.style.visibility === 'hidden') { co.style.visibility = ''; } return; }
+  _csCornCss();
+  if (!L) { L = document.createElement('div'); L.id = 'csCornL'; L.className = 'cs-corn l'; gym.appendChild(L); }
+  if (!Rr) { Rr = document.createElement('div'); Rr.id = 'csCornR'; Rr.className = 'cs-corn r'; gym.appendChild(Rr); }
+  var idx = {}, set = null, hl = '', hr = '', nl = 0, nr = 0, i;
+  try { idx = _c3PlayerIdx(_csCorn.data) || {}; } catch (e1) { idx = {}; }
+  try { set = _c3MineSet(_csCorn.lg); } catch (e2) { set = null; }
+  for (i = 0; i < _csCorn.parts.length; i++) {
+    var pt = _csCorn.parts[i], pl = idx[pt.id]; if (!pl || !pl.name) { continue; }
+    var mine = false; try { mine = !!_c3IsMine(set, pl); } catch (e3) { mine = false; }
+    var card = '<div class="cs-cd' + (pt.dim ? ' dim' : '') + (mine ? ' mine' : '') + '"><div class="t"><u style="background:' + skEscape(pt.home ? _csCorn.h : _csCorn.a) + '"></u><span>' + skEscape(pl.name) + '</span><b class="' + skEscape(pt.role.c || '') + '">' + skEscape(pt.role.tag) + '</b></div><div class="l">' + _tmPcLine(pl, pt.dim ? null : pt.role) + '</div></div>';
+    if (pt.home) { if (nr < 3) { hr += card; nr++; } } else { if (nl < 3) { hl += card; nl++; } }
+  }
+  if (L.getAttribute('data-h') !== hl) { L.innerHTML = hl; L.setAttribute('data-h', hl); }
+  if (Rr.getAttribute('data-h') !== hr) { Rr.innerHTML = hr; Rr.setAttribute('data-h', hr); }
+  L.style.display = hl ? 'flex' : 'none'; Rr.style.display = hr ? 'flex' : 'none';
+  if (co && (hl || hr)) { co.style.visibility = 'hidden'; }
+}
+
 function _sbRenderBoard() {
   var el = document.getElementById('cardsGrid');
   if (!el) { return; }
@@ -112733,7 +112821,7 @@ function _c3Shooter(sh, o, color) {
   try { if (shArt && shArt.noname) { var shP = _c3Proj(shX, shY); shTag = _c3NameTag(shP[0], shP[1] + shW * 0.24, shW, pl.name, shW * 1.6); } } catch (eNt) {}   // BENCHNAME
   return _c3BenchJersey(shX, shY, shW / (_C3_SX * k), c.cloth, c.ink, c.trim, pl,
     shArt, { abbr: abbr, lg: o.league, done: !!o.benchDone, gid: o.uid, mineSet: o.mineSet },
-    { noChair: true, op: near ? 0.55 : 0.96, tag: 'LAST SHOT', mine: _c3IsMine(o.mineSet, pl) }) + shTag;
+    { noChair: true, op: sh.dim ? 0.5 : (near && !sh.np ? 0.55 : 0.96), tag: sh.lab || 'LAST SHOT', mine: _c3IsMine(o.mineSet, pl) }) + shTag;
 }
 
 function _c3Chairs(which) {
@@ -114034,7 +114122,7 @@ function _c3LiveCard(sh, smap, col, abbr, flash) {
     (when ? '<span class="c3-lv-when">' + skEscapeMaybe(when) + '</span>' : '') +
     '<span class="c3-lv-res" style="color:' +
       (sh.made ? col : 'rgba(255,255,255,0.3)') + '">' +
-      (sh.made ? 'MADE' : 'MISS') + '</span>' +
+      (sh.np ? skEscapeMaybe(String(sh.lab || '')) : (sh.made ? 'MADE' : 'MISS')) + '</span>' +
     '</div>';
   s += '<div class="c3-lv-what">' + skEscapeMaybe(_c3ShotWhat(sh.text)) + '</div>';
   if (st) {
@@ -114976,16 +115064,20 @@ function _gymFloor3D(o) {
     var lv = [], lk;
     if (o.live.away) lv.push(o.live.away);
     if (o.live.home) lv.push(o.live.home);
+    if (o.live.extra) { for (lk = 0; lk < o.live.extra.length; lk++) { lv.push(o.live.extra[lk]); } }   // CSLASTPLAY
     lv.sort(function (a, b) { return a.cy - b.cy; });
     for (lk = 0; lk < lv.length; lk++) {
       var lvSide = lv[lk].isHome ? 'home' : 'away';
+      if (!lv[lk].np) {   // CSLASTPLAY -- only a shot has a flight and a mark
       s += _c3Arc(lv[lk], lv[lk].isHome ? home : away, uid, lvSide,
         (o.liveAge && o.liveAge[lvSide] != null) ? o.liveAge[lvSide] : null);
       lvMarks += _c3LiveMark(lv[lk], lv[lk].isHome ? home : away);
+      }
       try { _lvJer += _c3Shooter(lv[lk], o, lv[lk].isHome ? home : away); } catch (eSJ) {}
     }
     try {   // PLAYART -- the newer of the two shots gets its pass and its stat lines
       var _paN = (o.live.away && o.live.home) ? (_c3PaNewer(o.live.home, o.live.away) ? o.live.home : o.live.away) : (o.live.home || o.live.away);
+      if (_paN && (_paN.np || _paN.dim)) { var _paO = (_paN === o.live.home) ? o.live.away : o.live.home; _paN = (_paO && !_paO.np && !_paO.dim) ? _paO : null; }   // CSLASTPLAY
       if (_paN) { var _paR = _c3PlayArt(_paN, o, _paN.isHome ? home : away); _lvJer = _paR[0] + _lvJer + _paR[1]; }
     } catch (ePa) {}
   }
@@ -115877,7 +115969,7 @@ function _csPlace() {
   } catch (e) {}
 }
 function csApply() {
-  try { _csApplyCrop(); } finally { _csPin(); _csPlace(); }
+  try { _csApplyCrop(); } finally { _csPin(); _csPlace(); try { _csCorners(); } catch (eCc) {} }   // CSLASTPLAY
 }
 function _csApplyCrop() {
   var kinds = ['gym', 'rink'], i, j, on = csOn();
@@ -116412,6 +116504,7 @@ function _gymFloorPanel(data, game, awayAccent, homeAccent, divStyle, venue) {
 
   var latest = { away: null, home: null }, smap = {};
   try { latest = _c3Latest(shots); } catch (eL) {}
+  try { if (!pick && game.state !== 'pre' && csOn()) { _csCorn = null; var _csL = _csLast(data, game, all); if (_csL) { latest = _csL; _csCorn = { parts: _csL.parts, a: awayAccent, h: homeAccent, data: data, lg: game.league }; } } else { _csCorn = null; } } catch (eCsL) {}   // CSLASTPLAY
   try { smap = _c3StatMap(data); } catch (eSM) { smap = {}; }
 
   var seenA = { code: 0, age: 1e9 }, seenH = { code: 0, age: 1e9 };
@@ -116496,8 +116589,8 @@ function _gymFloorPanel(data, game, awayAccent, homeAccent, divStyle, venue) {
       '</div>';
   }
   try {
-    if (_tmLoud(_tmv) && seenA.code === 1) { _gsfxShot(latest.away, 'away'); }
-    if (_tmLoud(_tmv) && seenH.code === 1) { _gsfxShot(latest.home, 'home'); }
+    if (_tmLoud(_tmv) && seenA.code === 1 && !(latest.away && (latest.away.np || latest.away.dim))) { _gsfxShot(latest.away, 'away'); }
+    if (_tmLoud(_tmv) && seenH.code === 1 && !(latest.home && (latest.home.np || latest.home.dim))) { _gsfxShot(latest.home, 'home'); }
   } catch (eSX) {}
 
   try {
