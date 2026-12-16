@@ -49887,6 +49887,7 @@ function _fpoLeagues() {
       var lg = YL[i], ld = lg && skLeagueData[lg.league_key];
       if (!lg || !ld || !ld.team || !_poKind(lg) || ld.is_guillotine) { continue; }
       try { if (_skIsDone(lg.league_key)) { continue; } } catch (eD) {}
+      if (String(lg.is_finished) === '1') { continue; }   // FPOACTUAL
       var po = (leagueSettingsCache[lg.league_key] || {}).playoff || {}, seats = Number(po.numTeams) || 0, so = null;
       try { so = _ptSeedOrder(lg, ld, 'actual'); } catch (eS) { so = null; }
       if (!seats || !so || !so.order || so.order.length < 2) { continue; }
@@ -49902,6 +49903,7 @@ function _fpoLeagues() {
     for (i = 0; i < XL.length; i++) {
       var r = XL[i], st = (r && r.standingsAll) || [], ids = null, o2 = null;
       if (!r || st.length < 2) { continue; }
+      try { if (_skIsDone(r.key)) { continue; } } catch (eDx) {}   // FPOACTUAL: marked done
       if (r.provider === 'espn') {
         var ps = null; try { ps = espPlayoffSettings(r); } catch (eP) { ps = null; }
         if (!ps) { continue; }
@@ -50038,15 +50040,15 @@ function _fpoAllHtml(L) {
   }
   return h + '</div>';
 }
-function _fpoActualHtml(L) {
-  var esc = skEscape, h = '', i, list = (_fpo.lg === 'all') ? L : L.filter(function (x) { return x.id === _fpo.lg; });
-  for (i = 0; i < list.length; i++) {
-    var o = list[i];
-    if (!o.started) {
-      var wk = (o.startWk && o.cur) ? Math.max(0, o.startWk - o.cur) : null;
-      h += '<div class="fpo-ph"><b>' + esc(o.name) + '</b>' + (o.startWk ? 'Playoffs start in week ' + o.startWk + (wk != null ? (wk === 0 ? ', this week' : (wk === 1 ? ', next week' : ', ' + wk + ' weeks from now')) : '') + '.' : 'The start week is not set yet.') + '<br>The real bracket fills in here as the results come in.</div>';
-    } else {
-      h += '<div class="fpo-ph on"><b>' + esc(o.name) + '</b>The playoffs are under way.' + (o.oppName ? '<br>Your game this week: v ' + esc(o.oppName) + '.' : '') + '<br>The full bracket with every result is still to be built.</div>';
+function _fpoActualHtml(L) {   // FPOACTUAL
+  var esc = skEscape, h = '', i;
+  try { setTimeout(function () { _fpoYbKick(_fpo.L || [], _fpo.lg); }, 0); } catch (eK) {}
+  if (_fpo.lg === 'all') { h = _fpoActAll(L); }
+  else {
+    for (i = 0; i < L.length; i++) {
+      var o = L[i]; if (o.id !== _fpo.lg) { continue; }
+      if (o.started) { try { h += _fpoActLeague(o); } catch (e) { h += '<div class="fpo-ph">This league’s bracket could not be drawn.</div>'; } }
+      else { h += _fpoActAll([o]); }
     }
   }
   return h || '<div class="fpo-ph">No leagues with playoffs were found.</div>';
@@ -53942,6 +53944,212 @@ function _lfSlpBonus(fr, L) {   // Sleeper's threshold bonuses, e.g. bonus_pt_40
     if (v != null && Number(v) >= Number(mm[2])) { add += pv; parts.push({ code: mm[2] + '+ ' + stat[mm[1]], val: 1, fp: pv }); }
   }
   return { fp: add, parts: parts };
+}
+
+
+// FPOACTUAL: the Actual tab. Real brackets with scores, built from each playoff week's results.
+// Yahoo: one scoreboard read per playoff week, one league at a time through fyApi (which waits on the pacer);
+// finished weeks are kept on the phone and never asked for again, and the week in play is read at most every 5 minutes.
+// ESPN: the playoff games are already in the league's schedule, so nothing extra is read.
+var _fpoA = { side: {}, q: [], busy: false, cur: {} };
+var _FPO_YB_LS = 'gd_fpo_yb1|';
+function _fpoYbGet(lk) { var o = null; try { o = JSON.parse(localStorage.getItem(_FPO_YB_LS + lk) || 'null'); } catch (e) { o = null; } return (o && o.w) ? o : { w: {}, d: {} }; }
+function _fpoYbPut(lk, o) { try { localStorage.setItem(_FPO_YB_LS + lk, JSON.stringify(o)); } catch (e) {} }
+function _fpoYbLg(o) { var k = String(o.id).replace(/^y:/, ''), i, L = (typeof fyLeagues !== 'undefined' && fyLeagues) || []; for (i = 0; i < L.length; i++) { if (L[i] && L[i].league_key === k) { return L[i]; } } return null; }
+function _fpoYbWeeks(o) {
+  var lg = _fpoYbLg(o), cfg = null; try { cfg = _ybPlayoffCfg(lg); } catch (e) { cfg = null; }
+  if (!cfg) { return null; }
+  var last = Math.min(cfg.endWeek, cfg.currentWeek), out = [], w;
+  for (w = cfg.startWeek; w <= last; w++) { out.push(w); }
+  return { cfg: cfg, weeks: out, lk: lg.league_key };
+}
+function _fpoYbSlim(rows) {   // keep only the playoff games, and only what the bracket needs
+  var out = [], i;
+  for (i = 0; i < (rows || []).length; i++) {
+    var m = rows[i], t = m.teams || [];
+    if ((!m.isPlayoffs && !m.isConsolation) || t.length < 2) { continue; }
+    out.push({ c: m.isConsolation ? 1 : 0, f: m.complete ? 1 : 0, w: m.winnerKey || null,
+      a: t[0].teamKey, b: t[1].teamKey, pa: t[0].pts, pb: t[1].pts, ca: t[0].catsWon || 0, cb: t[1].catsWon || 0, ct: t[0].catsTied || 0 });
+  }
+  return out;
+}
+function _fpoYbNeed(o) {
+  var W = _fpoYbWeeks(o); if (!W) { return []; }
+  var S = _fpoYbGet(W.lk), need = [], i, now = Date.now();
+  for (i = 0; i < W.weeks.length; i++) {
+    var wk = String(W.weeks[i]);
+    if (S.d[wk]) { continue; }
+    if (S.w[wk] && S.t && S.t[wk] && now - S.t[wk] < 300000) { continue; }   // the week in play, read in the last 5 minutes
+    need.push(W.weeks[i]);
+  }
+  return need.length ? [{ lk: W.lk, weeks: need }] : [];
+}
+function _fpoYbKick(L, first) {
+  try {
+    var i, jobs = [], seen = {};
+    var add = function (o) { if (!o || o.plat !== 'Yahoo' || !o.started || seen[o.id]) { return; } seen[o.id] = 1; jobs = jobs.concat(_fpoYbNeed(o)); };
+    for (i = 0; i < L.length; i++) { if (L[i].id === first) { add(L[i]); } }
+    for (i = 0; i < L.length; i++) { add(L[i]); }
+    for (i = 0; i < jobs.length; i++) {
+      var dup = false, k; for (k = 0; k < _fpoA.q.length; k++) { if (_fpoA.q[k].lk === jobs[i].lk) { dup = true; } }
+      if (!dup) { _fpoA.q.push(jobs[i]); }
+    }
+    _fpoYbPump();
+  } catch (e) {}
+}
+function _fpoYbPump() {   // strictly one read at a time
+  if (_fpoA.busy || !_fpoA.q.length || typeof fyApi !== 'function') { return; }
+  var job = _fpoA.q[0];
+  if (!job.weeks.length) { _fpoA.q.shift(); _fpoReRender(); setTimeout(_fpoYbPump, 0); return; }
+  var wk = job.weeks.shift();
+  _fpoA.busy = true;
+  fyApi('/league/' + job.lk + '/scoreboard;week=' + wk + ';out=matchups').then(function (res) {
+    try {
+      if (res && !res.error) {
+        var rows = _skParseScoreboardMatchups(res) || [], S = _fpoYbGet(job.lk), sl = _fpoYbSlim(rows), allDone = rows.length > 0, i;
+        for (i = 0; i < rows.length; i++) { if (!rows[i].complete) { allDone = false; } }
+        S.w[String(wk)] = sl; if (!S.t) { S.t = {}; } S.t[String(wk)] = Date.now();
+        if (allDone) { S.d[String(wk)] = 1; }
+        _fpoYbPut(job.lk, S);
+      }
+    } catch (e) {}
+  })['catch'](function () {}).then(function () {
+    _fpoA.busy = false;
+    if (!job.weeks.length) { _fpoA.q.shift(); _fpoReRender(); }
+    setTimeout(_fpoYbPump, 0);
+  });
+}
+function _fpoReRender() {
+  try {
+    var b = document.getElementById('fpoBody'); if (!b || _fpo.tab !== 'actual') { return; }
+    var st = b.scrollTop, sx = {}, S = b.querySelectorAll('.slb-scroll'), i;
+    for (i = 0; i < S.length; i++) { sx[i] = S[i].scrollLeft; }
+    _fpoRender(); b.scrollTop = st;
+    S = b.querySelectorAll('.slb-scroll'); for (i = 0; i < S.length; i++) { if (sx[i]) { S[i].scrollLeft = sx[i]; } }
+  } catch (e) {}
+}
+function _fpoYbBracket(o) {   // { winners, losers, row, loading } from the weeks on the phone
+  var W = _fpoYbWeeks(o); if (!W) { return null; }
+  var S = _fpoYbGet(W.lk), side = { winners: [], losers: [] }, sc, wi, mid = 1, last = {}, rnd = { 0: 0, 1: 0 }, have = 0;
+  var cat = false; try { var lg = _fpoYbLg(o); cat = !!(lg && lg.scoring_type && lg.scoring_type !== 'headpoint' && lg.scoring_type !== 'point'); } catch (e0) {}
+  for (wi = 0; wi < W.weeks.length; wi++) {
+    var rows = S.w[String(W.weeks[wi])]; if (!rows) { continue; }
+    have++;
+    for (sc = 0; sc < 2; sc++) {
+      var list = [], fresh = false, k, now = {};
+      for (k = 0; k < rows.length; k++) { if (rows[k].c === sc) { list.push(rows[k]); } }
+      if (!list.length) { continue; }
+      for (k = 0; k < list.length; k++) { var pk = [list[k].a, list[k].b].sort().join('|'); if (!last[sc] || !last[sc][pk]) { fresh = true; } }
+      if (fresh) { rnd[sc]++; }
+      for (k = 0; k < list.length; k++) {
+        var x = list[k], key = [x.a, x.b].sort().join('|'), prev = (!fresh && last[sc]) ? last[sc][key] : null;
+        var p1 = cat ? x.ca : x.pa, p2 = cat ? x.cb : x.pb;
+        if (prev) {   // a two-week round: add the weeks together
+          if (!cat) { prev.pts1 = (prev.pts1 || 0) + (String(prev.t1) === String(x.a) ? (p1 || 0) : (p2 || 0)); prev.pts2 = (prev.pts2 || 0) + (String(prev.t1) === String(x.a) ? (p2 || 0) : (p1 || 0)); }
+          prev.w = x.w; prev.l = x.w ? (String(x.w) === String(prev.t1) ? prev.t2 : prev.t1) : null; prev.live = !x.f; now[key] = prev; continue;
+        }
+        var e = { r: rnd[sc], m: mid++, t1: x.a, t2: x.b, w: x.w, l: x.w ? (String(x.w) === String(x.a) ? x.b : x.a) : null, p: null, live: !x.f, pts1: p1, pts2: p2, cat: cat, tie: x.ct };
+        (sc ? side.losers : side.winners).push(e); now[key] = e;
+      }
+      last[sc] = now;
+    }
+  }
+  try { _ybMarkFinal(side.winners, 1); } catch (e1) {}
+  return { winners: side.winners, losers: side.losers, row: _ybBracketRow(W.lk), loading: have < W.weeks.length, lk: W.lk, cat: cat };
+}
+function _fpoEspRow(o) { var X = [], i; try { X = extSyncedLeaguesAll() || []; } catch (e) { X = []; } for (i = 0; i < X.length; i++) { if (String(X[i].key) === String(o.id)) { return X[i]; } } return null; }
+function _fpoEspBracket(o) {
+  var row = _fpoEspRow(o), j = row && row._espScoreJson, sch = (j && j.schedule) || [], cats = false, i;
+  if (!row || !sch.length) { return null; }
+  try { cats = espIsCats(row); } catch (e0) { cats = false; }
+  var per = { w: [], l: [] }, items = [];
+  for (i = 0; i < sch.length; i++) {
+    var m = sch[i] || {}, tt = String(m.playoffTierType || 'NONE').toUpperCase();
+    if (tt === 'NONE' || !m.home || !m.away || m.home.teamId == null || m.away.teamId == null) { continue; }
+    var s = (tt === 'WINNERS_BRACKET') ? 'w' : 'l', p = Number(m.matchupPeriodId);
+    if (per[s].indexOf(p) < 0) { per[s].push(p); }
+    items.push({ s: s, p: p, m: m });
+  }
+  per.w.sort(function (a, b) { return a - b; }); per.l.sort(function (a, b) { return a - b; });
+  var out = { winners: [], losers: [], row: row, loading: false, cat: cats }, mid = 1;
+  var val = function (t) {
+    if (cats) { var c = t.cumulativeScoreLive || t.cumulativeScore || {}; return c.wins != null ? Number(c.wins) : null; }
+    var v = (t.totalPointsLive != null) ? t.totalPointsLive : t.totalPoints; return v != null ? Number(v) : null;
+  };
+  for (i = 0; i < items.length; i++) {
+    var it = items[i], mm = it.m, win = String(mm.winner || '').toUpperCase(), a = String(mm.away.teamId), h = String(mm.home.teamId);
+    var w = win === 'AWAY' ? a : (win === 'HOME' ? h : null);
+    var e = { r: per[it.s].indexOf(it.p) + 1, m: mid++, t1: a, t2: h, w: w, l: w ? (w === a ? h : a) : null, p: null, live: !w, pts1: val(mm.away), pts2: val(mm.home), cat: cats };
+    (it.s === 'w' ? out.winners : out.losers).push(e);
+  }
+  try { _ybMarkFinal(out.winners, 1); } catch (e1) {}
+  return out;
+}
+function _fpoMineLive(o, B) {   // his own game in play: the app's own running score from Live Scoring, if it has one
+  try {
+    var key = String(o.id).replace(/^y:/, ''), L = (_ldv && _ldv.L) || [], i, x = null;
+    for (i = 0; i < L.length; i++) { if (String(L[i].key) === key && !L[i].season && L[i].my != null) { x = L[i]; } }
+    if (!x || B.cat) { return; }
+    var mine = (B.row && B.row.myTeamIds) || {}, all = B.winners.concat(B.losers);
+    for (i = 0; i < all.length; i++) {
+      var e = all[i]; if (!e.live) { continue; }
+      if (mine[e.t1] || mine[String(e.t1)]) { e.pts1 = x.my; if (x.opp != null) { e.pts2 = x.opp; } e.ours = 1; }
+      else if (mine[e.t2] || mine[String(e.t2)]) { e.pts2 = x.my; if (x.opp != null) { e.pts1 = x.opp; } e.ours = 1; }
+    }
+  } catch (e) {}
+}
+function _fpoBr(o) {
+  var B = null;
+  try { B = (o.plat === 'Yahoo') ? _fpoYbBracket(o) : (o.plat === 'ESPN' ? _fpoEspBracket(o) : null); } catch (e) { B = null; }
+  if (B) { _fpoMineLive(o, B); }
+  return B;
+}
+function _fpoNm(B, id) { var s = (B.row && B.row.standingsAll) || [], i; for (i = 0; i < s.length; i++) { if (String(s[i].teamId) === String(id)) { return s[i].teamName || ''; } } return ''; }
+function _fpoFmt(v, cat) { if (v == null || isNaN(v)) { return '—'; } return cat ? String(Math.round(v)) : (Math.round(Number(v) * 10) / 10).toFixed(1); }
+function _fpoMy(o, B) {   // his place in the real bracket, in a few words
+  var mine = (B.row && B.row.myTeamIds) || {}, sides = [['winners', B.winners], ['losers', B.losers]], s, i, best = null;
+  for (s = 0; s < 2; s++) { for (i = 0; i < sides[s][1].length; i++) { var e = sides[s][1][i]; if (mine[e.t1] || mine[String(e.t1)] || mine[e.t2] || mine[String(e.t2)]) { if (!best || e.r > best.e.r || (e.r === best.e.r && s < best.s)) { best = { e: e, s: s }; } } } }
+  if (!best) { return { t: B.loading ? 'Loading the playoff weeks…' : 'Not in the bracket', c: 'o' }; }
+  var E = best.e, me1 = !!(mine[E.t1] || mine[String(E.t1)]), opp = me1 ? E.t2 : E.t1, my = me1 ? E.pts1 : E.pts2, th = me1 ? E.pts2 : E.pts1;
+  var where = (best.s ? 'Consolation · ' : '') + 'Round ' + E.r, sc = _fpoFmt(my, B.cat) + '–' + _fpoFmt(th, B.cat), on = _fpoNm(B, opp);
+  if (E.live) { return { t: where + ' · v ' + on + ' · ' + sc + (E.ours ? ' live' : ''), c: (my != null && th != null && my < th) ? 'b' : '' }; }
+  var won = E.w != null && (String(E.w) === String(me1 ? E.t1 : E.t2));
+  if (won && E.p === 1) { return { t: 'CHAMPION · beat ' + on + ' ' + sc, c: '' }; }
+  return { t: where + ' · ' + (won ? 'beat ' : 'lost to ') + on + ' ' + sc, c: won ? '' : 'o' };
+}
+function _fpoBrSide(key, pane, side) { _fpoA.side[_fpo.lg] = side; _fpoReRender(); }
+function _fpoActLeague(o) {
+  var esc = skEscape, B = _fpoBr(o), side = _fpoA.side[o.id] || 'winners', h = '';
+  h += '<div class="fpo-lg"><div class="fpo-lgh"><div><b>' + esc(o.name) + '</b><small>' + esc(o.sport + ' · ' + o.plat + ' · ' + o.seats + ' teams in the playoffs') + '</small></div></div>';
+  if (!B) { return h + '<div class="fpo-note">This league’s playoff results could not be read.</div></div>'; }
+  var my = _fpoMy(o, B);
+  h += '<div class="fpo-out" style="border-top:0;padding-top:2px"><b>You:</b> ' + esc(my.t) + '</div>';
+  var list = side === 'losers' ? B.losers : B.winners;
+  if (B.loading && !list.length) { h += '<div class="fpo-note">Reading the playoff weeks from Yahoo, one at a time…</div>'; }
+  var nR = 0, q = 1; while (q < (o.seats || 2)) { q *= 2; nR++; }
+  h += '<div class="fpo-br">' + slBracketHtml(B.row, list, side, 'fpoBr', { handler: '_fpoBrSide', rounds: nR,
+    emptyWinners: B.loading ? 'Loading…' : 'No playoff games have been posted yet.',
+    emptyLosers: 'No consolation games in this league yet.',
+    note: (o.plat === 'Yahoo' ? 'Each round is built from that playoff week’s results. Finished weeks are saved, so they are only read once.' : 'Built from the playoff games in ESPN’s schedule.') +
+      (B.cat ? ' Scores are categories won.' : '') + ' Your own game in play uses the app’s live score where Live Scoring has one.' }) + '</div>';
+  return h + '</div>';
+}
+function _fpoActAll(L) {
+  var esc = skEscape, h = '', i, rows = [], wait = [];
+  for (i = 0; i < L.length; i++) { if (L[i].started) { rows.push(L[i]); } else { wait.push(L[i]); } }
+  if (rows.length) {
+    h += '<div class="fpo-lg">';
+    for (i = 0; i < rows.length; i++) {
+      var o = rows[i], B = _fpoBr(o), my = B ? _fpoMy(o, B) : { t: 'Results could not be read', c: 'o' };
+      h += '<div class="fpo-row' + (i ? '' : ' first') + '" onclick="_fpoSet(\'lg\',\'' + esc(o.id).replace(/'/g, '') + '\')"><div class="a"><b>' + esc(o.name) + '</b><em>' + esc(o.sport + ' · ' + my.t) + '</em></div><span class="fpo-pill ' + my.c + '">' + (my.c === 'o' ? 'OUT' : (/^CHAMPION/.test(my.t) ? 'CHAMP' : 'ALIVE')) + '</span></div>';
+    }
+    h += '</div>';
+  }
+  for (i = 0; i < wait.length; i++) {
+    var w = wait[i], wk = (w.startWk && w.cur) ? Math.max(0, w.startWk - w.cur) : null;
+    h += '<div class="fpo-ph"><b>' + esc(w.name) + '</b>' + (w.startWk ? 'Playoffs start in week ' + w.startWk + (wk != null ? (wk === 0 ? ', this week' : (wk === 1 ? ', next week' : ', ' + wk + ' weeks from now')) : '') + '.' : 'The start week is not set yet.') + '<br>The real bracket fills in here as the results come in.</div>';
+  }
+  return h;
 }
 
 function _sbRenderBoard() {
@@ -270427,7 +270635,7 @@ function slBracketHtml(row, bracket, side, paneId, opts) {
     return { id: null, name: 'TBD', pending: true, seed: null };
   }
 
-  function card(sl, won, lost) {
+  function card(sl, won, lost, pv, mm) {
     if (!sl) return '<div class="slb-card empty"></div>';
     var av = sl.avatar
       ? '<img class="slb-av" src="' + slEsc(sl.avatar) + '" alt="" onerror="this.style.display=\'none\'">'
@@ -270436,7 +270644,8 @@ function slBracketHtml(row, bracket, side, paneId, opts) {
     return '<div class="slb-card' + (sl.mine ? ' mine' : '') + (won ? ' won' : '') + (lost ? ' lost' : '') + (sl.pending ? ' pend' : '') + '">' +
       '<div class="slb-avwrap">' + av + seed + '</div>' +
       '<div class="slb-name">' + slEsc(sl.name) + '</div>' +
-      (won ? '<span class="slb-check">\u2713</span>' : '') +
+      ((pv != null && !isNaN(pv)) ? '<span class="slb-pts" style="margin-left:auto;flex:0 0 auto;font-weight:800;font-size:12px;font-variant-numeric:tabular-nums;color:' + (won ? '#48d17a' : (mm && mm.live ? '#f5c518' : 'rgba(255,255,255,.55)')) + '">' + (mm && mm.cat ? String(Math.round(pv)) : (Math.round(Number(pv) * 10) / 10).toFixed(1)) + '</span>' : '') +   // FPOACTUAL
+(won ? '<span class="slb-check">\u2713</span>' : '') +
     '</div>';
   }
 
@@ -270465,6 +270674,7 @@ function slBracketHtml(row, bracket, side, paneId, opts) {
   }
 
   function roundLabel(rr) {
+    if (opts.rounds && side !== 'losers') { return rr >= opts.rounds ? 'FINALS' : (rr === opts.rounds - 1 ? 'SEMIFINALS' : 'ROUND ' + rr); }   // FPOACTUAL: rounds still to come
     if (rr === maxR) return side === 'losers' ? 'LAST PLACE' : 'FINALS';
     if (rr === maxR - 1) return 'ROUND ' + rr;
     return 'ROUND ' + rr;
@@ -270488,7 +270698,7 @@ function slBracketHtml(row, bracket, side, paneId, opts) {
     var pl = placeLabel(mm);
     return '<div class="slb-match">' +
       (pl ? '<div class="slb-place">' + pl + '</div>' : '') +
-      card(a, aWon, bWon) + card(b, bWon, aWon) +
+      card(a, aWon, bWon, mm.pts1, mm) + card(b, bWon, aWon, mm.pts2, mm) +
     '</div>';
   }
   function byeHtml(t) {
