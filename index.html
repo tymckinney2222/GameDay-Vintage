@@ -53912,6 +53912,38 @@ function _crJzBox(g, side) {
   return null;
 }
 
+
+// SLFP: Sleeper leagues scored by the app's own box-score math, from the league's scoring_settings
+var _LF_SLP_KEY = { pts: 'PTS', reb: 'REB', oreb: 'OREB', dreb: 'DREB', ast: 'AST', stl: 'STL', blk: 'BLK', to: 'TO', fgm: 'FGM', fga: 'FGA', ftm: 'FTM', fta: 'FTA',
+  tpm: '3PTM', tpa: '3PTA', dd: 'DD', td: 'TD', pf: 'PF' };
+function _lfSlpSet(fr) {
+  try { var s = fr && fr.lg && fr.lg.raw && fr.lg.raw.scoring_settings; return (s && typeof s === 'object') ? s : null; } catch (e) { return null; }
+}
+function _lfSlpCats(fr) {
+  var s = _lfSlpSet(fr), out = [], k;
+  if (!s) { return out; }
+  for (k in s) {
+    if (!Object.prototype.hasOwnProperty.call(s, k)) { continue; }
+    var pv = parseFloat(s[k]), lk = String(k).toLowerCase();
+    if (isNaN(pv) || !pv || lk.indexOf('bonus_') === 0) { continue; }
+    out.push({ code: _LF_SLP_KEY[lk] || String(k).toUpperCase(), pts: pv });
+  }
+  return out;
+}
+function _lfSlpBonus(fr, L) {   // Sleeper's threshold bonuses, e.g. bonus_pt_40p = 40+ points
+  var s = _lfSlpSet(fr), add = 0, parts = [], k, m = L && L.m;
+  if (!s || !m) { return { fp: 0, parts: parts }; }
+  var stat = { pt: 'PTS', ast: 'AST', reb: 'REB', stl: 'STL', blk: 'BLK' };
+  for (k in s) {
+    if (!Object.prototype.hasOwnProperty.call(s, k)) { continue; }
+    var mm = /^bonus_([a-z]+)_(\d+)p$/.exec(String(k).toLowerCase()), pv = parseFloat(s[k]);
+    if (!mm || isNaN(pv) || !pv || !stat[mm[1]]) { continue; }
+    var v = null; try { v = _fxStatValue(m, stat[mm[1]]); } catch (e) { v = null; }
+    if (v != null && Number(v) >= Number(mm[2])) { add += pv; parts.push({ code: mm[2] + '+ ' + stat[mm[1]], val: 1, fp: pv }); }
+  }
+  return { fp: add, parts: parts };
+}
+
 function _sbRenderBoard() {
   var el = document.getElementById('cardsGrid');
   if (!el) { return; }
@@ -103673,6 +103705,16 @@ function _lfLeague(fr, h, M) {
     var ms = (ra.unscored || []).concat(final ? (ra.nodata || []) : []), fxp = [], q2;
     for (q2 = 0; q2 < (ra.scored || []).length; q2++) { var sq = ra.scored[q2]; if (sq && Number(sq.contrib)) { fxp.push({ code: sq.code, val: sq.val, fp: Number(sq.contrib) }); } }   // PCARD
     return { pts: true, fp: ra.fp, dl: rb ? Math.round((ra.fp - rb.fp) * 100) / 100 : null, miss: ms, parts: fxp };
+  }
+  if (fr.provider === 'sleeper') {   // SLFP
+    var sc2 = _lfSlpCats(fr);
+    if (!sc2.length) { return { pts: false }; }
+    a = _lfScore(spU, sc2, M.now, final); b = _lfScore(spU, sc2, M.was, final);
+    var ba = _lfSlpBonus(fr, M.now), bb = _lfSlpBonus(fr, M.was);
+    var fa = Math.round((a.fp + ba.fp) * 100) / 100, fb = Math.round((b.fp + bb.fp) * 100) / 100;
+    var mm2 = [], q3;
+    for (q3 = 0; q3 < (a.miss || []).length; q3++) { if (a.miss[q3] !== 'TF' && a.miss[q3] !== 'FF' && a.miss[q3] !== 'TECH' && a.miss[q3] !== 'FLAG') { mm2.push(a.miss[q3]); } }
+    return { pts: true, fp: fa, dl: Math.round((fa - fb) * 100) / 100, miss: mm2, parts: (a.parts || []).concat(ba.parts) };
   }
   var cats = _lfCats(fr, spU, goalie);
   if (!cats.length) { return { pts: false }; }
@@ -244895,20 +244937,14 @@ function _slSnapWeekPts(key, wk, teamId) {
   return Math.round((now[id] - prev[id]) * 100) / 100;
 }
 
-function _slMuPts(row, rosterId) {   // SLMUPTS: Sleeper's own week total from this week's matchups
-  try {
-    var m = row && row._slMuPts, v = m ? m[String(rosterId)] : null;
-    return (v == null || isNaN(v)) ? null : Math.round(Number(v) * 100) / 100;
-  } catch (e) { return null; }
-}
 function _slLiveWeekPts(row, rosterId) {
-  if (!row || !row._slFpts) { return _slMuPts(row, rosterId); }
+  if (!row || !row._slFpts) { return null; }
   var id = String(rosterId), now = row._slFpts[id];
-  if (now == null) { return _slMuPts(row, rosterId); }
+  if (now == null) { return null; }
   var n = _mrSlWeeksPlayed(row);
   if (!n) { return Math.round(now * 100) / 100; }
   var prev = _slSnapStore(row.key).w[String(n)];
-  if (!prev || prev[id] == null) { return _slMuPts(row, rosterId); }   // SLMUPTS: last week's snapshot was never caught
+  if (!prev || prev[id] == null) { return null; }
   return Math.round((now - prev[id]) * 100) / 100;
 }
 
@@ -270062,11 +270098,6 @@ function slEnrichLeagues() {
               return slFetchJson('https://api.sleeper.app/v1/league/' + id + '/matchups/' + wk)
                 .then(function(mus) {
                   if (!mus || !mus.length) return;
-                  try {   // SLMUPTS
-                    var _mp = {}, _mq;
-                    for (_mq = 0; _mq < mus.length; _mq++) { if (mus[_mq] && mus[_mq].roster_id != null && mus[_mq].points != null) { _mp[String(mus[_mq].roster_id)] = Number(mus[_mq].points) || 0; } }
-                    row._slMuPts = _mp; row._slMuWk = wk;
-                  } catch (_eMp) {}
                   var byMu = {};
                   for (var mi = 0; mi < mus.length; mi++) {
                     var mu = mus[mi] || {};
