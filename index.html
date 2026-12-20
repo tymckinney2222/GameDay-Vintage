@@ -216641,6 +216641,7 @@ function _accRender() {
   var R = _accRows(), rows = R.rows, A = _accLoad(), i, esc = _pcEsc;
   var h = '<div class="skb-top"><div class="skb-ttl">ACCURACY SCORECARD<small>OUR BOX-SCORE MATH AGAINST YAHOO</small></div>' +
     '<button type="button" class="skb-x" onclick="skAccClose()" aria-label="Close">✕</button></div><div class="acc-body">';
+  try { _sgCss(); h += '<button type="button" class="sg-open" onclick="sgOpen()">SCORING GAPS \u203a  what your leagues score that the box scores lack</button>'; } catch (eSg) {}
   if (!rows.length) {
     h += '<div class="acc-empty">Nothing to compare yet.<br><br>Each finished game in a Yahoo points league is noted while Live Scoring or a Fantasy Hub is open, ' +
 'then set beside Yahoo’s own figure here. Games that end while the app is shut are gone back over the next day.' + (R.pend ? '<br><br>' + R.pend + ' player-nights are waiting on Yahoo’s figure.' : '') + '</div></div>';
@@ -216748,6 +216749,163 @@ function _accRender() {
     'and compared with the figure Yahoo settled on for that day (football: for that week); tonight’s are set against Yahoo’s latest and marked not settled.' +
     (R.pend ? ' ' + R.pend + ' player-nights are still waiting on Yahoo’s figure.' : '') + '</div></div>';
   ov.innerHTML = h;
+}
+
+/* SCOREGAPS */
+var _SG_SP = { NBA: 'Basketball', NHL: 'Hockey', NFL: 'Football' };
+function _sgNice(code) {
+  var c = String(code || ''), side = '';
+  if (c.indexOf('D:') === 0) { side = 'Defence: '; c = c.slice(2); } else if (c.indexOf('K:') === 0) { side = 'Kicking: '; c = c.slice(2); } else if (c.indexOf('O:') === 0) { c = c.slice(2); }
+  c = c.replace(/_/g, ' ').toLowerCase();
+  return side + c.charAt(0).toUpperCase() + c.slice(1);
+}
+function _sgAudit() {
+  var items = {}, order = [], seen = { leagues: 0, noSet: [], cats: 0 }, i;
+  var add = function (spU, code, kind, lgName, prov, pts, label) {
+    var k = spU + '|' + kind + '|' + code;
+    if (!items[k]) { items[k] = { sp: spU, code: code, kind: kind, label: label || _sgNice(code), lg: [] }; order.push(k); }
+    if (label && items[k].label === _sgNice(code)) { items[k].label = label; }
+    var L = items[k].lg, q;
+    for (q = 0; q < L.length; q++) { if (L[q].n === lgName && L[q].p === prov) { return; } }
+    L.push({ n: lgName, p: prov, pts: pts });
+  };
+  var walk = function (spU, cats, lgName, prov, names) {
+    var q;
+    for (q = 0; q < cats.length; q++) {
+      var c = cats[q], tg = null;
+      try { tg = _lfTarget(spU, c.code); } catch (e) { tg = null; }
+      var nm = names ? (names[c.code] || '') : '';
+      if (!tg) { add(spU, c.code, 'no', lgName, prov, c.pts, nm); }
+      else if (tg === 'RFD' || tg === 'RECFD' || tg === 'PFD') { add(spU, c.code, 'est', lgName, prov, c.pts, nm); }
+    }
+  };
+  var Y = []; try { Y = skSyncedLeaguesAll() || []; } catch (e0) { Y = []; }
+  for (i = 0; i < Y.length; i++) {
+    var lg = Y[i], spU = _lfSpU(lg.sport || '');
+    if (!_SG_SP[spU]) { continue; }
+    var set = leagueSettingsCache[lg.league_key], st = set && set.stats;
+    if (!st) { seen.noSet.push(String(lg.name || lg.league_key)); continue; }
+    var names = {}, k, any = false;
+    for (k in st) {
+      if (!st.hasOwnProperty(k)) { continue; }
+      var y = st[k] || {}, cand = [y.displayName, y.display_name, y.name, y.abbr], ci, full = String(y.name || y.displayName || y.display_name || y.abbr || '');
+      if (Number(y.pointModifier)) { any = true; }
+      for (ci = 0; ci < cand.length; ci++) {
+        if (!cand[ci]) { continue; }
+        var nn = ''; try { nn = _fxCodeNorm(cand[ci]); } catch (eN) { nn = ''; }
+        if (!nn) { continue; }
+        var pt = String(y.positionType || ''), pre = (pt === 'DP' ? 'D:' : (pt === 'K' ? 'K:' : ''));
+        if (!names[pre + nn]) { names[pre + nn] = (pre === 'D:' ? 'Defence: ' : (pre === 'K:' ? 'Kicking: ' : '')) + full; }
+        if (!pre && !names['O:' + nn]) { names['O:' + nn] = full; }
+      }
+    }
+    if (!any) { seen.cats++; continue; }
+    seen.leagues++;
+    try { walk(spU, _lfCats({ provider: 'yahoo', leagueKey: lg.league_key }, spU, false), String(lg.name || ''), 'Yahoo', names); } catch (e1) {}
+    if (spU === 'NHL') { try { walk(spU, _lfCats({ provider: 'yahoo', leagueKey: lg.league_key }, spU, true), String(lg.name || ''), 'Yahoo', names); } catch (e2) {} }
+  }
+  var X = []; try { X = extSyncedLeaguesAll() || []; } catch (e3) { X = []; }
+  for (i = 0; i < X.length; i++) {
+    var row = X[i]; if (!row) { continue; }
+    var sp2 = _lfSpU(row.sport || ''), pv = String(row.provider || ''), nm2 = String(row.name || row.key || '');
+    if (!_SG_SP[sp2]) { continue; }
+    try {
+      if (pv === 'espn') {
+        var ce = _lfCats({ provider: 'espn', lg: row }, sp2, false);
+        if (sp2 === 'NHL') { ce = ce.concat(_lfCats({ provider: 'espn', lg: row }, sp2, true)); }
+        if (ce.length) { seen.leagues++; walk(sp2, ce, nm2, 'ESPN', null); } else { seen.cats++; }
+      } else if (pv === 'sleeper') {
+        var cs = _lfSlpCats({ provider: 'sleeper', lg: row }), keep = [], q2;
+        for (q2 = 0; q2 < cs.length; q2++) { if (cs[q2].code !== 'TF' && cs[q2].code !== 'FF' && cs[q2].code !== 'TECH' && cs[q2].code !== 'FLAG') { keep.push(cs[q2]); } }
+        if (cs.length) { seen.leagues++; walk(sp2, keep, nm2, 'Sleeper', null); } else { seen.cats++; }
+      } else if (pv === 'fantrax') {
+        var sc = row.scoring;
+        if (!sc || !_fxScoringIsPoints(sc)) { seen.cats++; continue; }
+        seen.leagues++;
+        if (sp2 === 'NFL') {
+          var grp = _fxGroupFor(sc, sp2, ''), cf = [], q3;
+          for (q3 = 0; grp && q3 < grp.cats.length; q3++) { if (grp.cats[q3].pts != null && Number(grp.cats[q3].pts)) { cf.push({ code: _fxCodeNorm(grp.cats[q3].abbr || grp.cats[q3].name), pts: Number(grp.cats[q3].pts) }); } }
+          walk(sp2, cf, nm2, 'Fantrax', null);
+        } else {
+          var poses = sp2 === 'NHL' ? ['C', 'G'] : [''], q4, q5;
+          for (q4 = 0; q4 < poses.length; q4++) {
+            var res = _fxScoreStatMap(sp2, sc, {}, poses[q4], null), un = (res && res.unscored) || [];
+            for (q5 = 0; q5 < un.length; q5++) {
+              var tgx = (_LF_EXTRA[sp2] || {})[un[q5]];
+              if (tgx === '_DD' || tgx === '_TD3') { continue; }
+              add(sp2, un[q5], 'no', nm2, 'Fantrax', null, '');
+            }
+          }
+        }
+      }
+    } catch (e4) {}
+  }
+  var list = [];
+  for (i = 0; i < order.length; i++) { list.push(items[order[i]]); }
+  list.sort(function (a, b) { return (a.sp < b.sp ? -1 : (a.sp > b.sp ? 1 : 0)) || (a.kind === b.kind ? 0 : (a.kind === 'no' ? -1 : 1)) || (b.lg.length - a.lg.length) || (a.label < b.label ? -1 : 1); });
+  return { list: list, seen: seen };
+}
+function _sgText(A) {
+  var t = 'SCORING GAPS \u2014 items my leagues score that the box scores do not supply\n', i, sp = '', kind = '';
+  for (i = 0; i < A.list.length; i++) {
+    var it = A.list[i], j, parts = [];
+    if (it.sp !== sp) { sp = it.sp; kind = ''; t += '\n' + _SG_SP[sp].toUpperCase() + '\n'; }
+    if (it.kind !== kind) { kind = it.kind; t += (kind === 'no' ? 'Not counted:\n' : 'Estimated:\n'); }
+    for (j = 0; j < it.lg.length; j++) { parts.push(it.lg[j].n + ' (' + it.lg[j].p + (it.lg[j].pts != null ? ', ' + it.lg[j].pts + ' each' : '') + ')'); }
+    t += '- ' + it.label + ' [' + it.code + ']: ' + parts.join('; ') + '\n';
+  }
+  if (!A.list.length) { t += '\nNone found.\n'; }
+  t += '\nLeagues checked: ' + A.seen.leagues + (A.seen.noSet.length ? '. Settings not loaded for: ' + A.seen.noSet.join(', ') : '') + '\n';
+  return t;
+}
+function _sgCss() {
+  if (document.getElementById('sgCss')) { return; }
+  var st = document.createElement('style'); st.id = 'sgCss';
+  st.textContent = '#sgOv{position:fixed;inset:0;z-index:9650;display:none;flex-direction:column;background:#07090e;color:#f5f5f0}#sgOv.open{display:flex}' +
+    '.sg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 40px;font-family:"Outfit",Arial,sans-serif}' +
+    '.sg-sum{font-size:12.5px;line-height:1.45;color:#aab3c2;margin-bottom:10px}.sg-sum b{color:#f5f5f0}' +
+    '.sg-copy{display:inline-block;margin:0 0 6px;padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:none;color:#ffd24a;font:800 11px "Outfit",Arial,sans-serif;letter-spacing:.1em}' +
+    '.sg-sp{font:800 13px "Outfit",Arial,sans-serif;letter-spacing:.14em;color:#ffd24a;margin:18px 0 2px}.sg-k{font:800 10px "Outfit",Arial,sans-serif;letter-spacing:.12em;color:#8b95ab;margin:10px 0 2px}' +
+    '.sg-it{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}.sg-it b{display:block;font-size:14.5px;font-weight:700}.sg-it b i{font-style:normal;font:600 10px ui-monospace,monospace;color:#6f7a92;margin-left:6px}' +
+    '.sg-it b em{font-style:normal;float:right;font-size:11px;font-weight:700;color:#f59e0b}.sg-it span{display:block;font-size:12px;line-height:1.45;color:#aab3c2;margin-top:3px}' +
+    '.sg-note{font-size:11.5px;line-height:1.45;color:#6f7a92;margin-top:16px}' +
+    '.sg-open{display:block;width:100%;margin:10px 0 2px;padding:10px 12px;border:1px solid rgba(255,210,74,.5);border-radius:10px;background:rgba(255,210,74,.06);color:#ffd24a;font:800 11px "Outfit",Arial,sans-serif;letter-spacing:.1em;text-align:left}';
+  document.head.appendChild(st);
+}
+function sgOpen() {
+  _sgCss();
+  var ov = document.getElementById('sgOv'), esc = skEscape, i, h, A = null;
+  if (!ov) { ov = document.createElement('div'); ov.id = 'sgOv'; document.body.appendChild(ov); }
+  ov.classList.add('open');
+  h = '<div class="skb-top"><div class="skb-ttl">SCORING GAPS<small>WHAT YOUR LEAGUES SCORE THAT THE BOX SCORES LACK</small></div><button type="button" class="skb-x" onclick="sgClose()" aria-label="Close">\u2715</button></div><div class="sg-body">';
+  try { A = _sgAudit(); } catch (e) { A = null; }
+  if (!A) { ov.innerHTML = h + '<div class="sg-sum">The audit could not be run.</div></div>'; return; }
+  window._sgLast = A;
+  var no = 0, est = 0; for (i = 0; i < A.list.length; i++) { if (A.list[i].kind === 'no') { no++; } else { est++; } }
+  h += '<div class="sg-sum"><b>' + A.seen.leagues + '</b> points leagues checked. <b>' + no + '</b> scoring item' + (no === 1 ? '' : 's') + ' not counted' + (est ? ', <b>' + est + '</b> estimated' : '') + '.' +
+    (A.seen.cats ? ' ' + A.seen.cats + ' category or roto leagues have no point values and are left out.' : '') +
+    (A.seen.noSet.length ? ' Settings were not loaded yet for ' + A.seen.noSet.length + ': ' + esc(A.seen.noSet.join(', ')) + '.' : '') + '</div>' +
+    '<button type="button" class="sg-copy" onclick="sgCopy(this)">COPY THE LIST</button>';
+  var sp = '', kind = '';
+  for (i = 0; i < A.list.length; i++) {
+    var it = A.list[i], j, ls = [];
+    if (it.sp !== sp) { sp = it.sp; kind = ''; h += '<div class="sg-sp">' + _SG_SP[sp].toUpperCase() + '</div>'; }
+    if (it.kind !== kind) { kind = it.kind; h += '<div class="sg-k">' + (kind === 'no' ? 'NOT COUNTED' : 'ESTIMATED FROM THE PLAY-BY-PLAY') + '</div>'; }
+    for (j = 0; j < it.lg.length; j++) { ls.push(esc(it.lg[j].n) + (it.lg[j].pts != null ? ' \u00b7 ' + it.lg[j].pts + ' each' : '') + ' \u00b7 ' + it.lg[j].p); }
+    h += '<div class="sg-it"><b>' + esc(it.label) + '<i>' + esc(it.code) + '</i><em>' + it.lg.length + (it.lg.length === 1 ? ' league' : ' leagues') + '</em></b><span>' + ls.join('<br>') + '</span></div>';
+  }
+  if (!A.list.length) { h += '<div class="sg-sum" style="margin-top:14px">Every scoring item in these leagues has a box score stat behind it.</div>'; }
+  h += '<div class="sg-note">Checked against each league\u2019s own scoring settings as loaded on this phone. Covers basketball, hockey and football points leagues. An item listed as not counted adds nothing to the app\u2019s number, so the app runs low by that much against the site whenever it happens.</div></div>';
+  ov.innerHTML = h;
+}
+function sgClose() { var ov = document.getElementById('sgOv'); if (ov) { ov.classList.remove('open'); ov.innerHTML = ''; } }
+function sgCopy(btn) {
+  var t = ''; try { t = _sgText(window._sgLast || _sgAudit()); } catch (e) { t = ''; }
+  var done = function (ok) { try { btn.textContent = ok ? 'COPIED' : 'COULD NOT COPY'; setTimeout(function () { btn.textContent = 'COPY THE LIST'; }, 1800); } catch (e2) {} };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); return; }
+  } catch (e3) {}
+  try { var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok); } catch (e4) { done(false); }
 }
 function skAccOpen() {
   var ov = document.getElementById('skAccOv');
@@ -254002,14 +254160,17 @@ function _ldvRender() {
   if (_ldv.tab === 'players') {
     var F = [['fp', 'BY FPTS'], ['live', 'LIVE NOW'], ['pre', 'STILL TO PLAY']], sps = {};
     for (i = 0; i < P.length; i++) { sps[P[i].sport] = 1; }
-    for (z in sps) { if (sps.hasOwnProperty(z)) { F.push([z, z.toUpperCase()]); } }
-    h += '<div class="ldv-chips">'; for (i = 0; i < F.length; i++) { h += '<span class="' + (_ldv.filt === F[i][0] ? 'on' : '') + '" onclick="_ldvSet(\'filt\',\'' + F[i][0] + '\')">' + F[i][1] + '</span>'; } h += '</div>';
+    if (_ldv.filt !== 'fp' && _ldv.filt !== 'live' && _ldv.filt !== 'pre') { if (_ldv.filt && sps[_ldv.filt]) { _ldv.psp = _ldv.filt; } _ldv.filt = 'fp'; }   // LDVPSPORT -- a sport saved the old way moves to its own slot
+    var pSp = (_ldv.psp && sps[_ldv.psp]) ? _ldv.psp : 'all', first = true;
+    h += '<div class="ldv-chips">'; for (i = 0; i < F.length; i++) { h += '<span class="' + (_ldv.filt === F[i][0] ? 'on' : '') + '" onclick="_ldvSet(\'filt\',\'' + F[i][0] + '\')">' + F[i][1] + '</span>'; }
+    for (z in sps) { if (sps.hasOwnProperty(z)) { h += '<span class="' + (pSp === z ? 'on' : '') + '"' + (first ? ' style="margin-left:10px"' : '') + ' onclick="_ldvSet(\'psp\',\'' + (pSp === z ? 'all' : z) + '\')">' + z.toUpperCase() + '</span>'; first = false; } }
+    h += '</div>';
     var shown = 0;
     for (i = 0; i < P.length; i++) {
       var p = P[i], f = _ldv.filt;
       if (f === 'live' && p.g.state !== 'in') { continue; }
       if (f === 'pre' && p.g.state !== 'pre') { continue; }
-      if (f !== 'fp' && f !== 'live' && f !== 'pre' && p.sport !== f) { continue; }
+      if (pSp !== 'all' && p.sport !== pSp) { continue; }
       try { h += _ldvPlayerLine(p, i); } catch (ePl) { h += _ldvPlayerRow(p, null); }   // LDVPLINE
       shown++;
     }
