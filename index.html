@@ -44444,6 +44444,14 @@ opacity='0.42'/></svg>");
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
       <span id="afpMenuLbl">Auto-refresh scores: ON<small>Every 5 minutes while your players are live</small></span>
     </button>
+    <button class="sk-account-item" onclick="rhToggle();">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="rhMenuLbl">Hold rosters for the day: ON<small>Yahoo rosters and matchup totals are pulled once a day</small></span>
+    </button>
+    <button class="sk-account-item" onclick="skCloseMoreMenu(); _rhRefresh();">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      <span>Pull rosters now<small>Every roster, lineup and matchup total, fresh from Yahoo</small></span>
+    </button>
     <button class="sk-account-item" onclick="skCloseMoreMenu(); skTypeOpen();">
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M9 19h6M12 5v14"/></svg>
       <span>Typeface<small>Choose Skipper's fonts</small></span>
@@ -71276,7 +71284,7 @@ async function _skStadiumRefresh(opt) {
       try {
         if (typeof fyDataCache === 'object' && fyDataCache) {
           Object.keys(fyDataCache).forEach(function (_k) {
-            if (_k.indexOf('/roster') > -1) { delete fyDataCache[_k]; }
+            if (_k.indexOf('/roster') > -1 && (!_rhOn() || _rh.force || !fyDataCache[_k] || !fyDataCache[_k].held)) { delete fyDataCache[_k]; }
           });
         }
       } catch (eRC) {}
@@ -132510,6 +132518,7 @@ function afpToggle() {
   if (_afpOn()) { _afpTick(true); }
 }
 function _afpMenuLbl() {
+  try { _rhMenuLbl(); } catch (eRm) {}
   var el = document.getElementById('afpMenuLbl'), ago = '';
   if (!el) { return; }
   try { ago = _afpLast ? (' \u00b7 last ' + new Date(_afpLast).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''; } catch (e) { ago = ''; }
@@ -132534,7 +132543,7 @@ function _afpRun() {
   _afpBusy = true; _afpLast = Date.now();
   var jobs = [], i;
   try {
-    if (fyTokens && typeof skHydrateAll === 'function') {
+    if (fyTokens && typeof skHydrateAll === 'function' && (!_rhOn() || _rh.force)) {   // ROSTERHOLD
       var today = _todayDateString();
       fyDataCache = {};
       try { _skClearRecentFpCaches(1); } catch (eC) {}
@@ -133616,7 +133625,7 @@ function _allInRenderIn() {
   var pills = document.getElementById('allInPills');
   if (!body) return;
   var _stamp = _allInStamp ? ('UPDATED ' + _allInTimeTxt(_allInStamp)) : '';
-  if (sub) sub.textContent = _stamp;
+  if (sub) { sub.innerHTML = skEscape(_stamp) + '<span class="rh-slot">' + _rhStampHtml() + '</span>'; try { _rhCss(); } catch (eRc) {} }
   if (pills) pills.innerHTML = '';
 
   if (typeof isToday === 'function' && !isToday()) {
@@ -152819,6 +152828,7 @@ function skParseScoreboardForAllWeekRecords(data, scoringType, currentWeek, spor
 }
 
 async function skHydrateAll() {
+  try { await _rh.ready; } catch (eRh) {}   // ROSTERHOLD
   if (!_skReadyTimer && typeof _skReadyWatch === 'function') {
     _skReadyWatch('All data loaded');
   }
@@ -152843,6 +152853,7 @@ async function skHydrateAll() {
     pump();
   });
   skHydrationInFlight = false;
+  try { _rhSweep(); } catch (eRs) {}   // ROSTERHOLD
   _skBootMark('hydrate', _hydN + ' leagues');
   try { if (typeof _dfOnReady === 'function') { _dfOnReady(); } } catch (eDF) {}
   skState.freshnessTs = Date.now();
@@ -253951,6 +253962,7 @@ function _ldvSet(k, v) { _ldv[k] = v; _ldvRender(); if (k === 'lg' && v) { try {
 function _ldvRender() {
   var b = document.getElementById('ldvBody');
   if (!b || !_ldv.open) { return; }
+  try { _rhPaint(); } catch (eRp) {}
   var esc = skEscape, h = '', i, L = _ldv.L, P = _ldv.P;
   if (!_ldv.at) { b.innerHTML = '<div class="slb-empty">Reading tonight’s box scores…</div>'; return; }
   if (_ldv.lg) { b.innerHTML = _ldvLeagueHtml(_ldv.lg); try { _lcGridAfter(b); } catch (eGa) {} return; }
@@ -254205,6 +254217,189 @@ function _ldvCard2(r, lk, opp) {
 
 
 var _ldvWk = {}, _LDV_WKTTL = 600000;
+
+/* ROSTERHOLD */
+var _rh = { ready: null, done: false, at: 0, n: 0, force: false, saveTm: null, busy: false };
+function _rhOn() { try { return localStorage.getItem('gd_rosterhold_off') !== '1'; } catch (e) { return true; } }
+function _rhDay() { try { return String(_todayDateString() || ''); } catch (e) { return ''; } }
+function _rhIs(path) { path = String(path || ''); return path.indexOf('/roster') >= 0 || path.indexOf('/scoreboard') >= 0 || path.indexOf('/matchups') >= 0; }
+function _rhEnd() { var d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); }
+function _rhDb() {
+  return new Promise(function (res) {
+    try {
+      var rq = indexedDB.open('gd_rosterhold', 1);
+      rq.onupgradeneeded = function () { try { rq.result.createObjectStore('kv'); } catch (e) {} };
+      rq.onsuccess = function () { res(rq.result); };
+      rq.onerror = function () { res(null); };
+    } catch (e) { res(null); }
+  });
+}
+function _rhGet(key) {
+  return _rhDb().then(function (db) {
+    if (!db) { return null; }
+    return new Promise(function (res) {
+      try { var rq = db.transaction('kv', 'readonly').objectStore('kv').get(key); rq.onsuccess = function () { res(rq.result || null); }; rq.onerror = function () { res(null); }; } catch (e) { res(null); }
+    });
+  });
+}
+function _rhPut(key, val) {
+  return _rhDb().then(function (db) {
+    if (!db) { return false; }
+    return new Promise(function (res) {
+      try {
+        var tx = db.transaction('kv', 'readwrite'), st = tx.objectStore('kv');
+        if (val == null) { st['delete'](key); } else { st.put(val, key); }
+        tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; tx.onabort = function () { res(false); };
+      } catch (e) { res(false); }
+    });
+  });
+}
+function _rhStampAt() {   // the oldest roster on hand: what the screens are really built from
+  var k, t = 0;
+  for (k in fyDataCache) { if (fyDataCache.hasOwnProperty(k) && k.indexOf('/roster') >= 0 && fyDataCache[k] && fyDataCache[k].held && fyDataCache[k].t) { if (!t || fyDataCache[k].t < t) { t = fyDataCache[k].t; } } }
+  return t;
+}
+function _rhSweep() {   // mark what was just pulled as good for the day, and save it
+  try {
+    if (!_rhOn()) { return; }
+    var end = _rhEnd(), k, dirty = false, n = 0;
+    for (k in fyDataCache) {
+      if (!fyDataCache.hasOwnProperty(k) || !_rhIs(k)) { continue; }
+      var e = fyDataCache[k];
+      if (!e || !e.d || !e.t || e.d.error) { continue; }
+      n++;
+      if (!e.held) { e.held = 1; e.ttl = Math.max(e.ttl || 60000, end - e.t); dirty = true; }
+    }
+    _rh.n = n; _rh.at = _rhStampAt();
+    if (dirty) {
+      if (_rh.saveTm) { clearTimeout(_rh.saveTm); }
+      _rh.saveTm = setTimeout(function () { _rh.saveTm = null; _rhSave(); }, 4000);
+      _rhPaint();
+    }
+  } catch (e2) {}
+}
+function _rhSave() {
+  try {
+    if (!_rhOn()) { return; }
+    var rec = { day: _rhDay(), at: Date.now(), paths: {} }, k, n = 0;
+    for (k in fyDataCache) { if (fyDataCache.hasOwnProperty(k) && fyDataCache[k] && fyDataCache[k].held && fyDataCache[k].d) { rec.paths[k] = { t: fyDataCache[k].t, d: fyDataCache[k].d }; n++; } }
+    if (n) { _rhPut('hold', rec); }
+  } catch (e) {}
+}
+function _rhBoot() {
+  _rh.ready = new Promise(function (res) {
+    var fin = function () { if (!_rh.done) { _rh.done = true; res(); } };
+    setTimeout(fin, 1500);
+    if (!_rhOn()) { fin(); return; }
+    _rhGet('hold').then(function (rec) {
+      try {
+        var day = _rhDay(), end = _rhEnd(), k, n = 0;
+        if (rec && rec.day && rec.day === day && rec.paths) {
+          for (k in rec.paths) {
+            if (!rec.paths.hasOwnProperty(k) || fyDataCache[k]) { continue; }
+            var e = rec.paths[k];
+            if (!e || !e.d || !e.t || end - e.t > 26 * 3600000) { continue; }
+            fyDataCache[k] = { t: e.t, d: e.d, ttl: Math.max(60000, end - e.t), held: 1 };
+            n++;
+            try { var mm = k.match(/(\d+\.l\.\d+)/); if (mm && !(_fyFetchedAt[mm[1]] > e.t)) { _fyFetchedAt[mm[1]] = e.t; } if (!(_fyFetchedAt._global > e.t)) { _fyFetchedAt._global = e.t; } } catch (eF) {}
+          }
+          _rh.n = n; _rh.at = _rhStampAt(); _rh.restored = n;
+        } else if (rec) { _rhPut('hold', null); }
+      } catch (e2) {}
+      fin();
+    }, fin);
+  });
+  try { _rhWkRestore(); } catch (eW) {}
+  setInterval(_rhSweep, 15000);
+}
+function _rhStampTxt() {
+  if (!_rhOn()) { return ''; }
+  if (_rh.busy) { return 'ROSTERS \u00b7 PULLING\u2026'; }
+  if (!_rh.at) { return ''; }
+  var t = '';
+  try { t = new Date(_rh.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { t = ''; }
+  return 'ROSTERS ' + t;
+}
+function _rhStampHtml() {
+  var t = _rhStampTxt();
+  if (!t) { return ''; }
+  return '<span class="rh-st" role="button" onclick="event.stopPropagation();_rhRefresh()">' + t + (_rh.busy ? '' : ' \u21bb') + '</span>';
+}
+function _rhCss() {
+  if (document.getElementById('rhCss')) { return; }
+  var st = document.createElement('style'); st.id = 'rhCss';
+  st.textContent = '.rh-st{display:inline-block;margin-left:8px;padding:3px 8px;border:1px solid rgba(255,255,255,.2);border-radius:10px;font:800 9.5px/1.2 Arial,Helvetica,sans-serif;letter-spacing:.08em;color:#c9d1e0;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:rgba(255,255,255,.15)}' +
+    '#rhLdvBar{flex-shrink:0;padding:0 16px 8px;text-align:right}#rhLdvBar:empty{display:none}#rhLdvBar .rh-st{margin-left:0}';
+  document.head.appendChild(st);
+}
+function _rhPaint() {
+  try {
+    _rhCss();
+    var els = document.querySelectorAll('.rh-slot'), i, h = _rhStampHtml();
+    for (i = 0; i < els.length; i++) { els[i].innerHTML = h; }
+    var bd = document.getElementById('ldvBody');
+    if (bd && bd.parentNode) {
+      var bar = document.getElementById('rhLdvBar');
+      if (!bar) { bar = document.createElement('div'); bar.id = 'rhLdvBar'; bd.parentNode.insertBefore(bar, bd); }
+      bar.innerHTML = h;
+    }
+    _rhMenuLbl();
+  } catch (e) {}
+}
+function _rhMenuLbl() {
+  var el = document.getElementById('rhMenuLbl'); if (!el) { return; }
+  var t = _rhStampTxt().replace('ROSTERS ', '');
+  el.innerHTML = 'Hold rosters for the day: ' + (_rhOn() ? 'ON' : 'OFF') + '<small>' + (_rhOn() ? ('Yahoo rosters and matchup totals are pulled once a day' + (t ? ' \u00b7 last pull ' + t : '')) : 'Rosters are pulled again every few minutes') + '</small>';
+}
+function rhToggle() {
+  try { localStorage.setItem('gd_rosterhold_off', _rhOn() ? '1' : '0'); } catch (e) {}
+  if (!_rhOn()) { try { var k; for (k in fyDataCache) { if (fyDataCache.hasOwnProperty(k) && fyDataCache[k] && fyDataCache[k].held) { fyDataCache[k].held = 0; fyDataCache[k].ttl = 60000; } } _rhPut('hold', null); } catch (e2) {} }
+  else { _rhSweep(); }
+  _rhPaint();
+}
+function _rhRefresh() {   // the pull the day's hold waits for: every roster, lineup and matchup total, through the usual paced loaders
+  if (_rh.busy) { return; }
+  _rh.busy = true; _rh.force = true;
+  try { var k; for (k in fyDataCache) { if (fyDataCache.hasOwnProperty(k) && _rhIs(k)) { delete fyDataCache[k]; } } } catch (e) {}
+  try { _rhPut('hold', null); } catch (e1) {}
+  try { _ldvOpp = {}; } catch (e2) {}
+  try { if (typeof teamFpCache === 'object') { var td = _rhDay(); Object.keys(teamFpCache).forEach(function (q) { if (q.slice(-td.length - 1) === '|' + td && teamFpCache[q]) { teamFpCache[q]._ts = 0; } }); } } catch (e3) {}
+  _rh.at = 0; _rhPaint();
+  try { skToast('Pulling rosters and matchup totals\u2026'); } catch (e4) {}
+  var fin = function () {
+    _rh.busy = false; _rh.force = false;
+    try { _rhSweep(); } catch (e5) {}
+    try { _ldv.at = 0; _ldvTick(); } catch (e6) {}
+    try { if (typeof _allInRender === 'function' && document.getElementById('allInModal') && document.getElementById('allInModal').classList.contains('open')) { _allInRender(); } } catch (e7) {}
+    _rhPaint();
+    try { skToast(_rh.at ? 'Rosters are up to date' : 'Yahoo did not answer \u2014 try again in a minute'); } catch (e8) {}
+  };
+  var p = null;
+  try { fyRostersLoaded = false; } catch (e9) {}
+  try { p = Promise.resolve(_skStadiumRefresh()); } catch (eA) { p = Promise.resolve(null); }
+  p.then(function () { return skHydrateAll(); }, function () { return skHydrateAll(); }).then(fin, fin);
+  setTimeout(function () { if (_rh.busy) { fin(); } }, 150000);
+}
+function _rhWkSave() {   // the earlier days of each week, already final: kept so the week total is there the moment the app opens
+  try {
+    var out = {}, k, n = 0;
+    for (k in _ldvWk) { if (_ldvWk.hasOwnProperty(k) && _ldvWk[k] && _ldvWk[k].st === 'ok' && _ldvWk[k].start && _ldvWk[k].end) { out[k] = { s: _ldvWk[k].start, e: _ldvWk[k].end, p: _ldvWk[k].past || {} }; n++; } }
+    if (n) { localStorage.setItem('gd_ldvwk_v1', JSON.stringify(out)); }
+  } catch (e) {}
+}
+function _rhWkRestore() {
+  try {
+    var raw = localStorage.getItem('gd_ldvwk_v1'); if (!raw) { return; }
+    var o = JSON.parse(raw), today = _rhDay(), k;
+    for (k in o) {
+      if (!o.hasOwnProperty(k) || _ldvWk[k]) { continue; }
+      var w = o[k];
+      if (!w || !w.s || !w.e || w.e < today || w.s > today) { continue; }
+      _ldvWk[k] = { at: 0, st: 'ok', start: w.s, end: w.e, past: w.p || {}, err: '' };
+    }
+  } catch (e) {}
+}
+_rhBoot();
 function _ldvAddD(d, n) { var t = new Date(d + 'T12:00:00'); t.setDate(t.getDate() + n); var m = t.getMonth() + 1, dd = t.getDate(); return t.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd; }
 function _ldvWkLoad(l) {
   var lk = l.key, c = _ldvWk[lk];
@@ -254212,7 +254407,7 @@ function _ldvWkLoad(l) {
   var keep = c && c.st === 'ok' ? c : null;
   c = _ldvWk[lk] = { at: Date.now(), st: keep ? 'ok' : 'load', start: keep ? keep.start : '', end: keep ? keep.end : '', past: keep ? keep.past : {}, err: '' };
   var today = _todayDateString(), yest = _ldvAddD(today, -1), fail = function (m) { c.st = 'err'; c.err = m; try { _ldvRender(); } catch (e) {} };
-  var done = function (start, end, past) { c.start = start; c.end = end; c.past = past; c.st = 'ok'; try { if (_ldv.open) { setTimeout(_ldvTick, 50); } } catch (e) {} };
+  var done = function (start, end, past) { c.start = start; c.end = end; c.past = past; c.st = 'ok'; try { _rhWkSave(); } catch (eRs) {} try { if (_ldv.open) { setTimeout(_ldvTick, 50); } } catch (e) {} };
   try {
     if (l.prov === 'yahoo') {
       var LD = skLeagueData[lk] || {}, m = LD.matchup || {}, myK = m.myTeamKey || (LD.team || {}).team_key, opK = l.season ? null : m.oppTeamKey;
@@ -258547,6 +258742,7 @@ async function fyApiRetry(path, tries) {
 }
 
 async function fyAutoLoadAllRosters(opts) {
+  try { await _rh.ready; } catch (eRh) {}   // ROSTERHOLD
   if (fyRostersLoaded || !fyLeagues.length || !fyTokens) return;
   fyRostersLoaded = true;
   var _fpOnly = !!(opts && opts.fpOnly);
