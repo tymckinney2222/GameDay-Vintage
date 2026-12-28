@@ -1,4 +1,4 @@
-/* GameDay Vintage: the games (bp131). Loaded by index.html the first time you open one. Keep this file beside index.html. */
+/* GameDay Vintage: the games (bp132). Loaded by index.html the first time you open one. Keep this file beside index.html. */
 var _TRV_CSS = "/* ---------- Traveling (basketball) ---------- */\n.hp-host{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:none}.hp-stage{position:absolute;left:0;top:0;transform-origin:0 0}.hp-stage canvas{display:block;image-rendering:pixelated}\n.hp-menu{position:absolute;inset:0;background:linear-gradient(#1a2460,#22308a 55%,#e2a050 55%,#cf8c40);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}\n.hp-logo{font-family:GDPix,monospace;font-size:clamp(22px,5vmax,40px);color:#ffd23f;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #101a4a;letter-spacing:2px}.hp-sub{font-size:12px;color:#cfd6ee}\n.hp-card{background:rgba(11,11,20,.78);border:2px solid #f4f4f4;border-radius:10px;padding:10px 16px;text-align:center;max-width:440px}.hp-card b{font-family:GDPix,monospace;font-size:11px;color:#7CFF6B;display:block;margin-bottom:6px}.hp-card span{font-size:13px;color:#ECEAF6;line-height:1.45}\n.hp-row{display:flex;gap:8px;align-items:center;font-size:12px;color:#f4f4f4;font-weight:700;text-shadow:0 1px 0 #101a4a}.hp-chip{padding:9px 12px;border-radius:999px;border:2px solid #101a4a;background:rgba(255,255,255,.75);color:#101a4a;font-family:GDPix,monospace;font-size:8px}.hp-chip.on{background:#101a4a;color:#ffd23f}\n.hp-go{font-family:GDPix,monospace;font-size:13px;color:#fff;background:#e5484d;padding:12px 26px;border-radius:10px;border:3px solid #8a1f24}.hp-x{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:9px;border:1px solid #2C2A44;background:#151426;color:#fff;font-size:15px}\n.hp-alt{background:#22308a;border-color:#101a4a;font-size:10px}.hp-card b{display:inline;font-family:inherit;font-size:13px;color:#ffd23f;margin:0}.hp-card{max-width:560px;padding:8px 14px}.hp-card span{font-size:12px}\n.hp-pause{background:rgba(8,10,30,.93);z-index:6}.hp-col{display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:220px}.hp-col .hp-go{font-size:11px}\n.hp-boxes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.hp-box{background:#101a4a;border:2px solid #f4f4f4;border-radius:8px;padding:6px 8px}.hp-box h3{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f}.hp-box h3 b{color:#fff;margin-left:6px}\n.hp-box table{border-collapse:collapse;font-size:11px;color:#ECEAF6}.hp-box th{font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;padding:2px 5px;text-align:right}.hp-box td{padding:2px 5px;text-align:right;font-variant-numeric:tabular-nums}.hp-box td:nth-child(2),.hp-box th:nth-child(2){text-align:left}\n.hp-box tr.tot td{border-top:1px solid #6f7fc8;color:#ffd23f}.hp-box tr.me td{color:#7CFF6B}\n.hp-box small{color:#9fb0e8;font-size:9px}\n.hp-pick{background:#101a4a;gap:8px}.hp-ph{font-family:GDPix,monospace;font-size:13px;color:#ffd23f;text-shadow:2px 2px 0 #e5484d}.hp-prow{display:flex;align-items:center;gap:10px}\n.hp-arw{width:46px;height:64px;border-radius:10px;border:2px solid #f4f4f4;background:#22308a;color:#fff;font-size:18px}\n.hp-tcard{display:flex;gap:14px;align-items:center;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 16px 8px 10px;width:min(470px,62vmax)}.hp-tcard canvas{height:132px;width:99px;image-rendering:pixelated;background:#e2a050;border-radius:8px;flex:none}\n.hp-tinfo{flex:1;min-width:0;text-align:left}.hp-tname{font-size:14px;color:#cfd6ee}.hp-tname b{font-family:GDPix,monospace;font-size:13px;color:#fff;margin-left:4px}.hp-tsty{font-size:11px;color:#ffd23f;margin:2px 0 5px}\n.hp-rt{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfd6ee;margin:3px 0}.hp-rt span{width:58px}.hp-rt i{flex:1;height:7px;background:#2a3470;border-radius:4px;overflow:hidden}.hp-rt u{display:block;height:100%;background:#7CFF6B}.hp-rt em{font-style:normal;width:12px;text-align:right;color:#fff}\n.hp-ros{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#ECEAF6;margin-top:5px}.hp-ros b{color:#ffd23f}.hp-ros small{color:#9fb0e8;font-size:9px}\n.hp-hub{gap:8px;justify-content:center}.hp-next{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 14px;width:min(640px,88%);text-align:left}\n.hp-next small{display:block;font-size:11px;color:#cfd6ee}.hp-next b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff;margin:5px 0;line-height:1.5}\n.hp-hrow{display:flex;gap:10px;width:min(640px,88%);align-items:stretch}.hp-hc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}.hp-hc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:7px;color:#ffd23f}\n.hp-sr{display:flex;justify-content:space-between;font-size:12px;color:#ECEAF6;line-height:1.55}.hp-sr small{color:#9fb0e8;font-size:10px;display:inline-block;width:28px;text-align:right}.hp-sr b{color:#ffd23f}.hp-sr.me{color:#7CFF6B;font-weight:700}.hp-sr.cut{border-bottom:1px dashed #6f7fc8}\n.hp-sr i{display:inline-block;width:9px;height:9px;border:2px solid;border-radius:2px;margin-right:6px;vertical-align:-1px}\n.hp-pick .hp-chip.on{background:#ffd23f;color:#101a4a;border-color:#fff}.hp-pick .hp-row>span{min-width:70px;text-align:right}\n#trvOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9100;background:#000;display:none;color:#ECEAF6;font-family:inherit;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}\n#trvOv.open{display:block}#trvGame{position:absolute;left:0;top:0;right:0;bottom:0}#trvDom{position:absolute;left:0;top:0;right:0;bottom:0}\n#trvOver{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:rgba(6,6,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}\n#trvOver.on{display:flex}#trvOver h1{font-family:GDPix,monospace;font-size:18px;color:#FF3D9A;margin:0}#trvOver p{white-space:pre-line;margin:0;color:#A9A6C2;line-height:1.5}\n#trvOver b{font-family:GDPix,monospace;font-size:12px;color:#FFC93D}#trvOver button{padding:14px 26px;border-radius:12px;border:0;background:#FF3D9A;color:#0B0B14;font:700 16px sans-serif}\n#trvOv button{cursor:pointer;-webkit-tap-highlight-color:transparent}\n.trv-rp{justify-content:flex-start;gap:6px;padding:8px 10px;overflow:auto;touch-action:pan-x pan-y}\n.trv-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}.trv-chips .hp-chip{padding:6px 8px;font-size:7px}\n.trv-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}\n.trv-t{display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:5px 2px 4px;border-radius:9px;border:2px solid #6f7fc8;background:#0b1030;color:#fff}\n.trv-t img{width:34px;height:36px;object-fit:contain}.trv-t b{font-family:GDPix,monospace;font-size:8px;color:#ffd23f}.trv-t small{font-size:9px;color:#cfd6ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}\n.trv-t[disabled]{opacity:.3}\n.trv-mu{display:flex;gap:10px;width:min(660px,94%);align-items:stretch}.trv-mc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}\n.trv-mc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;display:flex;align-items:center;gap:6px}.trv-mc h4 img{width:22px;height:23px}\n.trv-pl{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.6;color:#ECEAF6}.trv-pl b{color:#ffd23f;display:inline-block;width:22px}.trv-pl small{color:#9fb0e8;font-size:9px}.trv-pl em{font-style:normal;color:#7CFF6B;font-size:10px;font-family:GDPix,monospace}\n.trv-note{font-size:11px;color:#cfd6ee;text-align:center;max-width:560px}\n#trvOv .hp-menu{gap:7px}#trvOv .hp-card span{font-size:11px;line-height:1.35}#trvOv .hp-card{padding:6px 12px;max-width:600px}#trvOv .hp-logo{font-size:clamp(18px,3.6vmax,30px)}#trvOv .hp-go{padding:10px 16px}\n.trv-pl em i{display:inline-block;width:30px;text-align:center;font-style:normal}.trv-ph{line-height:1.2}.trv-ph em{color:#9fb0e8;font-size:7px}\n.trv-se{justify-content:flex-start;gap:7px;padding:8px 12px;align-items:stretch}\n.trv-ttl{font-family:GDPix,monospace;color:#ffd23f;font-size:12px;text-shadow:2px 2px 0 #e5484d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.trv-ttl small{font-size:8px;color:#9fb0e8;text-shadow:none}.trv-ttl .hp-chip{padding:6px 8px;font-size:7px}\n.trv-row{display:flex;gap:8px}.trv-card{background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:8px 10px;text-align:left;min-width:0}.trv-card h4{margin:0 0 5px;font-family:GDPix,monospace;font-size:8px;color:#ffd23f;font-weight:400}\n.trv-jy{width:50px;height:53px;object-fit:contain}.trv-vs{display:flex;align-items:center;justify-content:space-around;gap:8px;text-align:center}.trv-vs b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff}.trv-vs small{font-size:11px;color:#cfd6ee}\n.trv-mid{font-family:GDPix,monospace;font-size:8px;color:#9fb0e8;line-height:1.5}.trv-mid i{font-style:normal;color:#ffd23f}\n.trv-chip{display:inline-block;width:17px;height:17px;border-radius:4px;font-family:GDPix,monospace;font-size:8px;line-height:17px;text-align:center;margin-right:3px;color:#fff}.trv-chip.W{background:#1f7a3a}.trv-chip.L{background:#8a1f24}\n#trvOv .trv-se .hp-go{font-size:9px;padding:9px 11px}#trvOv .trv-se .hp-go[data-a=\"play\"]{font-size:12px}#trvOv .trv-dng{background:#3a1420;border-color:#8a1f24;font-size:7px;padding:6px 8px;color:#ff9ab8;line-height:1.3}\n.trv-tb{border-collapse:collapse;width:100%;font-size:11.5px;color:#ECEAF6}.trv-tb th{font-family:GDPix,monospace;font-size:6.5px;color:#9fb0e8;font-weight:400;text-align:right;padding:2px 4px}.trv-tb td{padding:2px 4px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n.trv-tb td:first-child,.trv-tb th:first-child{text-align:left}.trv-tb tr.me td{color:#7CFF6B;font-weight:700}.trv-tb tr.cut td{border-bottom:1px dashed #6f7fc8}.trv-tb td b{color:#ffd23f;font-weight:400}.trv-tb td small{color:#9fb0e8;font-size:9px}\n.trv-bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}.trv-bar span{width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trv-bar div{flex:1;height:11px;background:#1a2460;border-radius:3px;overflow:hidden}.trv-bar u{display:block;height:100%}.trv-bar em{font-style:normal;font-family:GDPix,monospace;font-size:8px;width:30px;text-align:right}\n.trv-se .hp-sr small{margin-left:6px;width:auto}\n.trv-jr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trv-jb{width:34px;height:36px;padding:2px;border-radius:6px;border:2px solid #2a3470;background:#141c4e}.trv-jb img{width:100%;height:100%;object-fit:contain;display:block}.trv-jb.on{border-color:#ffd23f;background:#22308a}\n.trv-jl{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;margin-top:3px}\n\n.trv-tl{width:100%;max-width:520px;background:rgba(8,10,24,.86);border:2px solid #e8ecf6;border-radius:10px;padding:4px 12px;box-sizing:border-box}\n.trv-tn{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1c2548}.trv-tn:last-child{border-bottom:0}.trv-tn img{width:32px;height:34px;object-fit:contain;flex:none}.trv-tn em{width:32px;font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;text-align:center;flex:none;overflow:hidden}\n.trv-tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}.trv-tm b{font-family:GDPix,monospace;font-size:9px;color:#fff;font-weight:400;line-height:1.35}.trv-tm i{font-style:normal;color:#5b6796}.trv-tm u{text-decoration:none;color:#ffd23f;font-size:7px}.trv-tm small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-tm small.y{color:#ffd23f}\n.trv-pb{flex:none;background:#e5484d;color:#fff;border:0;border-radius:7px;padding:9px 9px;font-family:GDPix,monospace;font-size:7px}\n\n.trv-rk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1c2548;text-align:left}.trv-rk:last-child{border-bottom:0}.trv-rk em{font-style:normal;font-family:GDPix,monospace;font-size:15px;color:#ffd23f;width:42px;text-align:right;flex:none}.trv-rk>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.trv-rk i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8}.trv-rk b{font-size:13px;color:#fff;font-weight:400}.trv-rk small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-rk u{text-decoration:none;font-family:GDPix,monospace;font-size:6px;color:#0b1026;border-radius:5px;padding:3px 5px;flex:none}.trv-rk .dot{width:8px;height:8px;background:#ffd23f;flex:none}\n.trv-shelf{display:flex;justify-content:space-around;border-bottom:4px solid #7a5a12;padding-bottom:5px}.trv-cup{display:flex;flex-direction:column;align-items:center;width:90px;text-align:center}.trv-cup i{font-style:normal;font-family:GDPix,monospace;font-size:6px;line-height:1.4}.trv-cup small{font-size:10px;color:#9fb0e8}\n.trv-awr{display:flex;gap:6px;width:100%;max-width:520px}.trv-aw{flex:1;background:#141a33;border:2px solid #ffd23f;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:3px;text-align:left}.trv-aw i{font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#ffd23f}.trv-aw b{font-size:14px;color:#fff;font-weight:400}.trv-aw small{font-size:10px;color:#9fb0e8}\n.trv-lr{display:flex;align-items:center;gap:8px;padding:3px 0;text-align:left}.trv-lr i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:16px}.trv-lr b{flex:1;font-size:13px;color:#fff;font-weight:400}.trv-lr small{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:44px}.trv-lr em{font-style:normal;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;width:44px;text-align:right}.trv-lr.me b,.trv-lr.me small{color:#ffd23f}\n.trv-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.trv-conf i{position:absolute;top:-4vh;width:8px;height:12px;animation:trvFall 3s linear infinite}@keyframes trvFall{from{transform:translateY(-6vh) rotate(0deg)}to{transform:translateY(108vh) rotate(560deg)}}.trv-trophy{margin:4px 0;filter:drop-shadow(0 0 12px rgba(255,210,63,.55))}\n\n#trvOv .trv-mm{flex-direction:row;align-items:stretch;justify-content:center;gap:14px;padding:10px 12px 10px 52px}\n#trvOv .trv-ml{flex:1 1 0;min-width:0;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:7px}#trvOv .trv-ml .hp-logo{font-size:clamp(17px,3.3vmax,28px);line-height:1.08;letter-spacing:1px;text-shadow:2px 2px 0 #e5484d,4px 4px 0 #101a4a}#trvOv .trv-ml .hp-sub{font-size:10px;margin-bottom:4px}\n#trvOv .trv-m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#trvOv .trv-m3 .hp-go{padding:0 4px;height:clamp(46px,15vh,66px);font-size:clamp(11px,1.9vmax,15px)}\n#trvOv .trv-m2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#trvOv .trv-m2 .hp-go{padding:0 4px;height:clamp(32px,10vh,42px);font-size:clamp(7px,1.2vmax,10px);line-height:1.2}\n#trvOv .trv-mp{flex:0 0 auto;width:clamp(250px,38%,330px);background:rgba(10,12,34,.84);border:2px solid #3a48b8;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px}\n#trvOv .trv-mh{font-family:GDPix,monospace;font-size:10px;color:#ffd23f;margin-bottom:2px}#trvOv .trv-mr{display:flex;align-items:center;gap:6px}#trvOv .trv-mr>span{flex:0 0 54px;font-size:11px;font-weight:700;color:#fff}#trvOv .trv-mr>div{display:flex;gap:5px;flex-wrap:nowrap}#trvOv .trv-mr .hp-chip{padding:6px 9px;font-size:8px;white-space:nowrap}\n#trvOv .trv-mn{font-size:8.5px;color:#cdd3ff;margin:-2px 0 0 60px;line-height:1.25}#trvOv .trv-mhow{height:30px;padding:0;font-size:9px;margin-top:5px}\n#trvOv .trv-mhw{position:absolute;inset:0;z-index:5;background:rgba(8,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}#trvOv .trv-mhw .hp-card{max-width:640px}#trvOv .trv-mhw .hp-card span{font-size:12px;line-height:1.5}\n@media (orientation:portrait){#trvOv .trv-mm{flex-direction:column;align-items:center;padding:52px 12px 12px;overflow:auto;justify-content:flex-start}#trvOv .trv-ml{flex:0 0 auto;width:100%}#trvOv .trv-mp{width:100%;max-width:520px}}\n\n#trvOv .trv-ct{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:6px}#trvOv .trv-ct i{font-family:GDPix,monospace;font-style:normal;font-size:6px;color:#9fb0e8;margin-right:2px}#trvOv .trv-ct .hp-chip{padding:4px 6px;font-size:6px}\n";
 function _trvCloseInternal() {
   var ov = document.getElementById('trvOv'); if (ov) { ov.classList.remove('open'); }
@@ -53798,6 +53798,7 @@ function openGdGolf() {
   function startHole(i) {
     var H = HO[G.seq[i]];
     ensure(H);
+    measure(H);
     G.hi = i;
     G.H = H;
     G.strokes = 0;
@@ -53896,6 +53897,8 @@ function openGdGolf() {
     G.lc = null;
     G.lcam = null;
     G.lost = null;
+    G.fs = null;
+    G.gp = null;
     G.zoom = false;
     G.trail = [];
     G.swT = 0;
@@ -53984,6 +53987,54 @@ function openGdGolf() {
       d: hyp(p.x - G.ball.x, p.y - G.ball.y)
     };
   }
+  // the first tree the full shot would meet, by the same measure the ball itself is judged with
+  function treeAt(H, x, y, z) {
+    for (var i = 0; i < H.trees.length; i++) {
+      var t = H.trees[i],
+        sz = t[3],
+        d = hyp(x - t[0], y - t[1]);
+      if (d > 4.4 * sz) continue;
+      var h = (z - (t[5] || 0)) / sz,
+        dd = d / sz,
+        k = kindOf(H, t);
+      if (k === 5 ? h > 6.2 && h < 15.8 && dd < 3.1 : t[2] === 1 ? h > 2 && h < 11.6 && dd < 3.2 * (1 - (h - 2) / 10.5) + 0.3 : t[2] === 2 ? h > 5.2 && h < 9 && dd < 4.2 : h > 2.9 && h < 9.6 && dd < 3.4) return t;
+      if (h <= 3.4 && d < 0.55) return t;
+    }
+    return null;
+  }
+  var TWK = '',
+    TW = null;
+  function treeWay() {
+    if (!G || !G.pred || G.lie === 'green') return null;
+    var b = G.ball,
+      H = G.H,
+      key = [H.ck, H.no, b.x.toFixed(2), b.y.toFixed(2), G.aim.toFixed(4), G.club].join('|');
+    if (key === TWK) return TW;
+    TWK = key;
+    TW = null;
+    var v = shotV(1, G.aim),
+      x = b.x,
+      y = b.y,
+      z = b.z,
+      h = 0.4 / Math.max(10, hyp(v.vx, v.vy));
+    for (var n = 0; n < 2400; n++) {
+      x += v.vx * h;
+      y += v.vy * h;
+      z += v.vz * h;
+      v.vz -= GR * h;
+      if (n > 8 && z <= hAt(H, x, y)) break;
+      if (treeAt(H, x, y, z)) {
+        TW = {
+          x: x,
+          y: y,
+          z: z,
+          d: Math.max(1, Math.round(hyp(x - b.x, y - b.y)))
+        };
+        break;
+      }
+    }
+    return TW;
+  }
   function carry() {
     return G.pred ? G.pred.d : 0;
   }
@@ -54026,6 +54077,20 @@ function openGdGolf() {
     var S2 = flightSim(),
       D = hyp(S2.P.x - G.org.x, S2.P.y - G.org.y);
     G.lcam = null;
+    var Dg = hyp(S2.Q.x - G.H.pin[0], S2.Q.y - G.H.pin[1]);
+    G.fs = {
+      P: S2.P,
+      Q: {
+        x: S2.Q.x,
+        y: S2.Q.y
+      },
+      t: (G.air || 0) + S2.t,
+      D: G.fs && G.fs.D >= 45 && G.air ? Math.max(D, 45) : D,
+      D0: D || 1,
+      gr: Dg < 30 && G.H.trees.every(function (t9) {
+        return hyp(t9[0] - S2.Q.x, t9[1] - S2.Q.y) > 2;
+      })
+    };
     if (D < 62) return;
     G.lcam = landCam(S2);
     var b = G.ball,
@@ -54139,6 +54204,11 @@ function openGdGolf() {
     var b = G.ball,
       H = G.H;
     var ax = (kb.right ? 1 : 0) - (kb.left ? 1 : 0);
+    if (state === 'aim' && G.zoom === 2) {
+      padTurn(dt);
+      ax = 0;
+      aimHold = null;
+    } else pad = null;
     if (aimHold) {
       aimHold.t += dt;
       if (aimHold.t > 0.4) ax += aimHold.d;
@@ -54398,7 +54468,442 @@ function openGdGolf() {
 
   // ---------- drawing ----------
   var CAM = null;
+  // ---------- 3D: the same game, drawn on a real course
+  var v3 = store.get('sk_gdg_3d', true) !== false,
+    v3Bad = false,
+    cam3 = store.get('sk_gdg_cam3', 'high'),
+    g3cv = null,
+    g3H = null;
+  if (!/^(low|high|tower)$/.test(cam3)) cam3 = 'high';
+  function v3On() {
+    return v3 && !v3Bad;
+  }
+  function g3Fail(e) {
+    W._g3kErr = String(e && e.stack || e);
+    v3Bad = true;
+    if (g3cv) g3cv.style.display = 'none';
+  }
+  var G3F = {
+    hBase: hBase,
+    hAt: hAt,
+    ras: rasAt,
+    inSea: inSea,
+    inside: inside,
+    pal: function pal(H) {
+      return palOf(H);
+    },
+    azal: function azal9(H) {
+      return azal(H);
+    },
+    kind: function kind(H, t) {
+      return kindOf(H, t);
+    }
+  };
+  var g3Lv = 0,
+    g3W = 0,
+    g3Fit = -1,
+    g3In = false,
+    g3Put = 0,
+    g3Key = '',
+    g3Org = '',
+    g3Go = 9,
+    g3T = null;
+  function g3Size() {
+    if (g3cv && L && W.GK) W.GK.size(L, S, Math.min(W.devicePixelRatio || 1, [2, 1.6, 1.3, 1.1][Math.min(3, g3Lv)]));
+  }
+  function g3Boot() {
+    if (!W.GK) W._g3kBoot();
+    if (!g3cv) {
+      g3cv = document.createElement('canvas');
+      g3cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
+      W.GK.init(g3cv);
+      g3Size();
+    }
+    if (g3cv.parentNode !== stage) stage.insertBefore(g3cv, stage.firstChild);
+    g3cv.style.display = 'block';
+    cv.style.position = 'relative';
+  }
+  // the 3D code sits in games-3d.js and is fetched the first time it is wanted
+  var g3Net = 0;
+  function g3Need() {
+    if (g3Net === 1) return;
+    g3Net = 1;
+    var s = document.createElement('script'),
+      bad = function (why) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        g3Net = 2;
+        g3Fail(why);
+        if (G && mounted) {
+          G.msg = 'PLAYING CLASSIC';
+          G.sub = why;
+          G.msgT = 3.5;
+        }
+      };
+    s.src = 'games-3d.js';
+    s.onload = function () {
+      if (W._g3kBoot) g3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
+    };
+    s.onerror = function () {
+      bad('games-3d.js did not load');
+    };
+    document.head.appendChild(s);
+  }
+  // the next hole is built while its score card is up, so there is nothing to wait for on the tee
+  function g3Hole(H) {
+    g3Boot();
+    if (g3Fit !== fitN) {
+      g3Fit = fitN;
+      W.GK.dress(fitK());
+    }
+    if (g3H !== H) {
+      ensure(H);
+      measure(H);
+      g3H = H;
+      W.GK.hole(H, G3F);
+    }
+  }
+  function g3Soon() {
+    if (!v3On() || !G || !G.in || !W._g3kBoot) return;
+    var g = G,
+      n = HO[G.seq[G.hi + 1]];
+    if (n) setTimeout(function () {
+      if (G === g && G.in && state === 'card' && mounted) {
+        try {
+          g3Hole(n);
+        } catch (e) {
+          g3Fail(e);
+        }
+      }
+    }, 420);
+  }
+  // leaving: hand the phone its graphics memory back
+  function g3Free() {
+    if (!g3cv) return;
+    try {
+      W.GK.R.dispose();
+      W.GK.R.forceContextLoss();
+    } catch (e) {}
+    if (g3cv.parentNode) g3cv.parentNode.removeChild(g3cv);
+    g3cv = g3H = W.GK = null;
+    g3Fit = -1;
+  }
+  // a slow phone gets a softer picture, a notch at a time
+  function g3Pace(dt) {
+    if (!v3On() || !W.GK || !W.GK.ready) return;
+    g3W = dt > 0.026 ? g3W + dt : Math.max(0, g3W - dt * 0.35);
+    if (g3W > 2 && g3Lv < 4) {
+      g3W = 0;
+      g3Lv++;
+      if (g3Lv === 2) W.GK.sun.shadow.mapSize.set(1024, 1024), W.GK.sun.shadow.map && W.GK.sun.shadow.map.dispose(), W.GK.sun.shadow.map = null;
+      g3Size();
+    }
+  }
+  function draw3(C0) {
+    var c = ctx,
+      H = G.H;
+    c.setTransform(kpx, 0, 0, kpx, 0, 0);
+    if (g3H !== H || !W.GK || !W.GK.ready) {
+      // one frame of words, then the course
+      if (g3Key !== 'wait' + H.ck + H.no) {
+        g3Key = 'wait' + H.ck + H.no;
+        c.fillStyle = '#0b1a12';
+        c.fillRect(0, 0, LW, VH);
+        tx2(c, H.course, LW / 2, VH / 2 - 8, '#fff', 30, 'center', 1);
+        tx2(c, 'Walking to hole ' + H.no, LW / 2, VH / 2 + 18, '#cfe3d4', 16, 'center');
+        return false;
+      }
+    }
+    if (!W._g3kBoot) {
+      g3Need();
+      c.fillStyle = '#0b1a12';
+      c.fillRect(0, 0, LW, VH);
+      tx2(c, H.course, LW / 2, VH / 2 - 8, '#fff', 30, 'center', 1);
+      tx2(c, 'Walking to hole ' + H.no, LW / 2, VH / 2 + 18, '#cfe3d4', 16, 'center');
+      return false;
+    }
+    g3Hole(H);
+    g3Boot();
+    c.clearRect(0, 0, LW, VH);
+    var b = G.ball,
+      GK = W.GK,
+      put = G.lie === 'green',
+      o = G.org,
+      d = dirOf(G.camAng),
+      gb = GK.gz(b.x, b.y),
+      hb = hAt(H, b.x, b.y),
+      air = Math.max(0, b.z - hb),
+      by = gb + air,
+      P,
+      T,
+      F3 = 46,
+      key,
+      rate = 30,
+      cut = 0;
+    var fs = G.fs,
+      away = !put && (state === 'fly' || state === 'roll' || state === 'rest' || state === 'holed'),
+      aimKey = 'A' + o.x.toFixed(2) + o.y.toFixed(2);
+    if (away && fs && fs.D >= 45 && (G.air || 0) > 0.42) {
+      // off with the ball: along behind it, then down to where it lands
+      key = 'F' + o.x.toFixed(2) + o.y.toFixed(2);
+      var ux = (fs.Q.x - o.x) / fs.D0,
+        uy = (fs.Q.y - o.y) / fs.D0,
+        tl = fs.t - G.air,
+        gQ = GK.gz(fs.Q.x, fs.Q.y);
+      if (G.redo && state === 'rest') {
+        P = T = null;
+      } else if (tl > (fs.gr ? 1.05 : 0.9) && state === 'fly') {
+        var v9 = hyp(b.vx, b.vy) || 1,
+          wx = b.vx / v9,
+          wy = b.vy / v9,
+          ch = clamp((G.air - 0.42) / 0.9, 0, 1),
+          rt = 3 + 7 * ch,
+          bh = 13,
+          zc = Math.max(by + 3.4, GK.gz(b.x - wx * bh, b.y - wy * bh) + 3.2);
+        P = [b.x - wx * bh + b.vx / rt * ch, b.y - wy * bh + b.vy / rt * ch, zc + b.vz / rt * ch * 0.6];
+        T = [b.x + wx * 26 + b.vx / rt * ch, b.y + wy * 26 + b.vy / rt * ch, lerp(by, GK.gz(b.x + wx * 26, b.y + wy * 26), 0.42)];
+        F3 = 50;
+        rate = rt;
+        cut = 11;
+      } else if (fs.gr) {
+        // the green: low and to the side, ball and flag together, drifting round
+        var sp9 = hyp(fs.Q.x - H.pin[0], fs.Q.y - H.pin[1]),
+          mx = lerp(H.pin[0], state === 'fly' ? fs.Q.x : b.x, 0.5),
+          my = lerp(H.pin[1], state === 'fly' ? fs.Q.y : b.y, 0.5),
+          a9 = Math.atan2(ux, uy) + 0.55 + clamp(-tl, -1, 6) * 0.07,
+          r9 = clamp(13 + sp9 * 1.05, 14, 46),
+          x9 = mx - Math.sin(a9) * r9,
+          y9 = my - Math.cos(a9) * r9;
+        P = [x9, y9, Math.max(GK.gz(x9, y9) + 2.2, GK.gz(mx, my) + 3.2 + r9 * 0.17)];
+        T = [mx, my, GK.gz(mx, my) + 0.5 + Math.min(air, 24) * 0.30];
+        F3 = 44;
+        rate = 3.4;
+        cut = Math.min(15, r9 * 0.7);
+      } else {
+        var bk9 = clamp(hyp(fs.Q.x - fs.P.x, fs.Q.y - fs.P.y) + 22, 26, 52),
+          x8 = fs.Q.x - ux * bk9,
+          y8 = fs.Q.y - uy * bk9,
+          f8 = clamp(((b.x - x8) * ux + (b.y - y8) * uy - 8) / 22, 0, 1) * 0.6;
+        P = [x8, y8, Math.max(GK.gz(x8, y8) + 3, gQ + 7.5)];
+        T = [lerp(fs.Q.x, b.x, f8), lerp(fs.Q.y, b.y, f8), gQ + 0.5 + Math.min(air, 30) * 0.35];
+        F3 = 44;
+        rate = 3.2;
+        cut = 12;
+      }
+    } else if (G.zoom && state === 'aim' && G.pred) {
+      key = 'Z' + G.zoom;
+      if (G.zoom === 2) {
+        // round the green, wherever the pad has turned it
+        var gp = padView(),
+          a7 = G.camAng + gp.a,
+          gz7 = GK.gz(H.pin[0], H.pin[1]),
+          r7 = 26.5 * Math.cos(gp.e),
+          x7 = H.pin[0] - Math.sin(a7) * r7,
+          y7 = H.pin[1] - Math.cos(a7) * r7;
+        P = [x7, y7, Math.max(gz7 + 0.4 + 26.5 * Math.sin(gp.e), GK.gz(x7, y7) + 1.6)];
+        T = [H.pin[0], H.pin[1], gz7 + 0.4];
+        F3 = 42;
+        cut = 17;
+      } else {
+        P = [C0.x, C0.y, GK.gz(G.pred.x, G.pred.y) + 24];
+        T = [G.pred.x, G.pred.y, GK.gz(G.pred.x, G.pred.y)];
+        F3 = 38;
+        cut = 30;
+      }
+    } else if (put) {
+      key = 'P' + o.x.toFixed(2) + o.y.toFixed(2);
+      var dp = pinDist(),
+        go = state === 'proll' || state === 'rest' || state === 'holed' ? 0.3 : 0,
+        ax = o.x + (b.x - o.x) * go,
+        ay = o.y + (b.y - o.y) * go,
+        L3 = clamp(hyp(H.pin[0] - o.x, H.pin[1] - o.y), 3, 30),
+        bk = 5.2 + L3 * 0.10,
+        up = 2.0 + L3 * 0.07;
+      P = [ax - d[0] * bk + d[1] * 0.35, ay - d[1] * bk - d[0] * 0.35, Math.max(GK.gz(o.x, o.y) + up, GK.gz(ax - d[0] * bk, ay - d[1] * bk) + 1.1)];
+      T = [o.x + d[0] * L3 * 0.72, o.y + d[1] * L3 * 0.72, GK.gz(o.x + d[0] * L3 * 0.72, o.y + d[1] * L3 * 0.72) + 0.25];
+      rate = go ? 3 : 30;
+      cut = 9;
+    } else {
+      key = 'A' + o.x.toFixed(2) + o.y.toFixed(2);
+      var r = GK.rigAt(cam3, o.x, o.y, G.camAng);
+      P = r.P;
+      T = r.T;
+      F3 = r.F;
+      cut = 10;
+      if (away) {
+        // lean after the ball: up with it, closing in as it gets away
+        var dist = hyp(b.x - P[0], b.y - P[1]),
+          k = clamp((G.air || 0) / 0.5, 0, 1) * 0.86;
+        k = k * k * (3 - 2 * k);
+        // the ball near the top of the picture and the ground where it is headed near the bottom
+        var q = dist / hyp(T[0] - P[0], T[1] - P[1]),
+          lx = G.pred ? G.pred.x : b.x,
+          ly = G.pred ? G.pred.y : b.y,
+          ld = Math.max(12, hyp(lx - P[0], ly - P[1])),
+          a1 = Math.atan2(by - P[2], Math.max(dist, 4)),
+          a2 = Math.min(Math.atan2(GK.gz(lx, ly) - P[2], ld), a1),
+          am = clamp((a1 + a2) / 2, -0.5, 0.6);
+        T = [lerp(P[0] + (T[0] - P[0]) * q, b.x, k), lerp(P[1] + (T[1] - P[1]) * q, b.y, k), lerp(P[2] + (T[2] - P[2]) * q, P[2] + Math.tan(am) * dist, k)];
+        F3 = lerp(r.F, clamp((a1 - a2) / D2R * 1.55 + 8, 20, 62), k);
+        rate = 12;
+        if (fs && fs.D < 45) {
+          // a chip: walk up behind it
+          var w7 = clamp((G.air || 0) / 1.4, 0, 1) * 0.45;
+          P = [lerp(P[0], b.x, w7), lerp(P[1], b.y, w7), Math.max(P[2] - w7 * 2.4, GK.gz(lerp(P[0], b.x, w7), lerp(P[1], b.y, w7)) + 2.6)];
+          rate = 5;
+        }
+      }
+    }
+    if (cam3 === 'tower' && cut === 10) cut = 20;
+    // fly from one view to the next instead of cutting, as long as it is the same shot
+    var same9 = key === g3Key,
+      fam = function fam(k) {
+        return k.charAt(0) === 'A' || k.charAt(0) === 'Z' ? 1 : 0;
+      };
+    if (!same9 && (key.charAt(0) === 'F' && g3Key === aimKey || fam(key) && fam(g3Key) && g3Org === aimKey)) {
+      same9 = true;
+      g3Go = 0;
+    }
+    g3Go += G.dt3 || 0.016;
+    if (key.charAt(0) !== 'F' && key.charAt(0) !== 'P' && g3Go < 1.1 && state === 'aim') rate = 3.2 + 26 * Math.pow(clamp(g3Go / 1.1, 0, 1), 4);
+    g3Org = aimKey;
+    if (P) GK.look(P, T, F3, same9, rate, G.dt3 || 0.016, cut);else GK.look(null);
+    g3Key = key;
+    var ps = poseNow3();
+    GK.stand(o.x, o.y, G.aim, ps[0], ps[1], put ? 2 : G.club < 3 ? 1 : 0, ps[2]);
+    var tee = G.lie === 'tee' && state !== 'fly' && state !== 'roll' && state !== 'rest' && state !== 'holed',
+      dst = GK.eye(b.x, b.y, by),
+      sz = Math.max(1, 2.5 * dst * Math.tan(F3 * D2R / 2) / (VH / 2) / 0.0235);
+    if (G.redo && state === 'rest') sz = 0;
+    GK.setBall(b.x, b.y, by + (tee ? 0.045 : 0), sz, tee, G.in ? G.t : 0);
+    GK.grid(put && G.grid !== false && !G.lc && (state === 'putt' || state === 'ppow') || G.zoom === 2 && state === 'aim', H, gridOf, GC, G.t);
+    var sh9 = key.charAt(0) === 'F' || key.charAt(0) === 'Z';
+    if (T) g3T = T;
+    GK.draw(G.t, sh9 && g3T ? g3T[0] : o.x + d[0] * (put ? 5 : 12), sh9 && g3T ? g3T[1] : o.y + d[1] * (put ? 5 : 12), g3Lv);
+    return true;
+  }
+  // the trail meets the ground you see
+  function g3Z(q) {
+    var h = hAt(G.H, q[0], q[1]);
+    return q[2] + W.GK.gz(q[0], q[1]) - h + 0.04;
+  }
+  function g3Slow() {
+    if (!v3On() || !G || !G.fs || !G.fs.gr || state !== 'fly' && state !== 'roll') return 1;
+    var e = (G.air || 0) - G.fs.t;
+    if (state === 'roll') return 1;
+    return e < -0.42 || e > 0.3 ? 1 : e < -0.26 ? lerp(1, 0.38, (e + 0.42) / 0.16) : e < 0.12 ? 0.38 : lerp(0.38, 1, (e - 0.12) / 0.18);
+  }
+  // zoom: where the shot lands, then the green itself, then back
+  function zoomNext() {
+    G.msgT = 0;
+    if (!v3On()) return !G.zoom;
+    return !G.zoom ? 1 : G.zoom === 1 && zoomG() ? 2 : false;
+  }
+  // the green view's pad: left and right go round the flag, up and down lift and lower the camera
+  var pad = null;
+  function padView() {
+    return G.gp || (G.gp = {
+      a: 0,
+      e: 0.32,
+      va: 0,
+      ve: 0
+    });
+  }
+  function padXY(p) {
+    var x = p.x - 100,
+      y = p.y - (VH - 65),
+      d = hyp(x, y);
+    pad = d < 9 ? {
+      x: 0,
+      y: 0
+    } : {
+      x: Math.abs(x) > d * 0.38 ? x / d : 0,
+      y: Math.abs(y) > d * 0.38 ? y / d : 0
+    };
+  }
+  function padTurn(dt) {
+    var v = padView(),
+      x = (pad ? pad.x : 0) + (kb.right ? 1 : 0) - (kb.left ? 1 : 0),
+      y = (pad ? pad.y : 0) + (kb.down ? 1 : 0) - (kb.up ? 1 : 0),
+      k = 1 - Math.exp(-9 * dt);
+    v.va += (clamp(x, -1, 1) * -1.25 - v.va) * k;
+    v.ve += (clamp(y, -1, 1) * -0.75 - v.ve) * k;
+    v.a += v.va * dt;
+    v.e += v.ve * dt;
+    if (v.e < 0.1 || v.e > 1.3) {
+      v.e = clamp(v.e, 0.1, 1.3);
+      v.ve = 0;
+    }
+  }
+  function drawPad(c) {
+    var x0 = 100,
+      y0 = VH - 65,
+      on = [pad && pad.x < 0 || kb.left, pad && pad.x > 0 || kb.right, pad && pad.y < 0 || kb.up, pad && pad.y > 0 || kb.down];
+    c.fillStyle = 'rgba(11,15,24,.42)';
+    c.strokeStyle = 'rgba(255,255,255,.9)';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(x0, y0, 55, 0, 7);
+    c.fill();
+    c.stroke();
+    [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (q, i) {
+      var cx = x0 + q[0] * 36,
+        cy = y0 + q[1] * 36;
+      if (on[i]) {
+        c.fillStyle = 'rgba(255,255,255,.34)';
+        c.beginPath();
+        c.arc(cx, cy, 16, 0, 7);
+        c.fill();
+      }
+      shp(c, '#fff', 1.2, function () {
+        c.moveTo(cx + q[0] * 9, cy + q[1] * 9);
+        c.lineTo(cx - q[0] * 6 - q[1] * 10, cy - q[1] * 6 - q[0] * 10);
+        c.lineTo(cx - q[0] * 6 + q[1] * 10, cy - q[1] * 6 + q[0] * 10);
+      });
+    });
+    tx2(c, 'TURN', x0, y0 + 4.5, '#ffd21e', 13, 'center', 1);
+  }
+  function zoomG() {
+    return v3On() && pinDist() < 300;
+  }
+  // which way the green falls, and whether the pin is above or below you
+  function greenTxt() {
+    var H = G.H,
+      up = Math.round((hAt(H, H.pin[0], H.pin[1]) - G.ball.z) * 3),
+      s = slopeAt(H, H.pin[0], H.pin[1]),
+      m = hyp(s[0], s[1]),
+      d = dirOf(G.camAng + (G.zoom === 2 ? padView().a : 0)),
+      al = s[0] * d[0] + s[1] * d[1],
+      la = s[0] * d[1] - s[1] * d[0],
+      t = m < 0.08 ? 'flat at the pin' : 'falls ' + (Math.abs(al) > Math.abs(la) * 2 ? al > 0 ? 'away from you' : 'toward you' : Math.abs(la) > Math.abs(al) * 2 ? la > 0 ? 'left to right' : 'right to left' : (al > 0 ? 'away' : 'toward you') + (la > 0 ? ' and right' : ' and left'));
+    return (Math.abs(up) < 2 ? 'Level with you' : Math.abs(up) + ' ft ' + (up > 0 ? 'above you' : 'below you')) + ', ' + t;
+  }
+  function poseNow3() {
+    if (G.lie === 'green') {
+      if (state === 'ppow') return [-(0.25 + 0.75 * G.m), false];
+      if (state === 'putt') {
+        g3Put = 0;
+        return [0, false];
+      }
+      g3Put = Math.min(1, g3Put + (G.dt3 || 0.016) / 0.28);
+      if (G.in) return [1, false, clamp((2.4 - Math.min(2.4, G.restT)) / 0.4, 0, 1) * (G.strokes <= G.H.par ? 1 : 0)];
+      return [Math.sin(g3Put * 1.57), false];
+    }
+    if (state === 'aim') return [0, false];
+    if (state === 'power') return [G.m, false];
+    if (state === 'acc') return [0.32 * Math.pow(clamp(1 - G.m / Math.max(0.08, G.pw), 0, 1), 2), true];
+    return [0.32 + 0.68 * clamp(1 - G.swT / 0.55, 0, 1), true];
+  }
   function proj(x, y, z) {
+    if (g3In) {
+      var q3 = W.GK.scr(x, y, G.lie === 'green' && !G.lc ? W.GK.gz(x, y) + 0.02 : z || 0),
+        z3 = Math.max(q3.z, 0.01);
+      return {
+        x: q3.x * LW,
+        y: q3.y * VH,
+        z: q3.z,
+        k: VH / 2 / Math.tan(W.GK.cm.fov * D2R / 2) / z3
+      };
+    }
     var dx = x - CAM.x,
       dy = y - CAM.y,
       rz = dx * CAM.s + dy * CAM.c,
@@ -56515,6 +57020,7 @@ function openGdGolf() {
       return q;
     };
   function prepWorld(C0) {
+    if (v3On()) return;
     var o = wOpt(C0, false),
       key = wKey(C0, o);
     if (WC && WC.key === key || JB && JB.key === key) return;
@@ -56645,11 +57151,21 @@ function openGdGolf() {
       C0 = camNow(),
       aiming = state === 'aim' || state === 'power' || state === 'acc',
       put = G.lie === 'green';
-    world(c, C0);
+    g3In = false;
+    if (v3On()) {
+      try {
+        if (!draw3(C0)) return;
+        g3In = true;
+      } catch (e3) {
+        g3Fail(e3);
+        c.setTransform(kpx, 0, 0, kpx, 0, 0);
+      }
+    }
+    if (!g3In) world(c, C0);
     CAM = C0;
     var pp = proj(H.pin[0], H.pin[1], H.gz);
-    if (FL && pp.z > 1.5) flag(c, pp, H);
-    if (put && G.grid !== false && !G.lc) gridDots(c, H);
+    if (!v3On() && FL && pp.z > 1.5) flag(c, pp, H);
+    if (!g3In && put && G.grid !== false && !G.lc) gridDots(c, H);
     if (G.lost && state === 'rest') {
       var p = proj(G.lost.x, G.lost.y, G.lost.z);
       if (p.z > 2) {
@@ -56669,17 +57185,32 @@ function openGdGolf() {
     if (aiming && G.pred) {
       var pr = G.pred,
         lp = proj(pr.x, pr.y, pr.z),
-        p0 = proj(b.x, b.y, b.z);
+        p0 = proj(b.x, b.y, b.z),
+        tw = treeWay(),
+        lcol = tw ? '#ff4b3e' : 'rgba(255,255,255,.95)';
       if (lp.z > 2) {
         var r2 = Math.max(9, 5 * lp.k);
-        c.strokeStyle = 'rgba(255,255,255,.95)';
+        c.strokeStyle = lcol;
         c.lineWidth = 2;
         c.beginPath();
         c.ellipse(lp.x, lp.y, r2, r2 * 0.32, 0, 0, 7);
         c.stroke();
-        eli(c, lp.x, lp.y, 2.4, 1.2, '#fff');
+        eli(c, lp.x, lp.y, 2.4, 1.2, tw ? '#ff4b3e' : '#fff');
       }
-      c.strokeStyle = 'rgba(255,255,255,.95)';
+      if (tw && !G.zoom) {
+        var tp = proj(tw.x, tw.y, tw.z);
+        if (tp.z > 2 && tp.y > 40) {
+          c.strokeStyle = '#ff4b3e';
+          c.lineWidth = 3;
+          c.beginPath();
+          c.moveTo(tp.x - 6, tp.y - 6);
+          c.lineTo(tp.x + 6, tp.y + 6);
+          c.moveTo(tp.x + 6, tp.y - 6);
+          c.lineTo(tp.x - 6, tp.y + 6);
+          c.stroke();
+        }
+      }
+      c.strokeStyle = lcol;
       c.setLineDash([5, 6]);
       c.lineWidth = 1.7;
       c.beginPath();
@@ -56785,7 +57316,7 @@ function openGdGolf() {
         var on = false;
         for (var _i10 = 0; _i10 < G.trail.length; _i10 += _i10 < G.trail.length - 2 ? 2 : 1) {
           var _t = G.trail[_i10],
-            _p3 = proj(_t[0], _t[1], _t[2]);
+            _p3 = proj(_t[0], _t[1], g3In ? g3Z(_t) : _t[2]);
           if (_p3.z < 2) {
             on = false;
             continue;
@@ -56796,7 +57327,7 @@ function openGdGolf() {
         c.stroke();
       });
     }
-    if (!G.in && !(state === 'rest' && G.redo)) {
+    if (!v3On() && !G.in && !(state === 'rest' && G.redo)) {
       var bp = proj(b.x, b.y, b.z);
       if (bp.z > 1) {
         var _r4 = clamp(0.11 * bp.k, 2.6, put ? 7.5 : 6.4),
@@ -56818,7 +57349,7 @@ function openGdGolf() {
         c.stroke();
       }
     }
-    if (!put && !G.zoom && !G.lc && state !== 'holed') {
+    if (!v3On() && !put && !G.zoom && !G.lc && state !== 'holed') {
       var op = proj(G.org.x, G.org.y, G.oz);
       golfer2(c, op.x - 61 * GS - 5, op.y + 2, GS, poseNow(), null, irons());
     }
@@ -56834,6 +57365,7 @@ function openGdGolf() {
         tri(c, [[pp.x - 4, _y3 + 17], [pp.x + 4, _y3 + 17], [pp.x, _y3 + 22]], 'rgba(11,15,24,.88)');
       }
     }
+    g3In = false;
     drawHud(c);
   }
   // ---------- strip, map, meter, buttons ----------
@@ -57110,9 +57642,9 @@ function openGdGolf() {
       var held = aimHold ? aimHold.d : 0,
         off = (G.aim - Math.atan2(H.pin[0] - b.x, H.pin[1] - b.y)) / D2R,
         ot = Math.abs(off) < (put ? 0.12 : 0.5) ? 'AT THE PIN' : (put ? Math.abs(off).toFixed(1) : Math.round(Math.abs(off))) + "\xB0 " + (off > 0 ? 'RIGHT' : 'LEFT') + ' OF PIN';
-      c.drawImage(cache(CG, [held, ot, put, G.zoom, kpx].join('|'), 200, 168, function (x) {
+      c.drawImage(cache(CG, [held, ot, put, G.zoom, G.zoom === 1 && zoomG(), kpx].join('|'), 200, 168, function (x) {
         x.translate(0, -(VH - 168));
-        [[62, -1], [138, 1]].forEach(function (q) {
+        if (G.zoom !== 2) [[62, -1], [138, 1]].forEach(function (q) {
           x.fillStyle = held === q[1] ? 'rgba(255,255,255,.42)' : 'rgba(255,255,255,.16)';
           x.strokeStyle = 'rgba(255,255,255,.9)';
           x.lineWidth = 2;
@@ -57126,13 +57658,14 @@ function openGdGolf() {
             x.lineTo(q[0] - q[1] * 8, VH - 75);
           });
         });
-        plq(x, 42, VH - 42, 116, 20, 4, 'rgba(15,21,34,.9)');
-        tx2(x, ot, 100, VH - 27, '#fff', 13.5, 'center', 1);
+        if (G.zoom !== 2) plq(x, 42, VH - 42, 116, 20, 4, 'rgba(15,21,34,.9)');
+        if (G.zoom !== 2) tx2(x, ot, 100, VH - 27, '#fff', 13.5, 'center', 1);
         if (!put) {
           plq(x, 62, VH - 156, 76, 24, 4, G.zoom ? '#ffd21e' : 'rgba(15,21,34,.9)');
-          tx2(x, G.zoom ? 'BACK' : 'ZOOM', 100, VH - 138.6, G.zoom ? '#0b0f18' : '#fff', 15, 'center', 1);
+          tx2(x, G.zoom ? G.zoom === 1 && zoomG() ? 'GREEN' : 'BACK' : 'ZOOM', 100, VH - 138.6, G.zoom ? '#0b0f18' : '#fff', 15, 'center', 1);
         }
       }), 0, VH - 168, 200, 168);
+      if (G.zoom === 2 && state === 'aim') drawPad(c);
     }
     if (G.zoom && state === 'aim' && G.pred) {
       var pr = G.pred,
@@ -57144,7 +57677,9 @@ function openGdGolf() {
         f = function f(v) {
           return Math.abs(v) < 10 ? Math.round(Math.abs(v) * 3) + ' ft' : Math.round(Math.abs(v)) + ' yds';
         };
-      plate(c, 'FULL SHOT', (Math.abs(al) < 1 ? 'pin high' : f(al) + (al > 0 ? ' long' : ' short')) + ', ' + (Math.abs(la) < 1 ? 'on line' : f(la) + (la > 0 ? ' right' : ' left')), '#ffd21e', 41);
+      var tw = treeWay();
+      if (tw) plate(c, 'TREE IN THE WAY', tw.d + ' yds out', '#ff4b3e', 76, 0.8);
+      if (G.zoom === 2) plate(c, 'THE GREEN', greenTxt(), '#ffd21e', 41);else plate(c, 'FULL SHOT', (Math.abs(al) < 1 ? 'pin high' : f(al) + (al > 0 ? ' long' : ' short')) + ', ' + (Math.abs(la) < 1 ? 'on line' : f(la) + (la > 0 ? ' right' : ' left')), '#ffd21e', 41);
     }
     var sc = shotCard(c);
     if (G.tour && !sc && !G.zoom && (live || state === 'rest')) tower(c);
@@ -57410,7 +57945,9 @@ function openGdGolf() {
     last = now;
     if (G && state !== 'menu' && state !== 'pause' && state !== 'card') {
       pace(dt);
-      update(dt);
+      g3Pace(dt);
+      G.dt3 = dt;
+      update(dt * g3Slow());
     }
     if (G && state !== 'menu' && state !== 'pause' && state !== 'card') draw();
   }
@@ -57434,6 +57971,7 @@ function openGdGolf() {
     cv.height = Math.round(VH * kpx);
     cv.style.width = L + 'px';
     cv.style.height = S + 'px';
+    g3Size();
     var k = Math.min(S / 360, L / 760),
       st = stage.style;
     st.setProperty('--k', k);
@@ -57472,8 +58010,19 @@ function openGdGolf() {
       return;
     }
     if (state === 'aim' && p.x > 52 && p.x < 150 && p.y > VH - 164 && p.y < VH - 126) {
-      G.zoom = !G.zoom;
+      G.zoom = zoomNext();
       sfx.tick();
+      return;
+    }
+    if (state === 'aim' && G.zoom === 2 && p.x < LW * 0.5) {
+      if (hyp(p.x - 100, p.y - (VH - 65)) < 84) {
+        ptrs[e.pointerId] = 'pad';
+        padXY(p);
+        sfx.tick();
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (er) {}
+      }
       return;
     }
     if (p.x < LW * 0.5) {
@@ -57503,16 +58052,21 @@ function openGdGolf() {
       act(best);
     }
   }
-  function move(e) {}
+  function move(e) {
+    if (ptrs[e.pointerId] === 'pad' && G && state === 'aim' && G.zoom === 2) padXY(pt(e));
+  }
   function up(e) {
     if (ptrs[e.pointerId]) {
       aimHold = null;
+      pad = null;
       delete ptrs[e.pointerId];
     }
   }
   var KM = {
       ArrowLeft: 'left',
       ArrowRight: 'right',
+      ArrowUp: 'up',
+      ArrowDown: 'down',
       a: 'left',
       d: 'right'
     },
@@ -57531,7 +58085,7 @@ function openGdGolf() {
       return;
     }
     if (e.key === 'z' && G && state === 'aim') {
-      G.zoom = !G.zoom;
+      G.zoom = zoomNext();
       return;
     }
     if (KM[e.key]) {
@@ -57723,6 +58277,7 @@ function openGdGolf() {
       }
     });
     stage.appendChild(ov);
+    if (!view) g3Soon();
   }
   // ==================== the broadcast look: every menu screen (bp093) ====================
   var CSSG = '#gdgOv .ggk{position:absolute;left:0;top:0;width:var(--dw,100%);height:var(--dh,100%);transform:scale(var(--k,1));transform-origin:0 0;display:block;overflow:hidden;z-index:6;font-family:TrvBC,"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:13px;line-height:1.2;color:#fff;text-align:left;background:radial-gradient(900px 400px at 15% -20%,var(--cg),transparent 70%),linear-gradient(#0d121d,#090c13)}.ggk .ggk-fg{position:static!important;display:block}.ggk button[disabled]{opacity:.3}.ggk .gold{color:#f7c548}.ggk .red{color:#ff7b86}body:has(#gdgOv.open) .bp-rank-sheet{box-shadow:none!important}#gdgOv .ggk .gbm-x{position:relative;z-index:2;width:44px;height:46px;flex:none;font-size:24px;line-height:42px;text-align:center;color:#fff}.ggk .gbm-tabs button{padding:0 9px;font-size:13.5px}.ggk .gbm-tabs button.on:after{left:9px;right:9px}.ggk .big{font:italic 800 19px/21px TrvBC,"Barlow Condensed",sans-serif;text-transform:uppercase}.ggk .fx{display:flex;align-items:center;gap:7px}.ggk .pb{background:rgba(0,0,0,.42);border-radius:3px;height:34px;width:36px;text-align:center;font-size:22px;line-height:30px;flex:none;color:#fff}.ggk .ph{position:absolute;left:0;top:0;right:0;bottom:0;background-size:cover;background-position:center 42%;background-color:#2f6b46}.ggk .ph.wait{background-image:linear-gradient(#5fa6dc 0,#d5e8f2 38%,#3f8f4a 39%,#2c6b3a)}.ggk .ph:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(7,12,20,.86),rgba(7,12,20,.35) 60%,rgba(7,12,20,.05))}.ggk .ph.dn:after{background:linear-gradient(rgba(7,12,20,.05) 25%,rgba(7,12,20,.92))}.ggk .cg{top:54px!important;bottom:9px!important;display:grid!important;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:8px}.ggk .crs{position:relative;overflow:hidden;border-radius:4px;border-top:3px solid var(--k);background:#131a28;color:#fff;text-align:left;padding:0;min-width:0}.ggk .crs.on{box-shadow:inset 0 0 0 2.5px #fff}.ggk .crs.on:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border:2.5px solid #fff;border-radius:3px;z-index:3;pointer-events:none}.ggk .crs .t{position:absolute;left:10px;right:8px;bottom:6px;z-index:2}.ggk .crs b{display:block;font:italic 800 19px/20px TrvBC,"Barlow Condensed",sans-serif;text-transform:uppercase;white-space:nowrap}.ggk .crs small{color:#d8e0ee;font-size:12.4px;line-height:14px;display:block}.ggk .crs u{position:absolute;right:7px;top:6px;z-index:2;text-decoration:none;font:800 15px TrvBC,"Barlow Condensed",sans-serif;background:rgba(9,12,20,.8);border-radius:3px;padding:1px 7px}.ggk .crest{display:inline-block;flex:none}.ggk .row{display:flex;gap:8px;min-height:0}.ggk .col{display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}.ggk .row2{position:absolute;left:12px;right:10px;top:0;bottom:0;display:flex;align-items:center;gap:11px;z-index:3}.ggk .row2 i{font-weight:700;letter-spacing:1px;font-size:11.5px;opacity:.9;font-style:normal}.ggk .row2 .big{display:block;white-space:nowrap}.ggk .row2 small{font-size:13px}.ggk .hb{background:rgba(11,15,24,.92);border-radius:3px;min-width:74px;text-align:center;padding:7px 10px}.ggk .hb i{display:block;font-style:normal;font-weight:700;font-size:11.5px;letter-spacing:.7px;color:#c5cee2}.ggk .hb b{font-weight:800;font-size:25px;line-height:26px;color:#f7c548}.ggk .hl{display:grid;gap:3px;padding:5px 9px 7px}.ggk .hl i{text-align:center;color:#8f9bb5;font-size:11px;line-height:12px;font-style:normal}.ggk .hl i.l{text-align:left;line-height:22px;color:#fff;font-weight:700;font-size:13px}.ggk .hl b{height:22px;line-height:20px;text-align:center;font-weight:800;font-size:15px;border:1.5px solid transparent;margin:0 auto;width:22px;box-sizing:border-box}.ggk .hl .bd{border-color:#ff7b86;color:#ff7b86;border-radius:50%}.ggk .hl .eg{border-color:#ff7b86;color:#0b0f18;background:#ff7b86;border-radius:50%}.ggk .hl .bg{border-color:#8fa8d8}.ggk .hl .nx{color:#55617c}.ggk .hl .tt{width:auto;color:#f7c548}.ggk .lb tr.me td{background:#ffd21e!important;color:#0b0f18}.ggk .lb tr.me td small,.ggk .lb tr.me .red{color:#0b0f18}.ggk .kv{padding:5px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-around;font-size:14px;color:#cfd8ea}.ggk .kv div{display:flex;justify-content:space-between}.ggk .kv b{color:#fff;font-weight:800;font-size:16px}.ggk .br2{padding:5px 13px;display:flex;flex-direction:column;justify-content:space-around;flex:1}.ggk .br2 .x{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px}.ggk .br2 .x b{font-weight:800;font-size:18px}.ggk .br2 i{display:block;height:7px;border-radius:2px;background:#232d42;margin-top:2px;overflow:hidden}.ggk .br2 u{display:block;height:100%}.ggk .ht{display:grid;grid-template-columns:repeat(9,1fr);padding:6px 9px;gap:5px 6px}.ggk .ht button{background:#1a2335;border-radius:3px;text-align:center;border-bottom:2.5px solid #39455e;padding:3px 0 3px;color:#fff;min-height:40px}.ggk .ht small{display:block;color:#8f9bb5;font-size:11px;line-height:13px}.ggk .ht b{font-weight:800;font-size:16px;line-height:17px}.ggk .ht .on{background:#fff;color:#0b0f18}.ggk .ht .on small{color:#41506a}.ggk .fr{flex:1;position:relative;background:linear-gradient(#16301f,#2c6b3a);overflow:hidden}.ggk .fr>.pb{position:absolute;top:42%;z-index:2}.ggk .fr>div{position:absolute;left:0;right:0;top:0;bottom:22px;display:flex;justify-content:center;align-items:flex-end}.ggk .fr>.big{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:18px}.ggk .of{flex:1;min-width:0;border-radius:4px;background:linear-gradient(#16301f,#2c6b3a);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 9px;overflow:hidden}.ggk .of.on{box-shadow:inset 0 0 0 2.5px #fff}.ggk .of .big{font-size:18px}.ggk .of small{color:#cfe6d5}.ggk .of.on small{color:#f7c548}.ggk .lc{text-transform:none}.ggk .sht td{height:27px;font-size:14.5px}.ggk .sht small{font-size:13px}';
@@ -58145,7 +58700,7 @@ function openGdGolf() {
   var CUPG = function CUPG(h) {
     return '<svg style="height:' + h + 'px;flex:none" viewBox="0 0 40 44"><path d="M11 3h18v12a9 9 0 0 1-18 0z" fill="#ffd23f"/><path d="M11 6H5c0 8 3 11 7 12M29 6h6c0 8-3 11-7 12" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M18 23h4v7h-4zM12 30h16l2 5H10z" fill="#ffd23f"/><rect x="8" y="35" width="24" height="6" rx="1" fill="#3a2a1c"/></svg>';
   };
-  var HOW = "<p><b>Aim:</b> tap the left or right arrow to turn one degree, or hold one to keep turning. The dotted line and the ring show where a full shot with this club lands in no wind.</p><p><b>Swing, three taps:</b> tap SWING to start the bar, tap again to set the power, then once more as the marker comes back to the white mark. Early slices it right, late hooks it left.</p><p><b>Club and spin:</b> CLUB + is a longer club, CLUB \u2212 a shorter one, or tap either side of the club box. BACKSPIN stops the ball sooner, TOPSPIN lets it run.</p><p><b>Zoom</b> looks down on where a full shot lands. The arrows turn a quarter of a degree there.</p><p><b>After every shot</b> a card shows how far it went, how much was carry and roll, where it finished and what is left. It fades on its own.</p><p><b>Reading the green:</b> the grid is blue where it is flat, white where it leans a little, yellow for more and red for the steepest. The dots run downhill, faster on steeper ground. GRID turns it off and on.</p><p><b>Putting:</b> aim, pick how far a full bar rolls with LONGER and SHORTER, then tap PUTT twice. The white tick is the power for a flat putt of that length.</p><p><b>The aim line:</b> on the Amateur level a gold line shows the path that goes in. Turn until the target goes green, then stop the bar on the gold tick. In quick rounds and practice you switch it on or off yourself, on the Tee Time or pause screen. Pro and Tour do not have it.</p><p><b>Practice one hole:</b> pick any hole on any course from the Tee Time screen. It never touches a saved round, your season or the record book.</p><p><b>Trouble:</b> rough and sand take distance off and make misses bigger. A ball in the branches usually drops straight down. Water and rocks cost a stroke and you play again from the same spot.</p><p><b>Tour season:</b> one four-round event at each course against 60 computer pros. The top 35 and ties make the cut after round two, and a tie for first goes to sudden death on the 18th. Every shot is saved, so you can quit and come back.</p><p>The hole shapes come from overhead pictures of the real courses. The hills are from general knowledge, not a survey, and the green slopes are made up.</p>";
+  var HOW = "<p><b>Aim:</b> tap the left or right arrow to turn one degree, or hold one to keep turning. The dotted line and the ring show where a full shot with this club lands in no wind.</p><p><b>Swing, three taps:</b> tap SWING to start the bar, tap again to set the power, then once more as the marker comes back to the white mark. Early slices it right, late hooks it left.</p><p><b>Club and spin:</b> CLUB + is a longer club, CLUB \u2212 a shorter one, or tap either side of the club box. BACKSPIN stops the ball sooner, TOPSPIN lets it run.</p><p><b>Zoom</b> looks down on where a full shot lands. The arrows turn a quarter of a degree there. In 3D, inside 300 yards, a second tap goes to the green: the round pad turns the camera around it and lifts or lowers it, the grid is on, and the note says which way it falls from where you are looking.</p><p><b>Red aim line:</b> a tree is in the way of a full shot. The note says how far out it is.</p><p><b>3D or Classic:</b> LOOK on the main menu switches. The pause screen changes the 3D camera.</p><p><b>After every shot</b> a card shows how far it went, how much was carry and roll, where it finished and what is left. It fades on its own.</p><p><b>Reading the green:</b> the grid is blue where it is flat, white where it leans a little, yellow for more and red for the steepest. The dots run downhill, faster on steeper ground. GRID turns it off and on.</p><p><b>Putting:</b> aim, pick how far a full bar rolls with LONGER and SHORTER, then tap PUTT twice. The white tick is the power for a flat putt of that length.</p><p><b>The aim line:</b> on the Amateur level a gold line shows the path that goes in. Turn until the target goes green, then stop the bar on the gold tick. In quick rounds and practice you switch it on or off yourself, on the Tee Time or pause screen. Pro and Tour do not have it.</p><p><b>Practice one hole:</b> pick any hole on any course from the Tee Time screen. It never touches a saved round, your season or the record book.</p><p><b>Trouble:</b> rough and sand take distance off and make misses bigger. A ball in the branches usually drops straight down. Water and rocks cost a stroke and you play again from the same spot.</p><p><b>Tour season:</b> one four-round event at each course against 60 computer pros. The top 35 and ties make the cut after round two, and a tie for first goes to sudden death on the 18th. Every shot is saved, so you can quit and come back.</p><p>The hole shapes come from overhead pictures of the real courses. The hills are from general knowledge, not a survey, and the green slopes are made up.</p>";
   function how() {
     var g = document.createElement('div');
     g.className = 'gbm ggk';
@@ -58250,7 +58805,7 @@ function openGdGolf() {
           no: 17
         },
         svT = sv ? cardT(sv.card) : 0;
-      return "<div class=\"gbm-top\"><button class=\"gbm-x\" data-a=\"exit\" aria-label=\"Close\">\u2715</button><div class=\"gbm-lo\">GAMEDAY <span>GOLF</span></div></div><div style=\"position:absolute;right:12px;top:10px;display:flex;gap:7px\">" + hdB('fits', 'OUTFITS') + hdB('book', 'RECORD BOOK') + hdB('how', 'HOW TO PLAY') + '</div><div class="gbm-hm" style="top:49px;bottom:10px"><div style="flex:1.12;display:flex;min-width:0">' + Pan(tk, 'flex:1', '<div style="position:absolute;right:-8px;bottom:2px;z-index:2">' + fig({
+      return "<div class=\"gbm-top\"><button class=\"gbm-x\" data-a=\"exit\" aria-label=\"Close\">\u2715</button><div class=\"gbm-lo\">GAMEDAY <span>GOLF</span></div></div><div style=\"position:absolute;right:12px;top:10px;display:flex;gap:7px\">" + hdB('look3', v3 ? 'LOOK: 3D' : 'LOOK: CLASSIC') + hdB('fits', 'OUTFITS') + hdB('book', 'RECORD BOOK') + hdB('how', 'HOW TO PLAY') + '</div><div class="gbm-hm" style="top:49px;bottom:10px"><div style="flex:1.12;display:flex;min-width:0">' + Pan(tk, 'flex:1', '<div style="position:absolute;right:-8px;bottom:2px;z-index:2">' + fig({
         s: 0,
         H: 142,
         ox: 0.33
@@ -58259,6 +58814,12 @@ function openGdGolf() {
     ov = scr(build, function (k, v, a, e2) {
       if (k === 'exit') {
         if (W._gdgClose) W._gdgClose();
+      } else if (k === 'look3') {
+        v3 = !v3;
+        v3Bad = false;
+        store.set('sk_gdg_3d', v3);
+        if (g3cv) g3cv.style.display = 'none';
+        e2.show();
       } else if (k === 'how') how();else if (k === 'book') recordBook(menu);else if (k === 'fits') outfits(menu);else if (k === 'courses') courses();else if (k === 'c+' || k === 'c-') {
         var i = CKS.indexOf(CK);
         setCK(CKS[(i + (k === 'c+' ? 1 : 6)) % 7]);
@@ -58385,7 +58946,8 @@ function openGdGolf() {
     var H = G.H,
       tour = G.tour,
       sm = 'line-height:30px;font-size:15.5px',
-      hf = 'flex:1;padding:0;font-size:14px;line-height:27px';
+      hf = 'flex:1;padding:0;font-size:14px;line-height:27px',
+      h3f = 'flex:1;padding:0;font-size:12px;line-height:27px;letter-spacing:0';
     var build = function build() {
       var S2 = stT({
           seq: G.seq,
@@ -58401,9 +58963,20 @@ function openGdGolf() {
       }
       var box = G.prac ? [['SHOT', G.strokes + 1]] : tour && !TR.po ? [['TODAY', frR(tot)], ['TOTAL', frR(m ? m.tot : tot)], ['PLACE', m ? m.ps : '-']] : [['ROUND', frR(tot)], ['THRU', G.card.length]];
       var HBs = (store.get(HKEY, null) || {})[CK + H.no];
-      return Hd2(CK, (TR && tour ? (TR.po ? 'Playoff' : 'Round ' + (TR.rd + 1)) + " \xB7 hole " : G.prac ? "Practice \xB7 hole " : 'Hole ') + H.no + ', par ' + H.par + ', ' + H.yds + ' yards', NM[CK], box, G.prac ? H.no : 0) + '<div class="gbm-bd" style="top:101px"><div class="gbm-pc" style="flex:0 0 206px;gap:6px"><div class="gbm-pt" style="margin:0">PAUSED</div>' + Bt('res', 'RESUME', 0, 'line-height:36px') + (G.prac ? Bt('again', 'RESTART THE HOLE', 1, sm) + Bt('pick', 'PICK ANOTHER HOLE', 1, sm) : Bt('sc', 'SCORECARD', 1, sm)) + (tour ? TR.po ? '' : Bt('lb', 'LEADERBOARD', 1, sm) : Bt('aid', 'AIM LINE: ' + (aidOn() ? 'ON' : 'OFF'), 1, sm)) + '<div class="fx">' + Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, hf) + Bt('how', 'HOW TO', 1, hf) + '</div>' + (G.prac ? Bt('quit', 'QUIT', 1, 'font-size:14.5px;line-height:27px') : '<div class="fx">' + Bt('quit', 'SAVE AND QUIT', 1, hf) + (tour ? '' : Bt('end', endT ? 'TAP TO ERASE' : 'END ROUND', 1, hf + (endT ? ';background:#7d1a27' : ''))) + '</div>') + '</div><div class="col" style="flex:1">' + (G.prac ? Cd('<span>This hole so far</span><span>' + (HBs ? 'your best ' + HBs.b : '') + '</span>', shotsT(G.shots), 'flex:1') : Cd('<span>Your round</span><span class="gbm-n">' + (G.po ? 'The playoff starts over when you come back' : 'Saved shot by shot') + '</span>', HLs(G.seq, G.card), 'flex:none') + '<div class="row" style="flex:1">' + Cd('Today', Kv([['Fairways hit', S2.fh + ' of ' + S2.fn], ['Greens hit', S2.g + ' of ' + S2.n], ['Putts', S2.p], ['Longest drive', S2.dd ? Math.round(S2.dd) + ' yds' : '-']]), 'flex:1') + (near ? Cd('Leaderboard', lbT(near, 1), 'flex:1.15') : Cd('This hole', shotsT(G.shots.slice(-4)), 'flex:1.15')) + '</div>') + '</div></div>';
+      return Hd2(CK, (TR && tour ? (TR.po ? 'Playoff' : 'Round ' + (TR.rd + 1)) + " \xB7 hole " : G.prac ? "Practice \xB7 hole " : 'Hole ') + H.no + ', par ' + H.par + ', ' + H.yds + ' yards', NM[CK], box, G.prac ? H.no : 0) + '<div class="gbm-bd" style="top:101px"><div class="gbm-pc" style="flex:0 0 206px;gap:6px"><div class="gbm-pt" style="margin:0">PAUSED</div>' + Bt('res', 'RESUME', 0, 'line-height:36px') + (G.prac ? Bt('again', 'RESTART THE HOLE', 1, sm) + Bt('pick', 'PICK ANOTHER HOLE', 1, sm) : Bt('sc', 'SCORECARD', 1, sm)) + (tour ? TR.po ? '' : Bt('lb', 'LEADERBOARD', 1, sm) : Bt('aid', 'AIM LINE: ' + (aidOn() ? 'ON' : 'OFF'), 1, sm)) + '<div class="fx">' + (v3On() ? Bt('cam3', { high: 'HIGH CAM', low: 'LOW CAM', tower: 'TOWER' }[cam3], 1, h3f) + Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, h3f) + Bt('how', 'HOW TO', 1, h3f) : Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, hf) + Bt('how', 'HOW TO', 1, hf)) + '</div>' + (G.prac ? Bt('quit', 'QUIT', 1, 'font-size:14.5px;line-height:27px') : '<div class="fx">' + Bt('quit', 'SAVE AND QUIT', 1, hf) + (tour ? '' : Bt('end', endT ? 'TAP TO ERASE' : 'END ROUND', 1, hf + (endT ? ';background:#7d1a27' : ''))) + '</div>') + '</div><div class="col" style="flex:1">' + (G.prac ? Cd('<span>This hole so far</span><span>' + (HBs ? 'your best ' + HBs.b : '') + '</span>', shotsT(G.shots), 'flex:1') : Cd('<span>Your round</span><span class="gbm-n">' + (G.po ? 'The playoff starts over when you come back' : 'Saved shot by shot') + '</span>', HLs(G.seq, G.card), 'flex:none') + '<div class="row" style="flex:1">' + Cd('Today', Kv([['Fairways hit', S2.fh + ' of ' + S2.fn], ['Greens hit', S2.g + ' of ' + S2.n], ['Putts', S2.p], ['Longest drive', S2.dd ? Math.round(S2.dd) + ' yds' : '-']]), 'flex:1') + (near ? Cd('Leaderboard', lbT(near, 1), 'flex:1.15') : Cd('This hole', shotsT(G.shots.slice(-4)), 'flex:1.15')) + '</div>') + '</div></div>';
     };
     ov = scr(build, function (k, v, a, e2) {
+      if (k === 'cam3') {
+        cam3 = {
+          high: 'low',
+          low: 'tower',
+          tower: 'high'
+        }[cam3];
+        store.set('sk_gdg_cam3', cam3);
+        g3Key = '';
+        e2.show();
+        return;
+      }
       if (k === 'snd') {
         muted = !muted;
         e2.show();
@@ -59496,6 +60069,8 @@ function openGdGolf() {
     }, '#a87708');
   }
   function mount(root) {
+    v3Bad = false;
+    g3Net = 0;
     css();
     try {
       if (W._gbmCss) W._gbmCss();
@@ -59510,7 +60085,7 @@ function openGdGolf() {
     stage = host.firstChild;
     cv = stage.firstChild;
     ctx = cv.getContext('2d', {
-      alpha: false
+      alpha: true
     });
     G = null;
     layout();
@@ -59551,6 +60126,7 @@ function openGdGolf() {
     state = 'menu';
     picQ = [];
     WC = JB = null;
+    g3Free();
   }
   W._gdgMount = mount;
   W._gdgUnmount = unmount;
@@ -87990,4 +88566,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp131';
+window._gdGamesV = 'bp132';
