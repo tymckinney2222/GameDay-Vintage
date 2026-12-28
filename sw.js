@@ -21,10 +21,13 @@ const PRECACHE = [
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap',
 ];
 
+const GAMES = ['./games.js', './games-3d.js'];   // GAMESPLIT -- the games, kept beside the page
+
 // Install — precache shell
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE))
+    caches.open(CACHE_NAME).then(cache => cache.addAll(PRECACHE).then(() =>
+      Promise.all(GAMES.map(f => cache.add(f).catch(() => {})))))   // GAMESPLIT -- a missing games file must not stop the install
   );
   // Note: we deliberately DO NOT call skipWaiting() here. The new
   // index.html sends a SKIP_WAITING message after install, which
@@ -76,6 +79,7 @@ self.addEventListener('fetch', event => {
     request.mode === 'navigate' ||
     request.destination === 'document' ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/games.js') || url.pathname.endsWith('/games-3d.js') ||   // GAMESPLIT
     url.pathname.endsWith('/jerseys.js') ||
     url.pathname.endsWith('/jerseys-cbb.js') || url.pathname.endsWith('/floors-cbb.js') ||   // CBBSPLIT   // JSYSPLIT -- fetched fresh like the page, so the two stay in step
     url.pathname === '/' ||
@@ -83,7 +87,7 @@ self.addEventListener('fetch', event => {
 
   if (isHTML) {
     event.respondWith(
-      fetch(request)
+      (/\/games(-3d)?\.js$/.test(url.pathname) ? fetch(request.url, { cache: 'no-cache' }) : fetch(request))   // GAMESPLIT -- a new games file shows up right away
         .then(response => {
           // Stash a fresh copy for offline fallback
           if (response.ok) {
@@ -92,7 +96,7 @@ self.addEventListener('fetch', event => {
           }
           return response;
         })
-        .catch(() => caches.match(request).then(cached => cached || caches.match('./index.html')))
+        .catch(() => caches.match(request).then(cached => cached || (/\.js$/.test(url.pathname) ? Response.error() : caches.match('./index.html'))))
     );
     return;
   }
