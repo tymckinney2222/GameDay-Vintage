@@ -1,4 +1,4 @@
-/* GameDay Vintage: the games (bp130). Loaded by index.html the first time you open one. Keep this file beside index.html. */
+/* GameDay Vintage: the games (bp131). Loaded by index.html the first time you open one. Keep this file beside index.html. */
 var _TRV_CSS = "/* ---------- Traveling (basketball) ---------- */\n.hp-host{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:none}.hp-stage{position:absolute;left:0;top:0;transform-origin:0 0}.hp-stage canvas{display:block;image-rendering:pixelated}\n.hp-menu{position:absolute;inset:0;background:linear-gradient(#1a2460,#22308a 55%,#e2a050 55%,#cf8c40);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}\n.hp-logo{font-family:GDPix,monospace;font-size:clamp(22px,5vmax,40px);color:#ffd23f;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #101a4a;letter-spacing:2px}.hp-sub{font-size:12px;color:#cfd6ee}\n.hp-card{background:rgba(11,11,20,.78);border:2px solid #f4f4f4;border-radius:10px;padding:10px 16px;text-align:center;max-width:440px}.hp-card b{font-family:GDPix,monospace;font-size:11px;color:#7CFF6B;display:block;margin-bottom:6px}.hp-card span{font-size:13px;color:#ECEAF6;line-height:1.45}\n.hp-row{display:flex;gap:8px;align-items:center;font-size:12px;color:#f4f4f4;font-weight:700;text-shadow:0 1px 0 #101a4a}.hp-chip{padding:9px 12px;border-radius:999px;border:2px solid #101a4a;background:rgba(255,255,255,.75);color:#101a4a;font-family:GDPix,monospace;font-size:8px}.hp-chip.on{background:#101a4a;color:#ffd23f}\n.hp-go{font-family:GDPix,monospace;font-size:13px;color:#fff;background:#e5484d;padding:12px 26px;border-radius:10px;border:3px solid #8a1f24}.hp-x{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:9px;border:1px solid #2C2A44;background:#151426;color:#fff;font-size:15px}\n.hp-alt{background:#22308a;border-color:#101a4a;font-size:10px}.hp-card b{display:inline;font-family:inherit;font-size:13px;color:#ffd23f;margin:0}.hp-card{max-width:560px;padding:8px 14px}.hp-card span{font-size:12px}\n.hp-pause{background:rgba(8,10,30,.93);z-index:6}.hp-col{display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:220px}.hp-col .hp-go{font-size:11px}\n.hp-boxes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.hp-box{background:#101a4a;border:2px solid #f4f4f4;border-radius:8px;padding:6px 8px}.hp-box h3{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f}.hp-box h3 b{color:#fff;margin-left:6px}\n.hp-box table{border-collapse:collapse;font-size:11px;color:#ECEAF6}.hp-box th{font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;padding:2px 5px;text-align:right}.hp-box td{padding:2px 5px;text-align:right;font-variant-numeric:tabular-nums}.hp-box td:nth-child(2),.hp-box th:nth-child(2){text-align:left}\n.hp-box tr.tot td{border-top:1px solid #6f7fc8;color:#ffd23f}.hp-box tr.me td{color:#7CFF6B}\n.hp-box small{color:#9fb0e8;font-size:9px}\n.hp-pick{background:#101a4a;gap:8px}.hp-ph{font-family:GDPix,monospace;font-size:13px;color:#ffd23f;text-shadow:2px 2px 0 #e5484d}.hp-prow{display:flex;align-items:center;gap:10px}\n.hp-arw{width:46px;height:64px;border-radius:10px;border:2px solid #f4f4f4;background:#22308a;color:#fff;font-size:18px}\n.hp-tcard{display:flex;gap:14px;align-items:center;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 16px 8px 10px;width:min(470px,62vmax)}.hp-tcard canvas{height:132px;width:99px;image-rendering:pixelated;background:#e2a050;border-radius:8px;flex:none}\n.hp-tinfo{flex:1;min-width:0;text-align:left}.hp-tname{font-size:14px;color:#cfd6ee}.hp-tname b{font-family:GDPix,monospace;font-size:13px;color:#fff;margin-left:4px}.hp-tsty{font-size:11px;color:#ffd23f;margin:2px 0 5px}\n.hp-rt{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfd6ee;margin:3px 0}.hp-rt span{width:58px}.hp-rt i{flex:1;height:7px;background:#2a3470;border-radius:4px;overflow:hidden}.hp-rt u{display:block;height:100%;background:#7CFF6B}.hp-rt em{font-style:normal;width:12px;text-align:right;color:#fff}\n.hp-ros{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#ECEAF6;margin-top:5px}.hp-ros b{color:#ffd23f}.hp-ros small{color:#9fb0e8;font-size:9px}\n.hp-hub{gap:8px;justify-content:center}.hp-next{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 14px;width:min(640px,88%);text-align:left}\n.hp-next small{display:block;font-size:11px;color:#cfd6ee}.hp-next b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff;margin:5px 0;line-height:1.5}\n.hp-hrow{display:flex;gap:10px;width:min(640px,88%);align-items:stretch}.hp-hc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}.hp-hc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:7px;color:#ffd23f}\n.hp-sr{display:flex;justify-content:space-between;font-size:12px;color:#ECEAF6;line-height:1.55}.hp-sr small{color:#9fb0e8;font-size:10px;display:inline-block;width:28px;text-align:right}.hp-sr b{color:#ffd23f}.hp-sr.me{color:#7CFF6B;font-weight:700}.hp-sr.cut{border-bottom:1px dashed #6f7fc8}\n.hp-sr i{display:inline-block;width:9px;height:9px;border:2px solid;border-radius:2px;margin-right:6px;vertical-align:-1px}\n.hp-pick .hp-chip.on{background:#ffd23f;color:#101a4a;border-color:#fff}.hp-pick .hp-row>span{min-width:70px;text-align:right}\n#trvOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9100;background:#000;display:none;color:#ECEAF6;font-family:inherit;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}\n#trvOv.open{display:block}#trvGame{position:absolute;left:0;top:0;right:0;bottom:0}#trvDom{position:absolute;left:0;top:0;right:0;bottom:0}\n#trvOver{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:rgba(6,6,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}\n#trvOver.on{display:flex}#trvOver h1{font-family:GDPix,monospace;font-size:18px;color:#FF3D9A;margin:0}#trvOver p{white-space:pre-line;margin:0;color:#A9A6C2;line-height:1.5}\n#trvOver b{font-family:GDPix,monospace;font-size:12px;color:#FFC93D}#trvOver button{padding:14px 26px;border-radius:12px;border:0;background:#FF3D9A;color:#0B0B14;font:700 16px sans-serif}\n#trvOv button{cursor:pointer;-webkit-tap-highlight-color:transparent}\n.trv-rp{justify-content:flex-start;gap:6px;padding:8px 10px;overflow:auto;touch-action:pan-x pan-y}\n.trv-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}.trv-chips .hp-chip{padding:6px 8px;font-size:7px}\n.trv-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}\n.trv-t{display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:5px 2px 4px;border-radius:9px;border:2px solid #6f7fc8;background:#0b1030;color:#fff}\n.trv-t img{width:34px;height:36px;object-fit:contain}.trv-t b{font-family:GDPix,monospace;font-size:8px;color:#ffd23f}.trv-t small{font-size:9px;color:#cfd6ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}\n.trv-t[disabled]{opacity:.3}\n.trv-mu{display:flex;gap:10px;width:min(660px,94%);align-items:stretch}.trv-mc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}\n.trv-mc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;display:flex;align-items:center;gap:6px}.trv-mc h4 img{width:22px;height:23px}\n.trv-pl{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.6;color:#ECEAF6}.trv-pl b{color:#ffd23f;display:inline-block;width:22px}.trv-pl small{color:#9fb0e8;font-size:9px}.trv-pl em{font-style:normal;color:#7CFF6B;font-size:10px;font-family:GDPix,monospace}\n.trv-note{font-size:11px;color:#cfd6ee;text-align:center;max-width:560px}\n#trvOv .hp-menu{gap:7px}#trvOv .hp-card span{font-size:11px;line-height:1.35}#trvOv .hp-card{padding:6px 12px;max-width:600px}#trvOv .hp-logo{font-size:clamp(18px,3.6vmax,30px)}#trvOv .hp-go{padding:10px 16px}\n.trv-pl em i{display:inline-block;width:30px;text-align:center;font-style:normal}.trv-ph{line-height:1.2}.trv-ph em{color:#9fb0e8;font-size:7px}\n.trv-se{justify-content:flex-start;gap:7px;padding:8px 12px;align-items:stretch}\n.trv-ttl{font-family:GDPix,monospace;color:#ffd23f;font-size:12px;text-shadow:2px 2px 0 #e5484d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.trv-ttl small{font-size:8px;color:#9fb0e8;text-shadow:none}.trv-ttl .hp-chip{padding:6px 8px;font-size:7px}\n.trv-row{display:flex;gap:8px}.trv-card{background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:8px 10px;text-align:left;min-width:0}.trv-card h4{margin:0 0 5px;font-family:GDPix,monospace;font-size:8px;color:#ffd23f;font-weight:400}\n.trv-jy{width:50px;height:53px;object-fit:contain}.trv-vs{display:flex;align-items:center;justify-content:space-around;gap:8px;text-align:center}.trv-vs b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff}.trv-vs small{font-size:11px;color:#cfd6ee}\n.trv-mid{font-family:GDPix,monospace;font-size:8px;color:#9fb0e8;line-height:1.5}.trv-mid i{font-style:normal;color:#ffd23f}\n.trv-chip{display:inline-block;width:17px;height:17px;border-radius:4px;font-family:GDPix,monospace;font-size:8px;line-height:17px;text-align:center;margin-right:3px;color:#fff}.trv-chip.W{background:#1f7a3a}.trv-chip.L{background:#8a1f24}\n#trvOv .trv-se .hp-go{font-size:9px;padding:9px 11px}#trvOv .trv-se .hp-go[data-a=\"play\"]{font-size:12px}#trvOv .trv-dng{background:#3a1420;border-color:#8a1f24;font-size:7px;padding:6px 8px;color:#ff9ab8;line-height:1.3}\n.trv-tb{border-collapse:collapse;width:100%;font-size:11.5px;color:#ECEAF6}.trv-tb th{font-family:GDPix,monospace;font-size:6.5px;color:#9fb0e8;font-weight:400;text-align:right;padding:2px 4px}.trv-tb td{padding:2px 4px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n.trv-tb td:first-child,.trv-tb th:first-child{text-align:left}.trv-tb tr.me td{color:#7CFF6B;font-weight:700}.trv-tb tr.cut td{border-bottom:1px dashed #6f7fc8}.trv-tb td b{color:#ffd23f;font-weight:400}.trv-tb td small{color:#9fb0e8;font-size:9px}\n.trv-bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}.trv-bar span{width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trv-bar div{flex:1;height:11px;background:#1a2460;border-radius:3px;overflow:hidden}.trv-bar u{display:block;height:100%}.trv-bar em{font-style:normal;font-family:GDPix,monospace;font-size:8px;width:30px;text-align:right}\n.trv-se .hp-sr small{margin-left:6px;width:auto}\n.trv-jr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trv-jb{width:34px;height:36px;padding:2px;border-radius:6px;border:2px solid #2a3470;background:#141c4e}.trv-jb img{width:100%;height:100%;object-fit:contain;display:block}.trv-jb.on{border-color:#ffd23f;background:#22308a}\n.trv-jl{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;margin-top:3px}\n\n.trv-tl{width:100%;max-width:520px;background:rgba(8,10,24,.86);border:2px solid #e8ecf6;border-radius:10px;padding:4px 12px;box-sizing:border-box}\n.trv-tn{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1c2548}.trv-tn:last-child{border-bottom:0}.trv-tn img{width:32px;height:34px;object-fit:contain;flex:none}.trv-tn em{width:32px;font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;text-align:center;flex:none;overflow:hidden}\n.trv-tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}.trv-tm b{font-family:GDPix,monospace;font-size:9px;color:#fff;font-weight:400;line-height:1.35}.trv-tm i{font-style:normal;color:#5b6796}.trv-tm u{text-decoration:none;color:#ffd23f;font-size:7px}.trv-tm small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-tm small.y{color:#ffd23f}\n.trv-pb{flex:none;background:#e5484d;color:#fff;border:0;border-radius:7px;padding:9px 9px;font-family:GDPix,monospace;font-size:7px}\n\n.trv-rk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1c2548;text-align:left}.trv-rk:last-child{border-bottom:0}.trv-rk em{font-style:normal;font-family:GDPix,monospace;font-size:15px;color:#ffd23f;width:42px;text-align:right;flex:none}.trv-rk>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.trv-rk i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8}.trv-rk b{font-size:13px;color:#fff;font-weight:400}.trv-rk small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-rk u{text-decoration:none;font-family:GDPix,monospace;font-size:6px;color:#0b1026;border-radius:5px;padding:3px 5px;flex:none}.trv-rk .dot{width:8px;height:8px;background:#ffd23f;flex:none}\n.trv-shelf{display:flex;justify-content:space-around;border-bottom:4px solid #7a5a12;padding-bottom:5px}.trv-cup{display:flex;flex-direction:column;align-items:center;width:90px;text-align:center}.trv-cup i{font-style:normal;font-family:GDPix,monospace;font-size:6px;line-height:1.4}.trv-cup small{font-size:10px;color:#9fb0e8}\n.trv-awr{display:flex;gap:6px;width:100%;max-width:520px}.trv-aw{flex:1;background:#141a33;border:2px solid #ffd23f;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:3px;text-align:left}.trv-aw i{font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#ffd23f}.trv-aw b{font-size:14px;color:#fff;font-weight:400}.trv-aw small{font-size:10px;color:#9fb0e8}\n.trv-lr{display:flex;align-items:center;gap:8px;padding:3px 0;text-align:left}.trv-lr i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:16px}.trv-lr b{flex:1;font-size:13px;color:#fff;font-weight:400}.trv-lr small{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:44px}.trv-lr em{font-style:normal;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;width:44px;text-align:right}.trv-lr.me b,.trv-lr.me small{color:#ffd23f}\n.trv-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.trv-conf i{position:absolute;top:-4vh;width:8px;height:12px;animation:trvFall 3s linear infinite}@keyframes trvFall{from{transform:translateY(-6vh) rotate(0deg)}to{transform:translateY(108vh) rotate(560deg)}}.trv-trophy{margin:4px 0;filter:drop-shadow(0 0 12px rgba(255,210,63,.55))}\n\n#trvOv .trv-mm{flex-direction:row;align-items:stretch;justify-content:center;gap:14px;padding:10px 12px 10px 52px}\n#trvOv .trv-ml{flex:1 1 0;min-width:0;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:7px}#trvOv .trv-ml .hp-logo{font-size:clamp(17px,3.3vmax,28px);line-height:1.08;letter-spacing:1px;text-shadow:2px 2px 0 #e5484d,4px 4px 0 #101a4a}#trvOv .trv-ml .hp-sub{font-size:10px;margin-bottom:4px}\n#trvOv .trv-m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#trvOv .trv-m3 .hp-go{padding:0 4px;height:clamp(46px,15vh,66px);font-size:clamp(11px,1.9vmax,15px)}\n#trvOv .trv-m2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#trvOv .trv-m2 .hp-go{padding:0 4px;height:clamp(32px,10vh,42px);font-size:clamp(7px,1.2vmax,10px);line-height:1.2}\n#trvOv .trv-mp{flex:0 0 auto;width:clamp(250px,38%,330px);background:rgba(10,12,34,.84);border:2px solid #3a48b8;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px}\n#trvOv .trv-mh{font-family:GDPix,monospace;font-size:10px;color:#ffd23f;margin-bottom:2px}#trvOv .trv-mr{display:flex;align-items:center;gap:6px}#trvOv .trv-mr>span{flex:0 0 54px;font-size:11px;font-weight:700;color:#fff}#trvOv .trv-mr>div{display:flex;gap:5px;flex-wrap:nowrap}#trvOv .trv-mr .hp-chip{padding:6px 9px;font-size:8px;white-space:nowrap}\n#trvOv .trv-mn{font-size:8.5px;color:#cdd3ff;margin:-2px 0 0 60px;line-height:1.25}#trvOv .trv-mhow{height:30px;padding:0;font-size:9px;margin-top:5px}\n#trvOv .trv-mhw{position:absolute;inset:0;z-index:5;background:rgba(8,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}#trvOv .trv-mhw .hp-card{max-width:640px}#trvOv .trv-mhw .hp-card span{font-size:12px;line-height:1.5}\n@media (orientation:portrait){#trvOv .trv-mm{flex-direction:column;align-items:center;padding:52px 12px 12px;overflow:auto;justify-content:flex-start}#trvOv .trv-ml{flex:0 0 auto;width:100%}#trvOv .trv-mp{width:100%;max-width:520px}}\n\n#trvOv .trv-ct{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:6px}#trvOv .trv-ct i{font-family:GDPix,monospace;font-style:normal;font-size:6px;color:#9fb0e8;margin-right:2px}#trvOv .trv-ct .hp-chip{padding:4px 6px;font-size:6px}\n";
 function _trvCloseInternal() {
   var ov = document.getElementById('trvOv'); if (ov) { ov.classList.remove('open'); }
@@ -35842,7 +35842,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     };
   function named(p) {
     var R = RO(G.tm[p.tm].ab) || placeholder(G.tm[p.tm].ab),
-      sk = p.role === 'G' ? G.gk[p.tm] && R.G2 ? 'G2' : 'G' : p.role + (G.ln[p.tm] < nLines(R) ? LX[G.ln[p.tm]] : ''),
+      sk = p.role === 'G' ? G.gk[p.tm] && R.G2 ? 'G2' : 'G' : p.role + ((p.ln || 0) < nLines(R) ? LX[p.ln || 0] : ''),
       q = plAt(R, sk) || placeholder(G.tm[p.tm].ab)[p.role],
       T = TYPE[q.type == null ? 1 : q.type];
     p.sk = sk;
@@ -35857,7 +35857,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     p.gk = q.gk;
     p.line = q.line || '';
     var cpuK = usr(p.tm) ? 1 : LEVEL[level].cpu;
-    p.top = 35.5 * T.spd * (0.96 + 0.08 * (q.off || 0.5)) * cpuK;
+    p.top = (rl() ? 35.5 * RP.top : 35.5) * T.spd * (0.96 + 0.08 * (q.off || 0.5)) * cpuK;
     p.acc = 125 * T.acc;
     p.mass = T.mass;
     p.shotK = T.shot * (0.94 + 0.12 * (q.shot || 0.5));
@@ -35917,6 +35917,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       ready: false,
       ssn: o || null,
       ln: [0, 0],
+      ask: [0, 0],
+      flyT: [0, 0],
+      lrT: 0,
       en: [[1, 1, 1], [1, 1, 1]],
       lreq: 0,
       gk: gkPick.slice(),
@@ -35969,6 +35972,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       buildCrowd(G.kits[G.home]);
       if (!shadowTex) buildShadow();
       G.ready = true;
+      h3Match();
     };
     [0, 1].forEach(function (t) {
       return logoOf(G.tm[t].ab, logoIn);
@@ -35991,7 +35995,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     },
     skaters = function skaters(t) {
       return G.P.filter(function (p) {
-        return p.tm === t && p.role !== 'G' && !(p.box > 0);
+        return p.tm === t && p.role !== 'G' && !(p.box > 0) && !p.chg && !p.hop;
       });
     },
     centre = function centre(t) {
@@ -36022,10 +36026,149 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     G.ln[t] = to;
     G.P.forEach(function (p) {
       if (p.tm === t && p.role !== 'G' && !(p.box > 0)) {
+        p.ln = to;
         named(p);
         p.st = 1;
       }
     });
+  }
+  // ---------- line changes on the fly: tired men skate to the bench and fresh ones come over the boards, a few at a time
+  var HOP = 0.86;
+  function benX(t) {
+    return t === (G.home === 0 ? 0 : 1) ? 62 : 108;
+  }
+  function adv(t, x) {
+    return t === 0 ? x : 200 - x;
+  }
+  function flyStep(dt) {
+    var k = G.puck,
+      c = k.own;
+    [0, 1].forEach(function (t) {
+      var n = nL(t);
+      if (n < 2) return;
+      var hu = t === 0 && human(0),
+        ax = adv(t, k.x),
+        mine = c && c.tm === t,
+        on = G.ln[t],
+        rest = [],
+        busy = 0;
+      G.flyT[t] += dt;
+      G.P.forEach(function (p) {
+        if (p.tm !== t || p.role === 'G' || p.box > 0) return;
+        if (p.hop > 0) busy++;else if (p.ln !== on) rest.push(p);else p.chg = 0;
+      });
+      if (!rest.length && !busy) {
+        G.ask[t] = 0;
+        if (hu && G.lreq) {
+          G.lrT += dt;
+          if (G.lrT > 0.9) {
+            G.ln[0] = Math.min(G.lreq - 1, n - 1);
+            G.lreq = 0;
+            G.ask[0] = 1;
+            G.flyT[0] = 0;
+            say('LINE CHANGE', 'Line ' + (G.ln[0] + 1) + ' is coming on', 1.3);
+            sfx.tick();
+          }
+          return;
+        }
+        if (G.flyT[t] < 6 || G.en[t][on] > 0.55) return;
+        // only when it is safe: we have it with room to turn, or it is deep at their end
+        var room = c ? nearestOpp(c, c.x, c.y).d : 0,
+          safe = mine ? ax > 45 && ax < 128 && room > 12 : ax > (c ? 158 : 146);
+        if (!safe) return;
+        var b = -1,
+          bv = G.en[t][on] + 0.28;
+        for (var i = 0; i < n; i++) {
+          var v = G.en[t][i] - i * 0.07;
+          if (i !== on && v > bv) {
+            bv = v;
+            b = i;
+          }
+        }
+        if (b < 0) return;
+        G.ln[t] = b;
+        G.flyT[t] = 0;
+        if (hu) say('', 'Line ' + (b + 1) + ' over the boards', 1.2);
+        return;
+      }
+      if (!rest.length) return;
+      // trouble in our own end: men still far from the bench turn back and help
+      var bx = benX(t),
+        danger = !G.ask[t] && !mine && ax < 78,
+        go = busy;
+      rest.sort(function (a, b) {
+        return hyp(b.x - k.x, b.y - k.y) - hyp(a.x - k.x, a.y - k.y);
+      });
+      rest.forEach(function (p) {
+        var me = hu && G.P[G.me] === p,
+          d = hyp(clamp(p.x, bx + 3, bx + 27) - p.x, 84 - p.y);
+        p.chg = 0;
+        if (p === c || k.to === p || p.wind > 0 || p.lunge > 0 || p.down > 0 || k.shot && k.shot.by === p || go >= 3) return;
+        if (danger && d > 22) return;
+        if (me) {
+          // the man you are skating goes last, and only once the play is away from him
+          if (rest.length > 1 || busy || hyp(p.x - k.x, p.y - k.y) < 13) return;
+          var q = null,
+            qd = 1e9;
+          skaters(0).forEach(function (m) {
+            if (m === p || m.down > 0) return;
+            var h = hyp(m.x - k.x, m.y - k.y);
+            if (h < qd) {
+              qd = h;
+              q = m;
+            }
+          });
+          if (!q) return;
+          G.me = G.P.indexOf(q);
+        }
+        p.chg = 1;
+        go++;
+      });
+    });
+  }
+  function benchGo(p, dt) {
+    var bx = benX(p.tm);
+    steer(p, clamp(p.x, bx + 3 + +p.role.charAt(1) * 3, bx + 27 - +p.role.charAt(1) * 3), 86, p.top * 1.1, dt);
+    if (p.y > 81.6 && p.x > bx + 1 && p.x < bx + 29) {
+      p.hop = HOP;
+      p.down = HOP;
+      p.chg = 0;
+      p.vx = p.vy = 0;
+      p.swp = 0;
+    }
+  }
+  function hopStep(p, dt) {
+    p.hop -= dt;
+    p.vx = p.vy = 0;
+    if (p.hop < HOP / 2 && !p.swp) {
+      p.swp = 1;
+      p.ln = G.ln[p.tm];
+      if (G.puck.chain) G.puck.chain = G.puck.chain.filter(function (m) {
+        return m !== p;
+      });
+      named(p);
+      p.st = 1;
+    }
+    p.down = p.hop;
+    if (p.hop <= 0) {
+      p.hop = p.down = 0;
+      p.y = 82;
+      p.vy = -12;
+      p.cd = 0.2;
+    }
+  }
+  // a whistle in the middle of a change: everybody lines up with the new line
+  function lineSet() {
+    G.P.forEach(function (p) {
+      p.chg = p.hop = 0;
+      if (p.role === 'G' || p.box > 0 || p.ln === G.ln[p.tm]) return;
+      p.ln = G.ln[p.tm];
+      named(p);
+      p.st = 1;
+    });
+    G.ask = [0, 0];
+    G.flyT = [0, 0];
+    G.lrT = 0;
   }
   // at a whistle: the line you asked for, or the freshest one once this one is spent. The lower lines need to be a little fresher to get the call
   function lineCheck() {
@@ -36073,6 +36216,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function faceoff(x, y, why) {
     lineCheck();
+    lineSet();
     goalieCheck();
     var best = DOTS[0],
       bd = 1e9;
@@ -36143,7 +36287,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       c0 = centre(0),
       c1 = centre(1);
     var p0 = 0.5 + 0.12 * (c0.off - c1.off);
-    if (human(0)) p0 = f.tap > 0 ? 0.84 : f.tap < 0 ? 0.2 : 0.42 - 0.06 * (level - 1);
+    if (human(0)) p0 = f.tap > 0 ? rl() ? RP.fo : 0.84 : f.tap < 0 ? 0.2 : 0.42 - 0.06 * (level - 1);
     var w = Math.random() < p0 ? 0 : 1,
       d = dirOf(w),
       backs = skaters(w).filter(function (m) {
@@ -36313,6 +36457,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     k.to = best;
     k.toT = 1.6;
     best.safe = 0;
+    h3An(p, 'pass');
     p.face = sgn(Math.cos(a)) || p.face;
     p.pose = 6;
     p.poseT = 0.22;
@@ -36327,7 +36472,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       slap = power > 0.35,
       sp = (slap ? 84 + 26 * clamp((power - 0.35) / 0.55, 0, 1) : 74) * p.shotK;
     var ty = MIDY + clamp(aim, -1, 1) * 2.55;
-    var err = (0.5 + (slap ? 0.9 : 0.35) + dist * 0.012) * (1.25 - 0.5 * (p.shotR || 0.5)) * (usr(p.tm) ? LEVEL[level].aim : LEVEL[level].err);
+    var err = (0.5 + (slap ? 0.9 : 0.35) + dist * 0.012) * (1.25 - 0.5 * (p.shotR || 0.5)) * (usr(p.tm) ? LEVEL[level].aim : LEVEL[level].err) * (rl() ? usr(p.tm) ? RP.uerr : RP.err : 1);
     ty += rnd(-err, err);
     var a = Math.atan2(ty - p.y, gx - p.x);
     k.x = p.x + Math.cos(a) * 3;
@@ -36349,6 +36494,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     p.pose = 6;
     p.poseT = 0.32;
     p.wind = 0;
+    h3An(p, 'shot', { slap: slap });
     slap ? sfx.slap() : sfx.stick();
     spray(p.x + d * 2, p.y, slap ? 8 : 3, d);
   }
@@ -36398,15 +36544,23 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (o.tm === p.tm || o.down > 0 || o.role === 'G' || p.lunge <= 0) return;
       if (hyp(o.x - p.x, o.y - p.y) > (hu ? 4.7 : 3.7)) return;
       p.lunge = 0;
+      if (o.deke > 0 && G.puck.own === o && Math.random() < 0.8 - 0.1 * level) {
+        // nothing there but air
+        p.vx *= 0.5;
+        p.vy *= 0.5;
+        return;
+      }
       var carry = G.puck.own === o,
         rel = hyp(p.vx - o.vx, p.vy - o.vy);
       var pr = 0.42 + 0.22 * (p.mass - o.mass) + Math.min(0.14, rel * 0.004) - (o.deke > 0 ? 0.4 : 0);
       if (!hu) {
-        pr *= 0.3 + 0.6 * (usr(p.tm) ? 0.5 : LEVEL[level].chk);
+        pr *= (rl() && !usr(p.tm) ? RP.hit : 1) * (0.3 + 0.6 * (usr(p.tm) ? 0.5 : LEVEL[level].chk));
         if (carry && o.safe > 0) pr = 0;
-      } else pr += 0.16 - 0.06 * level;
-      ps(p).hits++;
-      G.st[p.tm].hits++;
+      } else pr += 0.16 - 0.06 * level - (rl() ? RP.flat : 0);
+      if (!rl()) {
+        ps(p).hits++;
+        G.st[p.tm].hits++;
+      }
       sfx.hit();
       spray((p.x + o.x) / 2, (p.y + o.y) / 2, 9, sgn(o.x - p.x));
       {
@@ -36430,11 +36584,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       } else {
         o.vx *= 0.55;
         o.vy *= 0.55;
+        h3An(o, 'bump');
       }
-      if (carry && (flat || hu && !(o.deke > 0) && Math.random() < 1 - 0.15 * level || !(o.safe > 0) && Math.random() < 0.2)) {
+      if (carry && (flat || hu && !(o.deke > 0) && Math.random() < (rl() ? RP.knock : 1) - 0.15 * level * (rl() ? 0.4 : 1) || !(o.safe > 0) && Math.random() < 0.2)) {
         loose(p.lx * rnd(6, 14) + rnd(-5, 5), p.ly * rnd(6, 14) + rnd(-5, 5), o);
         if (hu) say(flat ? 'BIG HIT' : 'KNOCKED LOOSE', p.nm + ' on ' + o.nm, 0.9);
       } else if (hu && flat) say('BIG HIT', p.nm + ' on ' + o.nm, 0.9);
+      if (rl() && (carry && G.puck.own !== o || flat && G.puck.last === o)) {
+        ps(p).hits++;
+        G.st[p.tm].hits++;
+      }
       p.vx *= 0.4;
       p.vy *= 0.4;
     });
@@ -36446,6 +36605,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     p.cd = hu ? 0.34 : 0.55;
     p.pose = 6;
     p.poseT = 0.24;
+    h3An(p, 'poke');
     var o = G.puck.own;
     if (hu) noise(0.03, 0.05);
     if (!o || o.tm === p.tm || o.role === 'G') return true;
@@ -36456,7 +36616,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (hu) say('', 'Out of reach', 0.5);
       return true;
     }
-    var pr = hu ? clamp(0.78 - h * 0.07 - 0.07 * level, 0.2, 0.75) - (o.deke > 0 ? 0.35 : 0) : (0.42 - h * 0.03 - (o.deke > 0 ? 0.35 : 0) + 0.1 * (p.mass < 1 ? 1 : 0)) * (0.3 + 0.6 * (usr(p.tm) ? 0.5 : LEVEL[level].chk)) * (o.safe > 0 ? 0.2 : 1);
+    var pr = hu ? clamp(0.78 - h * 0.07 - 0.07 * level, 0.2, 0.75) * (rl() ? RP.pokeH : 1) - (o.deke > 0 ? 0.35 : 0) : (0.42 - h * 0.03 - (o.deke > 0 ? 0.35 : 0) + 0.1 * (p.mass < 1 ? 1 : 0)) * (0.3 + 0.6 * (usr(p.tm) ? 0.5 : LEVEL[level].chk)) * (o.safe > 0 ? 0.2 : 1) * (rl() && usr(o.tm) ? RP.poke : 1);
     if (Math.random() < pr) {
       var a = Math.atan2(p.y - o.y, p.x - o.x) + rnd(-0.5, 0.5),
         v = hu ? 9 : 14;
@@ -36472,15 +36632,55 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     }
     return true;
   }
-  function deke(p, sy) {
+  function deke(p, iy, ix) {
     if (p.cd > 0 || p.down > 0) return;
-    p.cd = 0.9;
-    p.deke = 0.34;
+    var sp = hyp(p.vx, p.vy),
+      hx = sp > 3 ? p.vx / sp : p.yw !== undefined && v3On() ? Math.cos(p.yw) : p.face,
+      hy = sp > 3 ? p.vy / sp : p.yw !== undefined && v3On() ? Math.sin(p.yw) : 0,
+      cr = hx * iy - hy * (ix || 0),
+      no = nearestOpp(p, p.x + hx * 3, p.y + hy * 3),
+      s;
+    // the way the stick points; straight ahead goes round the nearest man
+    if (Math.abs(cr) > 0.3) s = sgn(cr);else if (no.o && no.d < 16) s = -sgn(hx * (no.o.y - p.y) - hy * (no.o.x - p.x)) || 1;else s = sgn(hx * (MIDY - p.y)) || 1;
+    p.cd = 1.05;
+    p.deke = 0.5;
     p.dkT = G.t;
-    var s = sy || (p.y > MIDY ? -1 : 1);
-    p.vy += s * 15;
-    p.vx *= 0.92;
-    spray(p.x, p.y, 4, p.face);
+    p.dk = {
+      hx: hx,
+      hy: hy,
+      s: s,
+      f: Math.max(sp * 0.97, 11)
+    };
+    spray(p.x, p.y, 7, p.face);
+    if (human(p.tm)) sfx.stick();
+    var bit = null;
+    G.P.forEach(function (o) {
+      if (o.tm === p.tm || o.role === 'G' || o.down > 0 || o.hop > 0 || o.box > 0 || human(0) && o === G.P[G.me]) return;
+      var dx = o.x - p.x,
+        dy = o.y - p.y;
+      if (hyp(dx, dy) > 12 || dx * hx + dy * hy < -2) return;
+      if (Math.random() < (usr(p.tm) ? 0.78 - 0.13 * level : 0.4)) {
+        o.bit = 0.65;
+        o.bx = hy * s;
+        o.by = -hx * s;
+        o.lunge = 0;
+        bit = o;
+      }
+    });
+    if (bit) p.safe = Math.max(p.safe || 0, 0.9);
+    if (bit && human(p.tm)) say('DEKE', p.nm + ' slips ' + bit.nm, 0.9);
+  }
+  // half a second: a short step the wrong way, then hard across
+  function dekeStep(p) {
+    var d = p.dk,
+      t = 0.5 - p.deke,
+      l = t < 0.12 ? -7 : 27 * Math.pow(1 - (t - 0.12) / 0.38, 0.7);
+    if (G.puck.own !== p) {
+      p.dk = null;
+      return;
+    }
+    p.vx = d.hx * d.f - d.hy * d.s * l;
+    p.vy = d.hy * d.f + d.hx * d.s * l;
   }
   // moving a skater toward a point
   function steer(p, tx, ty, speed, dt) {
@@ -36496,7 +36696,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function thrust(p, ix, iy, speed, dt) {
     var m = hyp(ix, iy),
-      top = speed * (G.puck.own === p ? 0.97 : 1) * (p.role === 'G' ? 1 : 0.87 + 0.13 * G.en[p.tm][G.ln[p.tm]]);
+      top = speed * (G.puck.own === p ? 0.97 : 1) * (p.role === 'G' ? 1 : 0.87 + 0.13 * G.en[p.tm][p.ln || 0]);
     if (m > 0.08) {
       var tvx = ix / Math.max(1, m) * top,
         tvy = iy / Math.max(1, m) * top,
@@ -36548,6 +36748,65 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     return ok;
   }
+  function rl() {
+    return perLen >= 5;
+  }
+  // a shot that hits a man in front of it
+  function blockStep(k, ox, oy) {
+    var sh = k.shot;
+    if (!sh || sh.done || k.z > 3.6) return;
+    var hit = null;
+    G.P.forEach(function (m) {
+      if (hit || m.tm === sh.by.tm || m.role === 'G' || m.down > 0 || m.hop > 0 || m.box > 0) return;
+      var dx = k.x - ox,
+        dy = k.y - oy,
+        L2 = dx * dx + dy * dy || 1,
+        u = clamp(((m.x - ox) * dx + (m.y - oy) * dy) / L2, 0, 1);
+      if (hyp(ox + dx * u - m.x, oy + dy * u - m.y) > 1.9) return;
+      sh.seen = sh.seen || [];
+      if (sh.seen.indexOf(m) >= 0) return;
+      sh.seen.push(m);
+      if (Math.random() < (usr(sh.by.tm) ? RP.blockU : RP.block)) hit = m;
+    });
+    if (!hit) return;
+    G.st[hit.tm].blk = (G.st[hit.tm].blk || 0) + 1;
+    k.shot = null;
+    k.to = null;
+    k.x = hit.x + sgn(sh.by.x - hit.x) * 1.6;
+    k.y = hit.y;
+    var a = Math.atan2(sh.by.y - hit.y, sh.by.x - hit.x) + rnd(-1.3, 1.3),
+      v = rnd(12, 26);
+    k.vx = Math.cos(a) * v;
+    k.vy = Math.sin(a) * v;
+    k.vz = rnd(0, 5);
+    k.free = 0.12;
+    k.last = hit;
+    k.by = null;
+    sfx.board();
+    h3An(hit, 'bump');
+    if (human(hit.tm) || human(sh.by.tm)) say('BLOCKED', hit.nm + ' gets in front of it', 0.8);
+  }
+  var RP = W._ghkRP = {
+    block: 0.6,
+    blockU: 0.85,
+    flat: 0.18,
+    err: 1.25,
+    top: 0.94,
+    chk: 1.5,
+    set0: 2.5,
+    set1: 7,
+    gk: [0.18, 0.12, 0.1],
+    ug: 0.26,
+    chkU: 0.7,
+    poke: 2,
+    fo: 0.62,
+    knock: 0.26,
+    hit: 1.9,
+    pokeH: 0.55,
+    uerr: 1.9,
+    frz: 0.6,
+    out: 0.14
+  };
   function carrierAI(p, dt) {
     var d = dirOf(p.tm),
       gx = goalX(p.tm),
@@ -36563,6 +36822,19 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       ty = MIDY + (p.y > MIDY ? 9 : -9);
     }
     if (no.o && no.d < 11 && (no.o.x - p.x) * d > -2) ty += (p.y >= no.o.y ? 1 : -1) * 13;
+    var wait9 = false;
+    if (rl()) {
+      // in their end they work it round the outside until something opens up
+      var inz = (gx - p.x) * d < 62,
+        z9 = G.setZ = G.setZ || [0, 0];
+      if (!inz) z9[p.tm] = 0;else if (!z9[p.tm]) z9[p.tm] = G.t + rnd(RP.set0, RP.set1);
+      wait9 = inz && G.t < z9[p.tm] - (human(1 - p.tm) ? 2.5 : 0) && dist > 11;
+      if (wait9) {
+        tx = gx - d * (30 + 14 * Math.sin(G.t * 0.55));
+        ty = MIDY + 27 * Math.sin(G.t * 0.8 + p.tm * 2);
+        if (no.o && no.d < 9) ty += (p.y >= no.o.y ? 1 : -1) * 10;
+      }
+    }
     ty = clamp(ty, 7, 78);
     {
       var blue = p.tm === 0 ? 125 : 75;
@@ -36586,7 +36858,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     G.think[p.tm] = (usr(p.tm) ? 0.3 : L.think) * rnd(0.7, 1.3);
     var inZone = (gx - p.x) * d < 62,
       angleOk = Math.abs(p.y - MIDY) < dist * 0.95 + 4;
-    if (dist < 27 && angleOk && (dist < 10.5 || no.d < 6 && dist < 19 || Math.random() < 0.03) && laneClear(p, gx, MIDY, 2.4)) {
+    if (!wait9 && dist < (rl() ? 46 : 27) && angleOk && (rl() && dist > 19 && Math.random() < 0.12 || dist < 10.5 || no.d < 6 && dist < 19 || Math.random() < 0.03) && (rl() && Math.random() < 0.5 || laneClear(p, gx, MIDY, 2.4))) {
       var far = dist > 24 && no.d > 9;
       p.wind = 0.01;
       p.windT = far ? rnd(0.45, 0.8) : rnd(0.05, 0.2);
@@ -36610,7 +36882,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         best = m;
       }
     });
-    if (best && (no.d < 9 || bs > 13 || Math.random() < 0.18)) {
+    if (best && (no.d < 9 || bs > 13 || Math.random() < (wait9 ? 0.4 : 0.18))) {
+      if (rl() && G.setZ[p.tm] && !wait9) G.setZ[p.tm] = Math.max(G.setZ[p.tm], G.t + rnd(0.3, 1.6));
       pass(p, best.x - p.x, best.y - p.y);
       return;
     }
@@ -36712,8 +36985,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         var h = hyp(c.x - p.x, c.y - p.y);
         p.aiT = (p.aiT || 0) - dt;
         if (p.cd <= 0 && h < 5 && p.aiT <= 0) {
-          p.aiT = rnd(1.1, 2.2) / (0.5 + 0.8 * (usr(p.tm) ? 0.5 : LEVEL[level].chk));
-          if (Math.random() < 0.5) check(p);else poke(p);
+          p.aiT = rnd(1.1, 2.2) * (rl() ? usr(c.tm) ? RP.chkU : RP.chk : 1) / (0.5 + 0.8 * (usr(p.tm) ? 0.5 : LEVEL[level].chk));
+          if (Math.random() < (rl() ? 0.6 : 0.5)) check(p);else poke(p);
           p.cd += 0.5;
         }
         return;
@@ -36731,7 +37004,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var ty = MIDY;
     if (k.own === g) {
       g.hold -= dt;
-      if (g.hold <= 0) {
+      if (g.hold <= 0 && g.frz) {
+        g.frz = false;
+        whistle(g.x, g.y, g.full + ' covers the puck');
+      } else if (g.hold <= 0) {
         var best = null,
           bs = -1e9;
         skaters(t).forEach(function (m) {
@@ -36798,6 +37074,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       fx = ownX(p.tm) + dirOf(p.tm) * 20;
     if (G.puck.own === p) loose(0, 0, p);
     p.box = PEN();
+    p.chg = p.hop = 0;
     p.x = -900 - G.P.indexOf(p) * 12;
     p.y = -900;
     p.vx = p.vy = 0;
@@ -36893,7 +37170,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     as.forEach(function (m) {
       ps(m).a++;
     });
-    if (sh && sh.by.tm === t && !sh.counted) {
+    if (!sh || !sh.counted) {
       ps(sc).sog++;
       G.st[t].sog++;
     }
@@ -36943,8 +37220,14 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (k.inNet) return;
     if (k.own) {
       var p = k.own;
-      k.x = p.x + p.face * (p.role === 'G' ? 1 : 2.9);
-      k.y = p.y + 0.5;
+      if (v3On() && p.yw !== undefined && p.role !== 'G') {
+        k.x = p.x + Math.cos(p.yw) * 2.9;
+        k.y = p.y + Math.sin(p.yw) * 2.9;
+        wall(k, 0.5);
+      } else {
+        k.x = p.x + p.face * (p.role === 'G' ? 1 : 2.9);
+        k.y = p.y + 0.5;
+      }
       k.z = 0;
       k.vx = p.vx;
       k.vy = p.vy;
@@ -36967,10 +37250,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         k.vy = ny / nh * sp0;
       }
     }
-    var ox = k.x;
+    var ox = k.x,
+      oy9 = k.y;
     k.x += k.vx * dt;
     k.y += k.vy * dt;
     var f = Math.exp(-(k.z > 0.1 ? 0.12 : 0.42) * dt);
+    if (rl() && state === 'live') blockStep(k, ox, oy9);
     k.vx *= f;
     k.vy *= f;
     if (k.z > 0 || k.vz > 0) {
@@ -37024,19 +37309,22 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var R = (0.45 + 0.55 * g.gk) * (usr(g.tm) ? LEVEL[level].ug : LEVEL[level].gk),
         reach = 1.8 + 0.8 * R,
         off = Math.abs(k.y - g.y);
-      sh.counted = true;
-      ps(sh.by).sog++;
-      G.st[sh.by.tm].sog++;
       var pr = off < reach ? clamp(0.93 - (sh.sp - 70) * 0.003 - (1 - Math.min(1, R)) * 0.25 - off * 0.07 + (usr(g.tm) ? (LEVEL[level].ug - 1) * 0.9 + 0.03 : 0) - (sh.by.dkT != null && sh.t - sh.by.dkT < 0.8 ? 0.12 : 0), 0.45, 0.985) : clamp(0.4 * R - (off - reach) * 0.3, 0, 0.4);
+      if (rl()) pr = 1 - (1 - pr) * (usr(g.tm) ? RP.ug : RP.gk[level]) * (perLen > 5 ? 0.6 : 1);
       if (Math.random() < pr) {
+        sh.counted = true;
+        ps(sh.by).sog++;
+        G.st[sh.by.tm].sog++;
         ps(g).sv++;
         sfx.save();
+        if (v3On() && W.H3 && W.H3.ready) W.H3.save(g, k);
         g.pose = 9;
         g.poseT = 0.5;
         k.shot = null;
         if (Math.random() < 0.42 + 0.2 * R && sh.sp < 100) {
           own(g);
           g.hold = rnd(0.5, 1.1);
+          g.frz = rl() && Math.random() < (usr(g.tm) ? RP.frz : 0.85);
           say('SAVE', g.full, 1);
         } else {
           var a = rnd(-1.1, 1.1);
@@ -37085,6 +37373,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         if (Math.abs(dot) > 12) sfx.board();
         if (Math.abs(dot) > 48 && !(G.shk > 0)) shake(k.x, 0.22);
       }
+      if (rl() && k.shot && state === 'live' && k.shot.sp > 60 && Math.random() < RP.out) {
+        whistle(k.x, k.y, 'Out of play');
+      }
       if (k.shot) k.shot = null;
     }
     // picking it up
@@ -37113,7 +37404,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (oneT && human(best.tm) && press.held[0]) {
         var v = inputVec();
         G.one = best;
-        shoot(best, 0.6, -v.y);
+        shoot(best, 0.6, v3On() ? v.y : -v.y);
         say('ONE-TIMER', '', 0.8);
         return;
       }
@@ -37143,6 +37434,238 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     y: 0
   };
   var kb = {};
+  // ---------- 3D (it only draws the game that is already here; with it off, or on a phone that can't, the classic look plays on)
+  var v3 = store.get('sk_gdh_3d', true) !== false,
+    v3Bad = false,
+    cam3 = store.get('sk_gdh_cam3', 'high'),
+    h3cv = null,
+    h3w = 0,
+    h3lv = 0;
+  if (!/^(high|top|side)$/.test(cam3)) cam3 = 'high';
+  function v3On() {
+    return v3 && !v3Bad;
+  }
+  function h3An(p, n, o) {
+    if (v3On() && W.H3 && W.H3.ready) W.H3.anim(p, n, o);
+  }
+  function h3Fail(e) {
+    W._h3kErr = String(e && e.stack || e);
+    v3Bad = true;
+    if (h3cv) h3cv.style.display = 'none';
+    if (G) {
+      G.msg = '3D NOT AVAILABLE HERE';
+      G.sub = 'Playing the classic look';
+      G.msgT = 2.4;
+    }
+  }
+  function h3Size() {
+    if (W.H3 && W.H3.init9 && L) W.H3.size(L, S, Math.min(W.devicePixelRatio || 1, [2, 1.6, 1.3, 1.1][Math.min(3, h3lv)]));
+  }
+  // the 3D code sits in games-3d.js and is fetched the first time it is wanted
+  var h3Net = false;
+  function h3Need(cb) {
+    var g = G,
+      s = document.createElement('script'),
+      bad = function (why) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        if (G !== g || !mounted) return;
+        h3Net = true;
+        h3Fail(why);
+        G.msg = 'PLAYING CLASSIC';
+        G.sub = why;
+        G.msgT = 3.5;
+      };
+    s.src = 'games-3d.js';
+    s.onload = function () {
+      if (!W._h3kBoot) bad('games-3d.js is out of date. Upload the newest one');else if (G === g && mounted) cb();
+    };
+    s.onerror = function () {
+      bad('games-3d.js did not load');
+    };
+    document.head.appendChild(s);
+  }
+  // leaving: hand the phone its graphics memory back
+  function h3Free() {
+    if (!h3cv) return;
+    try {
+      W.HK.R.dispose();
+      W.HK.R.forceContextLoss();
+    } catch (e) {}
+    if (h3cv.parentNode) h3cv.parentNode.removeChild(h3cv);
+    h3cv = null;
+    W.H3 = W.HK = null;
+  }
+  function h3Match() {
+    if (h3Net) h3Net = v3Bad = false;
+    if (!v3On()) return;
+    if (!W._h3kBoot) {
+      h3Need(h3Match);
+      return;
+    }
+    try {
+      if (!W.H3) W._h3kBoot();
+      if (!h3cv) {
+        h3cv = document.createElement('canvas');
+        h3cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:auto';
+        W.H3.init(h3cv);
+        W.H3.init9 = true;
+      }
+      if (h3cv.parentNode !== stage) stage.insertBefore(h3cv, stage.firstChild);
+      h3cv.style.display = 'block';
+      cv.style.position = 'relative';
+      cv.style.zIndex = 1;
+      W.H3.cam = cam3;
+      h3Size();
+      var g = G;
+      W.H3.match(g, { logo: W._nhlParentLogoUrl ? W._nhlParentLogoUrl(g.tm[g.home].ab) : '' }, function () {
+        if (G !== g) return;
+        W.H3.snap();
+      });
+    } catch (e) {
+      h3Fail(e);
+    }
+  }
+  function draw3(c, dt) {
+    // the ice, the men and the puck in 3D; names, score strip, buttons and cards on top as always
+    c.clearRect(0, 0, LW, VH);
+    if (!W.H3 || !W.H3.ready) {
+      c.fillStyle = '#090c13';
+      c.fillRect(0, 0, LW, VH);
+      tx2(c, 'GETTING THE ICE READY', LW / 2, VH / 2, '#fff', 20, 'center', 1);
+      if (state === 'face') G.fo.t = 1.5;
+      return;
+    }
+    if (state === 'goal' && G.rp) {
+      try {
+        W.H3.play(G, Math.min(G.rp.t, W.H3.clipLen - 0.02), dt || 0.016);
+      } catch (e) {
+        h3Fail(e);
+        return;
+      }
+      drawHud(c);
+      drawRep(c);
+      return;
+    }
+    if (state !== 'live' && !(G.rpN = (G.rpN || 0) + 1 & 7)) h3Soon();
+    var me = human(0) ? G.P[G.me] : null;
+    G.pt = null;
+    if (me && state === 'live' && G.puck.own === me) {
+      var v = inputVec();
+      G.pt = passTarget(me, v.x, v.y);
+    }
+    try {
+      W.H3.draw(G, state, me && !(me.box > 0) ? me : null, G.pt, dt);
+    } catch (e) {
+      h3Fail(e);
+      return;
+    }
+    G.P.forEach(function (p) {
+      if (p.box > 0) return;
+      var mine = me === p;
+      if (!(mine || G.puck.own === p && p.role !== 'G' || G.pt === p)) return;
+      var q3 = W.H3.scr(p.x, p.y, p.down > 0 ? 0.9 : 2.12);
+      if (q3.z > 1 || q3.x < -0.05 || q3.x > 1.05 || q3.y < 0.04 || q3.y > 1.05) return;
+      var q = tagOf(((mine && p.num ? p.num + ' ' : '') + p.nm).toUpperCase(), mine),
+        x = q3.x * LW,
+        y = q3.y * VH;
+      c.drawImage(q, x - q.w / 2, y - 21, q.w, 20);
+      if (mine) {
+        c.fillStyle = 'rgba(8,14,26,.8)';
+        c.fillRect(x - 18, y - 3, 36, 4.4);
+        c.fillStyle = p.st > 0.25 ? '#3ddc84' : '#ff5b5b';
+        c.fillRect(x - 17, y - 2, 34 * p.st, 2.4);
+        if (p.wind > 0) {
+          var f = Math.min(1, p.wind / 0.9);
+          c.fillStyle = 'rgba(8,14,26,.8)';
+          c.fillRect(x - 26, y + 4, 52, 6);
+          c.fillStyle = f < 0.38 ? '#cfe2ff' : '#ffb020';
+          c.fillRect(x - 25, y + 5, 50 * f, 4);
+        }
+      }
+    });
+    // our man is off the picture: an arrow at the edge points to him
+    if (me && !(me.box > 0)) {
+      var a3 = W.H3.scr(me.x, me.y, 0.9);
+      if (a3.x < 0 || a3.x > 1 || a3.y > 1.02) {
+        var ax = clamp(a3.x, 0.03, 0.97) * LW,
+          ay = clamp(a3.y, 0.2, 0.93) * VH;
+        c.fillStyle = '#ffd21e';
+        c.beginPath();
+        c.arc(ax, ay, 9, 0, 7);
+        c.fill();
+      }
+    }
+    drawCard(c, dt);
+    drawHud(c);
+    drawMsg(c);
+    if (state === 'goal' && G.gc) {
+      drawGoal(c);
+      if (!G.rp && G.wait < 0.22) wipe3(c, 1 - G.wait / 0.22, 0);
+    }
+    if (G.wp > 0) {
+      G.wp -= dt;
+      wipe3(c, 1 - Math.max(0, G.wp) / 0.24, 1);
+    }
+  }
+  // the line that will be next: its sweaters are painted while play is stopped
+  function h3Soon() {
+    if (!W.H3 || !W.H3.soon) return;
+    var L9 = [];
+    [0, 1].forEach(function (t) {
+      var n = nL(t),
+        R = RO(G.tm[t].ab);
+      if (n < 2 || !R) return;
+      var o = [0, 1, 2].slice(0, n).filter(function (i) {
+        return i !== G.ln[t];
+      }).sort(function (a, b) {
+        return G.en[t][b] - b * 0.07 - (G.en[t][a] - a * 0.07);
+      })[0];
+      SKR.forEach(function (r) {
+        var q = plAt(R, r + LX[o]);
+        if (q) L9.push({
+          tm: t,
+          role: r,
+          nm: q.nm,
+          full: q.full,
+          num: q.num
+        });
+      });
+    });
+    W.H3.soon(L9);
+  }
+  // a slanted sweep in the scoring club's colour hides the cut
+  function wipe3(c, u, out) {
+    var col = tCol(G.tm[G.gc ? G.gc.t : 0].ab),
+      w = LW + 160,
+      x = out ? -80 + u * w : -80 - w + u * w;
+    c.save();
+    c.beginPath();
+    c.moveTo(x + 70, 0);
+    c.lineTo(x + w + 70, 0);
+    c.lineTo(x + w - 10, VH);
+    c.lineTo(x - 10, VH);
+    c.closePath();
+    c.fillStyle = col;
+    c.fill();
+    c.clip();
+    c.fillStyle = mix(col, '#0b0f18', 0.45);
+    c.fillRect(x + w * 0.3, 0, w * 0.4, VH);
+    c.restore();
+  }
+  function drawRep(c) {
+    var t = G.rp.t,
+      cut = W.H3.clipCut,
+      col = tCol(G.tm[G.gc.t].ab);
+    plq(c, 16, SH + 12, 104, 28, 5, 'rgba(11,15,24,.92)');
+    plq(c, 16, SH + 12, 5, 28, 5, col);
+    tx2(c, 'REPLAY', 32, SH + 33, '#fff', 20, 'left', 1);
+    if (G.scorer) tx2(c, String(G.scorer.full).toUpperCase(), 130, SH + 33, '#fff', 18, 'left', 1);
+    if (human(0)) {
+      plq(c, LW - 176, VH - 34, 162, 24, 5, 'rgba(11,15,24,.8)');
+      tx2(c, 'Tap any button to skip', LW - 95, VH - 17, '#fff', 13, 'center');
+    }
+    if (t < 0.22) wipe3(c, t / 0.22, 1);else if (t > cut - 0.2 && t < cut) wipe3(c, (t - cut + 0.2) / 0.2, 0);else if (t >= cut && t < cut + 0.22) wipe3(c, (t - cut) / 0.22, 1);else if (G.wait < 0.2) wipe3(c, 1 - Math.max(0, G.wait) / 0.2, 0);
+  }
   function inputVec() {
     var x = stickV.x,
       y = stickV.y;
@@ -37155,6 +37678,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       x /= m;
       y /= m;
     }
+    if (v3On() && cam3 !== 'side') return {
+      x: -y,
+      y: -x
+    }; // behind the skater: up the screen is up the ice
     return {
       x: x,
       y: -y
@@ -37169,7 +37696,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       p.wind += dt;
       thrust(p, v.x * 0.35, v.y * 0.35, p.top, dt);
       if (press.rel[0] || p.wind > 1.1) {
-        shoot(p, p.wind, -v.y);
+        shoot(p, p.wind, v3On() ? v.y : -v.y);
       }
       return;
     }
@@ -37180,7 +37707,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         p.wind = 0.01;
         p.pose = 5;
         p.poseT = 1.2;
-      } else if (press.b[1]) pass(p, v.x, v.y);else if (press.b[2]) deke(p, sgn(v.y));
+      } else if (press.b[1]) pass(p, v.x, v.y);else if (press.b[2]) deke(p, v.y, v.x);
     } else {
       if (press.b[0]) G.want = {
         a: 0,
@@ -37247,6 +37774,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       G.wait -= dt;
       G.P.forEach(function (p) {
         if (p.box > 0) return;
+        if (p.hop > 0) {
+          hopStep(p, dt);
+          return;
+        }
         var fr = Math.exp(-2 * dt);
         p.vx *= fr;
         p.vy *= fr;
@@ -37257,8 +37788,22 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       });
       puckStep(dt);
       camStep(dt);
-      if (state === 'goal' && G.wait < 3.4 && (press.b[0] || press.b[1] || press.b[2] || press.b[3])) G.wait = 0;
+      if (state === 'goal' && !G.rp && G.wait < 3.4 && (press.b[0] || press.b[1] || press.b[2] || press.b[3])) G.wait = 0;
+      if (state === 'goal' && G.rp) {
+        G.rp.t += dt;
+        if (G.rp.t > 0.4 && (press.b[0] || press.b[1] || press.b[2] || press.b[3])) G.wait = 0;
+      }
+      if (G.wait <= 0 && state === 'goal' && !G.rp && v3On() && W.H3 && W.H3.ready && W.H3.canReplay()) {
+        G.rp = {
+          t: 0
+        };
+        G.wait = W.H3.clipLen;
+        press.clear();
+        return;
+      }
       if (G.wait <= 0) {
+        if (G.rp) G.wp = 0.24;
+        G.rp = null;
         if (G.over) {
           finish();
           return;
@@ -37272,10 +37817,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     {
       var r = dt / (13.5 * perLen);
       [0, 1].forEach(function (t) {
-        var on = G.ln[t],
-          up = nL(t) > 2 ? 0.8 : 1.15;
+        var up = nL(t) > 2 ? 0.8 : 1.15;
         G.en[t] = G.en[t].map(function (v, i) {
-          return i === on ? Math.max(0, v - r) : Math.min(1, v + r * up);
+          var on5 = G.P.filter(function (m) {
+            return m.tm === t && m.role !== 'G' && !(m.box > 0) && (m.ln || 0) === i;
+          }).length / 5;
+          return on5 > 0 ? Math.max(0, v - r * on5) : Math.min(1, v + r * up);
         });
       });
     }
@@ -37300,17 +37847,29 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         }
       }
     });
+    flyStep(dt);
     var me = G.P[G.me];
     G.P.forEach(function (p) {
       if (p.box > 0) return;
+      if (p.hop > 0) {
+        hopStep(p, dt);
+        return;
+      }
       if (p.down > 0) {
         p.down -= dt;
         var fr = Math.exp(-3 * dt);
         p.vx *= fr;
         p.vy *= fr;
-      } else if (p.role === 'G') goalieAI(p, dt);else if (p === me && human(0)) humanStep(p, dt);else {
+      } else if (p.role === 'G') goalieAI(p, dt);else if (p === me && human(0)) humanStep(p, dt);else if (p.chg) benchGo(p, dt);else {
         if (p.wind > 0 && G.puck.own !== p) p.wind = 0;
         skaterAI(p, dt);
+      }
+      if (p.dk) if (p.deke > 0 && !(p.down > 0)) dekeStep(p);else p.dk = null;
+      if (p.bit > 0) {
+        // he went for the fake
+        p.bit -= dt;
+        p.vx = p.bx * 12;
+        p.vy = p.by * 12;
       }
       if (p.role !== 'G') {
         p.x += p.vx * dt;
@@ -37339,7 +37898,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         dx = b.x - a.x,
         dy = b.y - a.y,
         h = hyp(dx, dy);
-      if (h < 2.6 && h > 0.01) {
+      if (h < 2.6 && h > 0.01 && !a.hop && !b.hop) {
         var push = (2.6 - h) / 2,
           ux = dx / h,
           uy = dy / h;
@@ -38698,7 +39257,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       k = kOf(p.y),
       x = prx(p.x, k),
       y = pry(k);
-    if (x < -90 || x > LW + 90) return;
+    if (p.hop > 0 || x < -90 || x > LW + 90) return;
     var T = TYPE[p.type] || TYPE[1],
       f = FS * k,
       g = p.role === 'G',
@@ -38959,6 +39518,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       h = 68,
       x = LW / 2 - w / 2,
       y = VH - 18 - h;
+    if (v3On()) {
+      c.globalAlpha = cardA * 0.94;
+      c.save();
+      c.translate(14, SH + 8);
+      c.scale(0.72, 0.72);
+      c.drawImage(cardDraw(cardP), 0, 0, w, h);
+      c.restore();
+      c.globalAlpha = 1;
+      return;
+    }
     var under = false;
     var hit = function hit(px, py, r) {
       return px > x - r && px < x + w + r && py > y - 4;
@@ -39319,6 +39888,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       tx2(c, 'GETTING THE ICE READY', LW / 2, VH / 2, '#fff', 20, 'center', 1);
       return;
     }
+    if (v3On()) {
+      draw3(c, dt);
+      return;
+    }
     if (state !== 'live') warm();
     iceV(c);
     G.pt = null;
@@ -39400,7 +39973,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     last = now;
     if (G && state !== 'menu' && state !== 'pause' && state !== 'final') {
       update(dt);
-      if (!lite && state === 'live') {
+      if (v3On() && state === 'live' && W.H3 && W.H3.ready) {
+        h3w = dt > 0.024 ? h3w + dt : Math.max(0, h3w - dt * 0.35);
+        if (h3w > 2 && h3lv < 4) {
+          h3w = 0;
+          h3lv++;
+          if (h3lv === 2) W.H3.mir = false;
+          h3Size();
+        }
+        W._h3kFps = W._h3kFps ? W._h3kFps * 0.95 + 0.05 / Math.max(0.001, dt) : 60;
+      } else if (!lite && state === 'live') {
         slow = dt > 0.03 ? slow + dt : Math.max(0, slow - dt * 0.5);
         if (slow > 2.5) {
           lite = true;
@@ -39457,6 +40039,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     iceK = '';
     stripK = '';
     padK = '';
+    h3Size();
   }
   function pt(e) {
     var rc = host.getBoundingClientRect(),
@@ -39497,6 +40080,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       k = k % n + 1;
       if (k === G.ln[0] + 1) k = 0;
       G.lreq = k;
+      G.lrT = 0;
       sfx.tick();
       return;
     }
@@ -39887,7 +40471,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     el.appendChild(g);
   }
-  var HOWH = '<p><b>Skating:</b> slide your left thumb anywhere on the left half. You always attack the right-hand goal.</p><p><b>With the puck:</b> SHOOT is a quick wrist shot when you tap it and a slap shot when you hold it and let go; push the stick up or down as you let go to pick a corner. PASS goes to the team-mate with the green ring; point the stick at another man to move the ring. Hold SHOOT while a pass is on its way for a one-timer. DEKE slips a checker. Hold TURBO to sprint until the green bar runs out.</p><p><b>Without it:</b> CHECK lunges at the puck carrier and knocks the puck loose if you reach him. POKE sweeps your stick at the puck and works best in close. SWITCH moves you to the man nearest the puck.</p><p><b>Face-offs:</b> tap any button just as the puck drops. Too early and you lose it.</p><p><b>Lines:</b> each club has three lines of five and two goalies. A line tires as it plays and skates slower when it is spent; a fresher line comes on at a whistle. Tap the yellow LINE box at the top to choose who comes on at the next whistle. Change your lines and pick your goalie before a game; the pause screen can swap goalies during one.</p><p><b>Players come in three builds.</b> Quick ones are fast and easy to knock down. Heavy ones are slower, hit hard and shoot hard.</p><p><b>Rules:</b> a hit on a man nowhere near the puck, a rough hit or a clumsy poke can draw a two-minute penalty and a power play. Offside is called when a team-mate is in the zone ahead of the puck; your wingers wait at the blue line for you. Icing is called when a puck shot from your own half crosses the far goal line untouched, unless you are short-handed. Three periods, then sudden death if it is tied.</p><p><b>Keyboard:</b> arrows or WASD to skate, I shoots, L passes, J dekes, K is turbo.</p>';
+  var HOWH = '<p><b>Skating:</b> slide your left thumb anywhere on the left half. In 3D you skate up the screen toward their goal; in Classic you attack the right-hand goal. The pause screen changes the 3D camera, and the menu switches between 3D and Classic.</p><p><b>With the puck:</b> SHOOT is a quick wrist shot when you tap it and a slap shot when you hold it and let go; push the stick up or down as you let go to pick a corner. PASS goes to the team-mate with the green ring; point the stick at another man to move the ring. Hold SHOOT while a pass is on its way for a one-timer. DEKE fakes one way and steps the other: point the stick to the side you want, or straight ahead to go round the nearest man. A checker who bites is left behind. Hold TURBO to sprint until the green bar runs out.</p><p><b>Without it:</b> CHECK lunges at the puck carrier and knocks the puck loose if you reach him. POKE sweeps your stick at the puck and works best in close. SWITCH moves you to the man nearest the puck.</p><p><b>Face-offs:</b> tap any button just as the puck drops. Too early and you lose it.</p><p><b>Lines:</b> each club has three lines of five and two goalies. A line tires as it plays and skates slower when it is spent. A fresher line comes on at a whistle, or over the boards during play when the puck is safe. Tap the yellow LINE box at the top to send the next line on right away; if play is stopped they come on at the face-off. Change your lines and pick your goalie before a game; the pause screen can swap goalies during one.</p><p><b>Players come in three builds.</b> Quick ones are fast and easy to knock down. Heavy ones are slower, hit hard and shoot hard.</p><p><b>Rules:</b> a hit on a man nowhere near the puck, a rough hit or a clumsy poke can draw a two-minute penalty and a power play. Offside is called when a team-mate is in the zone ahead of the puck; your wingers wait at the blue line for you. Icing is called when a puck shot from your own half crosses the far goal line untouched, unless you are short-handed. Three periods, then sudden death if it is tied.</p><p><b>Period length:</b> 2 and 3 minutes play fast. 5 minutes plays at an NHL pace: more setting up, blocked shots, sharper goalies, and totals close to a real game. 10 minutes plays the same way with about twice the totals.</p><p><b>Keyboard:</b> arrows or WASD to skate, I shoots, L passes, J dekes, K is turbo.</p>';
   function how() {
     var g = document.createElement('div');
     g.className = 'gbm ghk';
@@ -39965,9 +40549,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         ox: 0.42
       }, 246, 262) + '</div><div class="gbm-ht"><i>NHL' + (SN ? n ? SN.draft ? " \xB7 FANTASY SEASON" : " \xB7 CONTINUE SEASON" : " \xB7 SEASON COMPLETE" : " \xB7 WIN THE CUP") + '</i><div class="gbm-hn"' + (SN && Math.max(TCT(h).length, TNM(h).length) > 11 ? ' style="font-size:27px;line-height:27px"' : '') + '>' + (SN ? esc(TCT(h)) + '<br>' + esc(TNM(h)) : 'NHL<br>Season') + '</div><b>' + (SN ? rs(h) + " \xB7 " + sPlace() : '16, 41 or 82 games,<br>then the playoffs') + '</b>' + (n ? '<div class="gbm-nx">Next ' + hel(n.opp, 30) + (n.home ? 'v ' : 'at ') + TNM(n.opp) + '</div>' : '') + '</div><div class="gbm-hb">' + (SN ? n ? Bt('pl', 'PLAY') + Bt('ssn', 'SEASON', 1) : Bt('ssn', 'SEASON') : Bt('ssn', 'START')) + Bt('draft', SN ? 'DRAFT' : 'FANTASY DRAFT', 1) + '</div>') + '</div>' + '<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">' + Sp(myTeam, opTeam, '<div class="gbm-vh" style="top:7px">EXHIBITION</div><div class="ghk-x" style="position:absolute;left:8px;right:8px;top:23px;height:54px">' + side(myTeam, 'Y') + '<i style="font:italic 800 20px/22px TrvBC">VS</i>' + side(opTeam, 'O') + '</div><div class="gbm-vb" style="bottom:8px;left:10px;right:10px">' + Bt('go', 'DROP THE PUCK', 0, 'line-height:30px') + '</div>', 'height:116px;flex:none') + Cd("<span>Game setup</span><button data-a=\"how\" style=\"color:#fff;letter-spacing:1px;font-size:12px;font-weight:700\">HOW TO PLAY \u203A</button>", '<div class="gbm-op" style="gap:4px;padding:5px 10px;justify-content:space-around">' + [['Level', Sg('lv', LEVEL.map(function (l, i) {
         return [i, l.nm];
-      }), level)], ['Periods', Sg('q', [2, 3, 5].map(function (q) {
+      }), level)], ['Periods', Sg('q', [2, 3, 5, 10].map(function (q) {
         return [q, q + ' min'];
-      }), perLen)], ['Ice', Sg('home', [[1, 'Home'], [0, 'Away']], iAmHome ? 1 : 0)], ['Graphics', Sg('gx', [[0, 'Full'], [1, 'Smooth']], lite ? 1 : 0)]].map(function (r) {
+      }), perLen)], ['Ice', Sg('home', [[1, 'Home'], [0, 'Away']], iAmHome ? 1 : 0)], ['Graphics', Sg('gx', [[0, 'Full'], [1, 'Smooth']], lite ? 1 : 0)], ['Look', Sg('v3', [[1, '3D'], [0, 'Classic']], v3 ? 1 : 0)]].map(function (r) {
         return '<div class="gbm-sr">' + r[0] + '<div class="ghk-sg">' + r[1] + '</div></div>';
       }).join('') + '</div>', 'flex:1') + '</div></div>';
     };
@@ -40017,6 +40601,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       } else if (k === 'lv') {
         level = +v;
         store.set('sk_gdh_level', level);
+      } else if (k === 'v3') {
+        v3 = v === '1';
+        v3Bad = false;
+        store.set('sk_gdh_3d', v3);
+        if (h3cv) h3cv.style.display = 'none';
       } else if (k === 'gx') {
         lite = v === '1';
         slow = 0;
@@ -40174,7 +40763,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       sv = function sv(t) {
         return G.pst[t].G.sv + G.pst[t].G2.sv;
       };
-    return Cd('<span>' + esc(G.tm[0].name) + '</span><span>Team stats</span><span>' + esc(G.tm[1].name) + '</span>', '<div class="ghk-cm">' + [['Shots on goal', S2[0].sog, S2[1].sog], ['Hits', S2[0].hits, S2[1].hits], ['Face-offs won', S2[0].fo, S2[1].fo], ['Saves', sv(0), sv(1)], ['Power play', S2[0].ppg, S2[1].ppg, S2[0].ppg + ' for ' + S2[0].ppo, S2[1].ppg + ' for ' + S2[1].ppo], ['Penalty minutes', pim(0), pim(1)], ['Offsides and icings', S2[0].off + S2[0].ice, S2[1].off + S2[1].ice]].map(function (r) {
+    return Cd('<span>' + esc(G.tm[0].name) + '</span><span>Team stats</span><span>' + esc(G.tm[1].name) + '</span>', '<div class="ghk-cm">' + [['Shots on goal', S2[0].sog, S2[1].sog], ['Hits', S2[0].hits, S2[1].hits], ['Face-offs won', S2[0].fo, S2[1].fo], ['Saves', sv(0), sv(1)], ['Power play', S2[0].ppg, S2[1].ppg, S2[0].ppg + ' for ' + S2[0].ppo, S2[1].ppg + ' for ' + S2[1].ppo], ['Penalty minutes', pim(0), pim(1)], ].concat(rl() ? [['Blocked shots', S2[0].blk || 0, S2[1].blk || 0]] : []).concat([['Offsides and icings', S2[0].off + S2[0].ice, S2[1].off + S2[1].ice]]).map(function (r) {
       return '<div><b>' + (r[3] || r[1]) + '</b><div><span>' + r[0] + '</span><i' + (r[1] > 0 || r[2] > 0 ? '' : ' style="opacity:.25"') + '><u style="flex:' + (r[1] + 0.02) + ';background:' + liteC(c[0]) + '"></u><u style="flex:' + (r[2] + 0.02) + ';background:' + liteC(c[1]) + '"></u></i></div><b>' + (r[4] || r[2]) + '</b></div>';
     }).join('') + '</div>', 'flex:1');
   };
@@ -40432,10 +41021,18 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     for (var i = 0; i < 4; i++) press.held[i] = false;
     var ab = G.tm[0].ab;
     var el = ov = scr(function () {
-      return clockB() + '<div class="gbm-bd"><div class="gbm-pc" style="flex:0 0 200px;min-width:0"><div class="gbm-pt">PAUSED</div>' + Bt('r', 'RESUME') + Bt('b', 'BOX SCORE', 1) + '<div class="ghk-x">' + Bt('s', 'SOUND ' + (muted ? 'OFF' : 'ON'), 1, 'flex:1;padding:0;font-size:15px') + Bt('how', 'HOW TO', 1, 'flex:1;padding:0;font-size:15px') + '</div>' + ((RO(ab) || {}).G2 ? Bt('gk', 'GOALIE: ' + esc(getP(0, 'G').nm.toUpperCase()) + " \u21C4", 1, 'font-size:14px;line-height:26px;padding:0 6px;overflow:hidden;text-overflow:ellipsis') : '') + Bt('q', 'QUIT GAME', 1, 'font-size:14px;line-height:26px') + '</div>' + tStats() + evts() + '</div>';
+      return clockB() + '<div class="gbm-bd"><div class="gbm-pc" style="flex:0 0 200px;min-width:0"><div class="gbm-pt">PAUSED</div>' + Bt('r', 'RESUME') + (v3On() ? '<div class="ghk-x">' + Bt('b', 'BOX SCORE', 1, 'font-size:14px') + Bt('cam', 'CAM: ' + { high: 'HIGH', top: 'BEHIND', side: 'SIDE' }[cam3], 1, 'font-size:14px') + '</div>' : Bt('b', 'BOX SCORE', 1)) + '<div class="ghk-x">' + Bt('s', 'SOUND ' + (muted ? 'OFF' : 'ON'), 1, 'flex:1;padding:0;font-size:15px') + Bt('how', 'HOW TO', 1, 'flex:1;padding:0;font-size:15px') + '</div>' + ((RO(ab) || {}).G2 ? Bt('gk', 'GOALIE: ' + esc(getP(0, 'G').nm.toUpperCase()) + " \u21C4", 1, 'font-size:14px;line-height:26px;padding:0 6px;overflow:hidden;text-overflow:ellipsis') : '') + Bt('q', 'QUIT GAME', 1, 'font-size:14px;line-height:26px') + '</div>' + tStats() + evts() + '</div>';
     }, function (k, v, a, e2) {
       if (k === 's') {
         muted = !muted;
+        e2.show();
+        return;
+      }
+      if (k === 'cam') {
+        cam3 = { high: 'top', top: 'side', side: 'high' }[cam3];
+        store.set('sk_gdh_cam3', cam3);
+        W.H3.cam = cam3;
+        W.H3.snap();
         e2.show();
         return;
       }
@@ -42455,7 +43052,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     stage = host.firstChild;
     cv = stage.firstChild;
     ctx = cv.getContext('2d', {
-      alpha: false
+      alpha: true
     });
     layout();
     mounted = true;
@@ -42479,6 +43076,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function unmount() {
     mounted = false;
+    h3Free();
     cancelAnimationFrame(raf);
     raf = 0;
     W.removeEventListener('resize', layout);
@@ -87392,4 +87990,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp130';
+window._gdGamesV = 'bp131';
