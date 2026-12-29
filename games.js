@@ -1,4 +1,4 @@
-/* GameDay Vintage: the games (bp135). Loaded by index.html the first time you open one. Keep this file beside index.html. */
+/* GameDay Vintage: the games (bp136). Loaded by index.html the first time you open one. Keep this file beside index.html. */
 var _TRV_CSS = "/* ---------- Traveling (basketball) ---------- */\n.hp-host{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:none}.hp-stage{position:absolute;left:0;top:0;transform-origin:0 0}.hp-stage canvas{display:block;image-rendering:pixelated}\n.hp-menu{position:absolute;inset:0;background:linear-gradient(#1a2460,#22308a 55%,#e2a050 55%,#cf8c40);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}\n.hp-logo{font-family:GDPix,monospace;font-size:clamp(22px,5vmax,40px);color:#ffd23f;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #101a4a;letter-spacing:2px}.hp-sub{font-size:12px;color:#cfd6ee}\n.hp-card{background:rgba(11,11,20,.78);border:2px solid #f4f4f4;border-radius:10px;padding:10px 16px;text-align:center;max-width:440px}.hp-card b{font-family:GDPix,monospace;font-size:11px;color:#7CFF6B;display:block;margin-bottom:6px}.hp-card span{font-size:13px;color:#ECEAF6;line-height:1.45}\n.hp-row{display:flex;gap:8px;align-items:center;font-size:12px;color:#f4f4f4;font-weight:700;text-shadow:0 1px 0 #101a4a}.hp-chip{padding:9px 12px;border-radius:999px;border:2px solid #101a4a;background:rgba(255,255,255,.75);color:#101a4a;font-family:GDPix,monospace;font-size:8px}.hp-chip.on{background:#101a4a;color:#ffd23f}\n.hp-go{font-family:GDPix,monospace;font-size:13px;color:#fff;background:#e5484d;padding:12px 26px;border-radius:10px;border:3px solid #8a1f24}.hp-x{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:9px;border:1px solid #2C2A44;background:#151426;color:#fff;font-size:15px}\n.hp-alt{background:#22308a;border-color:#101a4a;font-size:10px}.hp-card b{display:inline;font-family:inherit;font-size:13px;color:#ffd23f;margin:0}.hp-card{max-width:560px;padding:8px 14px}.hp-card span{font-size:12px}\n.hp-pause{background:rgba(8,10,30,.93);z-index:6}.hp-col{display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:220px}.hp-col .hp-go{font-size:11px}\n.hp-boxes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.hp-box{background:#101a4a;border:2px solid #f4f4f4;border-radius:8px;padding:6px 8px}.hp-box h3{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f}.hp-box h3 b{color:#fff;margin-left:6px}\n.hp-box table{border-collapse:collapse;font-size:11px;color:#ECEAF6}.hp-box th{font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;padding:2px 5px;text-align:right}.hp-box td{padding:2px 5px;text-align:right;font-variant-numeric:tabular-nums}.hp-box td:nth-child(2),.hp-box th:nth-child(2){text-align:left}\n.hp-box tr.tot td{border-top:1px solid #6f7fc8;color:#ffd23f}.hp-box tr.me td{color:#7CFF6B}\n.hp-box small{color:#9fb0e8;font-size:9px}\n.hp-pick{background:#101a4a;gap:8px}.hp-ph{font-family:GDPix,monospace;font-size:13px;color:#ffd23f;text-shadow:2px 2px 0 #e5484d}.hp-prow{display:flex;align-items:center;gap:10px}\n.hp-arw{width:46px;height:64px;border-radius:10px;border:2px solid #f4f4f4;background:#22308a;color:#fff;font-size:18px}\n.hp-tcard{display:flex;gap:14px;align-items:center;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 16px 8px 10px;width:min(470px,62vmax)}.hp-tcard canvas{height:132px;width:99px;image-rendering:pixelated;background:#e2a050;border-radius:8px;flex:none}\n.hp-tinfo{flex:1;min-width:0;text-align:left}.hp-tname{font-size:14px;color:#cfd6ee}.hp-tname b{font-family:GDPix,monospace;font-size:13px;color:#fff;margin-left:4px}.hp-tsty{font-size:11px;color:#ffd23f;margin:2px 0 5px}\n.hp-rt{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfd6ee;margin:3px 0}.hp-rt span{width:58px}.hp-rt i{flex:1;height:7px;background:#2a3470;border-radius:4px;overflow:hidden}.hp-rt u{display:block;height:100%;background:#7CFF6B}.hp-rt em{font-style:normal;width:12px;text-align:right;color:#fff}\n.hp-ros{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#ECEAF6;margin-top:5px}.hp-ros b{color:#ffd23f}.hp-ros small{color:#9fb0e8;font-size:9px}\n.hp-hub{gap:8px;justify-content:center}.hp-next{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 14px;width:min(640px,88%);text-align:left}\n.hp-next small{display:block;font-size:11px;color:#cfd6ee}.hp-next b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff;margin:5px 0;line-height:1.5}\n.hp-hrow{display:flex;gap:10px;width:min(640px,88%);align-items:stretch}.hp-hc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}.hp-hc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:7px;color:#ffd23f}\n.hp-sr{display:flex;justify-content:space-between;font-size:12px;color:#ECEAF6;line-height:1.55}.hp-sr small{color:#9fb0e8;font-size:10px;display:inline-block;width:28px;text-align:right}.hp-sr b{color:#ffd23f}.hp-sr.me{color:#7CFF6B;font-weight:700}.hp-sr.cut{border-bottom:1px dashed #6f7fc8}\n.hp-sr i{display:inline-block;width:9px;height:9px;border:2px solid;border-radius:2px;margin-right:6px;vertical-align:-1px}\n.hp-pick .hp-chip.on{background:#ffd23f;color:#101a4a;border-color:#fff}.hp-pick .hp-row>span{min-width:70px;text-align:right}\n#trvOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9100;background:#000;display:none;color:#ECEAF6;font-family:inherit;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}\n#trvOv.open{display:block}#trvGame{position:absolute;left:0;top:0;right:0;bottom:0}#trvDom{position:absolute;left:0;top:0;right:0;bottom:0}\n#trvOver{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:rgba(6,6,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}\n#trvOver.on{display:flex}#trvOver h1{font-family:GDPix,monospace;font-size:18px;color:#FF3D9A;margin:0}#trvOver p{white-space:pre-line;margin:0;color:#A9A6C2;line-height:1.5}\n#trvOver b{font-family:GDPix,monospace;font-size:12px;color:#FFC93D}#trvOver button{padding:14px 26px;border-radius:12px;border:0;background:#FF3D9A;color:#0B0B14;font:700 16px sans-serif}\n#trvOv button{cursor:pointer;-webkit-tap-highlight-color:transparent}\n.trv-rp{justify-content:flex-start;gap:6px;padding:8px 10px;overflow:auto;touch-action:pan-x pan-y}\n.trv-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}.trv-chips .hp-chip{padding:6px 8px;font-size:7px}\n.trv-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}\n.trv-t{display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:5px 2px 4px;border-radius:9px;border:2px solid #6f7fc8;background:#0b1030;color:#fff}\n.trv-t img{width:34px;height:36px;object-fit:contain}.trv-t b{font-family:GDPix,monospace;font-size:8px;color:#ffd23f}.trv-t small{font-size:9px;color:#cfd6ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}\n.trv-t[disabled]{opacity:.3}\n.trv-mu{display:flex;gap:10px;width:min(660px,94%);align-items:stretch}.trv-mc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}\n.trv-mc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;display:flex;align-items:center;gap:6px}.trv-mc h4 img{width:22px;height:23px}\n.trv-pl{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.6;color:#ECEAF6}.trv-pl b{color:#ffd23f;display:inline-block;width:22px}.trv-pl small{color:#9fb0e8;font-size:9px}.trv-pl em{font-style:normal;color:#7CFF6B;font-size:10px;font-family:GDPix,monospace}\n.trv-note{font-size:11px;color:#cfd6ee;text-align:center;max-width:560px}\n#trvOv .hp-menu{gap:7px}#trvOv .hp-card span{font-size:11px;line-height:1.35}#trvOv .hp-card{padding:6px 12px;max-width:600px}#trvOv .hp-logo{font-size:clamp(18px,3.6vmax,30px)}#trvOv .hp-go{padding:10px 16px}\n.trv-pl em i{display:inline-block;width:30px;text-align:center;font-style:normal}.trv-ph{line-height:1.2}.trv-ph em{color:#9fb0e8;font-size:7px}\n.trv-se{justify-content:flex-start;gap:7px;padding:8px 12px;align-items:stretch}\n.trv-ttl{font-family:GDPix,monospace;color:#ffd23f;font-size:12px;text-shadow:2px 2px 0 #e5484d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.trv-ttl small{font-size:8px;color:#9fb0e8;text-shadow:none}.trv-ttl .hp-chip{padding:6px 8px;font-size:7px}\n.trv-row{display:flex;gap:8px}.trv-card{background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:8px 10px;text-align:left;min-width:0}.trv-card h4{margin:0 0 5px;font-family:GDPix,monospace;font-size:8px;color:#ffd23f;font-weight:400}\n.trv-jy{width:50px;height:53px;object-fit:contain}.trv-vs{display:flex;align-items:center;justify-content:space-around;gap:8px;text-align:center}.trv-vs b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff}.trv-vs small{font-size:11px;color:#cfd6ee}\n.trv-mid{font-family:GDPix,monospace;font-size:8px;color:#9fb0e8;line-height:1.5}.trv-mid i{font-style:normal;color:#ffd23f}\n.trv-chip{display:inline-block;width:17px;height:17px;border-radius:4px;font-family:GDPix,monospace;font-size:8px;line-height:17px;text-align:center;margin-right:3px;color:#fff}.trv-chip.W{background:#1f7a3a}.trv-chip.L{background:#8a1f24}\n#trvOv .trv-se .hp-go{font-size:9px;padding:9px 11px}#trvOv .trv-se .hp-go[data-a=\"play\"]{font-size:12px}#trvOv .trv-dng{background:#3a1420;border-color:#8a1f24;font-size:7px;padding:6px 8px;color:#ff9ab8;line-height:1.3}\n.trv-tb{border-collapse:collapse;width:100%;font-size:11.5px;color:#ECEAF6}.trv-tb th{font-family:GDPix,monospace;font-size:6.5px;color:#9fb0e8;font-weight:400;text-align:right;padding:2px 4px}.trv-tb td{padding:2px 4px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n.trv-tb td:first-child,.trv-tb th:first-child{text-align:left}.trv-tb tr.me td{color:#7CFF6B;font-weight:700}.trv-tb tr.cut td{border-bottom:1px dashed #6f7fc8}.trv-tb td b{color:#ffd23f;font-weight:400}.trv-tb td small{color:#9fb0e8;font-size:9px}\n.trv-bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}.trv-bar span{width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trv-bar div{flex:1;height:11px;background:#1a2460;border-radius:3px;overflow:hidden}.trv-bar u{display:block;height:100%}.trv-bar em{font-style:normal;font-family:GDPix,monospace;font-size:8px;width:30px;text-align:right}\n.trv-se .hp-sr small{margin-left:6px;width:auto}\n.trv-jr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trv-jb{width:34px;height:36px;padding:2px;border-radius:6px;border:2px solid #2a3470;background:#141c4e}.trv-jb img{width:100%;height:100%;object-fit:contain;display:block}.trv-jb.on{border-color:#ffd23f;background:#22308a}\n.trv-jl{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;margin-top:3px}\n\n.trv-tl{width:100%;max-width:520px;background:rgba(8,10,24,.86);border:2px solid #e8ecf6;border-radius:10px;padding:4px 12px;box-sizing:border-box}\n.trv-tn{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1c2548}.trv-tn:last-child{border-bottom:0}.trv-tn img{width:32px;height:34px;object-fit:contain;flex:none}.trv-tn em{width:32px;font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;text-align:center;flex:none;overflow:hidden}\n.trv-tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}.trv-tm b{font-family:GDPix,monospace;font-size:9px;color:#fff;font-weight:400;line-height:1.35}.trv-tm i{font-style:normal;color:#5b6796}.trv-tm u{text-decoration:none;color:#ffd23f;font-size:7px}.trv-tm small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-tm small.y{color:#ffd23f}\n.trv-pb{flex:none;background:#e5484d;color:#fff;border:0;border-radius:7px;padding:9px 9px;font-family:GDPix,monospace;font-size:7px}\n\n.trv-rk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1c2548;text-align:left}.trv-rk:last-child{border-bottom:0}.trv-rk em{font-style:normal;font-family:GDPix,monospace;font-size:15px;color:#ffd23f;width:42px;text-align:right;flex:none}.trv-rk>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.trv-rk i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8}.trv-rk b{font-size:13px;color:#fff;font-weight:400}.trv-rk small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-rk u{text-decoration:none;font-family:GDPix,monospace;font-size:6px;color:#0b1026;border-radius:5px;padding:3px 5px;flex:none}.trv-rk .dot{width:8px;height:8px;background:#ffd23f;flex:none}\n.trv-shelf{display:flex;justify-content:space-around;border-bottom:4px solid #7a5a12;padding-bottom:5px}.trv-cup{display:flex;flex-direction:column;align-items:center;width:90px;text-align:center}.trv-cup i{font-style:normal;font-family:GDPix,monospace;font-size:6px;line-height:1.4}.trv-cup small{font-size:10px;color:#9fb0e8}\n.trv-awr{display:flex;gap:6px;width:100%;max-width:520px}.trv-aw{flex:1;background:#141a33;border:2px solid #ffd23f;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:3px;text-align:left}.trv-aw i{font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#ffd23f}.trv-aw b{font-size:14px;color:#fff;font-weight:400}.trv-aw small{font-size:10px;color:#9fb0e8}\n.trv-lr{display:flex;align-items:center;gap:8px;padding:3px 0;text-align:left}.trv-lr i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:16px}.trv-lr b{flex:1;font-size:13px;color:#fff;font-weight:400}.trv-lr small{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:44px}.trv-lr em{font-style:normal;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;width:44px;text-align:right}.trv-lr.me b,.trv-lr.me small{color:#ffd23f}\n.trv-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.trv-conf i{position:absolute;top:-4vh;width:8px;height:12px;animation:trvFall 3s linear infinite}@keyframes trvFall{from{transform:translateY(-6vh) rotate(0deg)}to{transform:translateY(108vh) rotate(560deg)}}.trv-trophy{margin:4px 0;filter:drop-shadow(0 0 12px rgba(255,210,63,.55))}\n\n#trvOv .trv-mm{flex-direction:row;align-items:stretch;justify-content:center;gap:14px;padding:10px 12px 10px 52px}\n#trvOv .trv-ml{flex:1 1 0;min-width:0;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:7px}#trvOv .trv-ml .hp-logo{font-size:clamp(17px,3.3vmax,28px);line-height:1.08;letter-spacing:1px;text-shadow:2px 2px 0 #e5484d,4px 4px 0 #101a4a}#trvOv .trv-ml .hp-sub{font-size:10px;margin-bottom:4px}\n#trvOv .trv-m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#trvOv .trv-m3 .hp-go{padding:0 4px;height:clamp(46px,15vh,66px);font-size:clamp(11px,1.9vmax,15px)}\n#trvOv .trv-m2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#trvOv .trv-m2 .hp-go{padding:0 4px;height:clamp(32px,10vh,42px);font-size:clamp(7px,1.2vmax,10px);line-height:1.2}\n#trvOv .trv-mp{flex:0 0 auto;width:clamp(250px,38%,330px);background:rgba(10,12,34,.84);border:2px solid #3a48b8;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px}\n#trvOv .trv-mh{font-family:GDPix,monospace;font-size:10px;color:#ffd23f;margin-bottom:2px}#trvOv .trv-mr{display:flex;align-items:center;gap:6px}#trvOv .trv-mr>span{flex:0 0 54px;font-size:11px;font-weight:700;color:#fff}#trvOv .trv-mr>div{display:flex;gap:5px;flex-wrap:nowrap}#trvOv .trv-mr .hp-chip{padding:6px 9px;font-size:8px;white-space:nowrap}\n#trvOv .trv-mn{font-size:8.5px;color:#cdd3ff;margin:-2px 0 0 60px;line-height:1.25}#trvOv .trv-mhow{height:30px;padding:0;font-size:9px;margin-top:5px}\n#trvOv .trv-mhw{position:absolute;inset:0;z-index:5;background:rgba(8,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}#trvOv .trv-mhw .hp-card{max-width:640px}#trvOv .trv-mhw .hp-card span{font-size:12px;line-height:1.5}\n@media (orientation:portrait){#trvOv .trv-mm{flex-direction:column;align-items:center;padding:52px 12px 12px;overflow:auto;justify-content:flex-start}#trvOv .trv-ml{flex:0 0 auto;width:100%}#trvOv .trv-mp{width:100%;max-width:520px}}\n\n#trvOv .trv-ct{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:6px}#trvOv .trv-ct i{font-family:GDPix,monospace;font-style:normal;font-size:6px;color:#9fb0e8;margin-right:2px}#trvOv .trv-ct .hp-chip{padding:4px 6px;font-size:6px}\n";
 function _trvCloseInternal() {
   var ov = document.getElementById('trvOv'); if (ov) { ov.classList.remove('open'); }
@@ -85601,12 +85601,28 @@ function openGdVolleyball() {
         if (ix !== G.me) G.lock = true;
         G.me = ix;
         G.manual = false;
-      } else if (!G.manual && G.lastTeam === 0 && cross) G.me = slotIx(0, 'BM');
+      } else if (!G.manual && G.lastTeam === 0 && cross) G.me = slotIx(0, 'BM');else if (!G.manual && kind === 'attack') {
+        var fb = -1,
+          fd = 99;
+        G.P.forEach(function (q, i) {
+          var d = Math.abs(q.x - cx);
+          if (q.tm === 0 && q.row === 'F' && q.down <= 0 && d < fd) {
+            fd = d;
+            fb = i;
+          }
+        });
+        if (fb >= 0 && fb !== G.me) {
+          G.me = fb;
+          G.lock = true;
+        }
+      }
     }
     return true;
   }
   function touch(p, kind) {
     G.hits++;
+    G.ltT = G.t;
+    G.ltX = G.ball.x - 4.5;
     G.lt = {
       tm: p.tm,
       p: p,
@@ -85959,6 +85975,9 @@ function openGdVolleyball() {
   function crossing(from) {
     var b = G.ball,
       to = 1 - from;
+    G.nup = G.P.filter(function (p) {
+      return p.tm === to && p.jt > 0 && p.blk;
+    }).length;
     if (b.kind === 'spike' && !b.blk) {
       b.blk = true;
       G.nblk = G.P.filter(function (p) {
@@ -86108,6 +86127,7 @@ function openGdVolleyball() {
     if (G.cool[0] > 0) G.cool[0]--;
     if (G.cool[1] > 0) G.cool[1]--;
     G.sc[w]++;
+    G.lastW = w;
     var tgt = G.ptsTo === 25 && G.setNo === G.bestOf ? 15 : G.ptsTo;
     G.after = 'next';
     if (w !== G.srv) {
@@ -86138,6 +86158,7 @@ function openGdVolleyball() {
     state = 'dead';
     G.deadT = G.t;
     G.wait = G.pc ? 2.3 : 1.45;
+    vRepAsk();
     G.next = null;
     sfx.floor();
     sfx.whistle();
@@ -86378,6 +86399,7 @@ function openGdVolleyball() {
       inc = b.kind,
       diff = (inc === 'spike' ? 0.3 * b.aq : inc === 'serve' ? b.sq * 0.25 : inc === 'stuff' ? 0.3 : 0) * LV.hard;
     var q = 0.64 + me.ros.dig * 0.3 - d / 1.25 * 0.3 - Math.abs(b.h - 0.8) * 0.1 - diff + rnd(-0.08, 0.08);
+    if (me.tm === 0) q += cueB();
     return clamp(dive ? q * 0.62 : q, 0.05, 1);
   }
   function switchMe() {
@@ -86516,17 +86538,17 @@ function openGdVolleyball() {
       }
       if (last2 && (p = take(R))) {
         b.sv = true;
-        if (Math.random() < LV.save) doPass(p, rnd(0.25, 0.45), dOf(p) > 0.9);
+        if (Math.random() < LV.save && (cueAuto('DIG', 2), 1)) doPass(p, rnd(0.25, 0.45), dOf(p) > 0.9);
       }
     } else if (G.tc === 1) {
       if (buf(1) && highH && (p = take(R))) {
         use(1);
-        doSet(p, clamp(0.62 + p.ros.set * 0.3 - dOf(p) * 0.2 + rnd(-0.07, 0.07), 0.15, 1), setChoice());
+        doSet(p, clamp(0.62 + cueB() + p.ros.set * 0.3 - dOf(p) * 0.2 + rnd(-0.07, 0.07), 0.15, 1), setChoice());
         return;
       }
       if (buf(2) && lowH && (p = take(R))) {
         use(2);
-        doSet(p, clamp(0.42 + p.ros.set * 0.3 - dOf(p) * 0.2 + rnd(-0.07, 0.07), 0.15, 1), setChoice());
+        doSet(p, clamp(0.42 + cueB() + p.ros.set * 0.3 - dOf(p) * 0.2 + rnd(-0.07, 0.07), 0.15, 1), setChoice());
         return;
       }
       if (buf(3) && highH && (p = take(R))) {
@@ -86537,7 +86559,7 @@ function openGdVolleyball() {
       }
       if (last2 && (p = take(R))) {
         b.sv = true;
-        if (Math.random() < LV.save) doSet(p, 0.4, 'left');
+        if (Math.random() < LV.save && (cueAuto('SET', 1), 1)) doSet(p, 0.4, 'left');
       }
     } else {
       if (buf(3) && highH && (p = take(R))) {
@@ -86561,7 +86583,10 @@ function openGdVolleyball() {
         }
         return;
       }
-      if (level === 0 && me.jt === 0 && G.next && G.next.p === me && G.next.kind === 'attack' && G.t > G.next.t - JT / 2 + 0.09) goUp(me);
+      if (level === 0 && me.jt === 0 && G.next && G.next.p === me && G.next.kind === 'attack' && G.t > G.next.t - 0.43 + CW[0] + 0.05) {
+        cueAuto('SPIKE', 0);
+        goUp(me);
+      }
     }
   }
   function wantSpot(p) {
@@ -86797,6 +86822,7 @@ function openGdVolleyball() {
         _tx = G.aim.x + rnd(-1, 1) * (0.3 + _e * 3),
         tz = G.aim.z + (short ? -1 : 1) * _e * 14 + rnd(-0.3, 0.3);
       G.svp = s.p;
+      serveFz(s.type, s.p);
       sv.act = 0;
       G.sv = null;
       beginServe(sv, s.type, _tx, tz, short && tz < 9.7 ? 'net' : null);
@@ -87995,8 +88021,9 @@ function openGdVolleyball() {
   function drawTag(c, p) {
     var q = tagOf(plNm(p.ros)),
       s = Sz(p.z) / 50,
-      ty = Math.min(PY(p.z) + 8 * s + 12, VH - 6);
-    c.drawImage(q, clamp(PX(p.x, p.z) - q.w / 2, 2, LW - q.w - 2), ty - 14, q.w, 20);
+      a3 = v3On() && V3S && V3S.st === 2 ? vProj(p.x, p.z, 0) : null,
+      ty = Math.min((a3 ? a3[1] + 9 : PY(p.z) + 8 * s) + 12, VH - 6);
+    c.drawImage(q, clamp((a3 ? a3[0] : PX(p.x, p.z)) - q.w / 2, 2, LW - q.w - 2), ty - 14, q.w, 20);
   }
   function ring(c, x, z, col, k) {
     var px = PX(x, z),
@@ -88178,15 +88205,10 @@ function openGdVolleyball() {
         gw: 2 * _w,
         at: s ? s.p : -1
       };
-    } else if (state === 'live' && nx && nx.kind === 'attack') {
-      var ti = nx.t - JT / 2 + (nx.tm ? 0.07 : 0),
-        pos = 0.75 - (ti - G.t) / 1.3;
-      if (pos > -0.05 && pos < 1.2 && !(nx.tm === 0 && nx.p.jt > 0)) M = {
-        lab: nx.tm ? 'BLOCK TIMING' : 'SPIKE TIMING',
-        g0: 0.66,
-        gw: 0.18,
-        at: clamp(pos, 0, 1)
-      };
+    }
+    if (FZ && G.t < FZ.until && G.t >= FZ.t || !M) {
+      M = null;
+      cueBar(c);
     }
     if (M) {
       var bw = 214,
@@ -88205,7 +88227,10 @@ function openGdVolleyball() {
         c.fillRect(x0 + 10 + M.at * (bw - 20) - 1.6, y0 + 18, 3.2, 15);
       }
     }
-    if (!(G.pc && state === 'dead' && G.t - G.pc.t0 > 0.35)) drawPad(c, mode);
+    if (!(G.pc && state === 'dead' && G.t - G.pc.t0 > 0.35)) {
+      drawPad(c, mode);
+      cuePad(c);
+    }
   }
   // ---------- the player card: whoever touched the ball last ----------
   var cardC = null,
@@ -88379,13 +88404,13 @@ function openGdVolleyball() {
         SAFE: 'Lob serve'
       }[SERVE[G.srvTy || 0].nm] : G.atk ? G.atk.ros.nm ? G.atk.ros.full : 'No. ' + G.atk.ros.num : 'The attack',
       a2: kind === 'k' ? asst ? 'her ' + ORDS(Math.max(1, boxOf(asst.tm, asst.ros).a)) : '' : kind === 'sa' ? sub || (G.hits > 1 ? 'could not be passed' : 'untouched') : G.atk ? 'at the net' : '',
-      rl: kind === 'sa' ? 'off the serve' : tot(kind === 'k' ? sub === 'off the block' ? 'off the block' : nb > 1 ? 'past a double block' : nb ? 'past the block' : 'nobody up to block' : ''),
+      rl: kind === 'sa' ? 'off the serve' : tot(kind === 'k' ? sub === 'off the block' ? 'off the block' : nb > 1 ? 'past a double block' : nb ? 'past the block' : G.nup ? 'around the block' : 'nobody up to block' : ''),
       rn: run > 1 ? (WORDN[run] ? WORDN[run].charAt(0).toUpperCase() + WORDN[run].slice(1) : run) + ' points in a row' : ''
     };
   }
   function drawPoint(c) {
     var q = G.pc;
-    if (!q || state !== 'dead') return;
+    if (!q || state !== 'dead' || V3S && (V3S.rep || V3S.repd > G.deadT)) return;
     var a = clamp((G.t - q.t0 - 0.3) / 0.2, 0, 1);
     if (a <= 0) return;
     var w = Math.min(640, LW - 40),
@@ -88465,6 +88490,1056 @@ function openGdVolleyball() {
       tx2(c, String(G.sc[1]), r - 55, 113, G.sc[1] >= G.sc[0] ? '#fff' : '#8f9bb5', 34, 'center');
     }
   }
+  // ---------- one clear cue at a time: which button, and when ----------
+  var FZ = null,
+    CW = [0.16, 0.115, 0.08],
+    CSPAN = 1.15,
+    CUEC = ['#ff6a6e', '#43d67c', '#5aa2ff', '#ffc933'];
+  function cueNow() {
+    if (auto || !G || state !== 'live') return null;
+    var nx = G.next,
+      b,
+      t,
+      lab;
+    if (!nx) return null;
+    if (nx.tm === 1) {
+      if (nx.kind !== 'attack') return null;
+      b = 0;
+      t = nx.t - 0.2;
+      lab = 'BLOCK';
+    } else if (nx.kind === 'attack') {
+      if (nx.p.jt > 0) return null;
+      b = 0;
+      t = nx.t - 0.43;
+      lab = 'SPIKE';
+    } else if (nx.kind === 'pass') {
+      if (nx.out && G.lastTeam === 1) return {
+        b: -1,
+        t: nx.t,
+        lab: 'GOING OUT, LET IT DROP',
+        id: nx.id
+      };
+      var far = hyp(nx.p.x - nx.x, nx.p.z - nx.z) - Math.max(0, nx.t - Math.max(G.t, nx.go)) * SPD * nx.p.spd;
+      b = far > LV.reach ? 3 : 2;
+      t = nx.t - 0.03;
+      lab = b === 3 ? 'DIVE' : 'DIG';
+    } else if (nx.kind === 'set') {
+      b = nx.h > 2 ? 1 : 2;
+      t = nx.t;
+      lab = b === 1 ? 'SET' : 'BUMP';
+    } else {
+      b = 2;
+      t = nx.t;
+      lab = 'BUMP IT OVER';
+    }
+    return {
+      b: b,
+      t: t,
+      w: CW[level],
+      lab: lab,
+      id: nx.id
+    };
+  }
+  function cueAt(d) {
+    return clamp(0.7 + d / CSPAN, 0, 1);
+  }
+  function freeze(lab, at, g0, gw, g, txt, b) {
+    FZ = {
+      lab: lab,
+      at: at,
+      g0: g0,
+      gw: gw,
+      g: g,
+      txt: txt,
+      b: b,
+      t: G.t,
+      until: G.t + 0.8
+    };
+  }
+  // the marker stops where she pressed, and says how it was
+  function cuePress(b) {
+    var c = cueNow();
+    if (!c || c.b < 0 || b !== c.b || FZ && FZ.id === c.id && FZ.g > 0) return;
+    var d = G.t - c.t,
+      a = Math.abs(d),
+      gr = a <= c.w ? 2 : a <= c.w * 2 ? 1 : 0;
+    if (d < -0.62) return;
+    freeze(c.lab, cueAt(d), 0.7 - c.w / CSPAN, 2 * c.w / CSPAN, gr, gr === 2 ? 'PERFECT' : gr === 1 ? d < 0 ? 'A BIT EARLY' : 'A BIT LATE' : d < 0 ? 'TOO EARLY' : 'TOO LATE', b);
+    FZ.id = c.id;
+  }
+  // a touch played for you on Rookie or Pro
+  function cueAuto(lab, b) {
+    if (auto || FZ && G.t - FZ.t < 0.5) return;
+    freeze(lab, 1, 0.7 - CW[level] / CSPAN, 2 * CW[level] / CSPAN, 0, 'PLAYED FOR YOU', b);
+  }
+  function cueB() {
+    return !auto && FZ && FZ.g === 2 && G.t - FZ.t < 0.6 ? 0.1 : 0;
+  }
+  function serveFz(ty, p) {
+    if (auto) return;
+    var w = SERVE[ty].win,
+      e = Math.abs(p - 0.72) - w;
+    freeze(SERVE[ty].nm + ' SERVE', p, 0.72 - w, 2 * w, e <= 0 ? 2 : e < 0.06 ? 1 : 0, e <= 0 ? 'PERFECT' : p < 0.72 ? 'SHORT' : 'LONG', ty);
+  }
+  function cueBar(c) {
+    var n = cueNow(),
+      q = FZ && G.t < FZ.until && G.t >= FZ.t && !(n && n.id !== FZ.id && n.b >= 0 && n.t - G.t < 0.5 && G.t - FZ.t > 0.3) ? FZ : null,
+      k = q ? null : n,
+      at = q ? q.at : 0;
+    if (!q) {
+      if (!k) return;
+      if (k.b < 0) {
+        if (k.t - G.t > 1) return;
+      } else {
+        at = 0.7 + (G.t - k.t) / CSPAN;
+        if (at < 0 || at > 1.04) return;
+      }
+    }
+    var bw = 236,
+      x0 = LW / 2 - bw / 2,
+      y0 = VH - 48,
+      col = q ? CUEC[q.b] : CUEC[k.b] || '#ff8a7e',
+      g0 = q ? q.g0 : 0.7 - k.w / CSPAN,
+      gw = q ? q.gw : 2 * k.w / CSPAN;
+    box(c, x0, y0, bw, 40, 4, 'rgba(11,15,24,.92)');
+    if (k && k.b < 0) {
+      tx2(c, k.lab, LW / 2, y0 + 26, col, 17, 'center', 1);
+      return;
+    }
+    tx2(c, q ? q.lab : k.lab, x0 + 10, y0 + 16, col, 15, 'left', 1);
+    if (q) tx2(c, q.txt, x0 + bw - 10, y0 + 16, q.g === 2 ? '#3ddc84' : q.g === 1 ? '#ffd21e' : '#ff8a7e', 15, 'right', 1);
+    box(c, x0 + 10, y0 + 23, bw - 20, 9, 2, 'rgba(255,255,255,.16)');
+    box(c, x0 + 10 + g0 * (bw - 20), y0 + 23, gw * (bw - 20), 9, 2, '#3ddc84');
+    c.fillStyle = q ? q.g === 2 ? '#fff' : '#ffd21e' : '#fff';
+    c.fillRect(x0 + 10 + clamp(at, 0, 1) * (bw - 20) - 2, y0 + 19, 4, 17);
+  }
+  // on the buttons: the one to press stays bright and a ring closes on it; the rest step back
+  function cuePad(c) {
+    var k = cueNow(),
+      B = BTN(),
+      i,
+      d;
+    if (level === 2 || !k || k.b < 0 || FZ && FZ.id === k.id && G.t < FZ.until) return;
+    d = k.t - G.t;
+    if (d > 0.85 || d < -k.w - 0.1) return;
+    c.save();
+    c.fillStyle = 'rgba(6,9,18,.62)';
+    for (i = 0; i < 4; i++) if (i !== k.b) {
+      c.beginPath();
+      c.arc(B[i][0], B[i][1], 30.4, 0, 7);
+      c.fill();
+    }
+    var hot = Math.abs(d) <= k.w;
+    c.strokeStyle = hot ? '#3ddc84' : '#ffffff';
+    c.lineWidth = hot ? 6 : 3.4;
+    c.beginPath();
+    c.arc(B[k.b][0], B[k.b][1], 31 + Math.max(0, d) * 46, 0, 7);
+    c.stroke();
+    c.restore();
+  }
+  // who you are: an arrow over her head that jumps when it moves to someone else
+  var youI = -1,
+    youT = 0;
+  function youMark(c, p) {
+    var i = G.P.indexOf(p),
+      q = vProj(p.x, p.z, 2.0 * p.ros.tall + jh(p)),
+      s,
+      y;
+    if (i !== youI) {
+      youI = i;
+      youT = G.t;
+    }
+    s = 1 + 0.9 * Math.max(0, 1 - (G.t - youT) / 0.35);
+    y = q[1] - 5 - Math.abs(Math.sin(G.t * 5)) * 3;
+    c.save();
+    c.translate(clamp(q[0], 14, LW - 14), Math.max(SH + 26, y));
+    c.scale(s, s);
+    c.beginPath();
+    c.moveTo(-9, -11);
+    c.lineTo(9, -11);
+    c.lineTo(0, 0);
+    c.closePath();
+    c.lineJoin = 'round';
+    c.lineWidth = 3;
+    c.strokeStyle = '#0b0f18';
+    c.stroke();
+    c.fillStyle = '#ffd21e';
+    c.fill();
+    c.restore();
+  }
+  // ==================== 3D: the same match, played in a real hall ====================
+  var v3 = store.get('sk_gdv_3d', true) !== false,
+    v3Bad = false,
+    v3cv = null,
+    V3S = null,
+    repOn = store.get('sk_gdv_rp', true) !== false;
+  function v3On() {
+    return v3 && !v3Bad && !!G && state !== 'menu';
+  }
+  function v3Fail(e) {
+    W._v3err = String(e && e.stack || e);
+    v3Bad = true;
+    v3End();
+  }
+  function v3End() {
+    if (v3cv && v3cv.parentNode) v3cv.parentNode.removeChild(v3cv);
+    v3cv = null;
+    V3S = null;
+    try {
+      if (W.VK && W.VK.R) W.VK.shut();
+    } catch (e) {}
+  }
+  function v3Size() {
+    if (!v3cv || !W.VK || !W.VK.R) return;
+    var w = parseInt(stage.style.width, 10),
+      h = parseInt(stage.style.height, 10);
+    v3cv.style.width = w + 'px';
+    v3cv.style.height = h + 'px';
+    W.VK.size(w, h, Math.min(W.devicePixelRatio || 1, [2, 1.7, 1.4, 1.15][V3S ? V3S.lv : 0]));
+  }
+  var F0 = function F0(x, y, z, w, t, k) {
+    var o = {
+      p: [x, y, z],
+      y: w || 0,
+      t: t || 0
+    };
+    if (k) o.k = k;
+    return o;
+  };
+  // her own space: she faces +z, her left is +x.  p hips, h/s/e the lean of hips, back and head, f feet, L R hands
+  var VP = {
+    ready: {
+      p: [0, 0.74, -0.13], h: [24, 0, 0], s: [24, 0, 0], e: [-40, 0, 0],
+      fl: F0(0.34, 0.095, 0.07, 14, 0, [0.3, 0, 1]), fr: F0(-0.34, 0.095, -0.06, -14, 0, [-0.3, 0, 1]),
+      L: [0.18, 0.84, 0.45], R: [-0.18, 0.84, 0.45], pL: [1, -0.3, -0.4], pR: [-1, -0.3, -0.4]
+    },
+    net: {
+      p: [0, 0.86, -0.06], h: [12, 0, 0], s: [12, 0, 0], e: [-20, 0, 0],
+      fl: F0(0.24, 0.095, 0.05, 10, 0, [0.2, 0, 1]), fr: F0(-0.24, 0.095, -0.02, -10, 0, [-0.2, 0, 1]),
+      L: [0.26, 1.62, 0.32], R: [-0.26, 1.62, 0.32], pL: [1, -0.7, 0], pR: [-1, -0.7, 0]
+    },
+    stand: {
+      p: [0, 0.965, 0], h: [2, 0, 0], s: [2, 0, 0], e: [-2, 0, 0],
+      fl: F0(0.13, 0.095, 0.03, 10), fr: F0(-0.13, 0.095, -0.03, -12),
+      L: [0.26, 0.9, 0.06], R: [-0.26, 0.9, 0.06], pL: [0.6, 0, -1], pR: [-0.6, 0, -1]
+    },
+    hip: {
+      p: [0, 0.965, 0], h: [2, 0, 0], s: [2, 0, -2], e: [6, 0, 0],
+      fl: F0(0.15, 0.095, 0.08, 8), fr: F0(-0.14, 0.095, -0.06, -16),
+      L: [0.27, 0.92, 0.08], R: [-0.335, 1.0, 0.17], pL: [0.6, 0, -1], pR: [-1, -0.1, -0.9]
+    },
+    bump: {
+      p: [0, 0.7, -0.16], h: [22, 0, 0], s: [20, 0, 0], e: [-26, 0, 0],
+      fl: F0(0.33, 0.095, 0.16, 12, 0, [0.3, 0, 1]), fr: F0(-0.33, 0.095, -0.08, -14, 0, [-0.3, 0, 1]),
+      L: [0.035, 0.8, 0.6], R: [-0.035, 0.79, 0.6], pL: [1, -0.4, -0.3], pR: [-1, -0.4, -0.3]
+    },
+    lift: {
+      p: [0, 0.86, -0.06], h: [8, 0, 0], s: [8, 0, 0], e: [-16, 0, 0],
+      fl: F0(0.3, 0.095, 0.16, 12), fr: F0(-0.3, 0.095, -0.08, -14),
+      L: [0.035, 1.16, 0.58], R: [-0.035, 1.15, 0.58], pL: [1, -0.4, -0.3], pR: [-1, -0.4, -0.3]
+    },
+    set: {
+      p: [0, 0.87, 0], h: [2, 0, 0], s: [-6, 0, 0], e: [-26, 0, 0],
+      fl: F0(0.16, 0.095, 0.16, 6), fr: F0(-0.14, 0.11, -0.14, -10, 18),
+      L: [0.14, 1.86, 0.22], R: [-0.14, 1.86, 0.22], pL: [1, -0.3, 0.3], pR: [-1, -0.3, 0.3]
+    },
+    set2: {
+      p: [0, 0.965, 0.04], h: [0, 0, 0], s: [-4, 0, 0], e: [-24, 0, 0],
+      fl: F0(0.14, 0.12, 0.12, 6, 16), fr: F0(-0.13, 0.14, -0.14, -10, 28),
+      L: [0.17, 2.1, 0.3], R: [-0.17, 2.1, 0.3], pL: [1, -0.1, 0.2], pR: [-1, -0.1, 0.2]
+    },
+    gather: {
+      p: [0, 0.66, -0.12], h: [30, 0, 0], s: [22, 0, 0], e: [-30, 0, 0],
+      fl: F0(0.15, 0.1, 0.2, 6, 0, [0.1, 0, 1]), fr: F0(-0.16, 0.12, -0.06, -8, 20, [-0.1, 0, 1]),
+      L: [0.34, 0.78, -0.42], R: [-0.34, 0.78, -0.42], pL: [0.6, 0.2, -1], pR: [-0.6, 0.2, -1]
+    },
+    rise: {
+      p: [0, 1.0, 0], h: [4, 0, 0], s: [-4, 0, 0], e: [-14, 0, 0],
+      fl: F0(0.1, 0.14, -0.06, 0, 46, [0.1, -0.1, 1]), fr: F0(-0.1, 0.12, -0.12, 0, 50, [-0.1, -0.1, 1]),
+      L: [0.24, 1.9, 0.42], R: [-0.28, 1.86, 0.24], pL: [1, -0.4, 0], pR: [-1, -0.2, -0.4]
+    },
+    cocked: {
+      p: [0, 1.0, 0], h: [-12, -14, 0], s: [-20, -28, 4], e: [-2, 34, 0],
+      fl: F0(0.12, 0.34, -0.46, 0, 60, [0.1, -0.5, 1]), fr: F0(-0.14, 0.5, -0.42, 0, 70, [-0.1, -0.5, 1]),
+      L: [0.22, 2.02, 0.42], R: [-0.4, 1.74, -0.2], pL: [1, -0.2, 0], pR: [-0.7, 0.5, -0.6]
+    },
+    hit: {
+      p: [0, 1.0, 0], h: [-4, 16, 0], s: [-4, 14, -8], e: [-6, -26, 6],
+      fl: F0(0.14, 0.42, -0.4, 0, 60, [0.1, -0.4, 1]), fr: F0(-0.1, 0.3, -0.52, 0, 66, [-0.1, -0.5, 1]),
+      L: [0.38, 1.36, 0.4], R: [-0.16, 2.16, 0.26], pL: [0.6, -1, 0], pR: [-1, 0.1, -0.5]
+    },
+    follow: {
+      p: [0, 0.98, 0], h: [14, 26, 0], s: [26, 18, 0], e: [-18, -30, 0],
+      fl: F0(0.13, 0.14, 0.12, 0, 36, [0.1, 0, 1]), fr: F0(-0.12, 0.13, -0.02, 0, 42, [-0.1, 0, 1]),
+      L: [0.34, 1.06, 0.02], R: [0.08, 1.06, 0.52], pL: [0.8, -0.3, -0.8], pR: [-0.6, -1, 0.1]
+    },
+    block: {
+      p: [0, 1.0, 0], h: [6, 0, 0], s: [2, 0, 0], e: [-14, 0, 0],
+      fl: F0(0.09, 0.12, 0.1, 0, 34, [0, 0, 1]), fr: F0(-0.09, 0.11, 0.06, 0, 38, [0, 0, 1]),
+      L: [0.17, 2.14, 0.24], R: [-0.17, 2.14, 0.24], pL: [1, 0, 0.3], pR: [-1, 0, 0.3]
+    },
+    toss: {
+      p: [0, 0.955, 0], h: [0, -18, 0], s: [-8, -14, 0], e: [-16, 30, 0],
+      fl: F0(0.12, 0.095, 0.24, 0), fr: F0(-0.14, 0.095, -0.14, -34),
+      L: [0.02, 1.72, 0.46], R: [-0.38, 1.66, -0.22], pL: [0.6, -1, 0], pR: [-0.8, 0.2, -0.6]
+    },
+    serve: {
+      p: [0, 0.945, 0.06], h: [6, 14, 0], s: [2, 12, -6], e: [-8, -22, 4],
+      fl: F0(0.12, 0.095, 0.3, 0), fr: F0(-0.12, 0.15, -0.24, -20, 40),
+      L: [0.34, 1.24, 0.26], R: [-0.14, 2.12, 0.3], pL: [0.7, -1, 0], pR: [-1, 0.1, -0.5]
+    },
+    serve2: {
+      p: [0, 0.92, 0.16], h: [12, 22, 0], s: [18, 14, 0], e: [-20, -24, 0],
+      fl: F0(0.12, 0.095, 0.34, 0), fr: F0(-0.12, 0.2, -0.2, -20, 50),
+      L: [0.32, 1.04, 0.04], R: [0.02, 1.2, 0.6], pL: [0.8, -0.3, -0.8], pR: [-0.6, -1, 0.1]
+    },
+    // a dive: a low push off the back foot, stretched out over the floor, down on the chest and sliding, then hands, a knee and up
+    lunge: {
+      p: [0, 0.56, 0.1], h: [46, 0, 0], s: [22, 0, 0], e: [-44, 0, 0],
+      fl: F0(0.17, 0.11, 0.34, 6, 10, [0.3, 0.2, 1]), fr: F0(-0.15, 0.17, -0.72, -8, 58, [-0.1, -0.5, 1]),
+      L: [0.24, 0.62, 0.66], R: [-0.16, 0.5, 0.76], pL: [1, 0.2, -0.3], pR: [-1, 0.2, -0.3]
+    },
+    fly: {
+      p: [0, 0.36, -0.12], h: [74, 0, 6], s: [-6, 0, 4], e: [-52, 0, 0],
+      fl: F0(0.15, 0.56, -0.8, 0, 100, [0.2, -1, 0.1]), fr: F0(-0.13, 0.34, -1.02, 0, 80, [-0.1, -1, 0]),
+      L: [0.3, 0.3, 0.62], R: [-0.08, 0.2, 0.98], pL: [1, 0.5, -0.2], pR: [-1, 0.5, 0]
+    },
+    slide: {
+      p: [0, 0.155, -0.16], h: [80, 0, 4], s: [-24, 0, 4], e: [-50, 0, 0],
+      fl: F0(0.18, 0.46, -0.72, 0, 128, [0.2, -1, 0.1]), fr: F0(-0.14, 0.16, -1.03, 0, 84, [-0.1, -1, 0]),
+      L: [0.34, 0.05, 0.5], R: [-0.08, 0.05, 0.92], pL: [1, 0.35, -0.3], pR: [-1, 0.4, 0]
+    },
+    push: {
+      p: [0, 0.34, -0.26], h: [60, 0, 0], s: [-4, 0, 0], e: [-46, 0, 0],
+      fl: F0(0.2, 0.14, -0.3, 6, 50, [0.6, -0.1, 1]), fr: F0(-0.15, 0.12, -0.98, 0, 66, [-0.1, -1, 0.2]),
+      L: [0.26, 0.05, 0.36], R: [-0.24, 0.05, 0.38], pL: [1, 0.2, -0.5], pR: [-1, 0.2, -0.5]
+    },
+    up: {
+      p: [0, 0.5, -0.16], h: [32, 0, 0], s: [26, 0, 0], e: [-44, 0, 0],
+      fl: F0(0.22, 0.095, 0.2, 10, 0, [0.3, 0.2, 1]), fr: F0(-0.2, 0.13, -0.5, -8, 62, [-0.1, -0.8, 1]),
+      L: [0.3, 0.56, 0.36], R: [-0.28, 0.44, 0.36], pL: [1, 0, -0.5], pR: [-1, 0, -0.5]
+    },
+    joy: {
+      p: [0, 0.97, 0], h: [-2, 0, 0], s: [-8, 0, 0], e: [-10, 0, 0],
+      fl: F0(0.16, 0.1, 0, 10), fr: F0(-0.16, 0.1, 0, -10),
+      L: [0.36, 1.98, 0.12], R: [-0.36, 1.98, 0.12], pL: [1, 0, -0.2], pR: [-1, 0, -0.2]
+    },
+    pump: {
+      p: [0.02, 0.9, 0.02], h: [8, 8, 0], s: [14, 10, 0], e: [-12, 0, 0],
+      fl: F0(0.22, 0.095, 0.16, 8), fr: F0(-0.2, 0.095, -0.12, -16),
+      L: [0.3, 1.0, 0.2], R: [-0.22, 1.36, 0.32], pL: [0.7, -0.4, -1], pR: [-0.8, -1, -0.3]
+    },
+    clap: {
+      p: [0, 0.965, 0], h: [2, 0, 0], s: [4, 0, 0], e: [-4, 0, 0],
+      fl: F0(0.14, 0.095, 0.04, 10), fr: F0(-0.14, 0.095, -0.04, -12),
+      L: [0.05, 1.32, 0.36], R: [-0.05, 1.32, 0.36], pL: [1, -0.6, -0.3], pR: [-1, -0.6, -0.3]
+    },
+    refL: {
+      p: [0, 0.965, 0], h: [0, 0, 0], s: [0, 0, 0], e: [14, 0, 0],
+      fl: F0(0.12, 0.095, 0.03, 10), fr: F0(-0.12, 0.095, 0, -10),
+      L: [0.74, 1.5, 0.1], R: [-0.24, 0.94, 0.1], pL: [0, -1, -0.3], pR: [-0.6, 0, -1]
+    }
+  };
+  function vMir(k) {
+    return W.VK.mir(k);
+  }
+  function vCp(k) {
+    var o = {},
+      i;
+    for (i in k) o[i] = k[i];
+    return o;
+  }
+  // the shirt: club colour, a panel down each side in the trim, a band on the sleeve, her name and number
+  function vTxt(x, t, cy, h, f, mw) {
+    x.save();
+    x.translate(0, cy);
+    x.scale(1, -1);
+    x.scale(h / 100, h / 100 * 1.02 * 440 / (284 / 0.73));
+    x.font = '800 100px TrvBC, Arial';
+    x.textAlign = 'center';
+    var m = x.measureText(t).width,
+      q = Math.min(1, mw / (m * h / 100 || 1));
+    x.scale(q, 1);
+    x.fillStyle = f;
+    x.fillText(t, 0, 0);
+    x.restore();
+  }
+  function vShirt(kt, word) {
+    return function (x, K, fr) {
+      x.fillStyle = kt.j;
+      x.fillRect(-0.3, 0.9, 0.6, 0.8);
+      [-1, 1].forEach(function (s) {
+        x.fillStyle = kt.tr;
+        x.beginPath();
+        x.moveTo(s * 0.3, 1.7);
+        x.lineTo(s * 0.165, 1.7);
+        x.quadraticCurveTo(s * 0.184, 1.45, s * 0.13, 1.3);
+        x.quadraticCurveTo(s * 0.104, 1.14, s * 0.135, 0.9);
+        x.lineTo(s * 0.3, 0.9);
+        x.fill();
+      });
+      if (fr) {
+        vTxt(x, word, 1.418, 0.062, kt.num, 0.2);
+        vTxt(x, K.no, 1.23, 0.18, kt.num, 0.18);
+      } else {
+        if (K.nm) vTxt(x, K.nm, 1.47, 0.066, kt.num, 0.22);
+        vTxt(x, K.no, 1.205, 0.285, kt.num, 0.24);
+      }
+    };
+  }
+  function vKit(kt, word) {
+    return {
+      draw: vShirt(kt, word),
+      cloth: kt.j,
+      cuff: [[kt.tr, 0.7, 0.13]],
+      pants: kt.sh,
+      belt: '#15171d',
+      shoe: '#f3f4f6',
+      collar: kt.tr,
+      under: kt.sh,
+      band: lum(kt.tr) > 0.92 ? '#ffffff' : kt.tr
+    };
+  }
+  function vMake(t, ros, kit, lo) {
+    var h = Math.floor(hs(ros.full + 'st') * 3),
+      m = W.VK.man({
+        nm: ros.nm || '',
+        no: String(ros.num),
+        skin: ros.skin,
+        hair: ros.hair,
+        lip: mix(ros.skin, '#a03c3c', 0.42),
+        beard: 0,
+        sc: ros.tall * 1.0
+      }, kit, null, lo);
+    W.VK.wear(m, 'scalp ' + ['pony tie', 'bun', 'braid'][h] + (hs(ros.full + 'bd') < 0.45 ? ' band' : ''));
+    m.yw = null;
+    m.ph = hs(ros.full) * 6.28;
+    m.r1 = hs(ros.full + 'j');
+    return m;
+  }
+  function vWord(t) {
+    return String(t.pro ? t.name.replace(/^LOVB /, '').split(' ')[0] : t.name).toUpperCase();
+  }
+  // the crest for the floor needs a copy the 3D view is allowed to read
+  function vCrest(t) {
+    if (!t.logo) return;
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      if (!V3S || !W.VK.R) return;
+      try {
+        var q = document.createElement('canvas'),
+          s = Math.min(1, 480 / Math.max(im.naturalWidth, im.naturalHeight)),
+          c;
+        q.width = Math.max(1, Math.round(im.naturalWidth * s));
+        q.height = Math.max(1, Math.round(im.naturalHeight * s));
+        c = q.getContext('2d');
+        c.drawImage(im, 0, 0, q.width, q.height);
+        c.getImageData(0, 0, 1, 1);
+        if (t.pro) {
+          c.globalCompositeOperation = 'source-in';
+          c.fillStyle = '#fff';
+          c.fillRect(0, 0, q.width, q.height);
+        }
+        W.VK.mark(q);
+      } catch (e) {}
+    };
+    im.src = t.logo;
+  }
+  function vHallKey() {
+    var a = G.tm;
+    return [G.floorT.key, a[0].t.key, a[1].t.key, a[0].kit.k.j, a[1].kit.k.j, a[0].kit.l.j, a[1].kit.l.j, a[0].kit.k.tr, a[1].kit.k.tr].join('|');
+  }
+  // the 3D code sits in games-3d.js and is fetched the first time it is wanted
+  var v3Net = 0;
+  function v3Need() {
+    if (v3Net === 1) return;
+    v3Net = 1;
+    var s = document.createElement('script'),
+      bad = function (why) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        v3Net = 2;
+        v3Fail(why);
+        if (G && state !== 'menu') G.msg = {
+          a: 'PLAYING CLASSIC',
+          b: why,
+          tm: null,
+          until: G.t + 3.5
+        };
+      };
+    s.src = 'games-3d.js';
+    s.onload = function () {
+      if (W._v3kBoot) v3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
+    };
+    s.onerror = function () {
+      bad('games-3d.js did not load');
+    };
+    document.head.appendChild(s);
+  }
+  function v3Boot() {
+    if (!W._v3kBoot) {
+      v3Need();
+      return false;
+    }
+    if (V3S && V3S.key !== vHallKey()) v3End();
+    if (V3S && V3S.st === 2) return true;
+    if (!V3S) {
+      V3S = {
+        st: 0,
+        key: vHallKey(),
+        men: {},
+        lv: store.get('sk_gdv_3lv', 0),
+        slow: 0,
+        n: 0,
+        dt: 0.016,
+        t0: 0,
+        ex: 0,
+        f: 0
+      };
+      return false;
+    }
+    if (V3S.f++ < 2) return false;
+    if (!W.VK) W._v3kBoot();
+    var T = G.floorT,
+      hc = T.col,
+      wood = !T.pro,
+      alt = T.alt || '#ffffff',
+      nm = String(T.name).toUpperCase(),
+      i,
+      k;
+    if (!v3cv) {
+      v3cv = document.createElement('canvas');
+      v3cv.style.cssText = 'position:absolute;left:0;top:0';
+      stage.insertBefore(v3cv, stage.firstChild);
+      cv.style.position = 'absolute';
+      cv.style.left = cv.style.top = '0';
+      v3cv.addEventListener('webglcontextlost', function () {
+        if (this === v3cv) v3End();
+      });
+      W.VK.hall(v3cv, {
+        wood: wood,
+        court: wood ? '#b08a55' : '#1d7b74',
+        court2: wood ? '#b58f5a' : '#2f938a',
+        out: wood ? mix(shd(hc, 0.6), '#1a2030', 0.25) : '#27345a',
+        col: tCol(T),
+        ink: '#ffffff',
+        name: nm,
+        word: vWord(T),
+        crowd: [hc, shd(hc, 0.82), mix(hc, '#ffffff', 0.25), '#2a2f45', '#1a1f30', '#e8e8ee', '#b9bccb', '#3a4060', '#6c7288', alt, '#1b1e2b', '#545b78', hc, '#8b8fa6']
+      });
+      vCrest(T);
+      v3Size();
+      return false;
+    }
+    // her shirts are made a few at a time so the wait shows it is moving
+    if (!V3S.todo) {
+      V3S.todo = [];
+      for (k = 0; k < 2; k++) {
+        var R = G.tm[k].ros,
+          all = R.six.concat([R.lib]);
+        all.forEach(function (r, i) {
+          V3S.todo.push([k, r, i === 6]);
+        });
+        (R.bench || []).slice(0, 4).forEach(function (r, i) {
+          V3S.todo.push([k, r, false, i]);
+        });
+      }
+      V3S.todo.push([2]);
+    }
+    for (i = 0; i < 3 && V3S.todo.length; i++) {
+      var q = V3S.todo.shift();
+      if (q[0] === 2) vRef();else if (q[3] === undefined) vMan(q[0], q[1], q[2]);else vSub(q[0], q[1], q[3]);
+    }
+    if (V3S.todo.length) return false;
+    V3S.st = 2;
+    V3S.t0 = G.t;
+    return true;
+  }
+  function vK(t, lib) {
+    var n = t + (lib ? 'l' : 'k');
+    V3S.kits = V3S.kits || {};
+    return V3S.kits[n] || (V3S.kits[n] = vKit(lib ? G.tm[t].kit.l : G.tm[t].kit.k, vWord(G.tm[t].t)));
+  }
+  function vMan(t, ros, lib) {
+    var id = t + '|' + ros.key + (lib ? '|L' : ''),
+      m = V3S.men[id];
+    if (!m) m = V3S.men[id] = vMake(t, ros, vK(t, lib), t === 1);
+    return m;
+  }
+  function vSub(t, ros, i) {
+    var m = vMake(t, ros, vK(t, false), true),
+      s = t ? -1 : 1;
+    m.g.position.set(s * 8.8, 0, s * (2.3 + i * 0.95));
+    m.g.rotation.y = -s * Math.PI / 2;
+    m.sub = 1;
+    W.VK.thin(m);
+    m.tm = t;
+    m.mesh.castShadow = false;
+    W.VK.pose(m, i % 2 ? VP.clap : VP.stand);
+    (V3S.subs = V3S.subs || []).push(m);
+    W.VK.hid.push(m.g);
+  }
+  function vRef() {
+    var kt = {
+        j: '#f2f3f5',
+        tr: '#d5d9e0',
+        sh: '#14161d',
+        num: '#f2f3f5'
+      },
+      m = vMake(2, {
+        full: 'ref',
+        nm: '',
+        num: '',
+        skin: '#d9a27d',
+        hair: '#3a2718',
+        tall: 0.98
+      }, vKit(kt, ''), true);
+    m.g.position.set(6.15, 1.285, 0);
+    m.g.rotation.y = -Math.PI / 2;
+    W.VK.pose(m, VP.stand);
+    V3S.ref = m;
+    W.VK.thin(m);
+    W.VK.hid.push(m.g);
+  }
+  // what she should be doing, and how quickly she gets there: [pose, rate]
+  function vWant(p, m, B) {
+    var nx = G.next,
+      mine = nx && nx.p === p && state === 'live',
+      r = mine ? nx.t - G.t : 9,
+      u = p.jt / JT,
+      bob;
+    if (p.dv) return (G.t - p.dv.t0) / Math.max(0.05, p.dv.t1 - p.dv.t0) < 0.38 ? [VP.lunge, 17] : [VP.fly, 17];
+    if (p.down > 0) return p.down > 0.36 ? [VP.slide, 17] : p.down > 0.17 ? [VP.push, 13] : [VP.up, 13];
+    if (p.jt > 0) {
+      if (p.blk) return [u > 0.86 ? VP.net : VP.block, 20];
+      if (p.swung) {
+        if (!m.sw) m.sw = G.t;
+        return G.t - m.sw < 0.07 ? [VP.hit, 60] : [VP.follow, 17];
+      }
+      m.sw = 0;
+      return u < 0.2 ? [VP.rise, 24] : [VP.cocked, 16];
+    }
+    if (state === 'serve' || state === 'dead' && p.joy <= 0 || p.actPose !== 'hit') m.sw = 0;
+    if (p.joy > 0) {
+      bob = vCp(m.r1 < 0.4 ? VP.joy : m.r1 < 0.75 ? VP.pump : VP.clap);
+      return [bob, 11];
+    }
+    if (p.server && state === 'serve') {
+      if (G.svJ) return p.mv > 0.8 ? ['run', 16] : [VP.gather, 14];
+      if (p.appr) return p.mv > 0.8 ? ['back', 14] : [VP.hip, 12];
+      if (p.act > 0 && p.actPose === 'toss') return [VP.toss, 10];
+      return p.mv > 0.8 ? ['run', 14] : [VP.hip, 9];
+    }
+    if (p.act > 0) {
+      if (p.actPose === 'hit') {
+        if (!m.sw) m.sw = G.t;
+        return G.t - m.sw < 0.08 ? [VP.serve, 60] : [VP.serve2, 14];
+      }
+      if (p.actPose === 'bump') return [VP.lift, 13];
+      if (p.actPose === 'set') return [VP.set2, 22];
+    }
+    if (mine) {
+      if (nx.kind === 'set' && nx.h > 2 && r < 0.42) return [VP.set, 12];
+      if (nx.kind !== 'attack' && nx.h < 1 && r < 0.4 && p.mv < 4.6) return [VP.bump, 13];
+      if (nx.kind === 'attack' && r < 0.62 && p.mv < 2.4) return [VP.gather, 12];
+    }
+    if (p.mv > 0.8) return ['run', 16];
+    if (state === 'live' || state === 'serve') return [p.row === 'F' && G.ball.z < 9 !== (p.tm === 0) ? VP.net : VP.ready, 9];
+    return [VP.stand, 6];
+  }
+  function vRot(d, x, z) {
+    // a direction on the floor, seen from her side
+    var c = Math.cos(d),
+      s = Math.sin(d);
+    return [x * c - z * s, x * s + z * c];
+  }
+  function vOne(p, dt, B) {
+    var K3 = W.VK,
+      m = vMan(p.tm, p.ros, p.isLib),
+      X = p.x - 4.5,
+      Z = 9 - p.z,
+      fresh = m.seen !== V3S.n - 1,
+      q = vWant(p, m, B),
+      k = q[0],
+      rate = q[1],
+      base = p.tm ? 0 : Math.PI,
+      yw = base,
+      h = jh(p),
+      up = 0,
+      b = G.ball;
+    m.seen = V3S.n;
+    m.g.visible = true;
+    if (fresh) {
+      m.x = X;
+      m.z = Z;
+      m.vx = m.vz = 0;
+    }
+    var vx = (X - m.x) / Math.max(dt, 0.004),
+      vz = (Z - m.z) / Math.max(dt, 0.004);
+    m.vx += (vx - m.vx) * Math.min(1, dt * 14);
+    m.vz += (vz - m.vz) * Math.min(1, dt * 14);
+    m.x = X;
+    m.z = Z;
+    var sp = hyp(m.vx, m.vz),
+      wrap = function wrap(a) {
+        while (a > Math.PI) a -= 6.28319;
+        while (a < -Math.PI) a += 6.28319;
+        return a;
+      },
+      bx = b.x - 4.5 - X,
+      bz = 9 - b.z - Z,
+      toB = hyp(bx, bz) > 0.35 ? clamp(wrap(Math.atan2(bx, bz) - base), -1.15, 1.15) : clamp(wrap((m.yw === null ? base : m.yw) - base), -1.15, 1.15);
+    if (state === 'live' && !p.server || state === 'live' && G.hits > 1) yw = base + toB * (p.blk ? 0.15 : 0.8);
+    if (p.jt > 0 && !p.blk) yw = base + clamp(toB, -0.5, 0.5) * 0.6;
+    if (state === 'dead' && p.joy > 0 && G.pc) yw = base + (p.x < 4.5 ? 1 : -1) * (p.tm ? 0.5 : -0.5);
+    if (p.dv || p.down > 0) {
+      yw = Math.atan2(p.slx || 0.01, -(p.slz || 0));
+      if (p.dv) up = 0.17 * Math.sin(clamp((G.t - p.dv.t0) / Math.max(0.05, p.dv.t1 - p.dv.t0 + 0.09), 0, 1) * Math.PI);
+    }
+    if (k === 'run' || k === 'back') {
+      var mv = Math.atan2(m.vx, m.vz),
+        off = wrap(mv - yw);
+      if (k === 'run' && sp > 1.6 && Math.abs(off) < 2.2) yw += off * clamp((sp - 1.6) / 2, 0, state === 'live' ? 0.75 : 1);
+      m.ph += dt * (5.2 + sp * 1.75) * (Math.abs(wrap(mv - yw)) > 1.8 ? -1 : 1);
+      k = K3.runPose(m.ph, clamp(sp / 5.2, 0.3, 0.95));
+      if (state === 'live') {
+        // she stays lower than a sprinter, with her hands ready
+        k.p[1] -= 0.05;
+      }
+    } else if (k === VP.joy || p.joy > 0) {
+      up = Math.abs(Math.sin(G.t * 7.4 + m.r1 * 6)) * (m.r1 < 0.4 ? 0.2 : 0.07);
+      if (m.r1 >= 0.75) {
+        var cl = 0.05 + 0.16 * Math.abs(Math.sin(G.t * 13));
+        k.L = [cl, 1.32, 0.36];
+        k.R = [-cl, 1.32, 0.36];
+      }
+    } else if (k === VP.ready || k === VP.net || k === VP.stand) {
+      var w = Math.sin(G.t * (k === VP.stand ? 1.8 : 4.2) + m.r1 * 6.28);
+      k = vCp(k);
+      k.p = [k.p[0] + w * 0.012, k.p[1] + w * (k.L[1] > 1 && k !== VP.stand ? 0.012 : 0.016), k.p[2]];
+    }
+    if (m.yw === null || fresh) m.yw = yw;else m.yw += wrap(yw - m.yw) * (1 - Math.exp(-dt * (p.dv ? 17 : p.jt > 0 ? 9 : 11)));
+    m.K9 = fresh || !m.K9 ? k : K3.mixP(m.K9, k, 1 - Math.exp(-rate * dt));
+    // hands go to the ball around the moment of contact
+    var s9 = 1 / (p.ros.tall || 1),
+      near = null,
+      nx = G.next,
+      r = nx && nx.p === p ? nx.t - G.t : 9,
+      since = G.lt && G.lt.p === p ? G.t - (G.ltT || 0) : 9;
+    if (B && !p.blk) {
+      var o = vRot(-m.yw, B[0] - X, B[2] - Z),
+        ob = [o[0] * s9, (B[1] - h - up) * s9, o[1] * s9],
+        dd = hyp(ob[0], ob[2]);
+      ob = vRot9(m.yw, B[0] - X, B[2] - Z, (B[1] - h - up) * s9, s9);
+      if (p.server && state === 'serve' && !G.svJ && !(p.act > 0 && p.actPose === 'toss')) near = ['one', 0.9, 0.1];else if (p.jt > 0 && p.swung && since < 0.06) near = ['one', 0.85, 0.11];else if (p.server && p.act > 0 && p.actPose === 'hit' && since < 0.07) near = ['one', 0.8, 0.11];else if (nx && nx.p === p && nx.kind === 'set' && nx.h > 2 && r < 0.13 || p.act > 0 && p.actPose === 'set' && since < 0.1) near = ['two', 0.85, 0.12];else if (nx && nx.p === p && nx.h < 1 && nx.kind !== 'attack' && r < 0.12 || p.act > 0 && p.actPose === 'bump' && since < 0.08) near = ['arms', 0.8, 0.1];
+      // the diving hand goes to the ball, flat under it
+      if (p.dv || p.actPose === 'dive' && since < 0.05 && ob[1] < 0.75) near = ['low', p.dv ? clamp((G.t - p.dv.t0) / Math.max(0.05, p.dv.t1 - p.dv.t0) * 1.6 - 0.6, 0, 0.95) : 0.95, 0.1];
+      if (near && dd < (near[0] === 'low' ? 1.5 : 1.0) && ob[2] > -0.45) {
+        var K9 = vCp(m.K9),
+          mxv = function mxv(a, c, w) {
+            return [a[0] + (c[0] - a[0]) * w, a[1] + (c[1] - a[1]) * w, a[2] + (c[2] - a[2]) * w];
+          };
+        if (near[0] === 'low') K9.R = mxv(K9.R, [ob[0], Math.max(0.04, ob[1] - 0.13), ob[2] - 0.05], near[1]);else if (near[0] === 'one') K9.R = mxv(K9.R, [ob[0] - (state === 'serve' ? -0.02 : 0), ob[1] - (state === 'serve' ? 0.02 : 0.1), ob[2] - (state === 'serve' ? -0.1 : 0.1)], near[1]);else if (near[0] === 'two') {
+          K9.L = mxv(K9.L, [ob[0] + 0.13, ob[1] - 0.07, ob[2] - 0.06], near[1]);
+          K9.R = mxv(K9.R, [ob[0] - 0.13, ob[1] - 0.07, ob[2] - 0.06], near[1]);
+        } else {
+          K9.L = mxv(K9.L, [ob[0] + 0.035, ob[1] - 0.13, ob[2] + 0.12], near[1]);
+          K9.R = mxv(K9.R, [ob[0] - 0.035, ob[1] - 0.14, ob[2] + 0.12], near[1]);
+        }
+        m.K9 = K9;
+      }
+    }
+    m.g.position.set(X, h + up, Z);
+    m.g.rotation.y = m.yw;
+    K3.pose(m, m.K9);
+  }
+  function vRot9(yw, dx, dz, y, s) {
+    var c = Math.cos(yw),
+      n = Math.sin(yw);
+    return [(dx * c - dz * n) * s, y, (dx * n + dz * c) * s];
+  }
+  // ---- replays of the big ones, from beside the net
+  function vRec(B) {
+    var R = V3S.rec,
+      i,
+      m,
+      f;
+    if (state !== 'dead' && (!R || R.done)) R = V3S.rec = {
+      f: [],
+      h: [],
+      lt: 0
+    };
+    if (!R) return;
+    if (G.ltT && G.ltT !== R.lt && G.lt && G.lt.p) {
+      R.lt = G.ltT;
+      R.h.push([G.ltT, G.lt.kind, G.lt.p.tm, G.ltX || 0]);
+    }
+    if (state === 'dead' && G.t - G.deadT > 0.75) {
+      R.done = 1;
+      return;
+    }
+    if (R.f.length && G.t - R.f[R.f.length - 1].t < 0.024) return;
+    f = {
+      t: G.t,
+      b: B ? B.slice(0, 3) : null,
+      s: B ? B[3] : 0,
+      m: []
+    };
+    for (i in V3S.men) {
+      m = V3S.men[i];
+      if (m.seen === V3S.n) f.m.push([m, m.g.position.x, m.g.position.y, m.g.position.z, m.yw, m.K9]);
+    }
+    R.f.push(f);
+    if (R.f.length > 230) R.f.shift();
+  }
+  function vRepAsk() {
+    // a kill, an ace or a stuff now and then, and always on set point; never two points running
+    if (!repOn || !V3S || V3S.st !== 2 || !G.pc || auto && !W._v3rep) return;
+    var big = G.after !== 'next';
+    if (!big && !W._v3rep && (V3S.lastR !== undefined && G.sc[0] + G.sc[1] - V3S.lastR < 3 && G.sc[0] + G.sc[1] > V3S.lastR || Math.random() < 0.35)) return;
+    V3S.rq = G.t + 1.75;
+    V3S.lastR = G.sc[0] + G.sc[1];
+    G.wait += 9;
+  }
+  // the whole play: from the set (or her toss) through the hit to where it lands
+  function vRepStart() {
+    var R = V3S.rec,
+      k = G.pc && G.pc.kind,
+      hit = null,
+      pre = null,
+      i,
+      h;
+    if (!R || R.f.length < 20) return null;
+    for (i = R.h.length - 1; i >= 0; i--) {
+      h = R.h[i];
+      if (!hit) {
+        if (k === 'sa' ? h[1] === 'serve' : h[2] === (k === 'b' ? 1 - G.pc.t : G.pc.t) && h[1] !== 'pass' && h[1] !== 'set' && h[1] !== 'shank') hit = h;
+      } else if (h[1] === 'set' && h[2] === hit[2]) {
+        pre = h;
+        break;
+      }
+    }
+    if (!hit) return null;
+    var a = k === 'sa' ? hit[0] - 1.15 : Math.max(hit[0] - 2.1, pre ? pre[0] - 0.3 : hit[0] - 1.5);
+    return {
+      R: R,
+      T: Math.max(R.f[0].t, a),
+      end: Math.min(R.f[R.f.length - 1].t, Math.max(G.deadT + 0.55, hit[0] + 0.9), hit[0] + 3.2),
+      th: hit[0],
+      x: hit[3],
+      sd: hit[2] ? -1 : 1,
+      ace: k === 'sa',
+      L: null,
+      age: 0
+    };
+  }
+  function vRep(dt) {
+    var p = V3S.rep,
+      R = p.R.f,
+      d = p.T - p.th,
+      lo = 0,
+      hi = R.length - 1,
+      K3 = W.VK,
+      a,
+      b,
+      w,
+      i,
+      T,
+      sp = d < -0.5 ? 0.95 : d < -0.3 ? 0.95 - (d + 0.5) * 3 : d < 0.2 ? 0.35 : d < 0.45 ? 0.35 + (d - 0.2) * 1.8 : 0.8;
+    p.age += dt;
+    p.T += dt * sp;
+    T = Math.min(p.T, p.end);
+    while (hi - lo > 1) {
+      var md = hi + lo >> 1;
+      if (R[md].t <= T) lo = md;else hi = md;
+    }
+    a = R[lo];
+    b = R[hi];
+    w = clamp((T - a.t) / Math.max(0.001, b.t - a.t), 0, 1);
+    V3S.n++;
+    a.m.forEach(function (q) {
+      var z = q,
+        j,
+        o = q[0];
+      for (j = 0; j < b.m.length; j++) if (b.m[j][0] === o) z = b.m[j];
+      var dy = z[4] - q[4];
+      while (dy > Math.PI) dy -= 6.28319;
+      while (dy < -Math.PI) dy += 6.28319;
+      o.seen = V3S.n;
+      o.g.visible = true;
+      o.g.position.set(q[1] + (z[1] - q[1]) * w, q[2] + (z[2] - q[2]) * w, q[3] + (z[3] - q[3]) * w);
+      o.g.rotation.y = q[4] + dy * w;
+      K3.pose(o, z === q ? q[5] : K3.mixP(q[5], z[5], w));
+    });
+    for (i in V3S.men) if (V3S.men[i].seen !== V3S.n) V3S.men[i].g.visible = false;
+    var B = a.b && b.b ? [a.b[0] + (b.b[0] - a.b[0]) * w, a.b[1] + (b.b[1] - a.b[1]) * w, a.b[2] + (b.b[2] - a.b[2]) * w] : a.b || [0, 2, 0];
+    K3.vball(B, a.s + (b.s - a.s) * w, 0, false);
+    var s = p.x < 0 ? -1 : 1,
+      sd = p.sd,
+      g = Math.min(1, p.age / 4),
+      want,
+      e = p.L ? 1 - Math.exp(-dt * 5) : 1;
+    if (K3.ST) K3.ST.visible = V3S.ref.g.visible = s < 0;
+    // low beside the net on the hitter's side; it follows the ball from the set, through the hit, to the floor
+    want = p.ace ? [B[0] * 0.8, clamp(B[1], 0.9, 2.6), B[2] * 0.86] : d < 0.12 ? [p.x * 0.45 + B[0] * 0.4, 1.95 + clamp(B[1] - 3, 0, 1.6) * 0.35, sd * 0.25 + B[2] * 0.2] : [B[0] * 0.7, 1.35, B[2] * 0.6];
+    if (!p.L) p.L = want;
+    for (i = 0; i < 3; i++) p.L[i] += (want[i] - p.L[i]) * e;
+    K3.look(p.ace ? [s * 7.4, 3.0, sd * 2.2] : [s * 6.6 - s * g * 0.5, 2.0 + g * 0.5, sd * (5.0 - g * 0.6)], p.L, p.ace ? 48 - 20 * clamp((Math.abs(p.L[2] - sd * 2.2) - 2.5) / 4, 0, 1) : 52 - 11 * clamp(1 - Math.max(-d - 0.35, d - 0.25, 0) / 0.6, 0, 1));
+    if (p.T >= p.end + 0.12 || state !== 'dead') vRepEnd();
+  }
+  function vRepEnd() {
+    V3S.rep = null;
+    V3S.repd = G.t;
+    if (W.VK.ST) W.VK.ST.visible = V3S.ref.g.visible = true;
+    G.wait = Math.min(G.wait, 0.35);
+  }
+  // ---- one picture
+  var vPrev = 0;
+  function draw3() {
+    var K3 = W.VK,
+      b = G.ball,
+      now = Date.now(),
+      dt = clamp((now - vPrev) / 1000, 0.001, 0.05),
+      nx = G.next,
+      me = G.P[G.me],
+      mode = modeNow(),
+      i,
+      B;
+    vPrev = now;
+    if (W._v3dt) dt = W._v3dt;
+    if (V3S.rq && G.t > V3S.rq && state === 'dead') {
+      V3S.rq = 0;
+      V3S.rep = vRepStart();
+      if (!V3S.rep) G.wait = Math.min(G.wait, 0.5);
+    }
+    if (state !== 'dead') V3S.rq = 0;
+    if (V3S.rep) {
+      for (i = 0; i < 3; i++) K3.mark3(i, 0, 0, 1, '#fff', 0);
+      vRep(dt);
+      K3.shoot(G.t, V3S.lv < 2, V3S.lv === 1 && V3S.n % 2);
+      return;
+    }
+    V3S.n++;
+    B = [b.x - 4.5, Math.max(0.115, b.h), 9 - b.z, (b.spin || 0) * 1.3];
+    // while the button is held the ball is really tossed: it tops out at her hand in the green, comes down, and goes up again
+    if (state === 'serve' && G.sv && G.sv.type) {
+      var tq = (G.t - G.sv.t) % 1.7 - 0.08;
+      B[1] = tq > 0 && tq < 1.057 ? 1.25 + 5.18 * tq - 4.9 * tq * tq : 1.25;
+    }
+    // no jump in the picture between her toss and the hit
+    if (b.kind === 'serve' && V3S.bk === 'held' && V3S.bl) {
+      V3S.bo = [V3S.bl[0] - B[0], V3S.bl[1] - B[1], V3S.bl[2] - B[2]];
+      if (hyp(V3S.bo[0], V3S.bo[1]) > 2) V3S.bo = null;
+    }
+    V3S.bk = b.kind;
+    if (V3S.bo) {
+      for (i = 0; i < 3; i++) {
+        B[i] += V3S.bo[i];
+        V3S.bo[i] *= Math.exp(-dt * 16);
+      }
+      if (Math.abs(V3S.bo[1]) < 0.01) V3S.bo = null;
+    }
+    V3S.bl = [B[0], B[1], B[2]];
+    // a float serve swims on its way over
+    if (b.float && b.kind === 'serve' && state === 'live' && Math.abs(b.vz) > 0.1) {
+      var u = clamp((G.t - (G.ltT || G.t)) / 1.3, 0, 1);
+      B[0] += Math.sin(G.t * 8.5) * 0.13 * Math.sin(u * Math.PI);
+      B[1] += Math.sin(G.t * 11 + 1) * 0.06 * Math.sin(u * Math.PI);
+      B[3] = G.t * 0.4;
+    }
+    G.P.forEach(function (p) {
+      vOne(p, dt, B);
+    });
+    for (i in V3S.men) if (V3S.men[i].seen !== V3S.n) V3S.men[i].g.visible = false;
+    var fast = state === 'live' && (b.kind === 'spike' || b.kind === 'serve' && !b.float || b.kind === 'stuff');
+    K3.vball(B, B[3], Math.atan2(b.vx || 0, -(b.vz || 1)), fast);
+    // the bench and the referee
+    if (V3S.sig !== state + (G.msg ? G.msg.tm : '')) {
+      V3S.sig = state + (G.msg ? G.msg.tm : '');
+      if (V3S.ref) K3.pose(V3S.ref, state === 'dead' && G.msg && G.msg.tm != null ? G.msg.tm ? vMir(VP.refL) : VP.refL : VP.stand);
+    }
+    (V3S.subs || []).forEach(function (m, i) {
+      var on = state === 'dead' && G.lastW === m.tm && G.t - G.deadT < 1.7;
+      if (on || m.on) {
+        m.on = on;
+        m.g.position.y = on ? Math.abs(Math.sin(G.t * 7 + i)) * 0.18 : 0;
+        if (on !== m.jy) {
+          m.jy = on;
+          K3.pose(m, on ? i % 3 ? VP.joy : VP.clap : i % 2 ? VP.clap : VP.stand);
+        }
+      }
+    });
+    var want = state === 'dead' ? G.lastW === G.home ? 0.95 : 0.25 : state === 'live' && G.hits > 5 ? 0.4 : 0.08;
+    V3S.ex += (want - V3S.ex) * (1 - Math.exp(-3 * dt));
+    K3.U.ex.value = V3S.ex;
+    // marks on the floor
+    var f = function f(i, x, z, r, c, o) {
+        K3.mark3(i, x - 4.5, 9 - z, r, c, o);
+      },
+      a = null;
+    if (G.mark && G.t < G.mark.until) f(0, G.mark.x, G.mark.z, 0.26, G.mark.inb ? '#ffffff' : '#ff5a4d', 0.9);else if (!auto && state === 'live' && nx && nx.tm === 0 && nx.kind !== 'attack') {
+      var cu = cueNow(),
+        cd = cu ? cu.t - G.t : 9;
+      f(0, nx.x, nx.z, 0.4 + clamp(cd, 0, 0.9) * 0.55, cu && cu.b < 0 ? '#ff5a4d' : cu && Math.abs(cd) <= cu.w ? '#3ddc84' : '#ffd21e', 0.95);
+    } else f(0, 0, 0, 1, '#fff', 0);
+    if (!auto && mode === 'serve' && !G.svJ) f(1, G.aim.x, G.aim.z, 0.62, '#ffd21e', 0.95);else {
+      if (!auto && state === 'live' && me && b.z < 9 && G.lastTeam === 0 && (G.tc === 2 || me.jt > 0 && !me.blk && G.tc < 3)) a = aimPt(me, me.tip);
+      if (a) f(1, a.x, a.z, 0.55, '#ffd21e', 0.95);else f(1, 0, 0, 1, '#fff', 0);
+    }
+    if (!auto && me && state !== 'dead') f(2, me.x, me.z, 0.46, '#ffd21e', 0.9);else f(2, 0, 0, 1, '#fff', 0);
+    vCam(dt, B);
+    vRec(B);
+    K3.shoot(G.t, V3S.lv < 2, V3S.lv === 1 && V3S.n % 2);
+  }
+  function vCam(dt, B) {
+    var C = V3S.cam || (V3S.cam = {
+        x: 0,
+        y: 0
+      }),
+      asp = LW / VH,
+      fv = 2 * Math.atan(Math.tan(33 * Math.PI / 360) * Math.max(1, 2.16 / asp)) * 180 / Math.PI,
+      e = 1 - Math.exp(-2.2 * dt);
+    C.x += (clamp(B[0], -4.5, 4.5) * 0.10 - C.x) * e;
+    C.y += (clamp(B[1] - 4.6, 0, 3) * 0.22 - C.y) * e * 1.6;
+    W.VK.look([C.x, 4.35, 16.6], [C.x * 1.25, 1.25 + C.y, 1.4], fv);
+  }
+  function vProj(x, z, h) {
+    var c = W.VK.cam(),
+      v = V3S.v || (V3S.v = new THREE.Vector3());
+    v.set(x - 4.5, h || 0, 9 - z).project(c);
+    return [(v.x + 1) / 2 * LW, (1 - v.y) / 2 * VH];
+  }
+  // a slow phone gets a softer picture, a notch at a time
+  function v3Pace(dt) {
+    if (!V3S || V3S.st !== 2 || state !== 'live' && state !== 'serve') return;
+    V3S.slow = dt > 0.026 ? V3S.slow + dt : Math.max(0, V3S.slow - dt * 0.35);
+    if (V3S.slow > 2 && V3S.lv < 3) {
+      V3S.slow = 0;
+      V3S.lv++;
+      store.set('sk_gdv_3lv', V3S.lv);
+      v3Size();
+    }
+  }
+  function drawV(c) {
+    var ok = false;
+    try {
+      ok = v3Boot();
+      if (ok) draw3();
+    } catch (e) {
+      v3Fail(e);
+      return false;
+    }
+    c.setTransform(kpx, 0, 0, kpx, 0, 0);
+    if (!ok) {
+      c.fillStyle = '#070b16';
+      c.fillRect(0, 0, LW, VH);
+      tx2(c, 'GETTING THE COURT READY', LW / 2, VH / 2 + 8, '#fff', 22, 'center', 1);
+      return true;
+    }
+    if (v3cv.style.display !== 'block') v3cv.style.display = 'block';
+    c.clearRect(0, 0, LW, VH);
+    return true;
+  }
   // ---------- one frame ----------
   function draw() {
     var c = ctx,
@@ -88473,17 +89548,23 @@ function openGdVolleyball() {
       dt = clamp((now - cardL) / 1000, 0, 0.05),
       key = LW + '|' + kpx + '|' + G.floorT.key + '|' + cv.width;
     cardL = now;
-    if (bgKey !== key || !bg) {
-      buildBg();
-      bgKey = key;
+    var in3 = v3On() && drawV(c);
+    if (in3 && (!V3S || V3S.st !== 2)) return;
+    if (!in3) {
+      if (bgKey !== key || !bg) {
+        buildBg();
+        bgKey = key;
+      }
+      if (state !== 'live') warm();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.drawImage(bg, 0, 0);
+      c.setTransform(kpx, 0, 0, kpx, 0, 0);
     }
-    if (state !== 'live') warm();
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(bg, 0, 0);
-    c.setTransform(kpx, 0, 0, kpx, 0, 0);
     var nx = G.next,
       me = G.P[G.me],
       mode = modeNow();
+    var showMe = !auto && me && state !== 'dead';
+    if (!in3) {
     if (G.mark && G.t < G.mark.until) ring(c, G.mark.x, G.mark.z, G.mark.inb ? 'rgba(255,255,255,.9)' : '#ff5a4d', 0.55);
     if (!auto && state === 'live' && nx && nx.tm === 0 && nx.kind !== 'attack') ring(c, nx.x, nx.z, nx.out && nx.kind === 'pass' ? '#ff5a4d' : '#ffd21e');
     if (b.kind !== 'held' || G.svJ) {
@@ -88507,18 +89588,19 @@ function openGdVolleyball() {
     items.sort(function (p, q) {
       return q.z - p.z;
     });
-    var showMe = !auto && me && state !== 'dead';
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (it.net) c.drawImage(netCv, netB[0], netB[1], netCv.width / kpx, netCv.height / kpx);else if (it.ball) ballM(c);else drawMan(c, it.p, showMe && it.p === me);
+    }
     }
     if (!auto && state === 'live' && mode === 'off' && G.tc === 1 && me) {
       var O = setOptions(0, me),
         o = O[setChoice()] || O.left || O.right || O.mid || O.pipe;
       if (o) {
         var h = o.h,
-          x = PX(h.x, h.z),
-          y = PY(h.z, 2.2 * h.ros.tall);
+          q3 = in3 ? vProj(h.x, h.z, 2.12 * h.ros.tall + jh(h)) : null,
+          x = q3 ? q3[0] : PX(h.x, h.z),
+          y = q3 ? q3[1] : PY(h.z, 2.2 * h.ros.tall);
         poly(c, [[x - 8, y - 9], [x + 8, y - 9], [x, y]], '#ffd21e');
         c.font = '800 12px TrvBC, Arial';
         var w = c.measureText(o.nm).width + 12;
@@ -88526,14 +89608,26 @@ function openGdVolleyball() {
         tx2(c, o.nm, x, y - 14, '#ffd21e', 12, 'center');
       }
     }
-    if (!auto) {
+    if (!auto && !in3) {
       if (mode === 'serve' && !G.svJ) ring(c, G.aim.x, G.aim.z, '#ffd21e');else if (state === 'live' && me && b.z < 9 && G.lastTeam === 0 && (G.tc === 2 || me.jt > 0 && !me.blk && G.tc < 3)) {
         var a = aimPt(me, me.tip);
         ring(c, a.x, a.z, '#ffd21e', 0.8);
       }
     }
     if (showMe) drawTag(c, me);
-    drawCard(c, dt);
+    if (showMe && in3 && !V3S.rep) youMark(c, me);
+    if (in3 && V3S.rep) {
+      plq(c, 18, SH + 7, 104, 27, 5, '#d8232f');
+      tx2(c, 'REPLAY', 70, SH + 27, '#fff', 19, 'center', 1);
+      if (G.pc) {
+        c.font = '800 17px TrvBC, Arial';
+        var rw = c.measureText(G.pc.word).width,
+          rn = c.measureText(G.pc.nm).width;
+        plq(c, 128, SH + 7, rw + rn + 34, 27, 5, 'rgba(12,17,32,.92)');
+        tx2(c, G.pc.word, 142, SH + 27, '#ffd21e', 17, 'left', 1);
+        tx2(c, G.pc.nm, 142 + rw + 9, SH + 27, '#fff', 17, 'left', 1);
+      }
+    } else drawCard(c, dt);
     drawHud(c);
     drawMsg(c);
     drawPoint(c);
@@ -88549,7 +89643,7 @@ function openGdVolleyball() {
     }
     if (G && state !== 'menu' && state !== 'pause' && state !== 'final') {
       update(dt);
-      if (!lite && state === 'live') {
+      if (v3On()) v3Pace(dt);else if (!lite && state === 'live') {
         slow = dt > 0.03 ? slow + dt : Math.max(0, slow - dt * 0.5);
         if (slow > 2.5) {
           lite = true;
@@ -88593,6 +89687,7 @@ function openGdVolleyball() {
     cv.height = Math.round(VH * kpx);
     cv.style.width = L + 'px';
     cv.style.height = S + 'px';
+    v3Size();
     bgKey = '';
     {
       var k = Math.min(S / 360, L / 760),
@@ -88632,6 +89727,13 @@ function openGdVolleyball() {
   }
   function down(e) {
     if (state === 'menu' || state === 'pause' || state === 'final' || !G) return;
+    if (V3S && V3S.rep && V3S.rep.age > 0.25) {
+      var p9 = pt(e);
+      if (!(p9.y < SH && p9.x > LW - 60)) {
+        vRepEnd();
+        return;
+      }
+    }
     e.preventDefault();
     audio();
     var p = pt(e);
@@ -88672,6 +89774,7 @@ function openGdVolleyball() {
       press.b[b] = true;
       press.held[b] = true;
       press.t[b] = G.t;
+      cuePress(b);
     }
   }
   // the yellow box at the top calls a timeout, between points only
@@ -88755,6 +89858,7 @@ function openGdVolleyball() {
       press.b[b] = true;
       press.held[b] = true;
       press.t[b] = G.t;
+      cuePress(b);
     }
     if (e.key === 'Escape' && G && state !== 'menu' && state !== 'final') pause();
   }
@@ -89021,7 +90125,7 @@ function openGdVolleyball() {
     });
     el.appendChild(g);
   }
-  var HOWH = "<p><b>The buttons change with the play.</b> The yellow ring on the floor shows where the ball is coming down, and your player runs to it if you leave the stick alone. The stick works anywhere on the left half.</p><p><b>Serving:</b> move the stick to aim the ring, hold JUMP, FLOAT, SPIN or SAFE and let go when the marker is in the green. Early is short, late is long. JUMP steps back, tosses it high and runs in: the fastest serve and the hardest to keep in.</p><p><b>Defense:</b> DIG when the ball comes down: whoever is closest plays it, so you never have to switch. DIVE reaches one that is too far, SWITCH picks a different player to move, and BLOCK sends the front row up as their hitter swings.</p><p><b>Offense:</b> after the dig, SET chooses the hitter with the stick: none for the outside, right for the right side, up for the quick middle, down for the back row. Then press SPIKE to jump as the marker reaches the green and aim the swing with the stick. TIP drops it short, BUMP sends it over safely.</p><p><b>Timeouts:</b> tap the yellow box at the top between points, or use the pause screen. You get two a set. A timeout stops the other side\u2019s run and takes the edge off their next three points.</p><p><b>Substitutions</b> (pause screen) swap a bench player in from the next point, such as a stronger server for whoever serves next.</p><p><b>After a big point</b> tap the right half of the screen to skip the card.</p><p><b>Save and quit</b> keeps the match from the start of the current point. It is also saved after every point, so you can close the app and pick it up later.</p><p><b>Ratings</b> are the game\u2019s own, worked out from each player\u2019s position and height. They are not real statistics.</p>";
+  var HOWH = "<p><b>You are always whoever the ball is going to.</b> The yellow arrow jumps to her by itself and she runs to the spot if you leave the stick alone, so there is nothing to switch.</p><p><b>The buttons keep their place:</b> top is a jump (SPIKE or BLOCK), left is low arms (DIG or BUMP), right is high hands (SET), bottom reaches (DIVE or TIP). When it is time for one, it stays bright, the others dim, and a ring closes on it. Press as the ring turns green. All-Star drops the ring and leaves you the bar. The bar below stops where you pressed and tells you how close it was. A perfect dig or set comes off cleaner.</p><p><b>Serving:</b> move the stick to aim the ring, hold JUMP, FLOAT, SPIN or SAFE and let go when the marker is in the green. Early is short, late is long. JUMP steps back, tosses it high and runs in: the fastest serve and the hardest to keep in.</p><p><b>Defense:</b> DIG when the ball comes down: whoever is closest plays it, so you never have to switch. DIVE reaches one that is too far, SWITCH picks a different player to move, and BLOCK sends the front row up as their hitter swings.</p><p><b>Offense:</b> after the dig, SET chooses the hitter with the stick: none for the outside, right for the right side, up for the quick middle, down for the back row. Then press SPIKE to jump as the marker reaches the green and aim the swing with the stick. TIP drops it short, BUMP sends it over safely.</p><p><b>Timeouts:</b> tap the yellow box at the top between points, or use the pause screen. You get two a set. A timeout stops the other side\u2019s run and takes the edge off their next three points.</p><p><b>Substitutions</b> (pause screen) swap a bench player in from the next point, such as a stronger server for whoever serves next.</p><p><b>After a big point</b> tap the right half of the screen to skip the card.</p><p><b>Save and quit</b> keeps the match from the start of the current point. It is also saved after every point, so you can close the app and pick it up later.</p><p><b>Ratings</b> are the game\u2019s own, worked out from each player\u2019s position and height. They are not real statistics.</p>";
   function how() {
     var g = document.createElement('div');
     g.className = 'gbm gvk';
@@ -89504,10 +90608,24 @@ function openGdVolleyball() {
     var took = false;
     var sm = 'flex:1;padding:0;font-size:14.5px;line-height:28px';
     var el = ov = scr(function () {
-      return headB() + '<div class="gbm-bd"><div class="gbm-pc" style="flex:0 0 208px;min-width:0;gap:6px"><div class="gbm-pt" style="margin:0">' + (took ? 'TIMEOUT' : 'PAUSED') + '</div>' + Bt('r', 'RESUME', 0, 'line-height:36px') + Bt('to', took ? "TIMEOUT TAKEN \xB7 " + G.to[0] + ' LEFT' : G.to[0] <= 0 ? 'NO TIMEOUTS LEFT' : canTo && !G.toNow ? "CALL TIMEOUT \xB7 " + G.to[0] + ' LEFT' : 'TIMEOUT: BETWEEN POINTS', 1, 'font-size:15.5px;line-height:30px;padding:0' + (canTo && !G.toNow && G.to[0] > 0 ? '' : ';opacity:.6')) + '<div class="gvk-x">' + Bt('subs', 'SUBS', 1, sm) + Bt('b', 'BOX SCORE', 1, sm.replace('1;', '1.3;')) + '</div><div class="gvk-x">' + Bt('s', 'SOUND ' + (muted ? 'OFF' : 'ON'), 1, sm) + Bt('how', 'HOW TO', 1, sm) + '</div>' + Bt('save', 'SAVE AND QUIT', 1, 'font-size:14.5px;line-height:26px') + Bt('quit', 'QUIT, NO SAVE', 1, 'font-size:14.5px;line-height:26px') + '</div>' + tStats() + '<div style="flex:0 0 218px;display:flex;flex-direction:column;gap:8px;min-width:0">' + setsC() + topsC(3) + '</div></div>';
+      return headB() + '<div class="gbm-bd"><div class="gbm-pc" style="flex:0 0 208px;min-width:0;gap:6px"><div class="gbm-pt" style="margin:0">' + (took ? 'TIMEOUT' : 'PAUSED') + '</div>' + Bt('r', 'RESUME', 0, 'line-height:36px') + Bt('to', took ? "TIMEOUT TAKEN \xB7 " + G.to[0] + ' LEFT' : G.to[0] <= 0 ? 'NO TIMEOUTS LEFT' : canTo && !G.toNow ? "CALL TIMEOUT \xB7 " + G.to[0] + ' LEFT' : 'TIMEOUT: BETWEEN POINTS', 1, 'font-size:15.5px;line-height:30px;padding:0' + (canTo && !G.toNow && G.to[0] > 0 ? '' : ';opacity:.6')) + '<div class="gvk-x">' + Bt('subs', 'SUBS', 1, sm) + Bt('b', 'BOX SCORE', 1, sm.replace('1;', '1.3;')) + '</div><div class="gvk-x">' + Bt('s', 'SOUND ' + (muted ? 'OFF' : 'ON'), 1, sm) + Bt('how', 'HOW TO', 1, sm) + '</div><div class="gvk-x">' + Bt('v3', v3 && !v3Bad ? '3D: ON' : '3D: OFF', 1, sm) + Bt('rp', 'REPLAYS ' + (repOn ? 'ON' : 'OFF'), 1, sm.replace('1;', '1.3;')) + '</div>' + '<div class="gvk-x">' + Bt('save', 'SAVE AND QUIT', 1, 'flex:1;padding:0;font-size:12.5px;line-height:28px') + Bt('quit', 'QUIT, NO SAVE', 1, 'flex:1;padding:0;font-size:12.5px;line-height:28px') + '</div></div>' + tStats() + '<div style="flex:0 0 218px;display:flex;flex-direction:column;gap:8px;min-width:0">' + setsC() + topsC(3) + '</div></div>';
     }, function (k, v, a, e2) {
       if (k === 's') {
         muted = !muted;
+        e2.show();
+        return;
+      }
+      if (k === 'v3') {
+        v3 = !(v3 && !v3Bad);
+        v3Bad = false;
+        store.set('sk_gdv_3d', v3);
+        if (!v3) v3End();
+        e2.show();
+        return;
+      }
+      if (k === 'rp') {
+        repOn = !repOn;
+        store.set('sk_gdv_rp', repOn);
         e2.show();
         return;
       }
@@ -91664,9 +92782,9 @@ function openGdVolleyball() {
     host = root.firstChild;
     stage = host.firstChild;
     cv = stage.firstChild;
-    ctx = cv.getContext('2d', {
-      alpha: false
-    });
+    ctx = cv.getContext('2d');
+    v3Bad = false;
+    v3Net = 0;
     layout();
     mounted = true;
     last = 0;
@@ -91682,6 +92800,7 @@ function openGdVolleyball() {
     menu();
   }
   function unmount() {
+    v3End();
     mounted = false;
     cancelAnimationFrame(raf);
     raf = 0;
@@ -91803,4 +92922,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp135';
+window._gdGamesV = 'bp136';
