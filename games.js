@@ -1,4 +1,4 @@
-/* GameDay Vintage: the games (bp132). Loaded by index.html the first time you open one. Keep this file beside index.html. */
+/* GameDay Vintage: the games (bp134). Loaded by index.html the first time you open one. Keep this file beside index.html. */
 var _TRV_CSS = "/* ---------- Traveling (basketball) ---------- */\n.hp-host{position:absolute;inset:0;background:#000;overflow:hidden;touch-action:none}.hp-stage{position:absolute;left:0;top:0;transform-origin:0 0}.hp-stage canvas{display:block;image-rendering:pixelated}\n.hp-menu{position:absolute;inset:0;background:linear-gradient(#1a2460,#22308a 55%,#e2a050 55%,#cf8c40);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}\n.hp-logo{font-family:GDPix,monospace;font-size:clamp(22px,5vmax,40px);color:#ffd23f;text-shadow:3px 3px 0 #e5484d,6px 6px 0 #101a4a;letter-spacing:2px}.hp-sub{font-size:12px;color:#cfd6ee}\n.hp-card{background:rgba(11,11,20,.78);border:2px solid #f4f4f4;border-radius:10px;padding:10px 16px;text-align:center;max-width:440px}.hp-card b{font-family:GDPix,monospace;font-size:11px;color:#7CFF6B;display:block;margin-bottom:6px}.hp-card span{font-size:13px;color:#ECEAF6;line-height:1.45}\n.hp-row{display:flex;gap:8px;align-items:center;font-size:12px;color:#f4f4f4;font-weight:700;text-shadow:0 1px 0 #101a4a}.hp-chip{padding:9px 12px;border-radius:999px;border:2px solid #101a4a;background:rgba(255,255,255,.75);color:#101a4a;font-family:GDPix,monospace;font-size:8px}.hp-chip.on{background:#101a4a;color:#ffd23f}\n.hp-go{font-family:GDPix,monospace;font-size:13px;color:#fff;background:#e5484d;padding:12px 26px;border-radius:10px;border:3px solid #8a1f24}.hp-x{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:9px;border:1px solid #2C2A44;background:#151426;color:#fff;font-size:15px}\n.hp-alt{background:#22308a;border-color:#101a4a;font-size:10px}.hp-card b{display:inline;font-family:inherit;font-size:13px;color:#ffd23f;margin:0}.hp-card{max-width:560px;padding:8px 14px}.hp-card span{font-size:12px}\n.hp-pause{background:rgba(8,10,30,.93);z-index:6}.hp-col{display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:220px}.hp-col .hp-go{font-size:11px}\n.hp-boxes{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}.hp-box{background:#101a4a;border:2px solid #f4f4f4;border-radius:8px;padding:6px 8px}.hp-box h3{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f}.hp-box h3 b{color:#fff;margin-left:6px}\n.hp-box table{border-collapse:collapse;font-size:11px;color:#ECEAF6}.hp-box th{font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;padding:2px 5px;text-align:right}.hp-box td{padding:2px 5px;text-align:right;font-variant-numeric:tabular-nums}.hp-box td:nth-child(2),.hp-box th:nth-child(2){text-align:left}\n.hp-box tr.tot td{border-top:1px solid #6f7fc8;color:#ffd23f}.hp-box tr.me td{color:#7CFF6B}\n.hp-box small{color:#9fb0e8;font-size:9px}\n.hp-pick{background:#101a4a;gap:8px}.hp-ph{font-family:GDPix,monospace;font-size:13px;color:#ffd23f;text-shadow:2px 2px 0 #e5484d}.hp-prow{display:flex;align-items:center;gap:10px}\n.hp-arw{width:46px;height:64px;border-radius:10px;border:2px solid #f4f4f4;background:#22308a;color:#fff;font-size:18px}\n.hp-tcard{display:flex;gap:14px;align-items:center;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 16px 8px 10px;width:min(470px,62vmax)}.hp-tcard canvas{height:132px;width:99px;image-rendering:pixelated;background:#e2a050;border-radius:8px;flex:none}\n.hp-tinfo{flex:1;min-width:0;text-align:left}.hp-tname{font-size:14px;color:#cfd6ee}.hp-tname b{font-family:GDPix,monospace;font-size:13px;color:#fff;margin-left:4px}.hp-tsty{font-size:11px;color:#ffd23f;margin:2px 0 5px}\n.hp-rt{display:flex;align-items:center;gap:8px;font-size:11px;color:#cfd6ee;margin:3px 0}.hp-rt span{width:58px}.hp-rt i{flex:1;height:7px;background:#2a3470;border-radius:4px;overflow:hidden}.hp-rt u{display:block;height:100%;background:#7CFF6B}.hp-rt em{font-style:normal;width:12px;text-align:right;color:#fff}\n.hp-ros{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11px;color:#ECEAF6;margin-top:5px}.hp-ros b{color:#ffd23f}.hp-ros small{color:#9fb0e8;font-size:9px}\n.hp-hub{gap:8px;justify-content:center}.hp-next{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#0b1030;border:3px solid #f4f4f4;border-radius:12px;padding:8px 14px;width:min(640px,88%);text-align:left}\n.hp-next small{display:block;font-size:11px;color:#cfd6ee}.hp-next b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff;margin:5px 0;line-height:1.5}\n.hp-hrow{display:flex;gap:10px;width:min(640px,88%);align-items:stretch}.hp-hc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}.hp-hc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:7px;color:#ffd23f}\n.hp-sr{display:flex;justify-content:space-between;font-size:12px;color:#ECEAF6;line-height:1.55}.hp-sr small{color:#9fb0e8;font-size:10px;display:inline-block;width:28px;text-align:right}.hp-sr b{color:#ffd23f}.hp-sr.me{color:#7CFF6B;font-weight:700}.hp-sr.cut{border-bottom:1px dashed #6f7fc8}\n.hp-sr i{display:inline-block;width:9px;height:9px;border:2px solid;border-radius:2px;margin-right:6px;vertical-align:-1px}\n.hp-pick .hp-chip.on{background:#ffd23f;color:#101a4a;border-color:#fff}.hp-pick .hp-row>span{min-width:70px;text-align:right}\n#trvOv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9100;background:#000;display:none;color:#ECEAF6;font-family:inherit;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none}\n#trvOv.open{display:block}#trvGame{position:absolute;left:0;top:0;right:0;bottom:0}#trvDom{position:absolute;left:0;top:0;right:0;bottom:0}\n#trvOver{position:absolute;left:0;top:0;right:0;bottom:0;z-index:20;background:rgba(6,6,14,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}\n#trvOver.on{display:flex}#trvOver h1{font-family:GDPix,monospace;font-size:18px;color:#FF3D9A;margin:0}#trvOver p{white-space:pre-line;margin:0;color:#A9A6C2;line-height:1.5}\n#trvOver b{font-family:GDPix,monospace;font-size:12px;color:#FFC93D}#trvOver button{padding:14px 26px;border-radius:12px;border:0;background:#FF3D9A;color:#0B0B14;font:700 16px sans-serif}\n#trvOv button{cursor:pointer;-webkit-tap-highlight-color:transparent}\n.trv-rp{justify-content:flex-start;gap:6px;padding:8px 10px;overflow:auto;touch-action:pan-x pan-y}\n.trv-chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:100%}.trv-chips .hp-chip{padding:6px 8px;font-size:7px}\n.trv-grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:100%}\n.trv-t{display:flex;flex-direction:column;align-items:center;gap:2px;width:74px;padding:5px 2px 4px;border-radius:9px;border:2px solid #6f7fc8;background:#0b1030;color:#fff}\n.trv-t img{width:34px;height:36px;object-fit:contain}.trv-t b{font-family:GDPix,monospace;font-size:8px;color:#ffd23f}.trv-t small{font-size:9px;color:#cfd6ee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70px}\n.trv-t[disabled]{opacity:.3}\n.trv-mu{display:flex;gap:10px;width:min(660px,94%);align-items:stretch}.trv-mc{flex:1;min-width:0;background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:7px 10px;text-align:left}\n.trv-mc h4{margin:0 0 4px;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;display:flex;align-items:center;gap:6px}.trv-mc h4 img{width:22px;height:23px}\n.trv-pl{display:flex;justify-content:space-between;gap:6px;font-size:12px;line-height:1.6;color:#ECEAF6}.trv-pl b{color:#ffd23f;display:inline-block;width:22px}.trv-pl small{color:#9fb0e8;font-size:9px}.trv-pl em{font-style:normal;color:#7CFF6B;font-size:10px;font-family:GDPix,monospace}\n.trv-note{font-size:11px;color:#cfd6ee;text-align:center;max-width:560px}\n#trvOv .hp-menu{gap:7px}#trvOv .hp-card span{font-size:11px;line-height:1.35}#trvOv .hp-card{padding:6px 12px;max-width:600px}#trvOv .hp-logo{font-size:clamp(18px,3.6vmax,30px)}#trvOv .hp-go{padding:10px 16px}\n.trv-pl em i{display:inline-block;width:30px;text-align:center;font-style:normal}.trv-ph{line-height:1.2}.trv-ph em{color:#9fb0e8;font-size:7px}\n.trv-se{justify-content:flex-start;gap:7px;padding:8px 12px;align-items:stretch}\n.trv-ttl{font-family:GDPix,monospace;color:#ffd23f;font-size:12px;text-shadow:2px 2px 0 #e5484d;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.trv-ttl small{font-size:8px;color:#9fb0e8;text-shadow:none}.trv-ttl .hp-chip{padding:6px 8px;font-size:7px}\n.trv-row{display:flex;gap:8px}.trv-card{background:#0b1030;border:2px solid #6f7fc8;border-radius:10px;padding:8px 10px;text-align:left;min-width:0}.trv-card h4{margin:0 0 5px;font-family:GDPix,monospace;font-size:8px;color:#ffd23f;font-weight:400}\n.trv-jy{width:50px;height:53px;object-fit:contain}.trv-vs{display:flex;align-items:center;justify-content:space-around;gap:8px;text-align:center}.trv-vs b{display:block;font-family:GDPix,monospace;font-size:11px;color:#fff}.trv-vs small{font-size:11px;color:#cfd6ee}\n.trv-mid{font-family:GDPix,monospace;font-size:8px;color:#9fb0e8;line-height:1.5}.trv-mid i{font-style:normal;color:#ffd23f}\n.trv-chip{display:inline-block;width:17px;height:17px;border-radius:4px;font-family:GDPix,monospace;font-size:8px;line-height:17px;text-align:center;margin-right:3px;color:#fff}.trv-chip.W{background:#1f7a3a}.trv-chip.L{background:#8a1f24}\n#trvOv .trv-se .hp-go{font-size:9px;padding:9px 11px}#trvOv .trv-se .hp-go[data-a=\"play\"]{font-size:12px}#trvOv .trv-dng{background:#3a1420;border-color:#8a1f24;font-size:7px;padding:6px 8px;color:#ff9ab8;line-height:1.3}\n.trv-tb{border-collapse:collapse;width:100%;font-size:11.5px;color:#ECEAF6}.trv-tb th{font-family:GDPix,monospace;font-size:6.5px;color:#9fb0e8;font-weight:400;text-align:right;padding:2px 4px}.trv-tb td{padding:2px 4px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}\n.trv-tb td:first-child,.trv-tb th:first-child{text-align:left}.trv-tb tr.me td{color:#7CFF6B;font-weight:700}.trv-tb tr.cut td{border-bottom:1px dashed #6f7fc8}.trv-tb td b{color:#ffd23f;font-weight:400}.trv-tb td small{color:#9fb0e8;font-size:9px}\n.trv-bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11px}.trv-bar span{width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trv-bar div{flex:1;height:11px;background:#1a2460;border-radius:3px;overflow:hidden}.trv-bar u{display:block;height:100%}.trv-bar em{font-style:normal;font-family:GDPix,monospace;font-size:8px;width:30px;text-align:right}\n.trv-se .hp-sr small{margin-left:6px;width:auto}\n.trv-jr{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.trv-jb{width:34px;height:36px;padding:2px;border-radius:6px;border:2px solid #2a3470;background:#141c4e}.trv-jb img{width:100%;height:100%;object-fit:contain;display:block}.trv-jb.on{border-color:#ffd23f;background:#22308a}\n.trv-jl{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;margin-top:3px}\n\n.trv-tl{width:100%;max-width:520px;background:rgba(8,10,24,.86);border:2px solid #e8ecf6;border-radius:10px;padding:4px 12px;box-sizing:border-box}\n.trv-tn{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #1c2548}.trv-tn:last-child{border-bottom:0}.trv-tn img{width:32px;height:34px;object-fit:contain;flex:none}.trv-tn em{width:32px;font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#9fb0e8;text-align:center;flex:none;overflow:hidden}\n.trv-tm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}.trv-tm b{font-family:GDPix,monospace;font-size:9px;color:#fff;font-weight:400;line-height:1.35}.trv-tm i{font-style:normal;color:#5b6796}.trv-tm u{text-decoration:none;color:#ffd23f;font-size:7px}.trv-tm small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-tm small.y{color:#ffd23f}\n.trv-pb{flex:none;background:#e5484d;color:#fff;border:0;border-radius:7px;padding:9px 9px;font-family:GDPix,monospace;font-size:7px}\n\n.trv-rk{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #1c2548;text-align:left}.trv-rk:last-child{border-bottom:0}.trv-rk em{font-style:normal;font-family:GDPix,monospace;font-size:15px;color:#ffd23f;width:42px;text-align:right;flex:none}.trv-rk>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.trv-rk i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8}.trv-rk b{font-size:13px;color:#fff;font-weight:400}.trv-rk small{font-size:11px;color:#9fb0e8;line-height:1.25}.trv-rk u{text-decoration:none;font-family:GDPix,monospace;font-size:6px;color:#0b1026;border-radius:5px;padding:3px 5px;flex:none}.trv-rk .dot{width:8px;height:8px;background:#ffd23f;flex:none}\n.trv-shelf{display:flex;justify-content:space-around;border-bottom:4px solid #7a5a12;padding-bottom:5px}.trv-cup{display:flex;flex-direction:column;align-items:center;width:90px;text-align:center}.trv-cup i{font-style:normal;font-family:GDPix,monospace;font-size:6px;line-height:1.4}.trv-cup small{font-size:10px;color:#9fb0e8}\n.trv-awr{display:flex;gap:6px;width:100%;max-width:520px}.trv-aw{flex:1;background:#141a33;border:2px solid #ffd23f;border-radius:8px;padding:7px;display:flex;flex-direction:column;gap:3px;text-align:left}.trv-aw i{font-style:normal;font-family:GDPix,monospace;font-size:6px;color:#ffd23f}.trv-aw b{font-size:14px;color:#fff;font-weight:400}.trv-aw small{font-size:10px;color:#9fb0e8}\n.trv-lr{display:flex;align-items:center;gap:8px;padding:3px 0;text-align:left}.trv-lr i{font-style:normal;font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:16px}.trv-lr b{flex:1;font-size:13px;color:#fff;font-weight:400}.trv-lr small{font-family:GDPix,monospace;font-size:7px;color:#9fb0e8;width:44px}.trv-lr em{font-style:normal;font-family:GDPix,monospace;font-size:9px;color:#ffd23f;width:44px;text-align:right}.trv-lr.me b,.trv-lr.me small{color:#ffd23f}\n.trv-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}.trv-conf i{position:absolute;top:-4vh;width:8px;height:12px;animation:trvFall 3s linear infinite}@keyframes trvFall{from{transform:translateY(-6vh) rotate(0deg)}to{transform:translateY(108vh) rotate(560deg)}}.trv-trophy{margin:4px 0;filter:drop-shadow(0 0 12px rgba(255,210,63,.55))}\n\n#trvOv .trv-mm{flex-direction:row;align-items:stretch;justify-content:center;gap:14px;padding:10px 12px 10px 52px}\n#trvOv .trv-ml{flex:1 1 0;min-width:0;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:7px}#trvOv .trv-ml .hp-logo{font-size:clamp(17px,3.3vmax,28px);line-height:1.08;letter-spacing:1px;text-shadow:2px 2px 0 #e5484d,4px 4px 0 #101a4a}#trvOv .trv-ml .hp-sub{font-size:10px;margin-bottom:4px}\n#trvOv .trv-m3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}#trvOv .trv-m3 .hp-go{padding:0 4px;height:clamp(46px,15vh,66px);font-size:clamp(11px,1.9vmax,15px)}\n#trvOv .trv-m2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#trvOv .trv-m2 .hp-go{padding:0 4px;height:clamp(32px,10vh,42px);font-size:clamp(7px,1.2vmax,10px);line-height:1.2}\n#trvOv .trv-mp{flex:0 0 auto;width:clamp(250px,38%,330px);background:rgba(10,12,34,.84);border:2px solid #3a48b8;border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px}\n#trvOv .trv-mh{font-family:GDPix,monospace;font-size:10px;color:#ffd23f;margin-bottom:2px}#trvOv .trv-mr{display:flex;align-items:center;gap:6px}#trvOv .trv-mr>span{flex:0 0 54px;font-size:11px;font-weight:700;color:#fff}#trvOv .trv-mr>div{display:flex;gap:5px;flex-wrap:nowrap}#trvOv .trv-mr .hp-chip{padding:6px 9px;font-size:8px;white-space:nowrap}\n#trvOv .trv-mn{font-size:8.5px;color:#cdd3ff;margin:-2px 0 0 60px;line-height:1.25}#trvOv .trv-mhow{height:30px;padding:0;font-size:9px;margin-top:5px}\n#trvOv .trv-mhw{position:absolute;inset:0;z-index:5;background:rgba(8,10,30,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}#trvOv .trv-mhw .hp-card{max-width:640px}#trvOv .trv-mhw .hp-card span{font-size:12px;line-height:1.5}\n@media (orientation:portrait){#trvOv .trv-mm{flex-direction:column;align-items:center;padding:52px 12px 12px;overflow:auto;justify-content:flex-start}#trvOv .trv-ml{flex:0 0 auto;width:100%}#trvOv .trv-mp{width:100%;max-width:520px}}\n\n#trvOv .trv-ct{display:flex;flex-wrap:wrap;gap:3px;align-items:center;margin-top:6px}#trvOv .trv-ct i{font-family:GDPix,monospace;font-style:normal;font-size:6px;color:#9fb0e8;margin-right:2px}#trvOv .trv-ct .hp-chip{padding:4px 6px;font-size:6px}\n";
 function _trvCloseInternal() {
   var ov = document.getElementById('trvOv'); if (ov) { ov.classList.remove('open'); }
@@ -13090,11 +13090,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     };
   var LEVEL = [{
     nm: 'Rookie',
-    cpuEye: 0.4,
-    cpuSwing: 0.62,
-    cpuFool: 0.21,
-    cpuSig: 0.048,
-    cpuChase: 0.5,
+    cpuEye: 0.34,
+    cpuSwing: 0.67,
+    cpuFool: 0.17,
+    cpuSig: 0.044,
+    cpuChase: 0.40,
     pSpd: 0.9,
     pZone: 0.72,
     pBreak: 0.5,
@@ -13104,7 +13104,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     cpuEye: 0.24,
     cpuSwing: 0.76,
     cpuFool: 0.21,
-    cpuSig: 0.034,
+    cpuSig: 0.040,
     cpuChase: 0.36,
     pSpd: 1,
     pZone: 0.62,
@@ -13115,7 +13115,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     cpuEye: 0.2,
     cpuSwing: 0.86,
     cpuFool: 0.17,
-    cpuSig: 0.031,
+    cpuSig: 0.036,
     cpuChase: 0.22,
     pSpd: 1.1,
     pZone: 0.55,
@@ -13870,6 +13870,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     return cutsOn && G && !G.simAll && !G.league && G.half === G.me;
   };
   function cutStart(k, d, then) {
+    if (v3On()) d.T = k === 'A' ? Math.max(6.4, d.T) : d.T + 0.6;
     G.cut = {
       k: k,
       t: 0,
@@ -15147,7 +15148,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       park = parkOf(G.cpark || home.ab);
       parkAb = '';
     } else if (!lgq) loadPark(G.cpark || home.ab, [away.art.col, home.art.col]);
+    arsLoad(G.T[0]);
+    arsLoad(G.T[1]);
     setMsg('PLAY BALL', G.T[0].name.toUpperCase() + ' AT ' + G.T[1].name.toUpperCase(), 2.2);
+    G.intro = !lgq && !G.quiet ? 1 : 0;
     state = 'play';
     if (!lgq && !G.quiet) saveGame();
   }
@@ -15172,54 +15176,238 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     };
   }
 
-  // ---------- the pitch ----------
-  function throwPitch(kind, x0, target, brk) {
-    // kind: 0 slow, 1 normal, 2 fast
-    var P = fldT().pit,
-      fat = clamp((P.n - P.stam) / 22, 0, 1),
-      tired = 1 - fat * 0.1;
-    if (!youBat()) target += rnd(-1, 1) * 0.6 * fat;else if (Math.abs(target) < 0.83) {
-      target *= 1 - fat * 0.45;
-      brk = (brk || 0) * (1 - fat * 0.6);
+  // ---------- real pitches: what each man throws, how hard and how often, from MLB's own numbers ----------
+  // [button, full name, speed under his fastball, late break toward the glove side (+) or arm side (-), how much it drops]
+  var PTY = {
+      FF: ['4-SEAM', 'Four-seam', 0, -0.35, -0.35],
+      SI: ['SINKER', 'Sinker', 0.8, -1.3, 1.05],
+      FC: ['CUTTER', 'Cutter', 4.5, 0.85, 0.35],
+      SL: ['SLIDER', 'Slider', 8.5, 1.6, 1.15],
+      ST: ['SWEEPER', 'Sweeper', 11.5, 2.8, 0.95],
+      SV: ['SLURVE', 'Slurve', 12.5, 2.1, 2.1],
+      CU: ['CURVE', 'Curveball', 15, 1.05, 3.4],
+      KC: ['K-CURVE', 'Knuckle curve', 13.5, 0.8, 3.2],
+      CH: ['CHANGE', 'Changeup', 9, -1.4, 1.8],
+      FS: ['SPLIT', 'Splitter', 7.5, -0.45, 2.4],
+      FO: ['FORK', 'Forkball', 11, -0.2, 2.8],
+      SC: ['SCREW', 'Screwball', 12, -1.8, 1.9],
+      KN: ['KNUCK', 'Knuckleball', 18, 0, 1.5]
+    },
+    ZB = 1.55,
+    ZT = 3.5,
+    arsD = store.get('sk_gdb_ars', null) || {
+      v: 1,
+      m: {}
+    },
+    arsAsk = {};
+  function arsLoad(T) {
+    var ids = T.staff.filter(function (p) {
+        return p.hid && /^\d+$/.test(p.hid) && !arsD.m[p.hid + '.' + p.fy] && !arsAsk[p.hid];
+      }),
+      y = ids.length && ids[0].fy;
+    if (!y || G.simAll || G.quiet) return;
+    ids.forEach(function (p) {
+      arsAsk[p.hid] = 1;
+    });
+    jget(MAPI + 'people?personIds=' + ids.map(function (p) {
+      return p.hid;
+    }).join(',') + '&hydrate=stats(group=[pitching],type=[pitchArsenal],season=' + y + ')').then(function (j) {
+      (j.people || []).forEach(function (q) {
+        var l = [];
+        (q.stats || []).forEach(function (s) {
+          (s.splits || []).forEach(function (z) {
+            var t = z.stat && z.stat.type && z.stat.type.code;
+            if (t === 'CS') t = 'CU';
+            if (t === 'FA') t = 'FF';
+            if (PTY[t] && z.stat.percentage > 0.015) l.push([t, Math.round(z.stat.averageSpeed * 10) / 10, Math.round(z.stat.percentage * 1000) / 1000]);
+          });
+        });
+        l.sort(function (a, b) {
+          return b[2] - a[2];
+        });
+        if (l.length > 1) arsD.m[q.id + '.' + y] = l;
+      });
+      var ks = Object.keys(arsD.m);
+      ks.slice(0, Math.max(0, ks.length - 420)).forEach(function (k) {
+        delete arsD.m[k];
+      });
+      store.set('sk_gdb_ars', arsD);
+      T.staff.forEach(function (p) {
+        if (!p.n) p._ars = null;
+      });
+    }).catch(function () {
+      ids.forEach(function (p) {
+        delete arsAsk[p.hid];
+      });
+    });
+  }
+  // his pitches, the one he throws most first
+  function arsOf(P) {
+    if (P._ars) return P._ars;
+    var r = P.hid && arsD.m[P.hid + '.' + P.fy];
+    if (!r) {
+      // nothing on file: a believable set that never changes for him
+      var h = 17,
+        s = String(P.name || '') + P.num + P.role,
+        i,
+        ff = 84.5 + P.spd * 1.15,
+        M = [['FF', 'SL', 'CH', 'CU'], ['SI', 'SL', 'CH', 'FF'], ['FF', 'ST', 'FC', 'CH'], ['FF', 'CU', 'CH', 'SI', 'SL'], ['FC', 'SI', 'CU', 'CH'], ['FF', 'FS', 'SL', 'CU'], ['SI', 'ST', 'CH', 'FC', 'FF']],
+        u = [0.44, 0.25, 0.18, 0.09, 0.04];
+      for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100003;
+      var m = M[h % M.length];
+      if (P.role !== 'SP') m = m.slice(0, 3);
+      r = m.map(function (k, n) {
+        return [k, Math.round((ff - PTY[k][2]) * 10) / 10, u[n]];
+      });
     }
-    var base = [0.84, 0.66, 0.54][kind] / ((0.9 + P.spd * 0.02) * tired) / (youBat() ? LEVEL[level].pSpd : 1);
+    var o = r.slice(0, 8).map(function (q) {
+      return {
+        c: q[0],
+        s: PTY[q[0]][0],
+        nm: PTY[q[0]][1],
+        mph: q[1],
+        u: q[2],
+        br: PTY[q[0]][3],
+        dr: PTY[q[0]][4]
+      };
+    });
+    P._ars = o;
+    return o;
+  }
+  // the four on the buttons: bottom, right, left, top
+  function arsNow(P) {
+    var a = arsOf(P);
+    if (a.length <= 4) return a;
+    var n = Math.ceil(a.length / 4),
+      g = (G.pg || 0) % n;
+    return a.slice(g * 4, g * 4 + 4);
+  }
+  // ---------- the pitch ----------
+  function throwPitch(q, x0, tx, tz) {
+    var P = fldT().pit,
+      you = youBat(),
+      fat = clamp((P.n - P.stam) / 22, 0, 1),
+      tired = 1 - fat * 0.10,
+      g3 = function g3() {
+        return (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
+      },
+      arm = armOf(P) === 'L' ? 1 : -1,
+      mph = (q.mph + g3() * 1.6) * tired,
+      pw = you ? LEVEL[level].pBreak * (1 - fat * 0.6) : 1 - fat * 0.5,
+      miss = (you ? 0.10 : 0.24) * (1.9 - (P.ctl || 1)) * (1 + Math.abs(q.br) * 0.07 + Math.abs(q.dr) * 0.06) + fat * 0.45;
+    tx += g3() * miss;
+    tz += g3() * miss;
+    if (you && fat && Math.abs(tx) < 0.83) tx *= 1 - fat * 0.45;
     P.n++;
     G.ball = {
       t: 0,
-      T: base,
-      x0: x0 + (armOf(P) === 'L' ? 1.3 : -1.3),
+      // the same clock as before: 76 is a slow one, 96 is by you before you know it
+      T: clamp(mph < 88 ? 0.66 + (88 - mph) * 0.015 : 0.66 - (mph - 88) * 0.015, 0.47, 0.90) * (you ? 1.05 / LEVEL[level].pSpd : 1),
+      x0: x0 + arm * 1.3,
       x: x0,
-      tx: target,
-      brk: brk || 0,
+      tx: tx,
+      tz: clamp(tz, 0.1, 5.4),
+      // how far it ends up from where it looked to be going: sideways, then down
+      brk: (q.c === 'KN' ? rnd(-1.8, 1.8) : -q.br * arm) * clamp(P.brk || 1, 0.7, 1.35) * (you ? clamp(pw, 0.45, 1.05) * 0.75 : pw),
+      dr: q.dr * clamp(P.brk || 1, 0.8, 1.25) * (you ? clamp(pw, 0.5, 1.05) : pw),
       steer: 0,
-      sk: (1 - fat * 0.5) * (P.brk || 1),
-      kind: kind,
+      kind: mph < 84 ? 0 : mph < 92 ? 1 : 2,
+      mph: mph,
+      q: q,
       done: false,
       swung: false
     };
-    G.lastMph = Math.round([76, 88, 96][kind] * (0.9 + P.spd * 0.015) * tired + rnd(-1.5, 1.5));
-    G.lastKind = ['CHANGEUP', 'FASTBALL', 'HEATER'][kind];
+    G.lastMph = Math.round(mph);
+    G.lastKind = q.nm.toUpperCase();
     G.phase = 'flight';
     G.pt = 0;
     tone(300, 0.05, 'triangle', 0.04, 500);
-    G.going = G.steal && youBat() ? G.bases[1] && !G.bases[2] ? 1 : G.bases[0] && !G.bases[1] ? 0 : -1 : -1;
+    G.going = v3On() ? G.run9 ? G.run9.b : -1 : G.steal && youBat() ? G.bases[1] && !G.bases[2] ? 1 : G.bases[0] && !G.bases[1] ? 0 : -1 : -1;
     G.steal = false;
   }
   function cpuPitch() {
     var L = LEVEL[level],
-      PQ = fldT().pit,
-      inZone = Math.random() < clamp(L.pZone * (PQ.ctl || 1), 0.5, 0.92),
-      tx = inZone ? rnd(-0.68, 0.68) : (Math.random() < 0.5 ? -1 : 1) * rnd(0.95, 1.6),
-      kind = Math.random() < 0.2 ? 0 : Math.random() < 0.55 ? 1 : 2;
-    throwPitch(kind, rnd(-0.6, 0.6), tx, (Math.random() < 0.45 ? rnd(0.15, 1) * (Math.random() < 0.72 ? 1 : -1) * (armOf(PQ) === 'L' ? -1 : 1) : 0) * L.pBreak * (PQ.brk || 1));
+      P = fldT().pit,
+      A = arsOf(P),
+      inZ = Math.random() < clamp((L.pZone + (G.b === 3 ? 0.14 : 0) - (G.s === 2 && G.b < 2 ? 0.12 : 0)) * (P.ctl || 1), 0.45, 0.92),
+      tx = rnd(-0.70, 0.70),
+      tz = rnd(ZB + 0.12, ZT - 0.12),
+      r = Math.random(),
+      q = A[0],
+      i,
+      sum = 0;
+    for (i = 0; i < A.length; i++) sum += A[i].u;
+    r *= sum;
+    for (i = 0; i < A.length; i++) {
+      r -= A[i].u;
+      if (r <= 0) {
+        q = A[i];
+        break;
+      }
+    }
+    if (!inZ) {
+      // a miss goes where that pitch misses: the breaking ones down, the hard ones up or off the plate
+      if (Math.random() < 0.5) tx = (Math.random() < 0.5 ? -1 : 1) * rnd(0.98, 1.55);else tz = q.dr > 1.1 || Math.random() < 0.4 ? ZB - rnd(0.2, 0.95) : ZT + rnd(0.2, 0.85);
+    } else if (q.dr > 1.1 && tz > 3) tz -= 0.6;
+    throwPitch(q, rnd(-0.4, 0.4), tx, tz);
   }
   var ballX = function ballX(b) {
-    var u = b.t / b.T;
-    return b.x0 + (b.tx - b.x0) * u + b.brk * Math.sin(Math.PI * u) * 0.55 * u + b.steer;
-  };
+      var u = b.t / b.T;
+      return b.x0 + (b.tx - b.brk - b.x0) * u + b.brk * Math.pow(u, 2.5) + b.steer;
+    },
+    ballZ = function ballZ(b, u) {
+      // out of the hand on a line, then the bottom falls out of it
+      return 5.9 + (b.tz + b.dr - 5.9) * u - b.dr * Math.pow(u, 2.5) + (1.5 + Math.max(0, b.dr) * 0.75) * u * (1 - u);
+    },
+    inZone = function inZone(x, z) {
+      return Math.abs(x) <= 0.83 && (z === undefined || z >= ZB && z <= ZT);
+    };
+  function chkPlan(b) {
+    // only on a pitch off the plate that he was not going to hit anyway
+    b.chk = 0;
+    if (!v3On() || inZone(b.tx, b.tz) || !youBat() && !G.cpu) return;
+    var off = b.tx - (youBat() ? G.bat.x : G.cpu.aim),
+      late = b.swT - b.T,
+      win = 0.075 * (youBat() ? LEVEL[level].win : 1),
+      p = batter();
+    if (G.bat.pow || Math.abs(off) < 0.95 && Math.abs(late) < win) return;
+    if (Math.random() < clamp(0.24 + p.con * 0.03, 0.26, 0.52)) b.chk = Math.random() < 0.26 ? 2 : 1;
+  }
+  function checked(b) {
+    // 1 he held up, 2 he went around
+    var went = b.chk === 2,
+      cnt;
+    if (went) {
+      whiff();
+      setMsg(G.s >= 3 ? 'STRIKE THREE' : 'STRIKE', 'CHECK SWING · he went around', 1.6);
+    } else {
+      G.ball.done = true;
+      G.b++;
+      tone(330, 0.07, 'triangle', 0.05);
+      G.phase = 'result';
+      G.pt = 0;
+      plog('B');
+      setMsg(G.b >= 4 ? 'BALL FOUR' : 'BALL', 'CHECK SWING · he held up', 1.6);
+    }
+    cnt = G.b >= 4 || G.s >= 3 ? '' : '  ·  ' + G.b + '-' + G.s;
+    if (G.banner) G.banner.sub += cnt;
+  }
+  // every pitch of this at-bat, for the chart: where it crossed and what became of it
+  function plog(r) {
+    var b = G.ball;
+    if (!b || b.lg) return;
+    b.lg = 1;
+    (G.pl = G.pl || []).push({
+      x: b.tx,
+      z: b.tz,
+      r: r,
+      c: b.q && b.q.c
+    });
+  }
   function called(x) {
     G.ball.done = true;
-    var strike = Math.abs(x) <= 0.83;
+    var strike = inZone(x, G.ball.tz);
+    plog(strike ? 'S' : 'B');
     if (strike) {
       G.s++;
       if (G.s >= 3) {
@@ -15251,6 +15439,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   }
   function wildOne(x) {
     var far = Math.abs(x);
+    if (G.ball && G.ball.tz < 0.45) far = Math.max(far, 1.75);
     if (x * sgnOf(batter()) < -1.45 && Math.random() < (far > 1.9 ? 0.5 : 0.1)) {
       G.b = 4;
       G.hbp = true;
@@ -15261,6 +15450,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     if (far > 1.4 && !(G.going >= 0) && G.b < 4 && Math.random() < (far > 1.9 ? 0.5 : 0.12) && wildPitch()) setMsg('WILD PITCH', 'The runners move up', 1.3);
   }
   function whiff() {
+    plog('S');
     G.ball.done = true;
     G.s++;
     if (G.s >= 3) {
@@ -15276,6 +15466,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     m: 0.69,
     c: 0.7
   };
+  var CPUQ = [0.58, 0.66, 0.74]; // the computer's bats do not square up everything you throw
   var HITK = {
     luck: 0.22,
     ev0: 66,
@@ -15291,10 +15482,14 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       hs = sgnOf(p),
       pf = platoon(p),
       win = pf * (o.pow ? 0.052 : 0.082) * (youBat() ? LEVEL[level].win : 1) * (0.9 + p.con * 0.02),
-      reach = 1.15;
+      reach = 1.15,
+      dz = G.ball && G.ball.tz !== undefined ? (G.ball.tz - 2.52) / 0.98 : 0;
+    // up in the zone gets lifted, down in it gets beaten into the ground, and off the plate he can barely reach it
+    if (dz && Math.abs(dz) > 1) reach *= 0.85;
+    win *= clamp(1 - Math.max(0, Math.abs(dz) - 0.55) * 0.42, 0.35, 1);
     if (Math.abs(dt) > win || Math.abs(off) > reach) {
       var bx = off + G.bat.x;
-      if (!o.bunt && !G.simAll && Math.abs(bx) > 0.83 && Math.random() < clamp(0.18 + p.con * 0.03, 0.2, 0.48)) {
+      if (!o.bunt && !G.simAll && !v3On() && !inZone(bx, G.ball.tz) && Math.random() < clamp(0.18 + p.con * 0.03, 0.2, 0.48)) {
         called(bx);
         if (!G.hbp && !(G.banner && G.banner.m === 'WILD PITCH')) setMsg('CHECKED SWING', G.b >= 4 ? 'Ball four' : 'He held up · ball', 1.1);
         G.bat.sw = -1;
@@ -15327,6 +15522,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       foul(e);
       return;
     }
+    if (v3On() && Math.random() < 0.17 + Math.abs(e) * 0.40) {
+      // plenty of decent swings just get a piece of it
+      foul(e || 0.01);
+      return;
+    }
     var a = clamp(e * 46 * hs + off * 6 + rnd(-6, 6), -60, 60);
     if (Math.abs(a) > 45) {
       foul(e);
@@ -15337,10 +15537,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       },
       // roughly bell shaped, -1..1
       sim = G.simAll,
-      sq = clamp(1 - Math.abs(e) * 1.05 - Math.abs(off) * 0.42 + g3() * HITK.luck + (pf - 1) * 0.8, 0, 1) * (sim ? G.col ? SIMQ.c : SIMQ.m : 1); // how squarely it was met
+      sq = clamp(1 - Math.abs(e) * 1.05 - Math.abs(off) * 0.42 + g3() * HITK.luck + (pf - 1) * 0.8, 0, 1) * (sim ? G.col ? SIMQ.c : SIMQ.m : youBat() ? 1 : CPUQ[level]); // how squarely it was met
     a = clamp(a + g3() * 16, -44.5, 44.5);
     var ev = (HITK.ev0 + HITK.ev1 * Math.pow(sq, 0.75) + p.pow * 0.85) * (o.pow ? 1.05 : 1) + g3() * 4 + (sim && !G.col ? MEV : 0),
-      la = clamp(HITK.la + (o.pow ? 6 : 0) + off * hs * -8 + g3() * (HITK.sp1 - HITK.sp0 * sq), -30, 70);
+      la = clamp(HITK.la + (o.pow ? 6 : 0) + off * hs * -8 + dz * 9 + g3() * (HITK.sp1 - HITK.sp0 * sq), -30, 70);
     G.lastHit = {
       sq: sq,
       e: e,
@@ -15351,7 +15551,14 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     if (la < 8) d = clamp(ev * (1.2 + la * 0.03) + rnd(-15, 25), 40, 250);else {
       var v = ev * 1.467;
       d = v * v / 32.2 * Math.sin(2 * la * Math.PI / 180) * HITK.carry * parkFactor();
+      if (!G.simAll && d > 425) d = 425 + (d - 425) * 0.5;
     }
+    G.hitG = {
+      ev: Math.min(118, ev),
+      la: la,
+      d: d,
+      w: batter()
+    };
     settle({
       a: a,
       d: d,
@@ -15359,9 +15566,72 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       ev: ev
     });
   }
+  // where a foul goes: into the seats, back over our heads, or bouncing down the line
+  function foul3(e) {
+    var sd = (e < 0 ? -1 : 1) * sgnOf(batter()),
+      m = Math.random(),
+      a,
+      d,
+      pk,
+      T,
+      txt;
+    if (m < 0.17) {
+      a = sd * rnd(47.5, 53);
+      d = rnd(150, 235);
+      pk = 0;
+      T = 1.5;
+      txt = 'Just foul down the ' + (sd < 0 ? 'left' : 'right') + ' field line';
+    } else if (m < 0.62) {
+      a = sd * rnd(58, 88);
+      d = rnd(215, 300);
+      pk = rnd(38, 72);
+      T = 2.1;
+      txt = 'Into the seats on the ' + (sd < 0 ? 'third' : 'first') + ' base side';
+    } else {
+      a = sd * rnd(118, 172);
+      d = rnd(135, 185);
+      pk = rnd(55, 90);
+      T = 2;
+      txt = 'Back into the crowd';
+    }
+    // it comes down where the seats are, not on the ground
+    var z1 = 0;
+    if (pk) {
+      var st = W.BK && W.BK.R ? W.BK.seatAt(a, rnd(12, 46)) : {
+        d: d,
+        z: 12
+      };
+      d = st.d;
+      z1 = st.z;
+    }
+    G.play = {
+      foul: true,
+      f3: true,
+      a: a,
+      d: d,
+      pk: pk,
+      z1: z1,
+      la: 30,
+      t: 0,
+      T: T,
+      text: 'FOUL BALL',
+      sub: pk && Math.random() < 0.18 ? 'A fan makes the grab!' : txt,
+      then: function then() {
+        G.phase = 'wait';
+        G.pt = 0;
+      }
+    };
+    G.phase = 'inplay';
+    G.pt = 0;
+  }
   function foul(e) {
     tone(260, 0.05, 'square', 0.05);
     if (G.s < 2) G.s++;
+    plog('F');
+    if (v3On() && Math.random() < 0.5) {
+      foul3(e);
+      return;
+    }
     G.play = {
       foul: true,
       a: (e < 0 ? -62 : 62) * sgnOf(batter()),
@@ -15399,6 +15669,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   var BAGS = [XY(45, 90), XY(0, 127.3), XY(-45, 90)],
     WHO = ['Pitcher', 'First', 'Second', 'Short', 'Third', 'Left', 'Centre', 'Right'];
   function settleOld(h) {
+    plog('X');
     var p = batter(),
       wall = wallAt(h.a),
       wh = wallH(h.a),
@@ -15908,6 +16179,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     setCovers(L);
   }
   function startLive(h) {
+    plog('X');
     var v = h.ev * 1.467,
       rad = h.la * Math.PI / 180,
       wall = wallAt(h.a),
@@ -16010,7 +16282,20 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         L.tr = runOut(gu * L.gr.Tg, ge[0], ge[1], ge[0] / 150 * gv, ge[1] / 150 * gv, 0, 0);
       }
       L.hitSub = h.bunt ? 'Bunt' : Math.abs(h.a) < 7 ? 'Up the middle' : Math.abs(h.a) > 38 ? 'Down the ' + (h.a < 0 ? 'left' : 'right') + ' field line' : 'Through the ' + (h.a < 0 ? 'left' : 'right') + ' side';
-      if (h.bunt) L.ctl = h.a < 0 ? 4 : 1;else {
+      if (h.bunt) {
+        L.ctl = h.a < 0 ? 4 : 1;
+        if (!G.simAll) {
+          if (v3On()) {
+            // the corners were already creeping in
+            F[1] = lerp2(F[1], [0, 0], 0.22);
+            F[4] = lerp2(F[4], [0, 0], 0.22);
+          }
+          // getting to it, picking it clean and throwing on the turn takes longer near the lines
+          L.bD = rnd(0.05, 0.85) + Math.abs(h.a) * 0.016 + (h.d < 24 ? 0.12 : 0);
+          var e0 = XY(h.a, h.d);
+          if (gap(F[0], e0) / FSPD(0) < gap(F[L.ctl], e0) / FSPD(L.ctl) + 0.25) L.ctl = 0;
+        }
+      } else {
         var best = 1,
           bm = -1e9,
           bp = null;
@@ -16026,7 +16311,12 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
             bp = XY(h.a, along);
           }
         }
-        if (bm >= -14) {
+        var l0 = Math.abs(Math.sin(h.a * Math.PI / 180)) * 60;
+        if (!G.simAll && l0 < 5.5 && h.ev < 96 && h.la < 3 && Math.random() < 0.6) {
+          // one hit back at the pitcher
+          L.ctl = 0;
+          L.int = XY(h.a, 60);
+        } else if (bm >= -14) {
           L.ctl = best;
           L.int = bp;
         } else {
@@ -16049,7 +16339,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       tgt: 1,
       dir: 1,
       st: 'run',
-      wait: sideOf(bt) === 'L' ? 0.5 : 0.6,
+      wait: (sideOf(bt) === 'L' ? 0.5 : 0.6) - (h.bunt && !G.simAll ? 0.12 + bt.spd * 0.022 : 0),
       forced: true,
       safe: 0,
       base: 0
@@ -16083,8 +16373,18 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         r.st = 'run';
         r.forced = forced;
       } else if (b < 3) r.st = 'lead';
+      if (G.run9 && G.run9.b === b - 1) {
+        // he was off with the pitch
+        r.s = b + Math.min(r.st === 'lead' ? 0.4 : 0.62, G.run9.ft / 90);
+        if (r.st === 'held' && b < 3) {
+          r.tgt = b + 1;
+          r.st = 'run';
+        }
+      }
       L.R.push(r);
     }
+    if (v3On() && G.bases[0] && !G.bases[1]) L.F[1] = [61, 74];
+    G.run9 = null;
     G.play = L;
     G.phase = 'inplay';
     G.pt = 0;
@@ -16108,6 +16408,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       third = c === 4 ? 3 : 4,
       second = c === 2 ? 3 : c === 3 || third === 3 ? 2 : L.a < 0 ? 2 : 3;
     L.cov = [-1, first, second, third, -2];
+    L.cut = c >= 5 && !G.simAll ? second === 2 ? 3 : 2 : -1;
   }
   // how long until a man is standing on the bag to take a throw
   function coverT(L, k) {
@@ -16264,7 +16565,35 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     L.carry = 0;
     var from = holderPos(L).slice(),
       g = gap(from, BASEP(k)),
-      rel = Math.max(relOf(L), coverT(L, k) - thrT(g)); // he waits for the man covering rather than throw to an empty bag
+      rel = Math.max(relOf(L), coverT(L, k) - thrT(g), L.upT ? L.upT - L.t + 0.2 : 0) + (L.bD && L.holder === L.picker ? L.bD : 0); // he waits for the man covering rather than throw to an empty bag
+    if (L.cut > 0 && L.cutP && L.holder >= 5 && g > 230) {
+      var r1 = relOf(L),
+        g1 = gap(from, L.cutP),
+        t1 = r1 + g1 / 125;
+      if (gap(L.F[L.cut], L.cutP) - 5 <= FSPD(L.cut) * t1) {
+        L.thr = {
+          p0: from,
+          p1: L.cutP.slice(),
+          t0: L.t,
+          t1: L.t + t1,
+          k: 0,
+          cutTo: k,
+          rel: r1,
+          H: 2 + g1 / 30
+        };
+        L.bs = 'throw';
+        L.chain.push(WHO[L.cut].toLowerCase());
+        L.holder = -1;
+        L.holdAt = -1;
+        L.pops.push({
+          p: L.cutP.slice(),
+          s: 'CUTOFF',
+          t: 0.95
+        });
+        tone(520, 0.04, 'square', 0.03, 700);
+        return;
+      }
+    }
     L.thr = {
       p0: from,
       p1: BASEP(k),
@@ -16280,10 +16609,43 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     L.holdAt = -1;
     tone(520, 0.04, 'square', 0.03, 700);
   }
+  // whether another man is on that bag, or is heading there and may stop
+  function bagTaken(L, r, k) {
+    if (k > 3) return false;
+    return L.R.some(function (q) {
+      return q !== r && q.st !== 'out' && q.st !== 'home' && (q.st === 'lead' ? q.base : q.tgt) === k;
+    });
+  }
+  // the last word: if two men ever end up at one bag, the man behind goes back, or the man ahead moves on if he is forced
+  function sortBags(L) {
+    var A = L.R.filter(function (r) {
+      return r.st !== 'out' && r.st !== 'home';
+    }).sort(function (a, b) {
+      return (b.b0 || 0) - (a.b0 || 0);
+    });
+    for (var i = 0; i + 1 < A.length; i++) {
+      var f = A[i],
+        t = A[i + 1],
+        kf = f.st === 'lead' ? f.base : f.tgt;
+      if (kf > 3 || t.st === 'lead' || t.tgt < kf) continue;
+      if (t.forced || t.isB && t.tgt === 1) {
+        f.tgt = t.tgt + 1;
+        f.dir = 1;
+        f.st = 'run';
+        f.ret = false;
+      } else if (t.tgt === kf) {
+        t.tgt = Math.max(1, kf - 1);
+        t.dir = -1;
+        t.st = 'run';
+        t.wait = 0;
+      }
+    }
+  }
   function shouldGo(L, r) {
     var b = Math.round(r.s),
       nx = b + 1;
     if (nx > 4) return false;
+    if (!G.simAll && bagTaken(L, r, nx)) return false;
     var blocked = false;
     L.R.forEach(function (q) {
       if (q !== r && q.st !== 'out' && q.st !== 'home' && Math.round(q.s) === nx && q.st !== 'run') blocked = true;
@@ -16293,6 +16655,24 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     if (L.bs === 'held' && gap(holderPos(L), [0, 0]) < 175) return false;
     if (L.caught) return false;
     return ballEta(L, nx) > 90 / RSPD(r.p) + (nx === 4 ? 0.05 : outsNow(L) === 2 ? 0.1 : 0.25);
+  }
+  function h9(L) {
+    return L.h && L.h.ev > 98;
+  }
+  // the cutoff man: on a ball hit deep, the middle infielder who is not covering second goes out to take the throw
+  function cutSpot(L) {
+    if (G.simAll || L.ctl < 5) {
+      L.cutP = null;
+      return;
+    }
+    if (L.bs === 'throw' || L.holder >= 0 && L.holder < 5) return;
+    var k = L.want || 2,
+      from = L.bs === 'held' ? holderPos(L) : L.rest;
+    if (!L.want) L.R.forEach(function (r) {
+      if (r.st === 'run' && r.dir > 0) k = Math.max(k, r.tgt);
+    });
+    var g = gap(from, BASEP(k));
+    L.cutP = g > 230 ? lerp2(from, BASEP(k), Math.min(0.56, 155 / g)) : null;
   }
   function liveStep(dt, I, hit) {
     var L = G.play;
@@ -16318,12 +16698,20 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         if (al.c + (L.t - L.swT > 0.7 ? 0.35 : 1.2) < me.t + (L.ctl < 5 ? 0.45 : 0)) aimAt(L, al);
       }
     }
+    if (L.cut > 0) cutSpot(L);
     // fielders
     var stick = hyp2(I.dx || 0, I.dy || 0) > 0.25;
     for (var i = 0; i <= 7; i++) {
       var tg = null,
         sp = FSPD(i),
         manual = false;
+      if (L.dive && L.dive.i === i && L.t < L.dive.t0 + (L.dive.leap ? 0.45 : 1.05)) {
+        var dv = L.dive,
+          du = clamp((L.t - dv.t0) / 0.32, 0, 1);
+        if (!dv.leap) F[i] = [dv.p[0] + dv.x * dv.d * du, dv.p[1] + dv.y * dv.d * du];
+        F[i].mv = false;
+        continue;
+      }
       if (L.bs === 'free' && i === L.ctl) {
         tg = L.fly && L.t < L.fly.hang && !L.down ? L.fly.land : L.int ? L.int : gap(F[i], [B0.x, B0.y]) < 9 && !B0.air ? [B0.x, B0.y] : L.rest;
         if (uf) {
@@ -16339,7 +16727,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         if (stick && manual) L.carry = 0;
       } else {
         var ci = L.cov.indexOf(i);
-        if (ci > 0 && i !== L.ctl) tg = BASEP(ci);else if (i >= 5 && L.ctl >= 5 && i !== L.ctl) tg = lerp2(XY(POS9[i][1], POS9[i][2]), L.rest, 0.3);
+        if (i === L.cut && L.cutP) tg = L.cutP;else if (ci > 0 && i !== L.ctl) tg = BASEP(ci);else if (i >= 5 && L.ctl >= 5 && i !== L.ctl) tg = lerp2(XY(POS9[i][1], POS9[i][2]), L.rest, 0.3);
         if (L.t < 0.25) tg = null;
       }
       if (manual && stick) {
@@ -16377,14 +16765,57 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     // catching it or picking it up
     if (L.bs === 'free') {
       var B = ballNow(L);
-      if (B.h < 9) for (var _i4 = 1; _i4 <= 7 && L.bs === 'free'; _i4++) {
-        if (gap(F[_i4], [B.x, B.y]) < (uf && _i4 === L.ctl ? _i4 >= 5 ? 9 : 7.5 : 6)) {
+      if (!G.simAll && !uf && !L.dive && L.ctl > 0 && L.t > 0.35 && B.h < 7) {
+        // the computer's men lay out for one now and then
+        var o9 = L.t,
+          B9;
+        L.t += 0.22;
+        B9 = ballNow(L);
+        L.t = o9;
+        var g9 = gap(F[L.ctl], [B9.x, B9.y]);
+        if (g9 > 7.5 && g9 < 13 && B9.h < 4 && g9 >= (L.g9 || 0) - 0.02 && !L.dvN) {
+          L.dvN = 1;
+          if (Math.random() < 0.09) {
+            diveGo(L, L.ctl, null);
+            if (L.dive && Math.random() < 0.45) L.dive.miss = 1;
+          }
+        }
+        L.g9 = g9;
+      }
+      if (L.dive && !L.dive.end && L.t > L.dive.t0 + 0.46) {
+        L.dive.end = 1;
+        if (L.ctl === L.dive.i) {
+          // it got by him: the next man goes after it while he is on the ground
+          L.int = null;
+          aimAt(L, bestMan(L, 1, L.dive.i));
+        }
+      }
+      var hi9 = L.dive && L.dive.leap && !L.dive.end;
+      if (B.h < (hi9 ? 13.5 : 9)) for (var _i4 = L.ctl === 0 ? 0 : 1; _i4 <= 7 && L.bs === 'free'; _i4++) {
+        var dv9 = L.dive && L.dive.i === _i4 && L.t < L.dive.t0 + 1.05;
+        if (dv9 && (L.dive.end || L.dive.miss || !L.dive.leap && B.h > 6) || !dv9 && B.h >= 9) continue;
+        if (gap(F[_i4], [B.x, B.y]) < (dv9 ? uf ? 5.8 : 3.6 : uf && _i4 === L.ctl ? _i4 >= 5 ? 9 : 7.5 : 6)) {
+          if (dv9) {
+            L.errChk = true;
+            L.upT = L.t + (L.dive.leap ? 0.25 : 0.62);
+            L.dive.got = 1;
+            L.pops.push({
+              p: F[_i4].slice(),
+              s: L.dive.leap ? 'LEAPING GRAB' : 'DIVING STOP',
+              t: 1.2
+            });
+          }
           if (L.t < (L.bob || 0)) continue;
           if (!L.errChk) {
             L.errChk = true;
             if (Math.random() < (B.air ? 0.011 : 0.022) * (uf && _i4 === L.ctl ? 0.6 : 1)) {
               L.err = _i4;
               L.errFly = !!B.air;
+              if (!G.simAll && !B.air) {
+                var r0 = L.R[0],
+                  need = Math.max(0, r0.wait) + (1 - r0.s) * 90 / RSPD(r0.p);
+                L.wasHit = _i4 >= 5 || need - 0.6 - gap(F[_i4], BASEP(1)) / 125 < 0.3 || h9(L) && gap(F[_i4], [0, 0]) > 128;
+              }
               L.noCatch = true;
               L.bob = L.t + (B.air ? 0.9 : 1.15);
               L.pops.push({
@@ -16438,7 +16869,21 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       var hp = holderPos(L);
       for (var k = 1; k <= 4; k++) if (gap(hp, BASEP(k)) < 6) L.holdAt = k;
     }
-    if (L.bs === 'throw' && L.t >= L.thr.t1) {
+    if (L.bs === 'throw' && L.thr.cutTo && L.t >= L.thr.t1) {
+      // he has it, turns, and goes on to the bag if there is still a play there
+      L.bs = 'held';
+      L.holder = L.cut;
+      L.holdAt = -1;
+      L.heldT = 0;
+      L.relayT = userFields() ? 0.34 : 0.42;
+      F[L.cut] = L.thr.p1.slice();
+      var ct = L.thr.cutTo;
+      if (uf && !L.want && L.R.some(function (r) {
+        return r.st === 'run' && r.tgt === ct;
+      })) L.want = ct;
+      L.cutP = null;
+    }
+    if (L.bs === 'throw' && !L.thr.cutTo && L.t >= L.thr.t1) {
       var _k2 = L.thr.k,
         c = L.cov[_k2];
       if (c === -2 || gap(F[c], BASEP(_k2)) < 7) {
@@ -16453,11 +16898,12 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     // outs at a bag the ball has reached
     if (L.bs === 'held' && L.holdAt > 0) L.R.forEach(function (r) {
       if (r.st !== 'run' || r.tgt !== L.holdAt) return;
-      if (r.forced || r.ret || r.isB && r.tgt === 1 || !ur) putOut(L, r, r.forced || r.ret || r.isB ? 'force' : 'tag');
+      if (r.forced || r.ret || r.isB && r.tgt === 1 || !ur && (G.simAll || Math.abs(r.tgt - r.s) * 90 < 3)) putOut(L, r, r.forced || r.ret || r.isB ? 'force' : 'tag');
     });
     // throwing
     if (uf) {
-      var _k3 = hit('a') ? 4 : hit('b') ? 1 : hit('d') ? 2 : hit('c') ? 3 : 0;
+      if (hit('a') && L.bs === 'free' && v3On()) diveGo(L, L.ctl, I);
+      var _k3 = hit('a') && !(L.bs === 'free' && v3On()) ? 4 : hit('b') ? 1 : hit('d') ? 2 : hit('c') ? 3 : 0;
       if (_k3) L.want = _k3;
     }
     if (L.bs === 'held' && outsNow(L) < 3) {
@@ -16467,7 +16913,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           doThrow(L, L.want);
           L.want = 0;
         }
-      } else if (L.heldT > 0.1 && !(L.carry && L.holdAt !== L.carry && L.R.some(function (q) {
+      } else if (L.heldT > 0.1 && !(!G.simAll && L.holdAt > 0 && L.R.some(function (q) {
+        return q.st === 'run' && q.tgt === L.holdAt && Math.abs(q.tgt - q.s) * 90 / RSPD(q.p) < 1.7;
+      })) && !(L.carry && L.holdAt !== L.carry && L.R.some(function (q) {
         return q.st === 'run' && q.tgt === L.carry;
       }))) {
         L.carry = 0;
@@ -16487,6 +16935,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
             L.R.forEach(function (q) {
               if (q !== r && (q.st === 'held' || q.st === 'lead') && Math.round(q.s) === nx) blk = true;
             });
+            if (bagTaken(L, r, nx)) blk = true;
             if (!blk && nx <= 4 && !(L.caught && !r.tagOK)) {
               r.tgt = nx;
               r.dir = 1;
@@ -16496,7 +16945,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           }
         });
       }
-      if (hit('c')) L.R.forEach(function (r) {
+      if (hit('c')) L.R.slice().sort(function (a, b) {
+        return a.s - b.s;
+      }).forEach(function (r) {
+        if (r.st === 'run' && r.dir > 0 && !G.simAll && bagTaken(L, r, Math.floor(r.s))) return;
         if (r.st === 'run' && r.dir > 0 && !r.forced && !r.isB) {
           r.tgt = Math.floor(r.s);
           r.dir = -1;
@@ -16517,7 +16969,28 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           r.st = 'run';
           r.ret = true;
           r.tagOK = false;
-        } else if (L.fly && L.t >= L.fly.hang) {
+        } else if (L.fly && L.t >= L.fly.hang - (L.down && !G.simAll ? L.fly.off || L.d > 330 ? 1.9 : 1 : 0)) {
+          if (!G.simAll && L.R.some(function (q) {
+            return !q.isB && q.b0 === r.base + 1 && q.st === 'held' && q.tgt === r.base + 1;
+          })) {
+            // somebody is standing on the next bag: the man on third breaks for home if he can make it, or everyone stays put
+            var q3 = L.R.filter(function (q) {
+              return !q.isB && q.b0 === r.base + 1;
+            })[0];
+            if (q3.b0 === 3 && ballEta(L, 4) > 90 / RSPD(q3.p) - 0.1) {
+              q3.tgt = 4;
+              q3.dir = 1;
+              q3.st = 'run';
+              q3.wait = 0;
+            } else if (!(r.base === 1 || L.R.some(function (q) {
+              return !q.isB && q.b0 === r.base - 1 && q.st !== 'out';
+            }))) {
+              r.tgt = r.base;
+              r.dir = -1;
+              r.st = 'run';
+              return;
+            }
+          }
           r.st = 'run';
           r.tgt = r.base + 1;
           r.dir = 1;
@@ -16604,6 +17077,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         }
       }
     });
+    if (!G.simAll && outsNow(L) < 3) sortBags(L);
     L.pops.forEach(function (p) {
       p.t -= dt;
     });
@@ -16630,10 +17104,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       L.scored = [];
     }
     var ch = L.chain.length > 1 ? L.chain[0] + ' to ' + L.chain.slice(1).join(' to ') : L.chain[0] || '';
-    if (L.err && !L.caught && rb.st !== 'out') {
+    if (L.err && !L.caught && rb.st !== 'out' && !L.wasHit) {
       res = 'E';
       text = 'ERROR';
-      sub = ['', 'First baseman', 'Second baseman', 'Third baseman', 'Shortstop', 'Left fielder', 'Center fielder', 'Right fielder'][L.err] + (L.errFly ? ' drops it' : ' boots it') + ' · safe at ' + ['first', 'second', 'third', 'home'][n - 1];
+      sub = ['Pitcher', 'First baseman', 'Second baseman', 'Shortstop', 'Third baseman', 'Left fielder', 'Center fielder', 'Right fielder'][L.err] + (L.errFly ? ' drops it' : ' boots it') + ' · safe at ' + ['first', 'second', 'third', 'home'][n - 1];
     } else if (L.caught) {
       var c = L.catcher;
       res = c >= 5 ? 'F' : 'P';
@@ -16989,6 +17463,349 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       }
     } else fin();
   }
+  // ---------- running game: the lead, the jump, the catcher's throw, and the pickoff ----------
+  var stealB = function stealB() {
+    return G.bases[1] && !G.bases[2] ? 1 : G.bases[0] && !G.bases[1] ? 0 : -1;
+  };
+  function goPlan() {
+    // the base a man means to steal from on this pitch
+    var b = stealB();
+    return b < 0 ? -1 : youBat() ? G.steal ? b : -1 : G.cpuGo === b ? b : -1;
+  }
+  function leadF(b) {
+    return [10.5, 19.5, 11][b] + (goPlan() === b ? 2 : 0);
+  }
+  var runT9 = null;
+  function cpuGoes() {
+    // once a pitch the other dugout decides whether to send him
+    var P = fldT().pit,
+      b = stealB(),
+      r = b < 0 ? null : G.bases[b],
+      d = Math.abs(G.sc[0] - G.sc[1]);
+    if (G.goN === P.n + '|' + G.bi[G.half]) return;
+    G.goN = P.n + '|' + G.bi[G.half];
+    G.cpuGo = -1;
+    if (!r || d > 6 || G.b === 3 && G.s === 2 && G.outs === 2) return;
+    var p = r.spd >= 9 ? 0.15 : r.spd >= 8 ? 0.11 : r.spd >= 7 ? 0.075 : r.spd >= 6 ? 0.045 : r.spd >= 5 ? 0.015 : 0.003;
+    if (Math.random() < p * (b === 1 ? 0.4 : 1) * [0.7, 1, 1.25][level]) G.cpuGo = b;
+  }
+  function runStart() {
+    var b = goPlan();
+    G.run9 = b < 0 ? null : {
+      b: b,
+      ft: leadF(b),
+      t: -(0.03 + Math.random() * 0.26),
+      v: (27.4 + G.bases[b].spd * 0.50) * (1 + (Math.random() + Math.random() - 1) * 0.075)
+    };
+  }
+  function runStep(dt) {
+    var r = G.run9;
+    if (!r) return;
+    r.t += dt;
+    if (r.t > 0) r.ft = Math.min(84, r.ft + r.v * (1 - Math.exp(-r.t * 3)) * dt);
+  }
+  function stlBase(kind) {
+    var L = {
+        live: true,
+        stl: kind,
+        t: 0,
+        F: POS9.map(function (f) {
+          return XY(f[1], f[2]);
+        }),
+        h: {},
+        a: 0,
+        la: 0,
+        outs: 0,
+        runs: 0,
+        pops: [],
+        chain: [],
+        bs: 'held',
+        holder: kind === 'sb' ? -2 : 0,
+        holdAt: -1,
+        heldT: 0,
+        thr: null,
+        ctl: -1,
+        cut: -1,
+        cov: [-1, 1, 3, 4, -2],
+        R: [],
+        scored: [],
+        done: 0,
+        lin: 0,
+        res: '',
+        text: ''
+      },
+      b;
+    if (G.bases[0] && !G.bases[1]) L.F[1] = [61, 66];
+    for (b = 2; b >= 0; b--) if (G.bases[b]) L.R.push({
+      p: G.bases[b],
+      isB: false,
+      b: b,
+      s: b + 1 + leadF(b) / 90,
+      tgt: b + 1,
+      dir: 1,
+      st: 'held',
+      wait: 0,
+      base: b + 1,
+      b0: b + 1,
+      safe: b + 1
+    });
+    G.ball = null;
+    G.bat.sw = -1;
+    G.play = L;
+    G.phase = 'inplay';
+    G.pt = 0;
+    return L;
+  }
+  function startSteal() {
+    var q = G.run9,
+      T9 = G.ball ? G.ball.T : 0.7,
+      L = stlBase('sb'),
+      r = first(L.R, function (z) {
+        return z.b === q.b;
+      });
+    r.s = q.b + 1 + q.ft / 90;
+    r.tgt = q.b + 2;
+    r.st = 'run';
+    r.v = q.v;
+    L.r = r;
+    L.k = q.b + 2;
+    // the man covering has been on his way since the runner broke
+    L.c = L.k === 3 ? 4 : sgnOf(batter()) > 0 ? 2 : 3;
+    L.cov[L.k] = L.c;
+    L.F[L.c] = lerp2(L.F[L.c], BASEP(L.k), clamp(Math.max(0, q.t) * 21 / Math.max(1, gap(L.F[L.c], BASEP(L.k))), 0, 1));
+    L.want = userFields() ? G.want9 || 0 : 0;
+    // a slow one costs him a step, but not the whole difference
+    L.rel0 = (userFields() ? 0.47 : [0.60, 0.53, 0.48][level] + rnd(-0.07, 0.07)) + clamp((0.70 - T9) * 0.62, -0.1, 0.12);
+    G.want9 = 0;
+    G.run9 = null;
+    G.going = -1;
+    G.steal = false;
+    G.cpuGo = -1;
+    noise(0.05, 0.12);
+  }
+  function startPick(b) {
+    var you = youBat(),
+      plan = goPlan() === b,
+      L,
+      r,
+      lp = armOf(fldT().pit) === 'L',
+      rel = b === 0 ? lp ? 0.30 : 0.38 : 0.46;
+    L = stlBase('pk');
+    r = first(L.R, function (z) {
+      return z.b === b;
+    });
+    L.r = r;
+    L.k = b + 1;
+    L.c = b === 0 ? 1 : b === 1 ? 3 : 4;
+    L.F[L.c] = lerp2(L.F[L.c], BASEP(L.k), b === 0 ? 1 : 0.62);
+    L.cov[L.k] = L.c;
+    L.goer = plan;
+    // he has to see it, turn, and dive back
+    r.auto = you && !autoR ? plan ? 0.52 : 0.42 : rnd(0.20, 0.40) + (plan ? 0.10 : 0) + (you ? 0 : [0.06, 0.02, 0][level]);
+    r.dir = -1;
+    r.ret = true;
+    r.v = 19;
+    L.bs = 'throw';
+    L.holder = -1;
+    var g = gap([0, 60.5], BASEP(L.k));
+    L.thr = {
+      p0: [0, 60.5],
+      p1: BASEP(L.k),
+      t0: 0,
+      t1: rel + g / 106 + (you ? 0 : 0.07) + rnd(-0.09, 0.13),
+      k: L.k,
+      rel: rel,
+      H: 1.5
+    };
+    L.away = Math.random() < 0.022;
+    L.tagD = 0.09;
+    G.dis = (G.dis || 0) + 1;
+    tone(520, 0.04, 'square', 0.03, 700);
+  }
+  function stealStep(L, dt, hit) {
+    if (L.done) {
+      L.lin += dt;
+      if (L.lin > (L.stl === 'sb' ? 0.75 : L.out || L.away ? 0.75 : 0.35)) {
+        repAsk(L);
+        endSteal(L);
+      }
+      return;
+    }
+    L.t += dt;
+    var r = L.r,
+      F9 = L.F,
+      c = L.c,
+      bp = BASEP(L.k),
+      g = gap(F9[c], bp);
+    if (g > 0.5) {
+      F9[c] = lerp2(F9[c], bp, Math.min(1, 22 * dt / g));
+      F9[c].mv = true;
+    } else F9[c].mv = false;
+    L.pops.forEach(function (p) {
+      p.t -= dt;
+    });
+    L.pops = L.pops.filter(function (p) {
+      return p.t > 0;
+    });
+    // the catcher comes up throwing; when it is your club, you pick the bag
+    if (L.stl === 'sb' && L.bs === 'held' && L.holder === -2) {
+      if (userFields()) {
+        if (hit('d')) L.want = 2;
+        if (hit('c')) L.want = 3;
+        if (hit('b')) L.want = 1;
+      } else L.want = L.k;
+      if (L.want && L.t >= L.rel0 - 0.24) {
+        var k = L.want,
+          w = Math.random();
+        L.want = 0;
+        L.bs = 'throw';
+        L.holder = -1;
+        L.away = k === L.k && w < 0.03;
+        L.tagD = w < 0.22 ? rnd(0.15, 0.40) : 0.08;
+        L.thr = {
+          p0: [0, -3.5],
+          p1: BASEP(k),
+          t0: L.t,
+          t1: L.t + 0.24 + gap([0, -3.5], BASEP(k)) / 119,
+          k: k,
+          rel: 0.24,
+          H: 3.4
+        };
+        tone(520, 0.04, 'square', 0.03, 700);
+      }
+    }
+    if (L.bs === 'throw' && L.t >= L.thr.t1 && (L.thr.k !== L.k || gap(F9[c], bp) < 5)) {
+      L.bs = 'held';
+      L.holder = L.thr.k === L.k ? c : L.cov[L.thr.k];
+      L.holdAt = L.thr.k;
+      L.inT = L.t;
+      noise(0.03, 0.1);
+      if (L.away) {
+        L.pops.push({
+          p: BASEP(L.k),
+          s: 'AWAY!',
+          t: 1.2
+        });
+      }
+    }
+    // the runner
+    if (L.stl === 'pk' && r.st === 'held') {
+      if (youBat() && hit('c') || L.t >= r.auto) {
+        r.st = 'run';
+        r.tgt = L.k;
+      }
+    }
+    if (r.st === 'run') {
+      r.s += r.dir * r.v * dt / 90;
+      if (r.dir > 0 ? r.s >= r.tgt : r.s <= r.tgt) {
+        r.s = r.tgt;
+        r.at = L.t;
+        r.st = 'held';
+      }
+    }
+    var in9 = L.bs === 'held' && L.holdAt === L.k && !L.away,
+      late = L.stl === 'pk' && in9 && r.at === undefined && L.t > L.inT + L.tagD;
+    if (r.at !== undefined || late) {
+      L.out = in9 && (late || L.inT + L.tagD <= r.at);
+      if (L.out) {
+        r.st = 'out';
+        tone(200, 0.08, 'square', 0.05, 150);
+      }
+      if (!L.away) pop(L, L.k, L.out ? 'OUT' : 'SAFE');
+      L.done = 1;
+      L.lin = 0;
+    }
+    if (L.t > 6) {
+      L.done = 1;
+      L.lin = 0;
+    }
+  }
+  function endSteal(L) {
+    var r = L.r.p,
+      b = L.r.b,
+      to = ['first', 'second', 'third', 'home'],
+      sb = L.stl === 'sb',
+      e = 1 - G.half;
+    G.play = null;
+    G.phase = 'pause';
+    G.pt = 0;
+    if (L.out) {
+      G.bases[b] = null;
+      G.outs++;
+      fldT().pit.outs++;
+      if (sb || L.goer) r.cs = (r.cs || 0) + 1;
+      G.cpuGo = -1;
+      G.steal = false;
+      noise(0.1, 0.15);
+      setMsg(sb ? 'CAUGHT STEALING' : 'PICKED OFF', who(r) + ' is out at ' + to[sb ? b + 1 : b], 1.3);
+      return;
+    }
+    if (sb) {
+      G.bases[b] = null;
+      G.bases[b + 1] = r;
+      r.sb = (r.sb || 0) + 1;
+      tone(700, 0.1, 'square', 0.05, 900);
+      setMsg('STOLEN BASE', L.away ? 'And the throw gets away' : who(r) + ' takes ' + to[b + 1], 1.3);
+      b++;
+    }
+    if (L.away) {
+      if (G.err) G.err[e] = (G.err[e] || 0) + 1;
+      if (!sb) setMsg('THROW GETS AWAY', 'He moves up a base', 1.3);
+      upOne();
+      return;
+    }
+    if (!sb) {
+      if ((G.dis || 0) >= 3) {
+        G.dis = 0;
+        setMsg('BALK', 'Third throw over without an out', 1.6);
+        upOne();
+      } else {
+        G.phase = 'wait';
+        if (G.cpuGo >= 0 && Math.random() < 0.35) G.cpuGo = -1;
+        setMsg('SAFE', 'Throw over ' + G.dis + ' of 2', 0.8);
+      }
+    }
+  }
+  // every runner takes the next base
+  function upOne() {
+    var on = G.bases,
+      s3 = on[2];
+    G.bases = [null, on[0], on[1]];
+    if (s3) {
+      s3.r = (s3.r || 0) + 1;
+      score(1, null, [s3]);
+    }
+  }
+  // diving: a last lunge for a ball he cannot reach on his feet, or a leap for one over his head
+  function diveGo(L, i, I) {
+    if (L.bs !== 'free' || i < 1 || L.dive && L.dive.i === i) return;
+    var o = L.t,
+      A = L.F[i],
+      B;
+    L.t = o + 0.24;
+    B = ballNow(L);
+    L.t = o;
+    var g = gap(A, [B.x, B.y]),
+      dx = B.x - A[0],
+      dy = B.y - A[1],
+      n;
+    if (I && hyp2(I.dx || 0, I.dy || 0) > 0.3 && (g > 26 || (dx * I.dx - dy * I.dy) / Math.max(1, g) < 0.2)) {
+      dx = I.dx;
+      dy = -I.dy;
+      g = 11;
+    }
+    n = hyp2(dx, dy) || 1;
+    L.dive = {
+      i: i,
+      t0: L.t,
+      x: dx / n,
+      y: dy / n,
+      d: Math.min(11.5, g),
+      leap: B.h > 8 && g < 9,
+      p: [A[0], A[1]]
+    };
+    noise(0.04, 0.08);
+  }
   function trySteal(i) {
     var r = G.bases[i],
       pOk = clamp(0.42 + r.spd * 0.05, 0.3, 0.9),
@@ -17007,6 +17824,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
   }
   function nextBatter() {
+    G.pl = [];
+    G.dis = 0;
+    G.thr9 = 0;
+    G.run9 = null;
     bkLive();
     G.b = 0;
     G.s = 0;
@@ -17433,6 +18254,23 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     try {
       cv.setPointerCapture(e.pointerId);
     } catch (er) {}
+    if (G && !youBat() && !(G.play && G.play.live) && arsOf(fldT().pit).length > 4 && hyp2(p.x - BT()[0].x, p.y - midY()) < 17) {
+      G.pg = (G.pg || 0) + 1;
+      tone(600, 0.03, 'square', 0.03);
+      return;
+    }
+    if (G && v3On() && !youBat() && G.phase === 'wait') {
+      // the lit bases between the stick and the buttons: tap one to throw over
+      var pk9 = -1,
+        pm = midY() - 18 + (cardsOn ? 0 : 6);
+      [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
+        if (G.bases[q[2]] && hyp2(p.x - 184 - q[0] * 20.25, p.y - pm - q[1] * 19.5) < 19) pk9 = q[2];
+      });
+      if (pk9 >= 0) {
+        G.pk9 = pk9;
+        return;
+      }
+    }
     ptrs[e.pointerId] = zone(p);
   }
   function move(e) {
@@ -17481,6 +18319,26 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       hit = function hit(k) {
         return I[k] && !prev[k];
       };
+    if (G.repQ && !G.cut && !G.play) {
+      if (v3On() && repOn && b3 && b3.rec) repGo();
+      G.repQ = null;
+    }
+    if (b3 && b3.rep) {
+      if (!v3On()) b3.rep = null;else {
+        b3.rep.age += dt;
+        if (repStep(dt) || b3.rep.age > 0.35 && (hit('a') || hit('b') || hit('c') || hit('d'))) {
+          b3.rep = null;
+          b3.md = 'cut';
+          if (G.phase === 'wait' || G.phase === 'change' || G.phase === 'pause') G.pt = Math.min(G.pt, 0.05);
+        }
+      }
+      prev = I;
+      return;
+    }
+    if (v3On() && !(b3 && b3cv && b3.kit)) {
+      prev = I;
+      return;
+    }
     G.pt += dt;
     if (G.banner) {
       G.banner.t -= dt;
@@ -17503,13 +18361,37 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
     var b = G.ball;
     if (G.phase === 'change') {
-      if (G.pt > 1.5 || G.pt > 0.4 && (hit('a') || hit('b') || hit('c') || hit('d'))) {
+      if (G.pt > (v3On() ? G.intro ? 13 : 8.8 : 1.5) || G.pt > (v3On() ? 0.7 : 0.4) && (hit('a') || hit('b') || hit('c') || hit('d'))) {
         G.phase = 'wait';
         G.pt = 0;
+        G.intro = 0;
       }
     } else if (G.phase === 'pause') {
       if (G.pt > 1.1) finishCount();
     } else if (G.phase === 'wait') {
+      if (v3On()) {
+        G.run9 = null;
+        G.want9 = 0;
+        if (!youBat()) cpuGoes();else if (!G.thr9 && G.pt > 0.42 && (G.dis || 0) < 2) {
+          // their pitcher keeps your man honest
+          G.thr9 = 1;
+          var pb = G.steal && stealB() >= 0 ? stealB() : G.bases[0] && !G.bases[1] ? 0 : -1;
+          if (pb >= 0 && Math.random() < (G.steal ? 0.17 : 0.012 * Math.max(0, G.bases[pb].spd - 4))) {
+            startPick(pb);
+            prev = I;
+            return;
+          }
+        }
+        if (!youBat() && G.pk9 !== undefined) {
+          var pq9 = G.pk9;
+          G.pk9 = undefined;
+          if (G.bases[pq9] && G.pt > 0.12) {
+            startPick(pq9);
+            prev = I;
+            return;
+          }
+        }
+      }
       if (youBat()) {
         G.bat.x = clamp(G.bat.x + I.dx * dt * 2.6, -0.9, 0.9);
         G.bat.bunt = I.c;
@@ -17517,28 +18399,37 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         if (G.pt > 0.95) {
           G.phase = 'windup';
           G.pt = 0;
+          runStart();
+          G.thr9 = 0;
           G.pit.x = rnd(-0.5, 0.5);
         }
       } else {
-        G.pit.x = clamp(G.pit.x + I.dx * dt * 1.8, -1.1, 1.1);
-        if (G.pt > 0.15 && (hit('a') || hit('d') || hit('c'))) {
-          G.pend = hit('d') ? 2 : hit('c') ? 0 : 1;
-          G.phase = 'windup';
-          G.pt = 0;
+        aimMove(I, dt);
+        if (G.pt > 0.15 && (hit('a') || hit('b') || hit('d') || hit('c'))) {
+          G.pend = arsNow(fldT().pit)[hit('a') ? 0 : hit('b') ? 1 : hit('c') ? 2 : 3];
+          if (G.pend) {
+            G.phase = 'windup';
+            G.pt = 0;
+            runStart();
+          }
         }
       }
     } else if (G.phase === 'windup') {
+      runStep(dt);
+      if (G.run9 && !youBat() && G.pt > 0.2) G.want9 = hit('d') ? 2 : hit('c') ? 3 : G.want9;
       if (youBat()) {
         G.bat.x = clamp(G.bat.x + I.dx * dt * 2.6, -0.9, 0.9);
         G.bat.bunt = I.c;
-      }
+      } else aimMove(I, dt);
       if (G.pt > 0.5) {
         if (youBat()) cpuPitch();else {
-          throwPitch(G.pend, G.pit.x, clamp(G.pit.x * 0.35 + I.dx * 0.5, -1.2, 1.2), 0);
+          throwPitch(G.pend && G.pend.nm ? G.pend : arsOf(fldT().pit)[0], G.pit.x, G.aim.x, G.aim.z);
           cpuPlan();
         }
       }
     } else if (G.phase === 'flight' && b) {
+      runStep(dt);
+      if (G.run9 && !youBat()) G.want9 = hit('d') ? 2 : hit('c') ? 3 : G.want9;
       b.t += dt;
       var u = b.t / b.T;
       if (youBat()) {
@@ -17557,7 +18448,6 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           });else whiff();
         }
       } else {
-        b.steer = clamp(b.steer + I.dx * dt * 2.3 * (b.sk || 1), -1.5, 1.5);
         if (G.cpu && G.cpu.swing && !b.swung && b.t >= G.cpu.at) {
           b.swung = true;
           G.bat.sw = 0;
@@ -17566,7 +18456,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         }
       }
       if (G.bat.sw >= 0) G.bat.sw += dt;
-      if (!b.done && b.swung && b.t >= b.swT && !b.judged) {
+      if (b.swung && b.chk === undefined) chkPlan(b);
+      if (b.chk && !b.done) {
+        b.judged = true;
+        if (b.t >= Math.max(b.T * 1.02, b.swT + 0.02)) checked(b);
+      } else if (!b.done && b.swung && b.t >= b.swT && !b.judged) {
         b.judged = true;
         var tp = b.T,
           dtc = b.swT - tp,
@@ -17595,13 +18489,17 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           steer: b.steer
         }));
       }
+    } else if (G.phase === 'result' && G.run9 && G.going >= 0 && G.bases[G.going] && !G.bases[G.going + 1] && !G.hbp && !(G.b >= 4 && (G.going === 0 || !!G.bases[0])) && !(G.s >= 3 && G.outs >= 2)) {
+      startSteal();
     } else if (G.phase === 'result') {
       if (G.bat.sw >= 0) G.bat.sw += dt;
-      if (G.pt > 0.7) {
+      if (G.pt > (b && b.chk ? 1.35 : 0.7)) {
         G.ball = null;
         G.bat.sw = -1;
         afterCount();
       }
+    } else if (G.phase === 'inplay' && G.play && G.play.stl) {
+      stealStep(G.play, dt, hit);
     } else if (G.phase === 'inplay' && G.play && G.play.live) {
       var p = G.play;
       if (G.crack > 0) {
@@ -17619,6 +18517,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           G.play = null;
           G.ball = null;
           G.bat.sw = -1;
+          repAsk(p);
           commitLive(p);
         }
       }
@@ -17633,14 +18532,16 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       if (G.bat.sw >= 0) G.bat.sw += dt;
       if (_p.t >= _p.T && !_p.shown) {
         _p.shown = true;
-        if (!_p.foul) setMsg(_p.text, _p.sub, 1.5);
+        if (!_p.foul) setMsg(_p.text, _p.sub, 1.5);else if (_p.f3) setMsg(_p.text, _p.sub, 0.9);
         if (_p.res === 'HR') {
           noise(0.4, 0.2);
           vib([40, 60, 40]);
         }
       }
-      if (_p.t >= _p.T + (_p.foul ? 0.12 : 1.35)) {
+      if (_p.f3 && _p.t > 0.4 && (hit('a') || hit('b') || hit('c') || hit('d'))) _p.t = _p.T + 9;
+      if (_p.t >= _p.T + (_p.f3 ? 0.55 : _p.foul ? 0.12 : 1.35)) {
         var f = _p.then;
+        if (_p.res === 'HR') repAsk(_p);
         G.play = null;
         G.ball = null;
         G.bat.sw = -1;
@@ -17648,6 +18549,15 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       }
     }
     prev = I;
+  }
+  // where you want the pitch: the stick moves the target anywhere in the zone or off it
+  function aimMove(I, dt) {
+    if (!G.aim) G.aim = {
+      x: 0,
+      z: 2.5
+    };
+    G.aim.x = clamp(G.aim.x + I.dx * dt * 2.5, -1.55, 1.55);
+    G.aim.z = clamp(G.aim.z - I.dy * dt * 2.8, 0.7, 4.3);
   }
   function cpuPlan() {
     // the computer's batter reads the pitch a little after release, then commits
@@ -17657,14 +18567,21 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       g3 = function g3() {
         return (Math.random() + Math.random() + Math.random()) / 1.5 - 1;
       },
-      readX = b.tx + g3() * L.cpuEye * 1.4,
-      inZ = Math.abs(readX) < 0.87,
-      want = inZ ? L.cpuSwing + (G.s === 2 ? 0.14 : 0) - (G.b === 3 && G.s < 2 ? 0.2 : 0) : (L.cpuChase + (G.s === 2 ? 0.12 : 0)) * clamp(1.9 - (Math.abs(readX) - 0.87) * 2.2 - 0.9, 0.1, 1);
-    // a change of speed is what fools him
-    var changed = G.lastK !== undefined && G.lastK !== b.kind,
-      sig = L.cpuSig * (1.25 - p.con * 0.035) * (changed ? 1.2 : 1);
-    if (Math.random() < L.cpuFool * (changed ? 1.5 : 1) * (1.5 - p.con * 0.07) * (Math.abs(readX) > 0.6 ? 1.35 : 1)) sig = 0;
-    G.lastK = b.kind;
+      mv = Math.abs(b.brk) * 0.34 + Math.abs(b.dr || 0) * 0.22,
+      eye = L.cpuEye * (0.85 + mv * 0.45),
+      readX = b.tx + g3() * eye * 1.4,
+      readZ = b.tz + g3() * eye * 1.5,
+      out = Math.max(Math.abs(readX) - 0.87, Math.abs(readZ - 2.52) - 1.0),
+      inZ = out < 0,
+      want = inZ ? L.cpuSwing + (G.s === 2 ? 0.14 : 0) - (G.b === 3 && G.s < 2 ? 0.2 : 0) : (L.cpuChase + (G.s === 2 ? 0.12 : 0) + mv * 0.06) * clamp(1 - out * 1.7, 0.08, 1);
+    want *= G.s === 0 ? G.b === 0 ? 0.62 : 0.77 : G.s === 1 ? 0.93 : 1;
+    // a change of speed is what fools him, and so is a ball that moves late
+    var df = G.lastV ? Math.abs(G.lastV - b.mph) : 0,
+      changed = df > 5,
+      edge = out > -0.24 ? 1.35 : 1,
+      sig = L.cpuSig * (1.25 - p.con * 0.035) * (1 + Math.min(12, df) * 0.022) * (0.92 + mv * 0.16);
+    if (Math.random() < L.cpuFool * (1 + Math.min(12, df) * 0.05) * (0.85 + mv * 0.28) * (1.5 - p.con * 0.07) * edge) sig = 0;
+    G.lastV = b.mph;
     G.cpu = {
       swing: Math.random() < want,
       at: b.T - 0.085 + (sig ? g3() * sig * 2.1 : (Math.random() < (b.kind === 2 ? 0.25 : 0.7) ? -1 : 1) * rnd(0.065, 0.17)),
@@ -18253,7 +19170,2255 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       ctx.stroke();
     }
   }
+  // ==================== 3D: the same game, played in a real ballpark ====================
+  var v3 = store.get('sk_gdb_3d', true) !== false,
+    v3Bad = false,
+    b3 = null,
+    b3cv = null,
+    b3Tod = store.get('sk_gdb_tod', 'dusk');
+  var bugTV = store.get('sk_gdb_bug', true) !== false;
+  var catV = store.get('sk_gdb_cv', true) !== false;
+  var repOn = store.get('sk_gdb_rp', true) !== false;
+  function introOn() {
+    return !!G.intro && G.phase === 'change' && G.inn === 1 && G.half === 0;
+  }
+  function v3On() {
+    return v3 && !v3Bad && !!G && !G.quiet && !G.simAll && state !== 'menu';
+  }
+  function b3Fail(e) {
+    W._b3err = String(e && e.stack || e);
+    v3Bad = true;
+    if (G && G.play && G.play.stl) {
+      G.play = null;
+      G.phase = 'wait';
+      G.pt = 0;
+    }
+    if (b3cv) b3cv.style.display = 'none';
+  }
+  function b3Size() {
+    if (!b3cv || !W.BK || !W.BK.R) return;
+    b3cv.style.left = offX + 'px';
+    b3cv.style.width = Math.round(LW * scale) + 'px';
+    b3cv.style.height = Math.round(VH * scale) + 'px';
+    W.BK.size(Math.round(LW * scale), Math.round(VH * scale), Math.min(W.devicePixelRatio || 1, [2, 1.6, 1.3, 1.1][b3 ? b3.lv : 0]));
+  }
+  function b3End() {
+    if (b3cv && b3cv.parentNode) b3cv.parentNode.removeChild(b3cv);
+    b3cv = null;
+    b3 = null;
+    try {
+      if (W.BK && W.BK.R) W.BK.end();
+    } catch (e) {}
+  }
+  var CAPC = {
+    TEX: ['#123f8c', '#123f8c', '#0b3a8a', '#12336f'],
+    COL: ['#17171c', '#17171c', '#33157a', '#17171c']
+  };
+  // what a club wears, read from the drawn jersey he picked
+  function b3Kit(T) {
+    var a = T.art,
+      sl = sleeve(a),
+      ja = a.ja || {},
+      bk = W.MLB_JSY_BACK && W.MLB_JSY_BACK[ja.bk] || {},
+      cp = !T.xc && W._b3club && !isM(T.ab) && !isC(T.ab) && !isX(T.ab) && W._b3club[lbl(T.ab)] || CAPC[T.ab] || [a.col, a.col, a.col, '#17171c'],
+      away = T === G.T[0],
+      grey = /GR[AE]Y|ROAD/i.test(a.label || '');
+    return {
+      cloth: sl.b || a.col,
+      front: ok(a.front) ? a.front : null,
+      clean: ja.ar && ja.ar < 85 ? 1.245 : 0,
+      name: bk.name || a.num,
+      nedge: bk.nedge || bk.edge || '',
+      num: bk.num || a.num,
+      edge: bk.edge || a.edge || '',
+      pants: grey ? '#b9babf' : away ? '#bcbdc1' : '#f1f1ee',
+      belt: cp[2],
+      pipe: cp[2],
+      shoe: cp[3],
+      under: cp[2],
+      collar: sl.a || sl.b || a.col,
+      cap: cp[0],
+      helmet: cp[1],
+      gear: cp[2],
+      logo: T.logo && ok(T.logo) ? W.BK.ctex(T.logo) : null,
+      cuff: null
+    };
+  }
+  function b3Man(p, T, role) {
+    var up = role === 'B' || role === 'R',
+      id = role === 'ump' ? 'ump' : (up ? 'b' : 'f') + (T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || ''),
+      m = b3.men[id];
+    if (!m) {
+      var lk = role === 'ump' ? {
+          skin: '#e3b796',
+          hair: '#777777',
+          beard: false
+        } : lookB(p),
+        K = role === 'ump' ? b3.uk : b3.kit[T === G.T[0] ? 0 : 1],
+        lh = role !== 'ump' && armOf(p) === 'L';
+      m = b3.men[id] = W.BK.man({
+        nm: (p.sn || '').toUpperCase(),
+        no: role === 'ump' ? '' : String(p.num),
+        skin: lk.skin,
+        hair: lk.hair,
+        beard: lk.beard ? 3 : 0,
+        sc: 0.965,
+        gl: lh ? 'R' : 'L',
+        leather: ['#8a4b22', '#3a2a20', '#b06a30', '#6d3a1c'][p.num % 4],
+        lh: up ? K.under : 0,
+        rh: up ? K.under : 0,
+        wood: ['#c98f55', '#2a211c', '#b8763e'][p.num % 3],
+        dirt: b3.mud && b3.mud[(T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || '')] ? b3.mud[(T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || '')].slice(0, 4) : null
+      }, K, null, true);
+      m.lh = lh;
+      m.ph = (p.num || 1) * 0.7;
+      m.yw = null;
+    }
+    return m;
+  }
+  // stand a man somewhere, facing somewhere, easing from whatever he was doing
+  function b3Put(m, x, y, yaw, k, rate, wear, h) {
+    var B = W.BK,
+      dt = b3.dt,
+      fresh = m.seen !== b3.n - 1;
+    m.seen = b3.n;
+    m.g.visible = true;
+    m.g.position.set(x * 0.3048, h || 0, -y * 0.3048);
+    if (m.yw === null || fresh) m.yw = yaw;else {
+      var d = yaw - m.yw;
+      while (d > Math.PI) d -= 6.28319;
+      while (d < -Math.PI) d += 6.28319;
+      m.yw += d * (rate ? 1 - Math.exp(-rate * dt) : 1);
+    }
+    m.g.rotation.y = m.yw;
+    B.wear(m, wear);
+    m.K9 = !rate || !m.K9 || fresh || !!m.K9.bat !== !!k.bat ? k : B.mixP(m.K9, k, 1 - Math.exp(-rate * dt));
+    B.pose(m, m.K9);
+  }
+  function b3Face(x, y, tx, ty) {
+    return Math.atan2(tx - x, -(ty - y));
+  }
+  function b3Run(m, x, y, yaw, wear, sp) {
+    m.ph += b3.dt * (4.2 + sp * 0.36);
+    b3Put(m, x, y, yaw, W.BK.runPose(m.ph, clamp(sp / 20, 0.35, 1)), 16, wear);
+  }
+  // the 3D code sits in games-3d.js and is fetched the first time it is wanted
+  var b3Net = 0;
+  function b3Need() {
+    if (b3Net === 1) return;
+    b3Net = 1;
+    var s = document.createElement('script'),
+      bad = function (why) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+        b3Net = 2;
+        b3Fail(why);
+        if (G && state !== 'menu') setMsg('PLAYING CLASSIC', why, 3.5);
+      };
+    s.src = 'games-3d.js';
+    s.onload = function () {
+      if (W._b3kBoot) b3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
+    };
+    s.onerror = function () {
+      bad('games-3d.js did not load');
+    };
+    document.head.appendChild(s);
+  }
+  // the picture on the big board, in the park's own drawing
+  function b3Brd() {
+    var E = function E(s) {
+        return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      },
+      bt = batter(),
+      P = fldT().pit,
+      row = function row(p, on) {
+        return '<div class="sbc-r' + (on ? ' on' : '') + '"><i>' + E(p.num) + '</i><b>' + E(p.sn || '#' + p.num) + '</b><s>' + (p.sea ? E(avL(p)) : E(p.pos)) + '</s></div>';
+      },
+      at = {
+        P: [75, 66],
+        C: [75, 112],
+        '1B': [118, 76],
+        '2B': [102, 40],
+        SS: [48, 40],
+        '3B': [32, 76],
+        LF: [24, 22],
+        CF: [75, 9],
+        RF: [126, 22]
+      },
+      L = '<div class="sbc-th">' + E(fldT().name.toUpperCase()) + '</div><svg viewBox="0 0 150 118" class="sbc-dia"><path d="M75 108 L20 60 L75 14 L130 60Z" fill="none" stroke="#5a678c" stroke-width="1.2"/>',
+      k,
+      i,
+      q,
+      due = '';
+    for (k in at) {
+      q = k === 'P' ? P : first(fldT().lineup, function (z) {
+        return z.pos === k;
+      });
+      if (q) L += '<text x="' + at[k][0] + '" y="' + at[k][1] + '" text-anchor="middle" font-size="' + ((q.sn || '').length > 8 ? 8.4 : 10) + '" font-weight="800" fill="#ffffff">' + E(q.sn || '#' + q.num) + '</text>';
+    }
+    for (i = 0; i < 3; i++) due += row(fldT().lineup[(G.bi[1 - G.half] + i) % 9]);
+    L += '</svg><div class="sbc-due">DUE UP</div>' + due + '<div class="sbc-pit"><b>' + E(P.sn || '') + '</b><i>' + E(P.num) + '</i><s>' + armOf(P) + 'HP</s></div><div class="sbc-pv">' + (G.lastMph ? '<b>' + G.lastMph + ' MPH</b><span>' + E(G.lastKind) + '</span>' : '') + '<em>' + P.n + ' PITCHES</em></div>';
+    var a = batT().art,
+      M = '<div class="sbc-jy">' + (W._jgSvg && a.ja ? W._jgSvg('MLB', a.ja, bt.sn || '', String(bt.num)) : a.front ? '<svg viewBox="0 0 100 80"><image href="' + a.front.src + '" x="0" y="0" width="100" height="80"/></svg>' : '') + '</div><div class="sbc-nm"><div class="sbc-n1"><span>' + E(String(bt.name || '').split(' ')[0].toUpperCase()) + '</span><i>' + E(bt.num + ' ' + (bt.pos || '')) + '</i></div><div class="sbc-n2">' + E((bt.sn || '').toUpperCase()) + '</div><div class="sbc-gs">GAME: ' + bt.h + '-' + bt.ab + (bt.hr ? ', ' + (bt.hr > 1 ? bt.hr + ' ' : '') + 'HR' : '') + (bt.rbi ? ', ' + bt.rbi + ' RBI' : '') + '</div>' + (bt.sea ? '<div class="b3s"><span><b>' + E(avL(bt)) + '</b>AVG</span><span><b>' + E(cnL(bt, 'hr')) + '</b>HR</span><span><b>' + E(cnL(bt, 'rbi')) + '</b>RBI</span></div>' : '') + '</div>',
+      Rr = '<div class="sbc-th">' + E(batT().name.toUpperCase()) + '</div>' + batT().lineup.map(function (p) {
+        return row(p, p === bt);
+      }).join('');
+    var hd = '<tr><td></td>',
+      ln = ['', ''],
+      sl = function sl(v) {
+        return '<td class="sbx-sl"><b>' + (v === undefined || v === null ? '' : v) + '</b></td>';
+      };
+    for (i = 0; i < 9; i++) {
+      hd += '<td class="sbc-il' + (G.inn === i + 1 ? ' cur' : '') + '">' + (i + 1) + '</td>';
+      ln[0] += sl(i + 1 === G.inn && G.half === 0 ? G.runsHalf || 0 : G.line[0][i]);
+      ln[1] += sl(i + 1 === G.inn && G.half === 1 ? G.runsHalf || 0 : G.line[1][i]);
+    }
+    hd += '<td class="sbx-gap"></td><td class="sbc-il">R</td><td class="sbc-il">H</td><td class="sbc-il">E</td></tr>';
+    var tb = '<table class="sbc-ls">' + hd + [0, 1].map(function (t) {
+      return '<tr><td class="sbc-tm">' + E(lbl(G.T[t].ab)) + '</td>' + ln[t] + '<td class="sbx-gap"></td>' + sl(G.sc[t]) + sl(G.hits[t]) + sl(G.err && G.err[t] || 0) + '</tr>';
+    }).join('') + '</table>';
+    return W._b3top + '<div class="sbc-body"><div class="sbc-main"><div class="sbc-side">' + L + '</div><div class="sbc-mid">' + M + '</div><div class="sbc-side r">' + Rr + '</div></div><div class="sbc-foot">' + tb + '<div class="sbc-cnt"><b>' + G.b + '-' + G.s + '</b><span><b>' + G.outs + (G.outs === 1 ? ' OUT' : ' OUTS') + '</b></span></div></div><div class="sbc-ads"><div></div><div></div></div></div></div></div>';
+  }
+  // sizes for a phone: the same board with the words turned up
+  var B3BIG = '.sbx-board.col .sbc-side{flex:0 0 214px;padding:6px 7px}.sbx-board.col .sbc-th{font-size:22px;margin-bottom:3px}.sbx-board.col .sbc-r{font:800 21px/1 Arial,sans-serif;padding:5.5px 2px;gap:6px}.sbx-board.col .sbc-r i{width:27px;font-size:18px}.sbx-board.col .sbc-r s{width:55px;font:800 20px/1 Arial,sans-serif}.sbx-board.col .sbc-due{font-size:15px;margin:5px 0 1px}.sbx-board.col .sbc-pit{font-size:21px;padding:5px 6px}.sbx-board.col .sbc-pit s{font-size:16px}.sbx-board.col .sbc-pv{font-size:16px;display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline}.sbx-board.col .sbc-pv b{font-size:21px}.sbx-board.col .sbc-mid{flex-direction:column;gap:3px;padding:6px;justify-content:center}.sbx-board.col .sbc-jy{flex:0 0 auto;width:66%}.sbx-board.col .sbc-nm{flex:0 0 auto;width:100%;box-sizing:border-box;padding:7px 9px}.sbx-board.col .sbc-n1{font-size:20px}.sbx-board.col .sbc-n1 i{font-size:18px}.sbx-board.col .sbc-n2{font-size:41px;letter-spacing:0}.sbx-board.col .sbc-gs{font-size:19px;line-height:1.35}.b3s{display:flex;text-align:center;font:800 15px/1.1 Arial,sans-serif;color:#d8ccff}.b3s span{flex:1}.b3s b{display:block;font:900 32px/1.05 Arial,sans-serif;color:#ffd23f}.sbx-board.col .sbc-ls td{font:900 25px/1 Arial,sans-serif;height:33px}.sbx-board.col .sbc-il{font:900 17px/1 Arial,sans-serif!important;height:18px!important}.sbx-board.col .sbc-tm{width:56px;font:900 23px/1 Arial,sans-serif!important}.sbx-board.col .sbc-cnt{flex:0 0 104px;font-size:36px}.sbx-board.col .sbc-cnt span{font-size:20px}.sbx-board.col .sbc-ads div{height:12px}';
+  function b3Board(cb) {
+    var k = [G.inn, G.half, G.bi[G.half], G.sc.join(), G.outs, G.phase === 'change' ? 1 : 0].join('|');
+    if (b3.brd === k || b3.busy) return;
+    b3.busy = true;
+    b3.brd = k;
+    var bh = b3BrdHtml();
+    if (!bh) {
+      b3.busy = false;
+      if (!b3cv) cb(null);
+      return;
+    }
+    W.BK.raster(bh, b3Css(bh) + B3BIG, function (c, ar, top) {
+      if (!b3) return;
+      b3.busy = false;
+      cb(c, ar, top);
+    });
+  }
+  // ---- where the game is being played, for the 3D builder
+  function b3ParkAb() {
+    return G.cpark || G.T[1].ab;
+  }
+  function b3Park() {
+    var ab = b3ParkAb(),
+      l = lbl(ab),
+      big = !isM(ab) && !isC(ab) && !isX(ab) && !!(W.BALLPARKS && W.BALLPARKS[l] || W._bpPark && W._bpPark(ab) && !G.col),
+      pk = park || parkOf(ab) || W.MILB_PARKS && W.MILB_PARKS.AAA2 || {
+        park: 'The Ballpark',
+        d: [330, 0, 370, 0, 0, 400, 0, 0, 370, 0, 330],
+        h: [8, 8, 8, 8, 8]
+      },
+      t = tInfo(ab) || {},
+      T = G.T[1],
+      D = [],
+      H = [],
+      i;
+    for (i = 0; i <= 90; i++) {
+      D.push(W._bpWallAt(pk, i - 45));
+      H.push(W._bpWallH(pk, i));
+    }
+    return {
+      ab: big ? l : ab,
+      lbl: l,
+      name: G.omaha ? 'Omaha' : t.name || T.name,
+      city: G.omaha ? 'World Series' : t.city || '',
+      park: pk,
+      art: (W.WALLART || {})[pk.park] || {},
+      seat: W._bpSeatOf ? W._bpSeatOf(pk) : '',
+      col: /^#[0-9a-f]{6}$/i.test(T.art.col || '') ? T.art.col : '#1f4fa8',
+      big: big,
+      D: D,
+      H: H
+    };
+  }
+  // this game written out the way GameDay hands a live one to its scoreboards
+  function b3Live() {
+    var sd = ['away', 'home'],
+      B = {},
+      P = fldT().pit,
+      bt = batter(),
+      s,
+      i,
+      T,
+      top = G.half === 0,
+      nm = function nm(p) {
+        return p.name || '#' + p.num;
+      },
+      n3 = function n3(v) {
+        return v ? {
+          fullName: nm(v.p || v)
+        } : undefined;
+      },
+      bat = function bat(p) {
+        var q = p.sea || {},
+          a = avL(p);
+        return {
+          avg: a || '',
+          obp: q.obp || '',
+          slg: q.slg || '',
+          ops: q.ops || '',
+          atBats: q.ab == null ? '' : cnL(p, 'ab'),
+          hits: q.h == null ? '' : cnL(p, 'h'),
+          homeRuns: q.hr == null ? '' : cnL(p, 'hr'),
+          rbi: q.rbi == null ? '' : cnL(p, 'rbi'),
+          runs: q.r == null ? '' : q.r,
+          stolenBases: q.sb == null ? '' : cnL(p, 'sb'),
+          doubles: q.d2 == null ? '' : q.d2,
+          triples: q.d3 == null ? '' : q.d3
+        };
+      };
+    for (s = 0; s < 2; s++) {
+      T = G.T[s];
+      var pl = {},
+        bo = [];
+      for (i = 0; i < T.lineup.length; i++) {
+        var p = T.lineup[i],
+          id = (s + 1) * 100 + i;
+        pl['ID' + id] = {
+          person: {
+            fullName: nm(p)
+          },
+          jerseyNumber: String(p.num),
+          position: {
+            abbreviation: p.pos
+          },
+          stats: {
+            batting: {
+              hits: p.h || 0,
+              atBats: p.ab || 0,
+              homeRuns: p.hr || 0,
+              rbi: p.rbi || 0
+            }
+          },
+          seasonStats: {
+            batting: bat(p)
+          }
+        };
+        bo.push(id);
+      }
+      var q = T.pit,
+        z = q.sea || {};
+      pl['ID' + ((s + 1) * 100 + 50)] = {
+        person: {
+          fullName: nm(q)
+        },
+        jerseyNumber: String(q.num),
+        position: {
+          abbreviation: 'P'
+        },
+        stats: {
+          pitching: {
+            numberOfPitches: q.n || 0,
+            balls: q.pb || '',
+            strikes: q.ps || '',
+            inningsPitched: Math.floor((q.outs || 0) / 3) + '.' + (q.outs || 0) % 3,
+            hits: q.h == null ? '' : q.h,
+            strikeOuts: q.k || 0,
+            baseOnBalls: q.bb == null ? '' : q.bb
+          }
+        },
+        seasonStats: {
+          pitching: {
+            wins: z.w,
+            losses: z.l == null ? '' : z.l,
+            era: z.era || ''
+          }
+        }
+      };
+      B[sd[s]] = {
+        players: pl,
+        battingOrder: bo
+      };
+    }
+    var mk = function mk(tp, hit, done) {
+        var bs = tp ? 0 : 1;
+        return {
+          about: {
+            inning: G.inn,
+            isTopInning: tp,
+            isComplete: done
+          },
+          result: {},
+          matchup: {
+            batter: {
+              id: (bs + 1) * 100 + hit,
+              fullName: nm(G.T[bs].lineup[hit])
+            },
+            pitcher: {
+              id: (2 - bs) * 100 + 50,
+              fullName: nm(G.T[1 - bs].pit)
+            },
+            pitchHand: {
+              code: armOf(G.T[1 - bs].pit)
+            }
+          },
+          count: {
+            balls: G.b,
+            strikes: G.s,
+            outs: G.outs
+          },
+          playEvents: G.lastMph ? [{
+            isPitch: true,
+            pitchData: {
+              startSpeed: G.lastMph
+            },
+            details: {
+              type: {
+                description: G.lastKind || ''
+              }
+            }
+          }] : []
+        };
+      },
+      ln = function ln(t) {
+        return function (i) {
+          var v = i + 1 === G.inn && t === G.half ? G.runsHalf || 0 : G.line[t][i];
+          return v === undefined || v === null ? {} : {
+            runs: v
+          };
+        };
+      },
+      inn = [],
+      tm = function tm(T) {
+        var t = tInfo(T.ab) || {},
+          full = (t.city ? t.city + ' ' : '') + (t.name || T.name);
+        return {
+          abbr: lbl(T.ab),
+          fullName: full,
+          name: t.name || T.name,
+          score: T === G.T[0] ? G.sc[0] : G.sc[1]
+        };
+      };
+    for (i = 0; i < Math.max(9, G.inn); i++) inn.push({
+      away: ln(0)(i),
+      home: ln(1)(i)
+    });
+    var prev = (G.bi[1 - G.half] + 8) % 9;
+    return {
+      g: {
+        league: 'MLB',
+        id: 'gdb3d',
+        state: 'in',
+        away: tm(G.T[0]),
+        home: tm(G.T[1])
+      },
+      L: {
+        playByPlay: {
+          allPlays: [mk(!top, prev, true), mk(top, G.bi[G.half] % 9, false)]
+        },
+        boxscore: {
+          teams: B
+        },
+        linescore: {
+          currentInning: G.inn,
+          balls: G.b,
+          strikes: G.s,
+          outs: G.outs,
+          offense: {
+            first: n3(G.bases[0]),
+            second: n3(G.bases[1]),
+            third: n3(G.bases[2])
+          },
+          innings: inn,
+          teams: {
+            away: {
+              runs: G.sc[0],
+              hits: G.hits[0],
+              errors: G.err && G.err[0] || 0
+            },
+            home: {
+              runs: G.sc[1],
+              hits: G.hits[1],
+              errors: G.err && G.err[1] || 0
+            }
+          }
+        }
+      }
+    };
+  }
+  // hand GameDay's own board drawer this game for a moment, then put everything back
+  function b3AppBoard(which) {
+    if (!W._sbxData || !W._sbx || !W._sbxBuild) return '';
+    var X = W._sbx,
+      kp = [W.fenwayGame, W.fenwayLiveData, X.style, X.fn, X.colSig, W._sbxJy],
+      S = b3Live(),
+      ab = b3.P9 && b3.P9.big ? b3.P9.ab : '',
+      out = '',
+      cls = 'gen';
+    S.g.home.abbr = ab || S.g.home.abbr;
+    try {
+      W.fenwayGame = S.g;
+      W.fenwayLiveData = S.L;
+      // the shirt he is really wearing today, not the club's first one
+      W._sbxJy = function (a, last, num) {
+        var i,
+          s = '';
+        for (i = 0; i < 2; i++) if (lbl(G.T[i].ab) === a && G.T[i].art.ja) try {
+          s = W._jgSvg('MLB', G.T[i].art.ja, last, num);
+        } catch (e) {
+          s = '';
+        }
+        return s || kp[5](a, last, num);
+      };
+      var rk = ab ? W._sbxRich(ab, which || '') : null,
+        d = W._sbxData(),
+        h,
+        t = document.createElement('div'),
+        m,
+        e,
+        i,
+        id,
+        n;
+      if (rk) {
+        X.style = cls = rk.k;
+        h = rk.f(d);
+      } else {
+        X.style = '';
+        cls = ab === 'BOS' ? 'fen' : 'gen';
+        h = W._sbxBuild(d, ab === 'BOS');
+      }
+      if (cls === 'gen' && b3.P9) h = h.replace('>SCOREBOARD<', '>' + String(b3.P9.park.name || b3.P9.city + ' ' + b3.P9.name).replace(/[<&]/g, '').toUpperCase() + '<');
+      t.innerHTML = h;
+      d = W._sbxData();
+      m = W._sbxSlots(d);
+      e = t.querySelectorAll('[id]');
+      for (i = 0; i < e.length; i++) {
+        id = String(e[i].id);
+        if (id.indexOf('sbx-') !== 0) continue;
+        id = id.slice(4);
+        if (/^[bso]\d$/.test(id)) {
+          n = id.charAt(0) === 'b' ? d.balls : id.charAt(0) === 's' ? d.strikes : d.outs;
+          if (+id.charAt(1) < n) e[i].className += ' on';
+        } else if (/^in\d$/.test(id)) {
+          if (d.curInn === +id.slice(2) + 1) e[i].className += ' cur';
+        } else if (m.hasOwnProperty(id)) e[i].textContent = m[id];
+        e[i].removeAttribute('id');
+      }
+      out = '<div class="sbg-th"><div class="sbx-board ' + cls + '"' + (cls === 'gen' ? ' style="--sbx:' + (b3.P9 ? b3.P9.col : '#1b2c44') + '"' : '') + '>' + t.innerHTML + '</div></div>';
+    } catch (e2) {
+      W._b3berr = String(e2 && e2.stack || e2);
+      out = '';
+    }
+    W.fenwayGame = kp[0];
+    W.fenwayLiveData = kp[1];
+    X.style = kp[2];
+    X.fn = kp[3];
+    X.colSig = kp[4];
+    W._sbxJy = kp[5];
+    return out;
+  }
+  // GameDay's own styling for those boards, picked out of the page once
+  var b3CssAll = null,
+    b3CssBy = {};
+  function b3Css(html) {
+    if (W._b3css && !W._sbxData) return W._b3css;
+    if (!b3CssAll) {
+      b3CssAll = [];
+      [].forEach.call(document.styleSheets, function (s) {
+        try {
+          [].forEach.call(s.cssRules, function (q) {
+            var t = q.cssText;
+            if (q.selectorText && t.length < 9000 && /\.(sb[a-z0-9]*|wg|wv|jg[a-z]*)[-\s.{:,]/.test(q.selectorText)) b3CssAll.push(t);
+          });
+        } catch (e) {}
+      });
+    }
+    var seen = {},
+      key = '',
+      m,
+      re = /class="([^"]*)"/g,
+      i;
+    while (m = re.exec(html)) m[1].split(/\s+/).forEach(function (c) {
+      c = c.split('-')[0];
+      if (c && !seen[c]) {
+        seen[c] = 1;
+        key += c + ' ';
+      }
+    });
+    if (b3CssBy[key]) return b3CssBy[key];
+    var o = '';
+    for (i = 0; i < b3CssAll.length; i++) {
+      var pf = b3CssAll[i].slice(0, b3CssAll[i].indexOf('{')).match(/\.[a-z0-9]+/gi) || [];
+      if (pf.some(function (c) {
+        return seen[c.slice(1)];
+      })) o += b3CssAll[i] + '\n';
+    }
+    return b3CssBy[key] = o;
+  }
+  function b3BrdHtml() {
+    var P = b3.P9 || (b3.P9 = b3Park());
+    if (P.park.park === 'Coors Field') {
+      if (!W._b3top) {
+        var h = b3AppBoard(''),
+          i = h.indexOf('<div class="sbc-body">');
+        if (i > 0) W._b3top = h.slice(0, i);
+      }
+      if (W._b3top) return b3Brd();
+    }
+    return b3AppBoard('');
+  }
+  // Wrigley has a second one: the video board in left
+  function b3Aux() {
+    if (!b3.P9 || b3.P9.ab !== 'CHC' || !b3.P9.big || b3.auxB) return;
+    var k = G.inn + '|' + G.half + '|' + G.bi[G.half],
+      pk = W.BK.PK(),
+      m = pk && pk.aux && pk.aux[0];
+    if (!m || b3.auxK === k) return;
+    b3.auxK = k;
+    b3.auxB = 1;
+    var h = b3AppBoard('chcv');
+    if (!h) return;
+    W.BK.raster(h, b3Css(h), function (c) {
+      if (!b3) return;
+      b3.auxB = 0;
+      if (!c || !W.BK.R) return;
+      var t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding;
+      if (m.own) m.material.map.dispose();else m.material = m.material.clone();
+      m.own = 1;
+      m.material.map = t;
+      m.material.transparent = true;
+      m.material.alphaTest = 0.35;
+      m.material.needsUpdate = true;
+    });
+  }
+  function b3Boot() {
+    if (!W._b3kBoot) {
+      b3Need();
+      return false;
+    }
+    // 0 pictures still loading, 1 building, 2 ready
+    var i, T;
+    if (b3 && b3.g !== G && b3.pkk !== b3ParkAb() + '|' + !!G.omaha) b3End();
+    if (b3 && b3.g !== G) {
+      // another game: new clubs in the same park
+      for (i in b3.men) W.BK.toss(b3.men[i]);
+        b3.men = {};
+      b3.mud = {};
+      b3.rec = b3.rep = null;
+      b3.ga = undefined;
+      b3.g = G;
+      if (b3.kit) b3.kit.forEach(function (q) {
+        if (q.logo) q.logo.dispose();
+      });
+      b3.kit = null;
+      b3.brd = '';
+    }
+    if (!b3) b3 = {
+      st: 0,
+      men: {},
+      n: 0,
+      dt: 0.016,
+      lv: 0,
+      slow: 0,
+      g: G,
+      pkk: b3ParkAb() + '|' + !!G.omaha,
+      t0: tick,
+      brd: '',
+      P: null,
+      ex: 0,
+      puff: []
+    };
+    if (!b3.kit) {
+      for (i = 0; i < 2; i++) {
+        T = G.T[i];
+        if (T.art.front && !ok(T.art.front) || T.art.back && !ok(T.art.back) || T.logo && !ok(T.logo)) {
+          b3.wait = (b3.wait || 0) + 1;
+          if (b3.wait < 240) return false;
+        }
+      }
+    }
+    if (!W.BK) W._b3kBoot();
+    if (!b3cv) {
+      if (b3.busy) return false;
+      b3Board(function (c, ar, top) {
+        try {
+          var S = W.B3PARK(b3Tod, b3.P9 || (b3.P9 = b3Park())),
+            C = S.C;
+          b3cv = document.createElement('canvas');
+          b3cv.style.cssText = 'position:absolute;top:0';
+          host.insertBefore(b3cv, host.firstChild);
+          b3cv.addEventListener('webglcontextlost', function () {
+            if (this === b3cv) b3End();
+          });
+          cv.style.position = 'absolute';
+          C.board = new THREE.CanvasTexture(c || document.createElement('canvas'));
+          C.board.encoding = THREE.sRGBEncoding;
+          C.bar = ar || 0.811;
+          C.btop = top === undefined ? 0 : top;
+          b3.bar = C.bar;
+          b3.btop = C.btop;
+          W.BK.init(b3cv, C, S.B);
+          b3Size();
+          b3.uk = {
+            cloth: '#22262e',
+            name: '#22262e',
+            num: '#22262e',
+            collar: '#15181e',
+            pants: '#565b63',
+            belt: '#111111',
+            shoe: '#111111',
+            under: '#111111',
+            cap: '#15181e'
+          };
+        } catch (e) {
+          b3Fail(e);
+        }
+      });
+      return false;
+    }
+    if (!b3.kit) b3.kit = [b3Kit(G.T[0]), b3Kit(G.T[1])];
+    return true;
+  }
+  // where the ball is, in feet
+  function b3Ball() {
+    var b = G.ball,
+      pl = G.play,
+      q;
+    if (b && G.phase !== 'inplay') {
+      var u = clamp(b.t / b.T, 0, 1.075);
+      if (b.done && G.phase === 'result') return null;
+      return [ballX({
+        t: Math.min(b.t, b.T * 1.05),
+        T: b.T,
+        x0: b.x0,
+        tx: b.tx,
+        brk: b.brk,
+        steer: b.steer
+      }), 54.2 - 53.2 * u, ballZ(b, Math.min(u, 1.04)), 0.0052, u > 0.08];
+    }
+    if (!pl) return null;
+    var hx = pl.cx || G.hitX || 0;
+    if (G.crack > 0) return [hx, 1.2, 2.6, 0.007, false];
+    if (pl.live) {
+      if (pl.bs === 'held') return null;
+      q = ballPos(pl);
+      var m = pl.bs === 'free' ? 1 - clamp(hyp2(q.x, q.y) / 60, 0, 1) : 0;
+      return [q.x + hx * m, q.y + 1.2 * m, Math.max(0.12, q.h + 2.4 * m * (pl.gr ? clamp(1 - pl.t * 5, 0, 1) : 1)), 0.0072, pl.bs === 'throw' || q.h > 3];
+    }
+    if (pl.segs) {
+      q = ballAt(pl, Math.min(pl.t, pl.T));
+      if (pl.t >= pl.T && pl.res !== 'HR') return null;
+      var m2 = 1 - clamp(hyp2(q.x, q.y) / 60, 0, 1);
+      return [q.x + hx * m2, q.y, Math.max(0.12, q.h + 2.6 * m2), pl.res === 'HR' ? 0.0085 : 0.0065, true];
+    }
+    if (pl.f3) {
+      if (pl.t >= pl.T && pl.pk) return null;
+      var uf4 = clamp(pl.t / pl.T, 0, 1),
+        eg = pl.pk ? uf4 : 1 - Math.pow(1 - uf4, 1.7),
+        fq4 = XY(pl.a, pl.d * eg);
+      return [fq4[0] + hx * (1 - uf4), fq4[1] + 1.2 * (1 - uf4), pl.pk ? 2.6 + (pl.z1 - 2.6) * uf4 + 4 * pl.pk * uf4 * (1 - uf4) : Math.max(0.12, 2.4 * (1 - uf4 * 5) + Math.abs(Math.sin(uf4 * 13)) * 2.2 * (1 - uf4)), 0.0075, true];
+    }
+    var u4 = clamp(pl.t / pl.T, 0, 1),
+      d = pl.d * u4,
+      xy = XY(pl.a, d);
+    return [xy[0] + hx * (1 - u4), xy[1], 2.6 + pl.d * 0.42 * u4 * (1.15 - u4), 0.0045, true];
+  }
+  // ---- replays: every man's stance and the ball are kept while a pitch is live, then shown again slowly from the side
+  function recFrame(ball) {
+    var R = b3.rec,
+      ph = G.phase,
+      L = G.play,
+      i,
+      m,
+      f;
+    if (ph === 'windup' && (!R || R.done || G.pt < 0.03)) R = b3.rec = {
+      f: [],
+      ev: {}
+    };
+    if (!R || G.cut || ph !== 'windup' && ph !== 'flight' && ph !== 'inplay') {
+      if (R && ph !== 'result') R.done = 1;
+      return;
+    }
+    if (R.f.length > 1100) return;
+    f = {
+      t: tick,
+      b: ball ? ball.slice(0, 3) : null,
+      m: []
+    };
+    for (i in b3.men) {
+      m = b3.men[i];
+      if (m.seen === b3.n && m.K9) f.m.push([m, m.g.position.x, m.g.position.y, m.g.position.z, m.yw, m.K9, m.worn]);
+    }
+    R.f.push(f);
+    // the moments worth going back to
+    var E = R.ev;
+    if (G.crack > 0 && !E.hit) E.hit = tick;
+    if (L && L.live) {
+      if (L.dive && L.dive.got && !E.dive) E.dive = {
+        t: tick,
+        p: L.F[L.dive.i].slice(),
+        w: atPos(fldT(), L.dive.i) || fldT().pit,
+        leap: L.dive.leap
+      };
+      if (L.tg9 && !E.tag) {
+        var zr = L.tg9.r;
+        if (zr.st === 'out' || zr.st === 'held' || zr.st === 'home') E.tag = {
+          t: tick,
+          k: L.stl ? L.k : L.holdAt > 0 ? L.holdAt : zr.tgt,
+          w: zr.p,
+          out: zr.st === 'out'
+        };
+      }
+      if (!L.stl) L.R.forEach(function (z) {
+        // bang-bang at a bag: the ball beats him by a step, or he beats the ball
+        if (E.close || z.sn9) return;
+        var left = Math.abs(z.tgt - z.s) * 90;
+        if (z.st === 'out' && !L.caught) {
+          z.sn9 = 1;
+          if (left > 0.1 && left < 5.5) E.close = {
+            t: tick + left / 26,
+            k: z.tgt,
+            w: z.p,
+            out: true
+          };
+        } else if ((z.st === 'held' || z.st === 'home') && L.bs === 'throw' && L.thr.k === z.tgt && L.thr.t1 - L.t < 0.16) {
+          z.sn9 = 1;
+          E.close = {
+            t: tick,
+            k: z.tgt,
+            w: z.p,
+            out: false
+          };
+        }
+      });
+    }
+  }
+  function repAsk(L) {
+    if (!repOn || !b3 || !b3.rec) return;
+    var E = b3.rec.ev;
+    b3.rec.done = 1;
+    if (L.res === 'HR') G.repQ = {
+      k: 'hr',
+      w: batter()
+    };else if (E.dive) G.repQ = {
+      k: 'dive',
+      e: E.dive,
+      w: E.dive.w
+    };else if (E.tag && L.stl !== 'pk' || E.tag && E.tag.out) G.repQ = {
+      k: 'tag',
+      e: E.tag,
+      w: E.tag.w
+    };else if (E.close) G.repQ = {
+      k: 'tag',
+      e: E.close,
+      w: E.close.w
+    };
+  }
+  function repGo() {
+    var q = G.repQ,
+      R = b3.rec,
+      n = R.f.length,
+      F = 0.3048,
+      E = R.ev,
+      S = [],
+      hs = q.w ? sgnOf(q.w) : 1,
+      t1,
+      i,
+      lb;
+    if (n < 20) return;
+    t1 = R.f[n - 1].t;
+    if (q.k === 'hr') {
+      if (!E.hit) return;
+      for (i = n - 1; i > 0; i--) if (R.f[i].b) {
+        lb = R.f[i];
+        break;
+      }
+      if (!lb) return;
+      S.push({
+        a: E.hit - 0.42,
+        b: E.hit + 0.62,
+        v: 0.30,
+        P: [2.7 * hs, 1.25, -3.1],
+        T: [-0.62 * hs, 1.22, 0],
+        f: 42
+      });
+      var lx = lb.b[0] * F,
+        ly = lb.b[2] * F,
+        lz = -lb.b[1] * F,
+        ll = 1;
+      S.push({
+        a: E.hit + 0.12,
+        b: lb.t,
+        v: 1.05,
+        P: [lx > 0 ? -21 : 21, 11, -9],
+        ball: 1,
+        f: 34
+      });
+    } else if (q.k === 'dive') {
+      var p = q.e.p,
+        d = hyp2(p[0], p[1]) || 1;
+      S.push({
+        a: q.e.t - 0.85,
+        b: Math.min(t1, q.e.t + 0.85),
+        v: 0.38,
+        P: [(p[0] - p[0] / d * 21 + p[1] / d * 9) * F, 1.5, -(p[1] - p[1] / d * 21 - p[0] / d * 9) * F],
+        T: [p[0] * F, 0.85, -p[1] * F],
+        f: 40
+      });
+    } else {
+      var bq = BASEP(q.e.k),
+        cx = q.e.k === 4 ? [-9, 14] : [bq[0] * 0.80 + (q.e.k === 2 ? 5 : 0), q.e.k === 2 ? 108 : bq[1] + 4];
+      S.push({
+        a: q.e.t - 0.85,
+        b: Math.min(t1, q.e.t + 0.55),
+        v: 0.34,
+        P: [cx[0] * F, 1.35, -cx[1] * F],
+        T: [bq[0] * F, 0.72, -bq[1] * F],
+        f: 40
+      });
+    }
+    b3.rep = {
+      q: q,
+      R: R,
+      S: S,
+      i: 0,
+      t: S[0].a,
+      age: 0
+    };
+    G.banner = null;
+    tone(392, 0.08, 'triangle', 0.04, 523);
+  }
+  function repStep(dt) {
+    var p = b3.rep,
+      s = p.S[p.i];
+    p.t += dt * s.v;
+    if (p.t < s.b) return false;
+    p.i++;
+    if (!p.S[p.i]) return true;
+    p.t = p.S[p.i].a;
+    return false;
+  }
+  function drawRep() {
+    var B = W.BK,
+      p = b3.rep,
+      s = p.S[p.i],
+      fr = p.R.f,
+      lo = 0,
+      hi = fr.length - 1,
+      m,
+      i,
+      F = 0.3048;
+    while (hi - lo > 1) {
+      m = lo + hi >> 1;
+      if (fr[m].t <= p.t) lo = m;else hi = m;
+    }
+    var A = fr[lo],
+      Z = fr[hi],
+      u = clamp((p.t - A.t) / Math.max(0.001, Z.t - A.t), 0, 1),
+      by = {};
+    b3.tk = tick;
+    b3.n++;
+    Z.m.forEach(function (q, j) {
+      by[q[0].mesh.id] = q;
+    });
+    A.m.forEach(function (q) {
+      var o = q[0],
+        z = by[o.mesh.id] || q,
+        far = Math.abs(z[1] - q[1]) + Math.abs(z[3] - q[3]) > 2,
+        w = far ? 0 : u,
+        dy = z[4] - q[4];
+      while (dy > Math.PI) dy -= 6.28319;
+      while (dy < -Math.PI) dy += 6.28319;
+      o.seen = b3.n;
+      o.g.visible = true;
+      o.mesh.material.visible = true;
+      o.g.position.set(q[1] + (z[1] - q[1]) * w, q[2] + (z[2] - q[2]) * w, q[3] + (z[3] - q[3]) * w);
+      o.g.rotation.y = q[4] + dy * w;
+      B.wear(o, q[6] === 'cmitt' ? 'mask pads cmitt' : q[6]);
+      B.pose(o, z === q || !!q[5].bat !== !!z[5].bat ? q[5] : B.mixP(q[5], z[5], w));
+    });
+    for (i in b3.men) if (b3.men[i].seen !== b3.n) b3.men[i].g.visible = false;
+    var ball = A.b ? Z.b ? [A.b[0] + (Z.b[0] - A.b[0]) * u, A.b[1] + (Z.b[1] - A.b[1]) * u, A.b[2] + (Z.b[2] - A.b[2]) * u] : A.b : null,
+      T = s.T;
+    if (s.ball) {
+      T = ball ? [ball[0] * F, ball[2] * F, -ball[1] * F] : p.lT || [0, 1, 0];
+      p.lT = T;
+    }
+    B.look(s.P, T, s.f);
+    B.shade(clamp(T[0] / F, -300, 300), clamp(-T[2] / F, 0, 400));
+    B.ball(ball, s.ball ? 0.012 : 0.004, !!s.ball);
+    B.ring(0, 0, 1, '#ffffff', 0);
+    B.fire(false, tick);
+    b3.ex += (0.4 - b3.ex) * 0.05;
+    B.U.ex.value = b3.ex;
+    B.draw(tick);
+    if (s.ball && ball) {
+      var bq9 = B.proj(ball[0], ball[1], ball[2]);
+      if (bq9.d > 0) {
+        ctx.beginPath();
+        ctx.arc(bq9.x * LW, bq9.y * VH, 5.2, 0, 7);
+        ctx.fillStyle = 'rgba(8,10,20,.75)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(bq9.x * LW, bq9.y * VH, 3.9, 0, 7);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      }
+    }
+    // the wipe, the tag and the caption
+    var c = ctx,
+      e = Math.min(1, p.age * 4),
+      q = p.q,
+      cap = who(q.w || batter()).toUpperCase(),
+      sub = q.k === 'hr' ? 'HOME RUN' : q.k === 'dive' ? q.e.leap ? 'LEAPING GRAB' : 'DIVING PLAY' : q.e.out ? 'OUT AT ' + ['', 'FIRST', 'SECOND', 'THIRD', 'THE PLATE'][q.e.k] : 'SAFE AT ' + ['', 'FIRST', 'SECOND', 'THIRD', 'HOME'][q.e.k];
+    if (p.age < 0.35) {
+      var wx = -60 + p.age / 0.35 * (LW + 160);
+      para(wx, 90, okc(batT().art.col), 0, VH, 60);
+      para(wx - 26, 18, '#ffd23f', 0, VH, 60);
+    }
+    para(-8, 104 * e, 'rgba(216,35,47,.96)', 12, 24, 7);
+    if (e > 0.8) {
+      if (Math.sin(tick * 7) > -0.3) {
+        c.fillStyle = '#fff';
+        c.beginPath();
+        c.arc(14, 24, 4, 0, 7);
+        c.fill();
+      }
+      BT2('REPLAY', 24, 30.5, '#fff', 17, 'left', 1);
+    }
+    BF(19, 1);
+    var cw = Math.max(c.measureText(cap).width, 120) + 34;
+    para(-8, (cw + 8) * e, 'rgba(9,12,20,.92)', VH - 58, 42, 8);
+    para(-8, 14, okc(batT().art.col), VH - 58, 42, 8);
+    if (e > 0.8) {
+      BT2(cap, 14, VH - 38, '#fff', 19, 'left', 1);
+      BT2(sub, 13, VH - 23, '#ffd23f', 13, 'left', 0, 700);
+      BT2('TAP A BUTTON TO SKIP', LW - 8, VH - 6, 'rgba(255,255,255,.6)', 9.5, 'right', 0, 700);
+    }
+  }
+  // ---- how far along the game is: the light, the chalk and the dirt all follow it
+  function gameAge() {
+    return clamp((G.inn - 1 + G.half * 0.5) / Math.max(1, innings >= 7 ? innings - 2 : innings - 0.6), 0, 1);
+  }
+  function b3Muddy(p, T, kind) {
+    var ids = ['f', 'b'],
+      s = (T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || ''),
+      d = [kind, 1 + Math.floor(Math.random() * 99999)];
+    b3.mud = b3.mud || {};
+    (b3.mud[s] = b3.mud[s] || []).push(d);
+    if (b3.mud[s].length > 4) return;
+    ids.forEach(function (i) {
+      var m = b3.men[i + s];
+      if (m) W.BK.dirty(m, d);
+    });
+  }
+  function draw3(c0) {
+    if (b3.rep) {
+      drawRep();
+      return;
+    }
+    var B = W.BK,
+      F = 0.3048,
+      P0 = B.POSE,
+      pl = G.play,
+      lv = pl && pl.live ? pl : null,
+      FT2 = fldT(),
+      BTm = batT(),
+      bt = batter(),
+      ph = G.phase,
+      dt = clamp(tick - b3.tk || 0.016, 0.001, 0.05),
+      i,
+      m,
+      k;
+    b3.tk = tick;
+    b3.dt = dt;
+    b3.n++;
+    var ga = gameAge();
+    if (b3.ga !== ga && (ph === 'change' || b3.ga === undefined)) {
+      b3.ga = ga;
+      B.light(ga);
+      B.U.wr.value = ga;
+    }
+    B.PK().net.visible = false;
+    var ball = b3Ball();
+    // ---- the pitcher
+    var pit = FT2.pit,
+      pq = lv ? lv.F[0] : [G.pit.x, 60.5],
+      onMd = !lv || lv.stl !== 'pk' && lv.ctl !== 0 && lv.holder !== 0 && gap(lv.F[0], [0, 60.5]) < 2,
+      lp = armOf(pit) === 'L',
+      sd = lp ? 1 : -1;
+    m = b3Man(pit, FT2, 'P');
+    B.detail(m, false);
+    if (G.cut && G.cut.k !== 'B' && G.cut.d.p === pit) {
+      k = B.mixP(G.cut.k === 'A' ? P0.joy : P0.pump, G.cut.k === 'A' ? P0.joy : P0.pump, 0);
+      if (G.cut.k === 'P') k.R = [-0.22, 1.42 - 0.22 * Math.abs(Math.sin(G.cut.t * 7)), 0.36];
+      k.p = [k.p[0], k.p[1] + (G.cut.k === 'A' ? 0.10 * Math.abs(Math.sin(tick * 7)) : 0), k.p[2]];
+      if (G.cut.k === 'A') {
+        k.fl.p[1] += 0.10 * Math.abs(Math.sin(tick * 7));
+        k.fr.p[1] += 0.10 * Math.abs(Math.sin(tick * 7));
+      }
+      b3Put(m, 0, 58, 0.25, lp ? B.mir(k) : k, 12, 'cap mitt', B.PK().mz * 0.9);
+    }else if (onMd) {
+      var tf = ph === 'windup' ? G.pt : ph === 'flight' && G.ball ? 0.5 + G.ball.t : (ph === 'result' || pl) && b3.rel !== undefined ? 1.6 : 0,
+        SQ = [[0, 'pset'], [0.26, 'kick'], [0.41, 'cock'], [0.5, 'throw', 1], [0.74, 'follow']];
+      if (tf < 1) b3.rel = 1;
+      if (tf < 1.05) {
+        k = B.seq(SQ, tf);
+        b3Put(m, G.pit.x, 59.6, Math.PI / 2 * sd, lp ? B.mir(k) : k, tf ? 0 : 9, 'cap mitt', B.PK().mz);
+      } else if (lv && lv.stl) b3Put(m, G.pit.x + 7.5 * sd * -1, 56, Math.PI, P0.scoop, 9, 'cap mitt', B.PK().mz * 0.3);else b3Put(m, G.pit.x, 57.4, 0, lp ? B.mir(P0.ready) : P0.ready, 9, 'cap mitt', B.PK().mz * 0.8);
+    }
+    // ---- the fielders
+    for (i = onMd ? 1 : 0; i <= 7; i++) {
+      var p = i ? atPos(FT2, i) : pit,
+        f = lv ? lv.F[i] : i === 1 && G.bases[0] && !G.bases[1] && !pl ? ph === 'flight' || ph === 'windup' && G.pt > 0.3 ? [61, 74] : [61, 66] : XY(POS9[i][1], POS9[i][2]),
+        pose = i >= 5 ? P0.out : P0.ready,
+        wr = 'cap mitt',
+        hold = lv && lv.bs === 'held' && lv.holder === i,
+        fx = f[0],
+        fy = f[1],
+        mv = lv && !!f.mv,
+        fa = b3Face(fx, fy, 0, 0);
+      m = b3Man(p, FT2, 'F');
+      B.detail(m, true);
+      if (lv && lv.dive && lv.dive.i === i && lv.t < lv.dive.t0 + (lv.dive.leap ? 0.5 : 1.05)) {
+        var dv = lv.dive,
+          ag = lv.t - dv.t0,
+          dw = Math.atan2(dv.x, -dv.y);
+        if (!dv.leap && ag > 0.34 && !dv.md) {
+          dv.md = 1;
+          b3Muddy(p, FT2, 'd');
+        }
+        if (dv.leap) b3Put(m, fx, fy, b3Face(fx, fy, ball ? ball[0] : 0, ball ? ball[1] : 0), m.lh ? B.mir(P0.fly) : P0.fly, 20, wr, 0.75 * Math.sin(Math.PI * clamp(ag / 0.45, 0, 1)));else b3Put(m, fx, fy, dw, ag < 0.72 ? m.lh ? B.mir(P0.dive) : P0.dive : m.lh ? B.mir(P0.scoop) : P0.scoop, ag < 0.72 ? 20 : 8, wr, 0.42 * Math.sin(Math.PI * clamp(ag / 0.36, 0, 1)));
+        m.lx = fx;
+        m.ly = fy;
+        continue;
+      }
+      if (pl && pl.segs) {
+        // a home run: the nearest man goes back and watches
+        if (pl.fi === i && pl.f1) {
+          var uu = clamp((pl.t - 0.3) / Math.max(0.05, pl.fT - 0.3), 0, 1);
+          fx = pl.f0[0] + (pl.f1[0] - pl.f0[0]) * uu;
+          fy = pl.f0[1] + (pl.f1[1] - pl.f0[1]) * uu;
+          mv = uu > 0 && uu < 1;
+          fa = b3Face(fx, fy, pl.f1[0] * 1.2, pl.f1[1] * 1.2);
+          pose = P0.stand;
+        } else pose = P0.stand;
+      }
+      var sp = m.lx === undefined || m.seen !== b3.n - 1 ? 0 : hyp2(fx - m.lx, fy - m.ly) / dt,
+        dx = fx - (m.lx || 0),
+        dy = fy - (m.ly || 0);
+      m.sp = (m.sp || 0) + (sp - (m.sp || 0)) * (1 - Math.exp(-14 * dt));
+      m.lx = fx;
+      m.ly = fy;
+      if (lv && lv.bs === 'throw' && lv.thr && gap(lv.thr.p0, f) < 3 && lv.stl !== 'sb' && lv.t - lv.thr.t0 < lv.thr.rel + 0.45) {
+        var tt = lv.t - lv.thr.t0,
+          r9 = lv.thr.rel,
+          yw = b3Face(fx, fy, lv.thr.p1[0], lv.thr.p1[1]);
+        k = B.seq([[0, 'hold'], [r9 * 0.55, 'cock'], [r9, 'throw', 1], [r9 + 0.3, 'follow']], tt);
+        b3Put(m, fx - Math.sin(yw) * 1.6, fy + Math.cos(yw) * 1.6, yw + (m.lh ? 1 : -1) * Math.PI / 2, m.lh ? B.mir(k) : k, 22, wr);
+        continue;
+      }
+      if (mv && m.sp > 4) {
+        b3Run(m, fx, fy, sp > 2 ? b3Face(0, 0, dx, dy) : m.yw, wr, m.sp);
+        continue;
+      }
+      if (hold && lv.holdAt > 0) {
+        var tr = null,
+          bq = BASEP(lv.holdAt);
+        lv.R.forEach(function (z) {
+          var td = Math.abs(z.tgt - z.s) * 90;
+          if (lv.stl ? z === lv.r : z.st === 'run' && z.tgt === lv.holdAt && !z.forced && !(z.isB && z.tgt === 1)) tr = [z, td];
+        });
+        if (tr) lv.tg9 = {
+          i: i,
+          r: tr[0],
+          t: tick
+        };
+        if (lv.tg9 && lv.tg9.i === i && tick - lv.tg9.t < 0.8) {
+          var zr = lv.tg9.r,
+            rq = pathPt(zr.s),
+            back = zr.dir > 0 ? BASEP(lv.holdAt - 1) : NODE(lv.holdAt % 4),
+            ul = gap(back, bq) || 1,
+            ux = (back[0] - bq[0]) / ul,
+            uy = (back[1] - bq[1]) / ul,
+            near9 = clamp(1 - (gap(rq, bq) - 3) / 9, 0, 1);
+          k = B.mixP(P0.hold, P0.tag, 0.45 + 0.55 * near9);
+          b3Put(m, bq[0] - ux * 1.1, bq[1] - uy * 1.1, b3Face(0, 0, ux, uy), m.lh ? B.mir(k) : k, 16, wr);
+          continue;
+        }
+      }
+      if (hold) {
+        pose = lv.t - lv.heldT < 0.28 && ball === null && b3.low ? P0.scoop : P0.hold;
+        fa = lv.carry ? b3Face(fx, fy, BASEP(lv.carry)[0], BASEP(lv.carry)[1]) : b3Face(fx, fy, 0, 60);
+      } else if (lv && ball) {
+        var dB = hyp2(ball[0] - fx, ball[1] - fy);
+        fa = b3Face(fx, fy, ball[0], ball[1]);
+        if (lv.bs === 'throw' && gap(lv.thr.p1, [fx, fy]) < 6) pose = P0.reach;else if (lv.fly && lv.t < lv.fly.hang && gap(lv.fly.land, [fx, fy]) < 9 && lv.t > lv.fly.hang - 1.3) pose = P0.fly;else if (dB < 14 && ball[2] < 3.5) pose = P0.scoop;else if (dB < 14) pose = P0.reach;else if (lv.t > 0.8) pose = P0.stand;
+      } else if (ph === 'result' || ph === 'pause' || ph === 'change') pose = P0.stand;
+      b3Put(m, fx, fy, fa, m.lh && pose !== P0.ready && pose !== P0.out ? B.mir(pose) : pose, pose === P0.scoop || pose === P0.reach ? 16 : 9, wr);
+    }
+    if (!onMd && lv) {
+      m = b3Man(pit, FT2, 'F');
+      m.g.position.y += B.PK().mz * clamp(1.15 - gap(lv.F[0], [0, 59.5]) / 9, 0, 1);
+    }
+    if (ball) b3.low = ball[2] < 3;
+    // ---- catcher and umpire
+    var cat = first(FT2.lineup, function (q) {
+      return q.pos === 'C';
+    }) || {
+      num: 29,
+      name: FT2.ab + 'c'
+    };
+    m = b3Man(cat, FT2, 'C');
+    B.detail(m, false);
+    m.mesh.material.visible = b3.md !== 'catch';
+    if (lv && lv.stl === 'sb') {
+      // up out of the crouch and throwing
+      var ct9 = lv.thr && lv.thr.p0[1] < 0 ? lv.t - lv.thr.t0 : -1,
+        kb = BASEP(lv.thr ? lv.thr.k : lv.k),
+        yc = b3Face(0, -4.5, kb[0], kb[1]);
+      if (ct9 >= 0 && ct9 < 1.1) b3Put(m, 0, -4.2, yc - Math.PI / 2, B.seq([[0, 'hold'], [0.12, 'cock'], [0.24, 'throw', 1], [0.55, 'follow']], ct9), ct9 < 0.1 ? 14 : 0, 'mask pads cmitt');else b3Put(m, 0, -4.8, yc - (ct9 < 0 ? 0.9 : 0), P0.hold, 13, 'mask pads cmitt');
+    } else if (lv && lv.t > 0.35 && !lv.stl) {
+      var toH = lv.bs === 'throw' && lv.thr.k === 4;
+      b3Put(m, 0.5, -1.4, Math.PI + (ball ? b3Face(0, 0, ball[0], ball[1]) - Math.PI : 0), toH ? P0.reach : lv.bs === 'held' && lv.holder === -2 ? P0.hold : P0.stand, 8, 'mask pads cmitt');
+    } else {
+      var cx = G.ball ? ballX({
+          t: G.ball.T,
+          T: G.ball.T,
+          x0: G.ball.x0,
+          tx: G.ball.tx,
+          brk: G.ball.brk,
+          steer: G.ball.steer
+        }) : 0,
+        uB = G.ball ? clamp(G.ball.t / G.ball.T * 1.5 - 0.35, 0, 1) : 0;
+      k = B.mixP(P0.crouch, P0.crouch, 0);
+      var gz = G.ball ? G.ball.tz : 2.5;
+      if (!G.ball && !youBat() && G.aim && ph !== 'change') {
+        // he sets up where you are aiming
+        cx = G.aim.x * 0.8;
+        gz = G.aim.z;
+        uB = 1;
+      }
+      k.L = [0.06 - cx * F * uB, clamp(0.70 + (gz * F - 0.72) * uB, 0.28, 1.28), 0.56];
+      k.p = [-cx * F * 0.45 * uB, 0.46, -0.14];
+      if (b3.md === 'catch') {
+        // through his eyes: only the mitt is in the picture, out where the pitch is going
+        var kk = 0.80;
+        k.L = [-(0.02 + (cx * F * uB - 0.02) * kk), clamp(1.58 + (gz * F - 1.58) * kk, 0.22, 1.35), 1.02];
+        k.p = [-cx * F * 0.6 * uB, 0.62, 0.10];
+      }
+      b3Put(m, 0, -5.4, Math.PI, k, 14, b3.md === 'catch' ? 'cmitt' : 'mask pads cmitt');
+    }
+    // ---- the batter
+    var hs = sgnOf(bt),
+      br = lv && !lv.stl ? lv.R[0] : null,
+      plan = pl && pl.plan ? first(pl.plan.mv, function (q) {
+        return q.r === bt;
+      }) : null,
+      gone = br ? br.wait <= 0 && (br.st === 'run' && br.s > 0.012 || br.st !== 'run') : plan ? pl.t > Math.max(0.9, plan.t0 + 0.25) : false;
+    if (!gone && ph !== 'change' && !G.over) {
+      m = b3Man(bt, BTm, 'B');
+      B.detail(m, false);
+      var sw = G.bat.sw,
+        u9 = ph === 'flight' && G.ball ? G.ball.t / G.ball.T : 0,
+        kp;
+      if (youBat() && G.bat.bunt && ph !== 'inplay') kp = P0.bunt;else if (sw >= 0 && G.ball && G.ball.chk) {
+        // the bat starts and stops: barely off the shoulder if he held up, out over the plate if he went
+        var gx9 = G.ball.chk === 2 ? 0.92 : 0.60,
+          cx9 = sw < 0.10 ? sw / 0.10 : sw < 0.55 ? 1 : Math.max(0, 1 - (sw - 0.55) / 0.35);
+        cx9 = cx9 * cx9 * (3 - 2 * cx9);
+        kp = cx9 * gx9 < 0.55 ? B.mixP(P0.bload, P0.sw1, cx9 * gx9 / 0.55) : B.mixP(P0.sw1, P0.sw2, (cx9 * gx9 - 0.55) / 0.45);
+      } else if (sw >= 0) {
+        kp = B.seq([[0, 'bload', 1], [0.05, 'sw1', 1], [0.088, 'sw2', 1], [0.135, 'sw3', 1], [0.21, 'sw4', 1], [0.34, 'sw5']], sw);
+      } else {
+        var ld = ph === 'windup' ? clamp((G.pt - 0.2) / 0.3, 0, 1) * 0.6 : ph === 'flight' ? 0.6 + 0.4 * clamp(u9 * 3, 0, 1) : ph === 'result' ? 1 - clamp(G.pt / 0.4, 0, 1) : 0;
+        kp = B.mixP(P0.stance, P0.bload, ld * ld * (3 - 2 * ld));
+        var st9 = clamp((u9 - 0.05) / 0.55, 0, 1),
+          wg = 1 - ld;
+        kp.fl.p[1] += Math.sin(st9 * Math.PI) * 0.09;
+        kp.bat.k[0] += Math.sin(tick * 3.1) * 0.016 * wg;
+        kp.bat.k[1] += Math.sin(tick * 2.2) * 0.012;
+        kp.bat.d[0] += Math.sin(tick * 3.1) * 0.13 * wg;
+        kp.bat.d[2] += Math.cos(tick * 3.1) * 0.11 * wg;
+        kp.p[0] += Math.sin(tick * 1.6) * 0.012 * wg;
+      }
+      b3Put(m, -2.95 * hs + G.bat.x, 0.1, Math.PI / 2 * hs, hs < 0 ? B.mir(kp) : kp, sw >= 0 ? 0 : kp === P0.bunt ? 14 : 0, 'helmet bat');
+    }
+    if (ph === 'change' || ph === 'wait' || ph === 'result') {
+      // the rest of the lineup gets dressed one man at a time, out of sight
+      for (i = 0; i < 9; i++) {
+        var nx = BTm.lineup[i];
+        if (nx && !b3.men['b' + (BTm === G.T[0] ? 'a' : 'h') + '|' + nx.num + '|' + (nx.name || '')]) {
+          b3Man(nx, BTm, 'B');
+          break;
+        }
+      }
+    }
+    // ---- the men on base
+    var runner = function runner(p, x, y, run, tx, ty, sp, sl) {
+      var m = b3Man(p, BTm, 'R');
+      B.detail(m, true);
+      if (sl) {
+        if (!m.sl0 || tick - m.sl0 > 3) b3Muddy(p, BTm, sl === 2 ? 'd' : 's');
+        m.sl0 = tick;
+        // his feet, or his hands, reach the bag: not his belt
+        var sn = hyp2(tx - x, ty - y) || 1,
+          sb = sl === 2 ? 3.4 : 2.7;
+        x -= (tx - x) / sn * sb;
+        y -= (ty - y) / sn * sb;
+        tx -= 0;
+      }
+      if (sl === 2) b3Put(m, x, y, b3Face(x, y, tx, ty), P0.dive, 20, 'helmet', 0.06);else if (sl) b3Put(m, x, y, b3Face(x, y, tx, ty), P0.slide, 18, 'helmet');else if (run) b3Run(m, x, y, b3Face(x, y, tx, ty), 'helmet', sp || 24);else b3Put(m, x, y, tx === undefined ? b3Face(x, y, 0, 0) : b3Face(x, y, tx, ty), ty === undefined ? P0.stand : P0.lead, 9, 'helmet');
+    };
+    if (lv) lv.R.forEach(function (r) {
+      if (r.isB && !gone) return;
+      var q = pathPt(r.s);
+      if (lv.stl === 'pk' && r === lv.r && (r.dir < 0 && r.st === 'run' || r.at !== undefined || r.st === 'out')) {
+        // diving back in
+        var b0 = BASEP(r.b + 1),
+          n0 = BASEP(r.b + 2),
+          d0 = (r.s - r.b - 1) * 90;
+        if (d0 > 6.5) runner(r.p, q[0], q[1], true, b0[0], b0[1], 19);else runner(r.p, q[0], q[1], true, q[0] - (n0[0] - b0[0]), q[1] - (n0[1] - b0[1]), 19, 2);
+        return;
+      }
+      if (r.st === 'out' || r.st === 'home') {
+        // he finishes his run: through first and home, sliding into second and third, and never stops short
+        if (r.o9 === undefined) {
+          r.o9 = tick;
+          r.v9 = lv.t < 0.2 ? 0 : 1;
+        }
+        var e9 = tick - r.o9,
+          k9 = clamp(Math.ceil(r.s - 0.001) - 1, 0, 3),
+          A9 = BASEP(k9),
+          B9 = BASEP(k9 + 1),
+          thru = r.st === 'home' || k9 === 0,
+          rem = Math.max(0, k9 + 1 - r.s) * 90,
+          go9 = (thru ? rem + 22 * (1 - Math.exp(-Math.max(0, e9 - rem / 25) * 1.6)) : 0) * r.v9,
+          run9 = Math.min(rem, 25 * e9);
+        if (thru && run9 < rem) go9 = run9 * r.v9;
+        if (!thru) go9 = run9 * r.v9;
+        var x9 = q[0] + (B9[0] - A9[0]) / 90 * go9,
+          y9 = q[1] + (B9[1] - A9[1]) / 90 * go9,
+          T9 = rem / 25;
+        if (e9 < T9 + 1.6) runner(r.p, x9, y9, r.v9 && e9 < T9 + (thru ? 0.7 : 0), x9 + (B9[0] - A9[0]), y9 + (B9[1] - A9[1]), thru ? 24 * clamp(1.4 - (e9 - T9), 0.3, 1) : 25, !thru && rem - go9 < 10 && e9 < T9 + 0.75);
+        return;
+      }
+      var
+        k2 = clamp(Math.floor(r.s), 0, 3),
+        A = BASEP(k2),
+        Bn = BASEP(k2 + 1),
+        run = r.st === 'run' && r.wait <= 0 && !lv.done,
+        done9 = r.st === 'run' && lv.done,
+        to = r.dir > 0 ? Bn : A,
+        left = Math.abs(r.tgt - r.s) * 90,
+        close = lv.stl === 'sb' && run && left < 12 || run && r.tgt > 1 && left < 11 && lv.bs === 'throw' && gap(lv.thr.p1, BASEP(r.tgt)) < 4 || run && r.tgt > 1 && r.tgt < 4 && left < 11 && lv.bs === 'held' && lv.holdAt === r.tgt;
+      if (close) r.sl9 = tick;
+      if (done9) {
+        // the play is over: he pulls up at the bag
+        if (r.d9 === undefined) r.d9 = tick;
+        var s9 = Math.min(1, (tick - r.d9) * 24 / Math.max(1, left));
+        q = lerp2(q, to, s9);
+        runner(r.p, q[0], q[1], s9 < 1, to[0] + (to[0] - A[0]) * 0.01, to[1] + 0.01, 22);
+        return;
+      }
+      if (!run && r.st === 'held' && r.sl9 && tick - r.sl9 < 0.6) {
+        runner(r.p, q[0], q[1], true, q[0] + Bn[0] - A[0] || 1, q[1] + Bn[1] - A[1] || 1, 20, true);
+        return;
+      }
+      if (run) runner(r.p, q[0], q[1], true, to[0] + (to[0] - q[0]) * 0.01, to[1] + 0.01, RSPD(r.p), close);else runner(r.p, q[0], q[1], false);
+    });else if (pl && pl.plan) {
+      pl.plan.mv.forEach(function (mm) {
+        if (mm.until !== undefined && pl.t > mm.until) return;
+        if (mm.r === bt && !gone) return;
+        var legs = mm.to - mm.from,
+          tt = clamp((pl.t - mm.t0) / LEG, 0, legs),
+          sg = Math.min(legs - 1, Math.floor(tt)),
+          fr = tt - sg,
+          A = NODE(mm.from + sg),
+          Bn = NODE(mm.from + sg + 1);
+        runner(mm.r, A[0] + (Bn[0] - A[0]) * fr, A[1] + (Bn[1] - A[1]) * fr, tt < legs, Bn[0], Bn[1], 17);
+      });
+    } else if (ph !== 'change') [0, 1, 2].forEach(function (b) {
+      var r = G.bases[b];
+      if (!r) return;
+      var A = BAGS[b],
+        N2 = NODE(b + 1),
+        go9 = G.run9 && G.run9.b === b && (ph === 'windup' || ph === 'flight') ? G.run9 : null,
+        ld = ph === 'wait' ? clamp(G.pt / 0.5, 0, 1) : ph === 'windup' || ph === 'flight' ? 1 : 0.6,
+        q = (go9 ? go9.ft : ld * leadF(b)) / 90,
+        x = A[0] + (N2[0] - A[0]) * q,
+        y = A[1] + (N2[1] - A[1]) * q;
+      if (go9 && go9.t > 0) runner(r, x, y, true, N2[0], N2[1], 14 + 12 * Math.min(1, go9.t * 2));else runner(r, x, y, false, 0, 0);
+    });
+    // ---- the hero of the film
+    b3.hero = '';
+    if (G.cut && G.cut.k === 'A' && G.cut.d.p && G.cut.d.p.hr !== undefined && G.cut.d.p.pos !== undefined && G.cut.d.p.role === undefined) {
+      var ct = G.cut.t,
+        hx = 6 - ct * 8,
+        hy = 133 - ct * 8;
+      b3.hero = 'b';
+      b3.hp = [hx, hy];
+      m = b3Man(G.cut.d.p, G.cut.d.Tm || BTm, 'B');
+      B.detail(m, false);
+      m.ph += dt * 8.5;
+      k = B.runPose(m.ph, 0.62);
+      k.R = [-0.30, 1.92 + 0.05 * Math.sin(tick * 9), 0.12];
+      k.pR = [-1, 0, -0.2];
+      b3Put(m, hx, hy, b3Face(0, 0, -1, -1), k, 20, 'helmet');
+    }
+    B.fire(G.cut && G.cut.k === 'A' || pl && pl.res === 'HR' && pl.t > pl.T, tick);
+    // ---- everyone else goes to the dugout
+    var ump = b3Man({
+      num: 0,
+      name: 'ump'
+    }, FT2, 'ump');
+    if (/play|cut|foul/.test(b3.md || '')) b3Put(ump, -1.6, -9.5, Math.PI, P0.ump, 0, 'cap');
+    for (i in b3.men) if (b3.men[i].seen !== b3.n) {
+      b3.men[i].g.visible = false;
+      if (b3.men[i].tx1 && b3.n - (b3.men[i].seen || 0) > 900) B.detail(b3.men[i], true);
+    }
+    // ---- the crowd
+    var want = pl && pl.res === 'HR' ? 1 : pl && pl.f3 && pl.pk ? 0.6 : lv ? lv.done ? 0.35 : 0.45 : G.s === 2 && ph !== 'change' ? 0.22 : 0.05;
+    b3.ex += (want - b3.ex) * (1 - Math.exp(-2.5 * dt));
+    B.U.ex.value = b3.ex;
+    // ---- where to look from
+    b3Cam(ball, pl, lv, dt);
+    recFrame(ball);
+    B.ball(ball, ball ? ball[3] : 0, ball && ball[4]);
+    var uf = userFields(),
+      rg = null;
+    if (lv && lv.bs === 'free') {
+      if (uf && !lv.int && lv.ctl >= 0 && (lv.down || !lv.fly || lv.t >= lv.fly.hang)) rg = [lv.rest[0], lv.rest[1], 4 + Math.sin(tick * 9) * 0.5, '#ffd23f', 0.95];else if (lv.fly && lv.t < lv.fly.hang) rg = [lv.fly.land[0], lv.fly.land[1], 3 + 9 * (1 - lv.t / lv.fly.hang), uf ? '#ffd23f' : '#ffffff', uf ? 0.95 : 0.6];
+    }
+    if (rg) B.ring(rg[0], rg[1], rg[2], rg[3], rg[4]);else B.ring(0, 0, 1, '#ffffff', 0);
+    B.draw(tick);
+    // ---- drawn over the picture
+    var S = function S(x, y, z) {
+        var q = B.proj(x, y, z);
+        return [q.x * LW, q.y * VH, q.d];
+      },
+      c = ctx;
+    c.save();
+    c.beginPath();
+    c.rect(0, 0, LW, VH);
+    c.clip();
+    if ((b3.md === 'bat' || b3.md === 'catch') && (ph === 'wait' || ph === 'windup' || ph === 'flight' || ph === 'result')) {
+      var a = S(-0.83, 0, ZT),
+        z = S(0.83, 0, ZB);
+      c.strokeStyle = 'rgba(255,255,255,.62)';
+      c.lineWidth = 1.3;
+      c.strokeRect(a[0], a[1], z[0] - a[0], z[1] - a[1]);
+      if (!youBat() && G.aim && (ph === 'wait' || ph === 'windup')) {
+        // your target: anywhere in the zone, or off it on purpose
+        c.strokeStyle = 'rgba(255,255,255,.22)';
+        c.lineWidth = 1;
+        c.beginPath();
+        for (i = 1; i < 3; i++) {
+          c.moveTo(a[0] + (z[0] - a[0]) * i / 3, a[1]);
+          c.lineTo(a[0] + (z[0] - a[0]) * i / 3, z[1]);
+          c.moveTo(a[0], a[1] + (z[1] - a[1]) * i / 3);
+          c.lineTo(z[0], a[1] + (z[1] - a[1]) * i / 3);
+        }
+        c.stroke();
+        var am = S(G.aim.x, 0, G.aim.z),
+          ar = b3.md === 'catch' ? 12 : 9;
+        c.strokeStyle = 'rgba(8,10,20,.8)';
+        c.lineWidth = 5;
+        c.beginPath();
+        c.arc(am[0], am[1], ar, 0, 7);
+        c.stroke();
+        c.strokeStyle = '#ffd23f';
+        c.lineWidth = 2.4;
+        c.beginPath();
+        c.arc(am[0], am[1], ar, 0, 7);
+        c.stroke();
+        c.fillStyle = '#ffd23f';
+        c.beginPath();
+        c.arc(am[0], am[1], 2.4, 0, 7);
+        c.fill();
+      }
+      if (youBat()) {
+        // where the fat of the bat will be
+        var bx = S(G.bat.x, 0, 3.5)[0];
+        c.fillStyle = '#ffd23f';
+        c.beginPath();
+        c.moveTo(bx - 6, a[1] - 11);
+        c.lineTo(bx + 6, a[1] - 11);
+        c.lineTo(bx, a[1] - 2);
+        c.closePath();
+        c.fill();
+      }
+      if (G.ball && G.ball.q && (ph === 'result' || ph === 'flight' && !youBat()) && !G.ball.hitN) {
+        // the path it took, drawn like the television tracer
+        var tb = G.ball,
+          tu = ph === 'result' ? 1 : Math.min(1, tb.t / tb.T),
+          tc = {
+            FF: '255,92,84',
+            SI: '255,160,60',
+            FC: '205,130,80',
+            SL: '255,226,74',
+            ST: '255,205,40',
+            SV: '190,170,255',
+            CU: '80,205,255',
+            KC: '110,170,255',
+            CH: '74,226,130',
+            FS: '90,232,210',
+            FO: '90,232,210',
+            SC: '150,240,120',
+            KN: '220,220,255'
+          }[tb.q.c] || '255,255,255',
+          lx = null;
+        c.lineCap = 'round';
+        for (i = 1; i <= 26; i++) {
+          var uu9 = tu * i / 26,
+            sp9 = S(ballX({
+              t: uu9 * tb.T,
+              T: tb.T,
+              x0: tb.x0,
+              tx: tb.tx,
+              brk: tb.brk,
+              steer: tb.steer
+            }), 54.2 * (1 - uu9), ballZ(tb, uu9));
+          if (lx) {
+            c.strokeStyle = 'rgba(' + tc + ',' + (ph === 'result' ? 0.85 : 0.10 + 0.42 * i / 26) + ')';
+            c.lineWidth = clamp(26 / sp9[2], 1.4, 5);
+            c.beginPath();
+            c.moveTo(lx[0], lx[1]);
+            c.lineTo(sp9[0], sp9[1]);
+            c.stroke();
+          }
+          lx = sp9;
+        }
+      }
+      if (ph === 'result' && G.ball && G.ball.done && (!G.ball.swung || G.ball.chk)) {
+        var bz = S(ballX({
+          t: G.ball.T,
+          T: G.ball.T,
+          x0: G.ball.x0,
+          tx: G.ball.tx,
+          brk: G.ball.brk,
+          steer: G.ball.steer
+        }), 0, G.ball.tz);
+        c.fillStyle = Math.abs(G.ball.tx) > 5 ? '#fff' : G.banner && /STRIKE/.test(G.banner.m) ? '#ff5a4d' : '#3ddc84';
+        if (inZone(ballX({
+          t: G.ball.T,
+          T: G.ball.T,
+          x0: G.ball.x0,
+          tx: G.ball.tx,
+          brk: G.ball.brk,
+          steer: G.ball.steer
+        }), G.ball.tz)) c.fillStyle = '#ff5a4d';
+        c.beginPath();
+        c.arc(bz[0], bz[1], 5, 0, 7);
+        c.fill();
+        c.strokeStyle = '#fff';
+        c.stroke();
+      }
+    }
+    if (G.crack > 0 && ball) {
+      var cp = S(ball[0], ball[1], ball[2]),
+        ck = 1 - G.crack / 0.06;
+      c.fillStyle = 'rgba(255,255,255,' + (0.95 - ck * 0.5) + ')';
+      c.beginPath();
+      for (i = 0; i < 16; i++) {
+        var an = i * Math.PI / 8,
+          rr = (i % 2 ? 6 : 16) * (0.7 + ck * 0.6);
+        c.lineTo(cp[0] + Math.cos(an) * rr, cp[1] + Math.sin(an) * rr);
+      }
+      c.fill();
+    }
+    if (ball && pl && !(G.crack > 0) && !G.cut) {
+      var bs = S(ball[0], ball[1], ball[2]),
+        gs = S(ball[0], ball[1], 0.05),
+        air = ball[2] > 4.5 && !(lv && lv.bs === 'throw');
+      if (bs[2] > 0) {
+        if (air && gs[2] > 0 && !pl.f3) {
+          // in the air: its shadow on the grass and a line up to it, so its height is plain
+          var sr = clamp(260 / gs[2], 3.5, 9);
+          c.fillStyle = 'rgba(0,0,0,.5)';
+          c.beginPath();
+          c.ellipse(gs[0], gs[1], sr, sr * 0.5, 0, 0, 7);
+          c.fill();
+          c.strokeStyle = 'rgba(255,255,255,.5)';
+          c.lineWidth = 1.4;
+          c.setLineDash([3, 4]);
+          c.beginPath();
+          c.moveTo(gs[0], gs[1]);
+          c.lineTo(bs[0], bs[1]);
+          c.stroke();
+          c.setLineDash([]);
+        }
+        var bh = Math.max(2.7, ball[3] * VH * 0.4) * (air ? 1 + clamp(ball[2] / 70, 0, 0.9) : 1);
+        c.beginPath();
+        c.arc(bs[0], bs[1], bh + 1.2, 0, 7);
+        c.fillStyle = 'rgba(8,10,20,.72)';
+        c.fill();
+        c.beginPath();
+        c.arc(bs[0], bs[1], bh, 0, 7);
+        c.fillStyle = '#fff';
+        c.fill();
+      }
+      if (lv && lv.bs === 'free' && ball[2] < 0.75 && (!b3.pt || tick - b3.pt > 0.085)) {
+        // on the ground: it kicks up dirt as it goes
+        b3.pt = tick;
+        b3.puff.push([ball[0], ball[1], tick, Math.random() * 1.4 - 0.7]);
+        if (b3.puff.length > 14) b3.puff.shift();
+      }
+    }
+    b3.puff = b3.puff || [];
+    b3.puff.forEach(function (p) {
+      var e = (tick - p[2]) / 0.55,
+        s = S(p[0] + p[3], p[1], 0.3 + e * 1.2);
+      if (e > 1 || s[2] < 0 || G.cut || !pl) return;
+      c.fillStyle = 'rgba(' + (hyp2(p[0], p[1] - 60) < 95 ? '214,170,120,' : '170,190,120,') + 0.6 * (1 - e) + ')';
+      c.beginPath();
+      c.arc(s[0], s[1], clamp(120 / s[2], 1.6, 6) * (0.7 + e * 1.5), 0, 7);
+      c.fill();
+    });
+    if (lv && !lv.stl && !lv.done && lv.t < 2.4) {
+      var kd = lv.h.bunt ? 'BUNT' : lv.fly ? lv.la < 19 ? 'LINE DRIVE' : lv.la > 48 ? 'POP UP' : 'FLY BALL' : 'GROUND BALL';
+      BF(17, 1);
+      var kw = c.measureText(kd).width + 24;
+      para(LW - kw, kw + 6, lv.fly && lv.la >= 19 ? 'rgba(28,92,190,.95)' : lv.fly ? 'rgba(200,120,20,.95)' : 'rgba(128,78,36,.95)', G.fq && G.fq.length ? 99 : 59, 22, 6);
+      BT2(kd, LW - 8, (G.fq && G.fq.length ? 99 : 59) + 17, '#fff', 17, 'right', 1);
+    }
+    if (!pl && !G.cut && !G.over && (ph === 'wait' || ph === 'windup' || ph === 'flight') && (G.bases[0] || G.bases[1] || G.bases[2])) {
+      // men on: the map shows how big a lead each one has
+      b3Map(c, {
+        F: POS9.map(function (f) {
+          return XY(f[1], f[2]);
+        }),
+        R: [0, 1, 2].filter(function (b) {
+          return G.bases[b];
+        }).map(function (b) {
+          var g9 = G.run9 && G.run9.b === b && ph !== 'wait' ? G.run9.ft : leadF(b) * (ph === 'wait' ? clamp(G.pt / 0.5, 0, 1) : 1);
+          return {
+            s: b + 1 + g9 / 90
+          };
+        })
+      }, null);
+      if (G.run9 && G.run9.t > 0 && Math.sin(tick * 22) > -0.4) {
+        para(4, 100, 'rgba(216,35,47,.95)', 134, 22, 6);
+        BT2(youBat() ? "HE'S OFF" : "HE'S GOING", 12, 151, '#fff', 16, 'left', 1);
+      }
+    }
+    if (lv) {
+      if (uf && !lv.done && !lv.stl) {
+        var ci = lv.bs === 'held' ? lv.holder : lv.bs === 'free' ? lv.ctl : -1;
+        if (ci >= 0) {
+          var cs = S(lv.F[ci][0], lv.F[ci][1], 8.6),
+            by = cs[1] + Math.sin(tick * 8) * 1.6;
+          c.fillStyle = '#ffd23f';
+          c.strokeStyle = OL;
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.moveTo(cs[0] - 6, by - 8);
+          c.lineTo(cs[0] + 6, by - 8);
+          c.lineTo(cs[0], by);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+      }
+      b3Map(c, lv, ball);
+      lv.pops.forEach(function (q) {
+        var s = S(q.p[0], q.p[1], 9),
+          yy = clamp(s[1] - (0.95 - q.t) * 16, 60, VH - 20),
+          xx = clamp(s[0], 30, LW - 30);
+        c.globalAlpha = clamp(q.t * 2.5, 0, 1);
+        para(xx - Math.max(26, q.s.length * 4.6 + 6), Math.max(52, q.s.length * 9.2 + 12), q.s === 'OUT' ? 'rgba(200,30,45,.95)' : 'rgba(20,140,75,.95)', yy - 14, 20, 5);
+        BT2(q.s, xx, yy + 1.5, '#fff', 15, 'center', 1);
+        c.globalAlpha = 1;
+      });
+    }
+    c.restore();
+  }
+  // ---- the score bug, laid out like a television one: who's up, who's throwing, the score, the inning, the bases, the count
+  function bug3() {
+    if (b3 && b3.rep) return;
+    var w = 166,
+      h = 75,
+      ph = G.phase,
+      lefty = ph !== 'inplay' && ph !== 'change' && !G.cut && !G.over && sideOf(batter()) === 'L',
+      want = lefty ? 0 : 1,
+      x,
+      y = VH - h - 5,
+      c = ctx,
+      bt = batter(),
+      P = fldT().pit,
+      i;
+    if (b3) {
+      b3.bx = b3.bx === undefined ? want : b3.bx + (want - b3.bx) * 0.2;
+      want = b3.bx;
+    }
+    // the pause button keeps its corner
+    c.fillStyle = 'rgba(9,12,20,.82)';
+    c.fillRect(4, 3, 32, 29);
+    R('#fff', 14, 11, 4, 13);
+    R('#fff', 22, 11, 4, 13);
+    if (G.cut || ph === 'change' || b3 && b3.rep) return;
+    x = 5 + (LW - w - 10) * want;
+    if (ph === 'inplay') y = VH - h - 5;
+    c.save();
+    c.translate(x + w * want, VH - 5);
+    c.scale(0.9, 0.9);
+    c.translate(-x - w * want, 5 - VH);
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.55)';
+    c.shadowBlur = 7;
+    c.fillStyle = '#0a0e19';
+    c.fillRect(x, y, w, h);
+    c.restore();
+    // two name lines
+    var row = function row(yy, T, tag, nm, val) {
+      var g = c.createLinearGradient(x, 0, x + w, 0),
+        k = okc(T.art.col);
+      g.addColorStop(0, k);
+      g.addColorStop(1, shade(k, 0.45));
+      c.fillStyle = g;
+      c.fillRect(x, yy, w, 15);
+      BT2(tag, x + 6, yy + 11.4, 'rgba(255,255,255,.75)', 10.5, 'left', 0, 700);
+      BF(11.5, 0, 700);
+      var vw = c.measureText(val).width;
+      BT2(nm, x + 19, yy + 11.6, '#fff', fitB(nm, w - 34 - vw, 12.5, 8, 1), 'left', 1);
+      BT2(val, x + w - 6, yy + 11.6, '#fff', 11.5, 'right', 0, 700);
+    };
+    row(y, batT(), String(G.bi[G.half] % 9 + 1), whoB(bt), bt.ab || !bt.sea ? bt.h + '-' + bt.ab : avL(bt));
+    row(y + 15.5, fldT(), 'P', whoB(P), 'P: ' + P.n);
+    // the clubs
+    for (i = 0; i < 2; i++) {
+      var T = G.T[i],
+        yy = y + 31.5 + i * 22,
+        k = okc(T.art.col);
+      c.fillStyle = k;
+      c.fillRect(x, yy, 92, 21);
+      c.fillStyle = 'rgba(0,0,0,.28)';
+      c.fillRect(x + 66, yy, 26, 21);
+      c.imageSmoothingEnabled = true;
+      if (ok(T.logo)) c.drawImage(T.logo, x + 4, yy + 1, 19, 19);
+      BT2(lbl(T.ab), x + 27, yy + 16.4, '#fff', lbl(T.ab).length > 3 ? 12 : 17, 'left', 1);
+      BT2(String(G.sc[i]), x + 79, yy + 17.6, '#fff', 20, 'center', 1);
+      if (i === G.half) {
+        c.fillStyle = '#ffd23f';
+        c.fillRect(x, yy, 2.5, 21);
+      }
+    }
+    // inning, bases, count, outs
+    c.fillStyle = '#e9edf5';
+    c.fillRect(x + 92, y + 31.5, w - 92, 43);
+    c.fillStyle = '#c3cbdb';
+    c.fillRect(x + 111, y + 34, 1, 38);
+    [0, 1].forEach(function (n) {
+      var cy = y + 38 + n * 28,
+        on = n === G.half;
+      c.fillStyle = on ? '#d8232f' : '#b8c0d0';
+      c.beginPath();
+      c.moveTo(x + 97, cy + (n ? 0 : 5.5));
+      c.lineTo(x + 106, cy + (n ? 0 : 5.5));
+      c.lineTo(x + 101.5, cy + (n ? 5.5 : 0));
+      c.fill();
+    });
+    BT2(String(G.inn), x + 101.5, y + 60, '#0a0e19', 17, 'center', 1);
+    [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
+      var px = x + 126 + q[0] * 7.4,
+        py = y + 54.5 + q[1] * 7.4;
+      c.beginPath();
+      c.moveTo(px, py - 6.2);
+      c.lineTo(px + 6.2, py);
+      c.lineTo(px, py + 6.2);
+      c.lineTo(px - 6.2, py);
+      c.closePath();
+      c.fillStyle = G.bases[q[2]] ? '#f0a800' : '#aab3c6';
+      c.fill();
+    });
+    BT2(G.b + '-' + G.s, x + 152, y + 51, '#0a0e19', 16, 'center', 1);
+    for (i = 0; i < 2; i++) {
+      c.beginPath();
+      c.arc(x + 147 + i * 10, y + 64, 3.6, 0, 7);
+      c.fillStyle = i < G.outs ? '#d8232f' : '#fff';
+      c.fill();
+      c.lineWidth = 1.1;
+      c.strokeStyle = '#59647c';
+      c.stroke();
+    }
+    c.restore();
+  }
+  // ---- television graphics
+  function tvExtras() {
+    var c = ctx,
+      ph = G.phase,
+      i,
+      p;
+    if (b3 && b3.rep || G.cut || G.over) return;
+    if (introOn()) {
+      lineCard();
+      return;
+    }
+    var L = G.pl || [];
+    if (L.length && (ph === 'wait' || ph === 'windup' || ph === 'flight' || ph === 'result')) {
+      // where each pitch of this at-bat crossed the plate
+      var w = 62,
+        h = 84,
+        x = LW - w - 5,
+        y = 61,
+        k = 15.5,
+        X = function X(v) {
+          return x + w / 2 + clamp(v, -1.8, 1.8) * k;
+        },
+        Y = function Y(v) {
+          return y + 48 - (clamp(v, 0.4, 4.7) - 2.5) * k * 0.98;
+        };
+      c.fillStyle = 'rgba(9,12,20,.78)';
+      c.fillRect(x, y, w, h);
+      c.fillStyle = okc(fldT().art.col);
+      c.fillRect(x, y, w, 2.5);
+      c.strokeStyle = 'rgba(255,255,255,.75)';
+      c.lineWidth = 1.2;
+      c.strokeRect(X(-0.83), Y(ZT), X(0.83) - X(-0.83), Y(ZB) - Y(ZT));
+      for (i = Math.max(0, L.length - 9); i < L.length; i++) {
+        p = L[i];
+        var last = i === L.length - 1;
+        c.beginPath();
+        c.arc(X(p.x), Y(p.z), last ? 5.6 : 4.8, 0, 7);
+        c.fillStyle = p.r === 'B' ? '#2fae66' : p.r === 'F' ? '#e0a020' : p.r === 'X' ? '#3d7be0' : '#d8353f';
+        c.fill();
+        c.lineWidth = last ? 1.5 : 0.8;
+        c.strokeStyle = last ? '#fff' : 'rgba(0,0,0,.5)';
+        c.stroke();
+        BT2(String(i + 1), X(p.x), Y(p.z) + 2.9, '#fff', 8.2, 'center', 0, 800);
+      }
+    }
+    var H = G.hitG,
+      pl = G.play;
+    if (H && pl && !pl.foul && ph === 'inplay' && (pl.res === 'HR' && pl.t > 0.9 || pl.live && !pl.stl && !(pl.h && pl.h.bunt) && pl.done && (/^[23]B|HR$/.test(pl.res || '') || H.ev >= 103))) {
+      var e = clamp((H.a9 = (H.a9 || 0) + 0.05), 0, 1),
+        ww = 222 * (1 - Math.pow(1 - e, 3)),
+        yy = VH - 58;
+      para(-8, ww + 8, 'rgba(9,12,20,.92)', yy, 46, 8);
+      para(-8, 13, okc(batT().art.col), yy, 46, 8);
+      if (e > 0.75) [['EXIT', Math.round(H.ev), 'MPH'], ['LAUNCH', Math.round(H.la) + '\u00b0', ''], ['DISTANCE', Math.round(H.d), 'FT']].forEach(function (q, n) {
+        var cx = 44 + n * 68;
+        BT2(q[0], cx, yy + 14, '#9fb0d8', 10.5, 'center', 0, 700);
+        BT2(String(q[1]), cx, yy + 36, n === 0 && H.ev >= 105 || n === 2 && H.d >= 420 ? '#ffd23f' : '#fff', 23, 'center', 1);
+        if (q[2]) BT2(q[2], cx + 21, yy + 36, '#9fb0d8', 9, 'left', 0, 700);
+      });
+    }
+  }
+  function lineCard() {
+    var t = G.pt,
+      s = t < 6.2 ? 0 : 1,
+      e = clamp(s ? (t - 6.2) * 3 : (t - 0.9) * 3, 0, 1),
+      o = clamp(s ? (12.4 - t) * 3 : (6.1 - t) * 4, 0, 1),
+      T = G.T[s],
+      c = ctx,
+      h = 262,
+      y = VH - h - 8,
+      x = 8 - (1 - e * e * (3 - 2 * e)) * (LW + 20),
+      w = LW - 16,
+      i;
+    if (e <= 0 || o <= 0) return;
+    c.save();
+    c.globalAlpha = o;
+    c.fillStyle = 'rgba(9,12,20,.90)';
+    c.fillRect(x, y, w, h);
+    var g = c.createLinearGradient(x, 0, x + w, 0),
+      k = okc(T.art.col);
+    g.addColorStop(0, k);
+    g.addColorStop(1, shade(k, 0.4));
+    c.fillStyle = g;
+    c.fillRect(x, y, w, 40);
+    if (ok(T.logo)) c.drawImage(T.logo, x + 7, y + 3, 34, 34);
+    BT2(T.name.toUpperCase(), x + 48, y + 21, '#fff', fitB(T.name.toUpperCase(), 230, 21, 12, 1), 'left', 1);
+    BT2(s ? 'HOME LINEUP' : 'VISITING LINEUP', x + 48, y + 34, 'rgba(255,255,255,.75)', 10.5, 'left', 0, 700);
+    ['AVG', 'HR', 'RBI'].forEach(function (q, n) {
+      BT2(q, x + w - 112 + n * 44, y + 34, 'rgba(255,255,255,.75)', 10.5, 'center', 0, 700);
+    });
+    for (i = 0; i < 9; i++) {
+      var p = T.lineup[i],
+        yy = y + 58 + i * 20.5,
+        a = clamp((s ? t - 6.5 : t - 1.2) * 6 - i * 0.7, 0, 1);
+      if (!p || a <= 0) continue;
+      c.globalAlpha = o * a;
+      if (i % 2 === 0) {
+        c.fillStyle = 'rgba(255,255,255,.05)';
+        c.fillRect(x, yy - 14.5, w, 20);
+      }
+      BT2(String(i + 1), x + 16, yy, '#ffd23f', 14, 'center', 1);
+      BT2((p.name || '#' + p.num).toUpperCase(), x + 32, yy, '#fff', fitB((p.name || '#' + p.num).toUpperCase(), 188, 15, 9, 1), 'left', 1);
+      BT2(p.pos || '', x + 236, yy, '#9fb0d8', 12.5, 'center', 0, 700);
+      if (p.sea) [avL(p), cnL(p, 'hr'), cnL(p, 'rbi')].forEach(function (q, n) {
+        BT2(String(q), x + w - 112 + n * 44, yy, '#fff', 13.5, 'center', 0, 700);
+      });
+    }
+    c.globalAlpha = o * clamp((s ? t - 6.5 : t - 1.2) * 6 - 6.5, 0, 1);
+    c.fillStyle = '#ffd23f';
+    c.fillRect(x, y + h - 25, w, 25);
+    var P = T.pit;
+    BT2('ON THE MOUND', x + 9, y + h - 8.5, '#4a3a00', 11, 'left', 0, 800);
+    BT2((P.name || '#' + P.num).toUpperCase() + '  ' + armOf(P) + 'HP', x + 92, y + h - 7.5, '#10131c', fitB((P.name || '#' + P.num).toUpperCase() + '  ' + armOf(P) + 'HP', 270, 16, 9, 1), 'left', 1);
+    c.restore();
+  }
+  // the whole diamond in the corner, so you always know where the runners are
+  function b3Map(c, lv, ball) {
+    var x0 = 50,
+      y0 = 124,
+      k = 0.44,
+      X9 = function X9(p) {
+        return x0 + clamp(p[0], -100, 100) * k;
+      },
+      Y9 = function Y9(p) {
+        return y0 - clamp(p[1], -6, 188) * k;
+      },
+      i,
+      b,
+      col = batT().art.col;
+    c.fillStyle = 'rgba(9,12,20,.80)';
+    c.fillRect(4, 37, 92, 94);
+    c.strokeStyle = 'rgba(255,255,255,.55)';
+    c.lineWidth = 1.2;
+    c.beginPath();
+    for (i = 0; i < 5; i++) {
+      b = BASEP(i % 4);
+      c.lineTo(X9(b), Y9(b));
+    }
+    c.stroke();
+    for (i = 0; i < 4; i++) {
+      b = BASEP(i);
+      c.save();
+      c.translate(X9(b), Y9(b));
+      c.rotate(Math.PI / 4);
+      c.fillStyle = '#fff';
+      c.fillRect(-3, -3, 6, 6);
+      c.restore();
+    }
+    var dot = function dot(p, r, f, s) {
+      c.beginPath();
+      c.arc(X9(p), Y9(p), r, 0, 7);
+      c.fillStyle = f;
+      c.fill();
+      c.lineWidth = 1.3;
+      c.strokeStyle = s;
+      c.stroke();
+    };
+    for (i = 0; i < 8; i++) if (lv.F[i][1] < 190) dot(lv.F[i], 2.2, 'rgba(200,210,235,.75)', 'rgba(0,0,0,0)');
+    lv.R.forEach(function (r) {
+      if (r.st !== 'out' && r.st !== 'home') dot(pathPt(r.s), 4.6, okc(col), '#fff');
+    });
+    var q = ball || (lv.bs === 'held' ? holderPos(lv) : null);
+    if (q) dot(q, 3.2, '#ffd23f', '#111');
+  }
+  function b3Cam(ball, pl, lv, dt) {
+    var B = W.BK,
+      F = 0.3048,
+      ph = G.phase,
+      md,
+      P,
+      T,
+      f,
+      rate = 3.2,
+      q,
+      asp = LW / VH;
+    if (G.cut) {
+      md = 'cut' + G.cut.k;
+      if (G.cut.k === 'A') {
+        b3Title();
+        if (G.cut.t < 3.7) {
+          q = B.boardAt();
+          var l8 = Math.sqrt(q.x * q.x + q.z * q.z),
+            k8 = 50 - G.cut.t * 2;
+          P = [q.x - q.x / l8 * k8, q.y - 7, q.z - q.z / l8 * k8];
+          T = [q.x, q.y + 5, q.z];
+          f = 60;
+        } else if (b3.hero === 'b') {
+          q = b3.hp;
+          P = [q[0] * F - 3.6, 1.15, -q[1] * F + 4.2];
+          T = [q[0] * F + 0.3, 1.75, -q[1] * F];
+          f = 50;
+        } else {
+          P = [1.5, 1.2, -13.4];
+          T = [0, 1.75, -17.7];
+          f = 46;
+        }
+      } else if (G.cut.k === 'B') {
+        var hs = sgnOf(G.cut.d.p),
+          z = G.cut.t;
+        P = [1.7 * hs + z * 0.1 * hs, 1.45, -2.9 - z * 0.15];
+        T = [-0.75 * hs, 1.25, 0];
+        f = 38;
+      } else {
+        P = [1.3, 1.55, -14.2];
+        T = [0, 1.5, -17.7];
+        f = 45;
+      }
+      rate = 0;
+    } else if (lv && lv.stl) {
+      // a throw down or a pickoff: stay behind the plate and close in on the bag
+      md = 'steal';
+      q = BASEP(lv.k);
+      if (lv.stl === 'sb') {
+        P = [lv.k === 3 ? 2.6 : 0.5, 3.5, 6.6];
+        T = [q[0] * F * 0.86, 1.3, -q[1] * F * 0.8];
+        f = lv.t < 0.45 ? 44 : lv.k === 3 ? 30 : 22;
+        if (Math.abs(lv.r.tgt - lv.r.s) * 90 < 26) {
+          f = lv.k === 3 ? 17 : 12;
+          T = [q[0] * F * 0.985, 0.9, -q[1] * F * 0.99];
+        }
+      } else {
+        P = [q[0] * F * 0.1, 3.4, 3.2];
+        T = [q[0] * F * 0.8, 1.2, -q[1] * F * 0.98];
+        f = lv.k === 2 ? 25 : 31;
+        if (lv.t > 0.42) {
+          f = lv.k === 2 ? 14 : 19;
+          T = [q[0] * F * 0.985, 0.9, -q[1] * F * 0.985];
+        }
+      }
+      rate = 5.5;
+    } else if (introOn()) {
+      // in over the outfield wall, round the park, and down behind the plate
+      md = 'intro';
+      var it = clamp(G.pt / 11.5, 0, 1),
+        ia = 2.75 - 2.75 * (it * it * (3 - 2 * it)),
+        ir = 118 - 66 * it,
+        ih = 46 - 13 * it;
+      P = [Math.sin(ia) * ir, ih, -34 + Math.cos(ia) * ir];
+      T = [0, 2 + 3 * (1 - it), -34 + 8 * (1 - it)];
+      f = 56 - 8 * it;
+      rate = 0;
+    } else if (ph === 'change' || G.over) {
+      // between halves: the big board
+      md = 'board';
+      q = B.boardAt();
+      // the whole board, then in close on who is up, then the lineup, then back out
+      var l = Math.sqrt(q.x * q.x + q.z * q.z),
+        nx = -q.x / l,
+        nz = -q.z / l,
+        bw = B.boardW(),
+        cB = !b3.P9 || b3.P9.park.park === 'Coors Field',
+        oy9 = cB ? 0 : -(b3.btop || 0) * (b3.bar || 0.6) * 0.5,
+        TK = !cB ? [[0, 0, 0, 1.05], [1.3, 0, 0, 1.02], [2.1, 0.225, oy9, 0.56], [4.5, 0.215, oy9, 0.54], [5.3, -0.225, oy9, 0.56], [7.7, -0.215, oy9, 0.54], [8.5, 0, 0, 1.02], [10, 0, 0, 1.0]] : [[0, 0, 0, 1.05], [1.2, 0, 0, 1.02], [1.8, 0, 0.03, 0.50], [3.2, 0, 0.02, 0.47], [3.8, -0.325, 0.0, 0.455], [5.4, -0.325, -0.02, 0.445], [6.1, 0.325, 0.0, 0.455], [7.5, 0.325, -0.03, 0.445], [8.1, 0, 0, 1.02], [10, 0, 0, 1.0]],
+        ti = 0;
+      while (ti < TK.length - 2 && G.pt > TK[ti + 1][0]) ti++;
+      var tz9 = clamp((G.pt - TK[ti][0]) / (TK[ti + 1][0] - TK[ti][0]), 0, 1),
+        mx9 = function mx9(n) {
+          var e = tz9 * tz9 * (3 - 2 * tz9);
+          return TK[ti][n] + (TK[ti + 1][n] - TK[ti][n]) * e;
+        },
+        dd = mx9(3) * bw / (2 * Math.tan(29 * Math.PI / 180) * asp),
+        ox = mx9(1) * bw,
+        oy = mx9(2) * bw,
+        wd9 = clamp((mx9(3) - 0.5) / 0.5, 0, 1);
+      T = [q.x - nz * ox, q.y + oy + 1.2 * wd9, q.z + nx * ox];
+      P = [T[0] + nx * dd, Math.max(1.3, T[1] - 5 * wd9 - 0.6), T[2] + nz * dd];
+      f = 58;
+      rate = 0;
+    } else if (pl && (pl.t || 0) > 0.10 && !(G.crack > 0) && !pl.foul) {
+      md = 'play';
+      if (!ball && lv && lv.bs === 'held') {
+        q = holderPos(lv);
+        ball = [q[0], q[1], 4];
+      }
+      ball = ball || b3.lb || [0, 60, 4];
+      var gx = ball[0],
+        gy = ball[1],
+        gh = ball[2];
+      if (lv && userFields() && lv.ctl >= 0 && lv.bs === 'free') {
+        gx += (lv.F[lv.ctl][0] - gx) * 0.35;
+        gy += (lv.F[lv.ctl][1] - gy) * 0.35;
+      }
+      if (pl.res === 'HR' || pl.segs) {
+        var dh = clamp(hyp2(gx, gy) / 380, 0, 1);
+        P = [gx * F * 0.36, 5 + 8 * dh, 9 - gy * F * 0.46];
+        T = [gx * F, Math.max(2.5, gh * F * 0.6), -gy * F];
+        f = 56 - 8 * dh;
+        rate = 4;
+      } else {
+        gy = Math.max(gy, 34);
+        var far = clamp((gy - 60) / 260, 0, 1),
+          H = 9.5 + 3.5 * far,
+          D = 15.5 + 3 * far;
+        if (lv && lv.bs === 'throw' || lv && lv.bs === 'held' && lv.t > 0.6) {
+          // a throw: stand back so the runner is in the picture too
+          if (lv.bs === 'throw') {
+            gx += (lv.thr.p1[0] - gx) * 0.45;
+            gy += (Math.max(24, lv.thr.p1[1]) - gy) * 0.45;
+          }
+          var wd = userFields() && gy < 230 ? 1 : 0;
+          H += 2.5 + wd * 5;
+          D += 5 + wd * 6;
+          if (wd) {
+            gx *= 0.62;
+            gy = gy * 0.7 + 12;
+          }
+        }
+        P = [gx * F * 0.72, H + gh * F * 0.24, -gy * F + D + gh * F * 0.16];
+        T = [gx * F, Math.min(gh * F * 0.5, 16) + 0.6, -gy * F - 1.5];
+        f = 50;
+        rate = 3.4;
+      }
+    } else {
+      md = 'bat';
+      P = [0.02, 3.1, 5.2];
+      T = [0, 1.0, -6.4];
+      f = 46.5 / Math.pow(asp / 0.72, 0.25);
+      rate = 7;
+      if (catV && !youBat()) {
+        // from the catcher's crouch: the hitter beside you, the whole break of the pitch coming at you
+        md = 'catch';
+        P = [0.02, 1.58, 3.35];
+        T = [0, 1.16, -6.4];
+        f = 47 / Math.pow(asp / 0.72, 0.25);
+        if (G.phase === 'result' && b3.md === 'steal') rate = 9;
+      }
+    }
+    if (pl && pl.f3 && (pl.t || 0) > 0.12 && !(G.crack > 0)) {
+      // stay with it all the way to the seats
+      md = 'foul';
+      var fb = ball || b3.lb || [0, 60, 4],
+        fe = XY(pl.a, pl.d),
+        fu = clamp(pl.t / pl.T, 0, 1);
+      if (Math.abs(pl.a) > 100) {
+        P = [-fe[0] * F * 0.22, 3.2, -15];
+        T = [fb[0] * F, Math.max(2.5, fb[2] * F * 0.74), -fb[1] * F];
+        f = 54 - 14 * fu;
+      } else {
+        P = [fb[0] * F * 0.30 - (fe[0] < 0 ? -2 : 2), 3.6 + 2.5 * fu, 3.5 - fb[1] * F * 0.30];
+        T = [fb[0] * F, Math.max(1.2, fb[2] * F * 0.60), -fb[1] * F];
+        f = 58 - 16 * fu;
+      }
+      if (!ball) {
+        P = b3.P;
+        T = b3.T;
+        f = b3.f - 1;
+      }
+      rate = 9;
+    } else if (pl && pl.foul && (pl.t || 0) > 0.1) {
+      T = [T[0] + (pl.a < 0 ? -1.6 : 1.6), 2.6, T[2]];
+      rate = 4;
+    }
+    var cut9 = !b3.P || rate === 0 || md === 'foul' && Math.abs(pl.a) > 100 && b3.md !== 'foul' || b3.md === 'foul' && (md === 'bat' || md === 'catch') || /cut|board|intro/.test(b3.md || '') && (md === 'bat' || md === 'catch'),
+      k = cut9 ? 1 : 1 - Math.exp(-rate * dt),
+      i;
+    if (cut9) {
+      b3.P = P.slice();
+      b3.T = T.slice();
+      b3.f = f;
+    } else {
+      for (i = 0; i < 3; i++) {
+        b3.P[i] += (P[i] - b3.P[i]) * k;
+        b3.T[i] += (T[i] - b3.T[i]) * k * (i === 1 && md === 'play' ? 1 : 1);
+      }
+      b3.f += (f - b3.f) * k;
+    }
+    b3.md = md === 'bat' && b3.P[2] < 3.2 || md === 'catch' && Math.abs(b3.P[2] - 3.35) + Math.abs(b3.P[1] - 1.58) > 0.5 ? 'back' : md;
+    if (ball) b3.lb = ball;
+    B.look(b3.P, b3.T, b3.f);
+    var s = md === 'play' && ball ? ball : [0, 34];
+    B.shade(clamp(s[0], -300, 300), clamp(s[1], 34, 400));
+  }
+  // the big board after a home run or a big finish, painted straight on
+  function b3Title() {
+    var d = G.cut.d,
+      T = d.Tm || batT(),
+      k = 'cut' + d.title + (d.line || '') + (d.p && d.p.num);
+    if (b3.brd === k) return;
+    b3.brd = k;
+    var c = document.createElement('canvas'),
+      x = c.getContext('2d'),
+      f = 'TrvBC, Arial',
+      S = 0.811,
+      g;
+    c.width = c.height = 1024;
+    x.scale(1, 1 / S);
+    g = x.createLinearGradient(0, 0, 0, 830);
+    g.addColorStop(0, T.art.col);
+    g.addColorStop(1, '#070a18');
+    x.fillStyle = '#070a18';
+    x.fillRect(0, 0, 1024, 831);
+    x.globalAlpha = 0.85;
+    x.fillStyle = g;
+    x.fillRect(0, 0, 1024, 831);
+    x.globalAlpha = 0.16;
+    if (T.logo && ok(T.logo)) x.drawImage(T.logo, 262, 120, 640, 640);
+    x.globalAlpha = 1;
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    var w = function w(s, y, h, col, it) {
+      var z = h;
+      s = String(s || '').toUpperCase();
+      do {
+        x.font = (it ? 'italic ' : '') + '800 ' + z + 'px ' + f;
+        z -= 4;
+      } while (z > 20 && x.measureText(s).width > 950);
+      x.lineWidth = h * 0.09;
+      x.strokeStyle = 'rgba(0,0,0,.55)';
+      x.strokeText(s, 512, y);
+      x.fillStyle = col;
+      x.fillText(s, 512, y);
+    };
+    w(d.title || 'HOME RUN', 330, 230, '#ffd23f', 1);
+    w(d.p ? d.p.name || T.name + ' #' + d.p.num : T.name, 500, 104, '#ffffff');
+    w(d.line, 610, 62, '#cfe0ff');
+    w(d.score, 715, 84, '#ffd23f');
+    W.BK.setBoard(c);
+  }
+  // the little films: the picture is live, the words go over it
+  function b3Cut() {
+    var c = G.cut,
+      t = c.t,
+      d = c.d,
+      y0 = 32,
+      y1 = VH - 48,
+      a = Math.min(1, t * 6);
+    G.banner = null;
+    ctx.globalAlpha = a;
+    R('#05070d', 0, y0, LW, 24);
+    R('#05070d', 0, y1, LW, VH - y1);
+    ctx.globalAlpha = 1;
+    if (c.k === 'A') {
+      BT2((d.title || 'HOME RUN').toUpperCase(), 200, y1 + 21, '#ffd23f', 19, 'center', 1);
+      BT2(String(d.line || '').toUpperCase(), 200, y1 + 40, '#fff', 13, 'center', 0, 700);
+    } else if (c.k === 'B') {
+      if (t > 0.45) BT2('GONE!', 200, 104, '#ffd23f', 40 + Math.min(1, (t - 0.45) * 5) * 12, 'center', 1);
+      BT2((who(d.p) + ' watches it go').toUpperCase(), 200, y1 + 21, '#ffd23f', 17, 'center', 1);
+      BT2(Math.round(d.dist) + ' FEET', 200, y1 + 40, '#fff', 14, 'center', 0, 700);
+    } else {
+      if (t > 0.3) BT2(d.sub, 200, 104, '#ffd23f', fitB(d.sub, 360, 38, 18, 1), 'center', 1);
+      BT2(d.cap.toUpperCase(), 200, y1 + 21, '#ffd23f', 17, 'center', 1);
+      BT2(d.cap2.toUpperCase(), 200, y1 + 40, '#fff', 13, 'center', 0, 700);
+    }
+    if (t > 0.6) BT2('TAP A BUTTON TO SKIP', LW - 8, VH - 4, 'rgba(255,255,255,.5)', 9, 'right', 0, 700);
+  }
+  // a slow phone gets a softer picture, a notch at a time
+  function b3Pace(dt) {
+    if (!b3 || !b3cv || !v3On()) return;
+    b3.slow = dt > 0.026 ? b3.slow + dt : Math.max(0, b3.slow - dt * 0.35);
+    if (b3.slow > 2 && b3.lv < 3) {
+      b3.slow = 0;
+      b3.lv++;
+      b3Size();
+    }
+  }
   function draw() {
+    if (v3On()) {
+      ctx.setTransform(kpx, 0, 0, kpx, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      try {
+        if (b3Boot()) {
+          b3cv.style.display = 'block';
+          ctx.clearRect(0, 0, LW, VH);
+          if (G.phase === 'change' || G.phase === 'wait' && G.pt < 0.1) b3Board(function (c) {
+            if (c && b3 && W.BK.R) W.BK.setBoard(c);
+          });
+          b3Aux();
+          draw3();
+        } else {
+          R('#0b0f18', 0, 0, LW, VH);
+          BT2('GETTING THE PARK READY', 200, VH / 2, '#fff', 20, 'center', 1);
+        }
+        hud();
+        tvExtras();
+        if (G.cut) {
+          b3Cut();
+        }
+        return;
+      } catch (e3) {
+        b3Fail(e3);
+      }
+    }
+    if (b3cv) b3cv.style.display = 'none';
     ctx.setTransform(kpx, 0, 0, kpx, 0, 0);
     ctx.imageSmoothingEnabled = false;
     R('#0a0e1a', 0, 0, LW, LH);
@@ -19201,13 +22366,19 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     ctx.lineWidth = lw;
     ctx.stroke();
   };
+  function arsLab(P) {
+    var a = arsNow(P);
+    return [0, 1, 2, 3].map(function (i) {
+      return a[i] ? a[i].s : '';
+    });
+  }
   function hud() {
     var P = fldT().pit,
       bt = batter(),
       bat = youBat(),
       lv = G.phase === 'inplay' && G.play && G.play.live;
     ctx.save();
-    bug();
+    if (v3On() && bugTV) bug3();else bug();
     if (G.banner) {
       var m = G.banner.m,
         sb = (G.banner.sub || '').toUpperCase();
@@ -19218,7 +22389,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         _w = Math.max(_w, ctx.measureText(sb).width);
       }
       _w = clamp(_w + 44, 170, LW - 12);
-      var y = ym() - 98,
+      var y = v3On() && G.phase === 'change' ? 42 : ym() - 98,
         h = sb ? 50 : 36,
         x = 200 - _w / 2,
         c = okc(G.T[G.half].art.col);
@@ -19271,8 +22442,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
     if (G.lastMph && (G.phase === 'result' || G.phase === 'flight')) {
       var _y3 = G.fq && G.fq.length ? 77 : 37;
-      para(LW - 68, 74, 'rgba(9,12,20,.88)', _y3, 20, 6);
-      BT2(G.lastMph + ' MPH', LW - 7, _y3 + 15.5, '#fff', 15, 'right', 1);
+      var _s3 = (v3On() ? G.lastKind + '  ' : '') + G.lastMph + ' MPH';
+      BF(15, 1);
+      var _w3 = ctx.measureText(_s3).width + 20;
+      para(LW - _w3, _w3 + 6, 'rgba(9,12,20,.88)', _y3, 20, 6);
+      BT2(_s3, LW - 7, _y3 + 15.5, '#fff', 15, 'right', 1);
     }
     // the panel under the field: the two cards, then the controls
     R('#0b0f18', 0, VH, LW, LH - VH);
@@ -19303,7 +22477,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     ctx.beginPath();
     ctx.arc(ox + I.dx * 24, oy + I.dy * 24, 19, 0, 7);
     ctx.fill();
-    var lab = lv ? userFields() ? ['HOME', '1ST', '3RD', '2ND'] : userRuns() ? ['', 'GO', 'BACK', ''] : ['', '', '', ''] : bat ? ['SWING', G.steal ? 'GOING' : 'STEAL', 'BUNT', 'POWER'] : ['PITCH', '', 'SLOW', 'FAST'],
+    var lab = lv && G.play.stl ? G.play.stl === 'sb' ? userFields() ? ['', '', '3RD', '2ND'] : ['', '', '', ''] : youBat() ? ['', '', 'BACK', ''] : ['', '', '', ''] : lv ? userFields() ? [v3On() && G.play.bs === 'free' ? 'DIVE' : 'HOME', '1ST', '3RD', '2ND'] : userRuns() ? ['', 'GO', 'BACK', ''] : ['', '', '', ''] : bat ? ['SWING', G.steal ? 'GOING' : 'STEAL', 'BUNT', 'POWER'] : arsLab(P),
       col = ['229,72,77', '42,74,216', '61,220,132', '255,201,40'];
     BT().forEach(function (z, i) {
       var dim = !lab[i] || !lv && bat && i === 1 && !(G.bases[0] || G.bases[1]);
@@ -19321,8 +22495,25 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         ctx.arc(z.x, z.y, 31, 0, 7);
         ctx.stroke();
       }
-      if (!dim) BT2(lab[i], z.x, z.y + 5, '#fff', 15, 'center', 1);
+      if (!dim && !lv && !bat) {
+        var pq = arsNow(P)[i];
+        BT2(lab[i], z.x, z.y + 2, '#fff', fitB(lab[i], 50, 15, 9, 1), 'center', 1);
+        BT2(Math.round(pq.mph) + '', z.x, z.y + 15, 'rgba(255,255,255,.8)', 11, 'center', 0, 700);
+      } else if (!dim) BT2(lab[i], z.x, z.y + 5, '#fff', 15, 'center', 1);
     });
+    if (!lv && !bat && arsOf(P).length > 4) {
+      // more than four pitches: the middle turns the page
+      var cz = BT()[0].x,
+        cw = midY();
+      ctx.beginPath();
+      ctx.arc(cz, cw, 15, 0, 7);
+      ctx.fillStyle = '#0b0f18';
+      ctx.fill();
+      ctx.strokeStyle = '#ffd23f';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      BT2('MORE', cz, cw + 3.8, '#ffd23f', 10.5, 'center', 0, 800);
+    }
     // who's on, and how the arm is holding up
     var mx = 184,
       my = midY(),
@@ -19350,7 +22541,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     R(fat ? '#ff4d5e' : P.n > P.stam * 0.75 ? '#ffd23f' : '#3ddc84', mx - w / 2, by, w * k, 6);
     R('#e8ecf6', mx - w / 2 + w * P.stam / (P.stam + 22), by - 2, 1, 10);
     if (cardsOn || by + 20 < LH - 20) BT2(fat ? bat ? 'HE IS WORN OUT' : 'TIRED · SEE THE BULLPEN' : bat ? 'THEIR ARM' : 'YOUR ARM', mx, by + 19, fat ? '#ff8a8e' : '#7d8aa6', 10, 'center', 0, 700);
-    BT2(lv ? userFields() ? G.play.bs === 'held' ? 'Tap a base to throw there' : 'Stick runs him · tap a base early to throw there' : userRuns() ? 'GO sends your runners, BACK calls them back' : 'Ball in play' : bat ? 'Stick moves you in the box' : G.phase === 'flight' ? 'Stick bends the pitch' : 'Stick moves you on the rubber', 200, LH - 5, '#8390ac', 11.5, 'center', 0, 600);
+    BT2(lv && G.play.stl ? G.play.stl === 'sb' ? userFields() ? "He's going! Tap the base to throw him out" : 'Your man is off' : youBat() ? 'Pickoff! Tap BACK' : 'Throwing over' : lv ? userFields() ? G.play.bs === 'held' ? 'Tap a base to throw there' : v3On() ? 'Stick runs him · DIVE to lay out · tap a base early' : 'Stick runs him · tap a base early to throw there' : userRuns() ? 'GO sends your runners, BACK calls them back' : 'Ball in play' : bat ? 'Stick moves you in the box' : v3On() && (G.bases[0] || G.bases[1] || G.bases[2]) && G.phase === 'wait' ? 'Stick aims, pick a pitch · tap a lit base to pick off' : 'Stick moves the target, then pick a pitch', 200, LH - 5, '#8390ac', 11.5, 'center', 0, 600);
     ctx.restore();
   }
 
@@ -20858,12 +24049,47 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     var between = G.phase === 'wait' || G.phase === 'change',
       off = between ? '' : 'disabled';
     scr(function () {
-      return Bann(NowL()) + '<div class="gbb-bd">' + Cd('', lineScore()) + '<div class="gbb-pt">PAUSED</div>' + Bt('go', 'RESUME') + '<div class="gbb-2">' + (youBat() ? Bt('ph', 'PINCH HIT', 1, off) : Bt('bp', 'BULLPEN', 1, off)) + Bt('box', 'BOX SCORE', 1) + Bt('later', 'SAVE FOR LATER', 1) + Bt('quit', 'QUIT GAME', 1) + '</div><div class="gbb-n" style="text-align:center;font-size:12.5px">' + (between ? '' : 'Changes can be made between pitches. ') + 'Saving keeps the game from the start of this half inning. Quitting ends it for good.</div>' + Cd('Game options', '<div class="gbb-st" style="grid-template-columns:104px 1fr"><span>Fielding</span>' + Sg('af', [[0, 'You'], [1, 'Auto']], autoF ? 1 : 0) + '<span>Running</span>' + Sg('ar', [[0, 'You'], [1, 'Auto']], autoR ? 1 : 0) + '<span>Player cards</span>' + Sg('pc', [[1, 'On'], [0, 'Off']], cardsOn ? 1 : 0) + '<span>Cut scenes</span>' + Sg('cs', [[1, 'On'], [0, 'Off']], cutsOn ? 1 : 0) + '</div>') + dueUp() + '</div>';
+      return Bann(NowL()) + '<div class="gbb-bd">' + Cd('', lineScore()) + '<div class="gbb-pt">PAUSED</div>' + Bt('go', 'RESUME') + '<div class="gbb-2">' + (youBat() ? Bt('ph', 'PINCH HIT', 1, off) : Bt('bp', 'BULLPEN', 1, off)) + Bt('box', 'BOX SCORE', 1) + Bt('later', 'SAVE FOR LATER', 1) + Bt('quit', 'QUIT GAME', 1) + '</div><div class="gbb-n" style="text-align:center;font-size:12.5px">' + (between ? '' : 'Changes can be made between pitches. ') + 'Saving keeps the game from the start of this half inning. Quitting ends it for good.</div>' + Cd('Game options', '<div class="gbb-st" style="grid-template-columns:104px 1fr"><span>Fielding</span>' + Sg('af', [[0, 'You'], [1, 'Auto']], autoF ? 1 : 0) + '<span>Running</span>' + Sg('ar', [[0, 'You'], [1, 'Auto']], autoR ? 1 : 0) + '<span>Player cards</span>' + Sg('pc', [[1, 'On'], [0, 'Off']], cardsOn ? 1 : 0) + '<span>Look</span>' + Sg('v3', [[1, '3D park'], [0, 'Classic']], v3 && !v3Bad ? 1 : 0) + (v3On() ? '<span>Time of day</span>' + Sg('td', [['dusk', 'Dusk'], ['night', 'Night'], ['day', 'Day']], b3Tod) + '<span>Replays</span>' + Sg('rp', [[1, 'On'], [0, 'Off']], repOn ? 1 : 0) + '<span>Pitching view</span>' + Sg('cv', [[1, "Catcher's"], [0, 'Behind plate']], catV ? 1 : 0) + '<span>Score bug</span>' + Sg('bg', [[1, 'TV style'], [0, 'Top strip']], bugTV ? 1 : 0) : '') + '<span>Cut scenes</span>' + Sg('cs', [[1, 'On'], [0, 'Off']], cutsOn ? 1 : 0) + '</div>') + dueUp() + '</div>';
     }, function (k, a, el) {
       var on = a.dataset.v === '1';
       if (k === 'pc') {
         cardsOn = on;
         store.set('sk_gdb_cards', on);
+        el.show();
+        return;
+      }
+      if (k === 'v3') {
+        v3 = on;
+        store.set('sk_gdb_3d', on);
+        v3Bad = false;
+        if (!on) b3End();
+        el.show();
+        return;
+      }
+      if (k === 'td') {
+        if (a.dataset.v !== b3Tod) {
+          b3Tod = a.dataset.v;
+          store.set('sk_gdb_tod', b3Tod);
+          b3End();
+        }
+        el.show();
+        return;
+      }
+      if (k === 'rp') {
+        repOn = on;
+        store.set('sk_gdb_rp', on);
+        el.show();
+        return;
+      }
+      if (k === 'cv') {
+        catV = on;
+        store.set('sk_gdb_cv', on);
+        el.show();
+        return;
+      }
+      if (k === 'bg') {
+        bugTV = on;
+        store.set('sk_gdb_bug', on);
         el.show();
         return;
       }
@@ -26707,6 +29933,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     cv.style.width = Math.round(LW * scale) + 'px';
     cv.style.height = Math.round(LH * scale) + 'px';
     cv.style.left = offX + 'px';
+    b3Size();
   }
   function frame(now) {
     raf = requestAnimationFrame(frame);
@@ -26714,6 +29941,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
     last = now;
     if (!document.hidden) {
+      b3Pace(dt);
       var left = dt;
       while (left > 0.0001) {
         var st = Math.min(left, 1 / 120);
@@ -26724,6 +29952,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
   }
   function mount(root) {
+    v3Bad = false;
+    b3Net = 0;
     css();
     cssB();
     try {
@@ -26735,6 +29965,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     host.innerHTML = '<canvas></canvas>';
     cv = host.firstChild;
     ctx = cv.getContext('2d');
+    v3Bad = false;
     layout();
     mounted = true;
     last = 0;
@@ -26761,6 +29992,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     Object.keys(kb).forEach(function (k) {
       kb[k] = false;
     });
+    b3End();
     if (host) host.innerHTML = '';
     host = null;
     G = null;
@@ -88566,4 +91798,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp132';
+window._gdGamesV = 'bp134';
