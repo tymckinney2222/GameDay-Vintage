@@ -3221,7 +3221,7 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
     if (BK.R) { BK.R.dispose(); BK.R.forceContextLoss(); }
     R3 = new T3.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!window.CAP }); R3.outputEncoding = T3.sRGBEncoding; R3.toneMapping = T3.ACESFilmicToneMapping; R3.toneMappingExposure = C.exp || 1.15; R3.shadowMap.enabled = true; R3.shadowMap.type = T3.PCFSoftShadowMap; sc = new T3.Scene(); cam = new T3.PerspectiveCamera(40, 2, .15, 7000); BK.sc = sc; BK.cm = cam; BK.R = R3; RIM.value = lin(C.rim).multiplyScalar(C.rimk);
     BK.LT = { C: C }; var hl = BK.LT.h = new T3.HemisphereLight(lin(C.hemi[0]), lin(C.hemi[1]), C.hemi[2]); sc.add(hl); var s = BK.key = new T3.DirectionalLight(lin(C.key[0]), C.key[1]); s.position.set(C.kp[0], C.kp[1], C.kp[2]).normalize().multiplyScalar(90); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); var c = s.shadow.camera, z = 30; c.left = -z; c.right = z; c.top = z; c.bottom = -z; c.near = 5; c.far = 240; s.shadow.bias = -.0006; s.shadow.radius = 2.2; sc.add(s); sc.add(s.target); s.target.position.set(0, 0, -17); s.position.add(s.target.position);
-    if (C.fill) { var f2 = BK.LT.f = new T3.DirectionalLight(lin(C.fill[0]), C.fill[1]); f2.position.set(C.fp[0], C.fp[1], C.fp[2]); sc.add(f2); } var f3 = new T3.DirectionalLight(lin('#e8efff'), C.back || .55); f3.position.set(10, 46, -70); sc.add(f3); sc.fog = new T3.FogExp2(lin(C.fog[0]), C.fog[1]); sc.add(BK.LT.s = sky(C)); sc.add(park(B, C)); PK.far = PK.far || []; PK.gl0 = (PK.glow || []).map(function (q) { return q.material.opacity; }); U.wr.value = 0; return BK;
+    if (C.fill) { var f2 = BK.LT.f = new T3.DirectionalLight(lin(C.fill[0]), C.fill[1]); f2.position.set(C.fp[0], C.fp[1], C.fp[2]); sc.add(f2); } var f3 = new T3.DirectionalLight(lin('#e8efff'), C.back || .55); f3.position.set(10, 46, -70); sc.add(f3); sc.fog = new T3.FogExp2(lin(C.fog[0]), C.fog[1]); sc.add(BK.LT.s = sky(C)); var pk0 = park(B, C); sc.add(pk0); if (C.op && C.op.lite) { slim(pk0); } PK.far = PK.far || []; PK.gl0 = (PK.glow || []).map(function (q) { return q.material.opacity; }); U.wr.value = 0; return BK;
   };
   // any of the app's drawn scoreboards, as they are, turned into a picture for the big screen
   var CLEAN = false; BK.raster = function (html, css, cb, SZ) { SZ = SZ || 2048;
@@ -3268,6 +3268,31 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
   BK.boardAt = function () { var q = V(), m = PK.board; m.updateMatrixWorld(true); m.getWorldPosition(q); return q; };
   BK.shade = function (x, y) { var s = BK.key, dx = Math.round(x * F) - s.target.position.x, dz = Math.round(-y * F) - s.target.position.z; if (dx || dz) { s.target.position.x += dx; s.target.position.z += dz; s.position.x += dx; s.position.z += dz; s.target.updateMatrixWorld(); } };
   BK.end = function () { if (BK.R) { BK.R.dispose(); BK.R.forceContextLoss(); BK.R = null; } BL9 = RG9 = FW = null; GEO = {}; BATG = null; GLT = null; };
+  // a park built by hand is a few very big pieces. Cut them into wedges round the infield, so only what the camera can see is drawn,
+  // and let only the ground catch the players' shadows
+  function slim(g) {
+    var L = [], cut = []; g.updateMatrixWorld(true); g.traverse(function (o) { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh) { L.push(o); } });
+    var small = function (t) { var I = t && t.image, c; if (!I || !I.getContext || (I.width < 4096 && I.width * I.height < 4e6)) { return; } c = document.createElement('canvas'); c.width = I.width / 2; c.height = I.height / 2; c.getContext('2d').drawImage(I, 0, 0, c.width, c.height); t.image = c; t.needsUpdate = true; };   // the biggest pictures, at half size
+    L.forEach(function (o) { if (o !== PK.board && o.material) { small(o.material.map); } });
+    L.forEach(function (o) {
+      var G = o.geometry, P = G.attributes.position, X = G.index, n = (X ? X.count : P.count) / 3, M = o.matrixWorld.elements, b, k, K = {}, i, j, q, x, y, z, big = G.attributes.ck ? 3 : .2;
+      if (!G.boundingBox) { G.computeBoundingBox(); } b = G.boundingBox.clone().applyMatrix4(o.matrixWorld); if (b.max.y > 1.5) { o.receiveShadow = false; }
+      if (n < 700 || o === PK.board || G.groups.length || o.children.length) { return; }
+      for (i = 0; i < n; i++) {
+        x = y = z = 0; for (j = 0; j < 3; j++) { q = X ? X.getX(i * 3 + j) : i * 3 + j; x += P.getX(q) / 3; y += P.getY(q) / 3; z += P.getZ(q) / 3; }
+        var wx = M[0] * x + M[4] * y + M[8] * z + M[12], wz = M[2] * x + M[6] * y + M[10] * z + M[14] + 30, r = Math.sqrt(wx * wx + wz * wz); k = (Math.floor((Math.atan2(wx, -wz) / PI + 1) * 8 - 1e-6)) + (r < 125 ? 0 : r < 330 ? 20 : 40); (K[k] = K[k] || []).push(i);
+      }
+      Object.keys(K).forEach(function (k) {
+        var T = K[k], N = new T3.BufferGeometry(), I = new (P.count > 65535 ? Uint32Array : Uint16Array)(T.length * 3), h = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9], i, j, q, v; for (v in G.attributes) { if (G.attributes.hasOwnProperty(v)) { N.setAttribute(v, G.attributes[v]); } }
+        for (i = 0; i < T.length; i++) { for (j = 0; j < 3; j++) { q = X ? X.getX(T[i] * 3 + j) : T[i] * 3 + j; I[i * 3 + j] = q; v = [P.getX(q), P.getY(q), P.getZ(q)]; for (var c = 0; c < 3; c++) { h[c] = Math.min(h[c], v[c]); h[c + 3] = Math.max(h[c + 3], v[c]); } } }
+        N.setIndex(new T3.BufferAttribute(I, 1)); N.boundingBox = new T3.Box3(V(h[0], h[1], h[2]), V(h[3], h[4], h[5])); N.boundingSphere = N.boundingBox.getBoundingSphere(new T3.Sphere()); N.boundingSphere.radius += big;
+        var s = new T3.Mesh(N, o.material); s.position.copy(o.position); s.quaternion.copy(o.quaternion); s.scale.copy(o.scale); s.renderOrder = o.renderOrder; s.receiveShadow = o.receiveShadow; s.castShadow = o.castShadow; s.visible = o.visible; s.matrixAutoUpdate = o.matrixAutoUpdate; s.matrix.copy(o.matrix); cut.push([o, s]);
+      });
+    });
+    cut.forEach(function (q) { if (q[0].parent) { q[1].par9 = q[0].parent; } }); cut.forEach(function (q) { q[1].par9 && q[1].par9.add(q[1]); }); cut.forEach(function (q) { if (q[0].parent) { q[0].parent.remove(q[0]); } }); g.updateMatrixWorld(true);
+  }
+  // a slow phone also gets a lighter shadow
+  BK.soft = function (lv) { var s = BK.key && BK.key.shadow, n = lv > 1 ? 1024 : 2048; if (s && s.mapSize.x !== n) { s.mapSize.set(n, n); if (s.map) { s.map.dispose(); s.map = null; } } };
   BK.draw = function (t) { U.t.value = t; if (PK.jets) { PK.jets.forEach(function (j, i) { j.scale.x = 1 + Math.sin(t * 7 + i) * .06; }); } R3.render(sc, cam); };
 };
 // ---- volleyball

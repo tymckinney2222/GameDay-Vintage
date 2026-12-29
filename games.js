@@ -18181,6 +18181,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
 
   // ---------- input ----------
 
+  // every press counts, even one that came and went between two pictures
+  var taps9 = {};
   function input() {
     var dx = (kb.right ? 1 : 0) - (kb.left ? 1 : 0),
       dy = (kb.down ? 1 : 0) - (kb.up ? 1 : 0);
@@ -18202,6 +18204,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           dy = vy / d * m;
         }
       } else if (o[q.k] !== undefined) o[q.k] = true;
+    });
+    o.n = taps9;
+    taps9 = {};
+    ['a', 'b', 'c', 'd'].forEach(function (k) {
+      if (o.n[k] && Date.now() - o.n[k] < 400) o[k] = true;else o.n[k] = 0;
     });
     var dm = Math.max(1, hyp2(dx, dy)); // a diagonal is no faster than a straight line
     o.dx = dx / dm;
@@ -18272,6 +18279,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       }
     }
     ptrs[e.pointerId] = zone(p);
+    if (ptrs[e.pointerId]) taps9[ptrs[e.pointerId].k] = Date.now();
   }
   function move(e) {
     var q = ptrs[e.pointerId];
@@ -18317,7 +18325,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     if (state !== 'play' || !G) return;
     var I = input(),
       hit = function hit(k) {
-        return I[k] && !prev[k];
+        return I[k] && (!prev[k] || I.n && I.n[k]);
       };
     if (G.repQ && !G.cut && !G.play) {
       if (v3On() && repOn && b3 && b3.rec) repGo();
@@ -19201,6 +19209,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     b3cv.style.width = Math.round(LW * scale) + 'px';
     b3cv.style.height = Math.round(VH * scale) + 'px';
     W.BK.size(Math.round(LW * scale), Math.round(VH * scale), Math.min(W.devicePixelRatio || 1, [2, 1.6, 1.3, 1.1][b3 ? b3.lv : 0]));
+    if (W.BK.soft) W.BK.soft(b3 ? b3.lv : 0);
   }
   function b3End() {
     if (b3cv && b3cv.parentNode) b3cv.parentNode.removeChild(b3cv);
@@ -19811,7 +19820,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       men: {},
       n: 0,
       dt: 0.016,
-      lv: 0,
+      lv: W._gdbLv || 0,
       slow: 0,
       g: G,
       pkk: b3ParkAb() + '|' + !!G.omaha,
@@ -21389,10 +21398,13 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   // a slow phone gets a softer picture, a notch at a time
   function b3Pace(dt) {
     if (!b3 || !b3cv || !v3On()) return;
-    b3.slow = dt > 0.026 ? b3.slow + dt : Math.max(0, b3.slow - dt * 0.35);
-    if (b3.slow > 2 && b3.lv < 3) {
+    b3.age9 = (b3.age9 || 0) + dt;
+    if (b3.age9 < 2.5) return; // the first moments after a park is built don't count
+    b3.slow = dt > 0.024 ? b3.slow + dt : Math.max(0, b3.slow - dt * 0.35);
+    if (b3.slow > 0.9 && b3.lv < 3) {
       b3.slow = 0;
       b3.lv++;
+      W._gdbLv = b3.lv;
       b3Size();
     }
   }
