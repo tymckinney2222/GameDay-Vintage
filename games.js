@@ -4555,8 +4555,9 @@ function _gdPcTank(K, name, num) {   // the same for basketball
             alt = H.real && H.lg === 'NBA' && H.fid && H.fid !== 'home' ? W._gymAltEntry(cKeyOf(H) || H.ab, 'NBA', H.fid) : null;
           } catch (e) {}
           var lgu = !H.real || H.lg === 'CBB' || alt && (alt.logo || alt.logoKey) ? '' : H.lg === 'NBA' ? 'https://a.espncdn.com/i/teamlogos/nba/500/' + (LOGO_AB[H.ab] || H.ab.toLowerCase()) + '.png?g3' : H.info && H.info.logo || '';
-          var mt = { h: TM(0).ab, a: TM(1).ab, lg: H.lg === 'CBB' ? 'NCAAMB' : H.lg === 'GLG' ? 'GLEAGUE' : 'NBA', hm: hm, hn: H.lg === 'CBB' ? H.city : H.name, court: svg ? URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })) : '', plain: h3Plain(H), jh: h3J(TM(0)), ja: h3J(TM(1)), logo: lgu, T: [A, B], cards: [A.cards, B.cards] };
-          h3Boot(mt, function () {
+          var ar9 = (H.lg === 'NBA' || !H.lg) && H.real !== false && W._ar3Can ? W._ar3Can('NBA', cKeyOf(H) || H.ab) : null; // ARENA3D
+          var mt = { bld: ar9 ? ar9.name : '', h: TM(0).ab, a: TM(1).ab, lg: H.lg === 'CBB' ? 'NCAAMB' : H.lg === 'GLG' ? 'GLEAGUE' : 'NBA', hm: hm, hn: H.lg === 'CBB' ? H.city : H.name, court: svg ? URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })) : '', plain: h3Plain(H), jh: h3J(TM(0)), ja: h3J(TM(1)), logo: lgu, T: [A, B], cards: [A.cards, B.cards] };
+          var go9 = function go9() { h3Boot(mt, function () {
             if (tok !== h3Tok || !mounted) return;
             try {
               if (svg) URL.revokeObjectURL(mt.court);
@@ -4574,7 +4575,9 @@ function _gdPcTank(K, name, num) {   // the same for basketball
             state = 'play';
             last = 0;
             h3Hush(false);
-          });
+          }); };
+          var n9 = 0, ok9 = function ok9() { if (n9++) return; if (tok !== h3Tok || !mounted) return; try { go9(); } catch (e9) { h3Fail(e9); } };
+          if (ar9) { setTimeout(ok9, 9000); W._ar3Need(ar9.name, ok9); } else go9();
         } catch (e) {
           h3Fail(e);
         }
