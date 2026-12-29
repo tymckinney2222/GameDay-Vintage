@@ -4556,6 +4556,7 @@ function _gdPcTank(K, name, num) {   // the same for basketball
           } catch (e) {}
           var lgu = !H.real || H.lg === 'CBB' || alt && (alt.logo || alt.logoKey) ? '' : H.lg === 'NBA' ? 'https://a.espncdn.com/i/teamlogos/nba/500/' + (LOGO_AB[H.ab] || H.ab.toLowerCase()) + '.png?g3' : H.info && H.info.logo || '';
           var ar9 = (H.lg === 'NBA' || !H.lg) && H.real !== false && W._ar3Can ? W._ar3Can('NBA', cKeyOf(H) || H.ab) : null; // ARENA3D
+          if (ar9 && W._ar3Away && W._ar3Away(ar9, H.fid)) ar9 = null;
           var mt = { bld: ar9 ? ar9.name : '', h: TM(0).ab, a: TM(1).ab, lg: H.lg === 'CBB' ? 'NCAAMB' : H.lg === 'GLG' ? 'GLEAGUE' : 'NBA', hm: hm, hn: H.lg === 'CBB' ? H.city : H.name, court: svg ? URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })) : '', plain: h3Plain(H), jh: h3J(TM(0)), ja: h3J(TM(1)), logo: lgu, T: [A, B], cards: [A.cards, B.cards] };
           var go9 = function go9() { h3Boot(mt, function () {
             if (tok !== h3Tok || !mounted) return;

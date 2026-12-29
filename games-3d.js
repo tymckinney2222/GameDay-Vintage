@@ -1318,7 +1318,7 @@ window._h3dBoot = function () {
   var OLD9 = [], NEW9 = {}, BLD9 = null;
   function building(name) {
     var B = name && window.ARENA3D && ARENA3D.arenas[name], G9 = null;
-    if (B && B.make) { try { G9 = NEW9[name]; if (!G9) { G9 = B.make(T3, { sc: sc, lite: true, raw: true, U: { t: CT, ex: CH } }).g; G9.scale.setScalar(.3048); NEW9[name] = G9; world.add(G9); } } catch (e) { G9 = null; } }
+    if (B && B.make) { try { G9 = NEW9[name]; if (!G9) { for (var y in NEW9) { if (NEW9.hasOwnProperty(y)) { world.remove(NEW9[y]); NEW9[y].traverse(function (o) { if (o.geometry) { o.geometry.dispose(); } if (o.material) { [].concat(o.material).forEach(function (m) { if (m.map) { m.map.dispose(); } m.dispose(); }); } }); delete NEW9[y]; } } G9 = B.make(T3, { sc: sc, lite: true, raw: true, U: { t: CT, ex: CH } }).g; G9.scale.setScalar(.3048); NEW9[name] = G9; world.add(G9); } } catch (e) { G9 = null; } }
     BLD9 = G9; for (var z in NEW9) { if (NEW9.hasOwnProperty(z)) { NEW9[z].visible = NEW9[z] === G9; } } OLD9.forEach(function (o) { o.visible = !G9; }); cam.far = G9 ? 150 : 90; world.updateMatrixWorld(true);
   }
   function setMatch(k, done) { building(MT[k].bld); HM = MT[k].hm || 0; // one tap changes the building: court, both jerseys, boards, padding and the crowd's shirts
