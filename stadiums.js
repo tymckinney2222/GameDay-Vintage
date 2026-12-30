@@ -1,6 +1,6 @@
 // GameDay: the list of stadiums built in 3D. A new stadium needs only its own file and this one.
 // file: what holds it, fn: the builder inside, sweep: the opening shots in GameDay Football ([seconds, from, to]; each is where the camera is, what it looks at, the lens)
-window.GD_STADIUMS = { v: 'bp170', NFL: {
+window.GD_STADIUMS = { v: 'bp172', NFL: {
   DEN: { name: 'Empower Field', title: 'Empower Field at Mile High', city: 'Denver, Colorado', club: 'Broncos', file: 'stadium-empower.js', fn: 'EMPOWER3D',
     sweep: [[3.4, [-300, 124, 90, 200, 56, 0, 62], [-190, 84, 44, 390, 104, 30, 52]], [3.4, [130, 13, -70, -40, 96, 230, 62], [-30, 16, -76, -120, 110, 230, 66]]] },
   ATL: { name: 'Mercedes-Benz Stadium', title: 'Mercedes-Benz Stadium', city: 'Atlanta, Georgia', club: 'Falcons', file: 'stadium-mercedes.js', fn: 'MBS3D',
@@ -45,6 +45,10 @@ window.GD_STADIUMS = { v: 'bp170', NFL: {
     sweep: [[4.0, [-300, 104, 70, 200, 70, -40, 72], [-100, 74, 60, 330, 100, -120, 56]], [3.4, [120, 14, 64, -20, 96, -230, 78], [10, 24, 70, -90, 104, -240, 74]]] },
   BAL: { name: 'M&T Bank Stadium', title: 'M&T Bank Stadium', city: 'Baltimore, Maryland', club: 'Ravens', file: 'stadium-mtbank.js', fn: 'MTB3D',
     sweep: [[4.0, [-300, 150, 60, 300, 70, 0, 68], [-130, 84, 40, 330, 96, 0, 56]], [3.4, [120, 14, 64, 20, 120, -190, 76], [20, 20, 70, -190, 124, -180, 70]]] },
+  CAR: { name: 'Bank of America Stadium', title: 'Bank of America Stadium', city: 'Charlotte, North Carolina', club: 'Panthers', file: 'stadium-bofa.js', fn: 'BOA3D',
+    sweep: [[4.0, [-300, 150, 80, 300, 84, -20, 68], [-120, 84, 50, 340, 128, 0, 56]], [3.4, [120, 14, 64, 40, 124, -190, 76], [20, 20, 70, 200, 134, -210, 70]]] },
+  NE: { name: 'Gillette Stadium', title: 'Gillette Stadium', city: 'Foxborough, Massachusetts', club: 'Patriots', file: 'stadium-gillette.js', fn: 'GILL3D',
+    sweep: [[4.0, [-300, 150, -80, 300, 96, 0, 68], [-120, 84, -40, 346, 136, 0, 56]], [3.4, [-120, 14, 64, 40, 116, -190, 76], [-20, 20, 70, 260, 128, -110, 70]]] },
   LAR: { name: 'SoFi Stadium', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Rams', file: 'stadium-sofi.js', fn: 'SOFIR3D',
     sweep: [[4.0, [-320, 150, 60, 60, 128, 0, 66], [-230, 112, 40, 60, 134, 0, 58]], [3.4, [120, 14, 64, -40, 128, -60, 74], [20, 20, 70, -110, 122, -130, 72]]] },
   LAC: { name: 'SoFi Stadium ', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Chargers', file: 'stadium-sofi.js', fn: 'SOFIC3D',   // the space at the end of the name tells the Chargers' dressing from the Rams'
