@@ -101,6 +101,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // STADFRESH -- the 3D files (the stadium list, stadiums, arenas, parks, football): always ask GitHub
+  // whether there is a newer one, so an upload shows on the next open. Unchanged files are not downloaded
+  // again. With no signal, whatever the phone still holds is used.
+  if (url.origin === self.location.origin && /\/(stadiums|stadium-[^\/]+|arenas?-[^\/]+|park-[^\/]+|parks-3d|football-3d)\.js$/.test(url.pathname)) {
+    event.respondWith(fetch(request.url, { cache: 'no-cache' }).catch(() => fetch(request)));
+    return;
+  }
+
   // Cache-first for static assets (fonts, images, etc.)
   event.respondWith(
     caches.match(request).then(cached => {
