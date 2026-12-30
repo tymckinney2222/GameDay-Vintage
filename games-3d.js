@@ -2684,7 +2684,7 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
   window._b3club = CLUB;
   var DOME = { TB: 1, TEX: 1 }, PARKED = { ARI: 1, HOU: 1, MIA: 1, MIL: 1, SEA: 1, TOR: 1 }, TURF = { TB: 1, TOR: 1, ARI: 1, MIA: 1, TEX: 1 };
   // P: { ab, name, city, park, art, seat, col, big }
-  window.B3PARK = function (tod, P) { if (P && P.park && P.park.park === 'Hodgetown') { var h9 = window.HODGE(tod === 'dusk' ? 'sunset' : tod, null, { lite: 1, D: P.D, H: P.H }); h9.C.P = P; return h9; }
+  window.B3PARK = function (tod, P) { var mk9 = P && P.park && window.PARK3D && PARK3D.mk && PARK3D.mk[P.park.park]; if (mk9) { var s9 = mk9(tod === 'dusk' ? 'sunset' : tod, null, { lite: 1, D: P.D, H: P.H }); s9.C.P = P; return s9; } if (P && P.park && P.park.park === 'Hodgetown') { var h9 = window.HODGE(tod === 'dusk' ? 'sunset' : tod, null, { lite: 1, D: P.D, H: P.H }); h9.C.P = P; return h9; }
     P.park.H9 = P.H; var S = window.COORS(tod); if (P.park.park === 'Coors Field') { S = window.COORSF(tod === 'dusk' ? 'sunset' : tod, null, { lite: 1, D: P.D, H: P.H }); S.C.P = P; return S; }
     var C = S.C, k = CLUB[P.ab] && P.big ? CLUB[P.ab] : null, col = k && P.ab !== 'PIT' && P.ab !== 'SF' && P.ab !== 'BAL' ? (P.ab === 'ARI' ? '#a71930' : P.ab === 'CWS' || P.ab === 'CHW' ? '#26262c' : P.ab === 'MIA' ? '#0077b6' : k[0]) : P.col, c2 = k ? k[6] : '#c9ccd2', d = P.park.d, art = P.art || {}, i, nm = String(P.name || '').toUpperCase(), ct = String(P.city || '').toUpperCase(), DN = [0, 9, 18, 27, 36, 45, 54, 63, 72, 81, 90];
     C.noBack = P.ab === 'LAD' || P.ab === 'KC'; C.P = P; C.col = col; C.col2 = c2; C.build = stadium; C.wall = k ? k[4] : '#1f4a34'; C.rail = C.wall; C.face = k ? k[5] : '#7d5a48'; (function () { var n = parseInt(C.face.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, m = (r + g + b) / 3 * .92; C.face = '#' + [r, g, b].map(function (v) { v = Math.round(v * .62 + m * .38); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); })(); C.seat = P.seat || (k ? shHex(k[0], .95) : '#22483a'); C.mow = art.mow === 'stripe' ? 1 : 0;
@@ -2827,6 +2827,8 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
     g.add(G.mesh(mt.conc)); if (L.p.length) { g.add(L.mesh(mt.glowm)); } if (lamps.p.length) { g.add(lamps.mesh(mt.glowm)); }
   }
 
+  // what a ballpark in a file of its own builds with
+  window.B3KIT = function () { return { T3: T3, F: F, U: U, NOI: NOI, PK: PK, V: V, lin: lin, cvs: cvs, ctex: ctex, Geo: Geo, clamp: clamp, mix: mix, smooth: smooth, hyp: hyp, seed: seed, rnd: rnd, at: at, ribbon: ribbon, mats: mats, glow: glow }; };
   // ==================== COORS FIELD, Denver: built by hand from photographs and the seating chart. Feet; x right, y to centre field ====================
   window.COORSF = function (tod, IM, op) {
     op = op || {}; var S = window.COORS(tod === 'sunset' ? 'dusk' : tod), C = S.C, D = [], H = [], a, i, L = [[0, 347], [237, 347], [343, 249], [334, 170], [353.6, 56], [350, 0]];
@@ -3329,6 +3331,7 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
   BK.ring = function (x, y, r, col, op) { if (!RG9 || RG9.parent !== sc) { RG9 = new T3.Mesh(new T3.RingBufferGeometry(.86, 1, 48), new T3.MeshBasicMaterial({ transparent: true, depthWrite: false, side: T3.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4 })); RG9.rotation.x = -PI / 2; sc.add(RG9); } RG9.visible = op > 0; if (op > 0) { RG9.position.set(x * F, .05, -y * F); RG9.scale.setScalar(r * F); RG9.material.color.set(col); RG9.material.opacity = op; } };
   // fireworks over the big board: every spark is one point in a single mesh
   var FW = null, FN9 = 9, FS = 64; BK.fire = function (on, t) {
+    if (PK && PK.pier) { PK.jets.forEach(function (j) { j.visible = !!on; }); }
     if (!FW || FW.parent !== sc) { if (!on) { return; } var g = new T3.BufferGeometry(), n = FN9 * FS, m; g.setAttribute('position', new T3.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('color', new T3.BufferAttribute(new Float32Array(n * 3), 3)); m = new T3.PointsMaterial({ size: 1.5, map: ctex(cvs(64, 64, function (x) { var q = x.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, '#ffffff'); q.addColorStop(.25, 'rgba(255,255,255,.75)'); q.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); })), vertexColors: T3.VertexColors, transparent: true, depthWrite: false, blending: T3.AdditiveBlending, fog: false }); FW = new T3.Points(g, m); FW.frustumCulled = false; FW.B = []; for (var i = 0; i < FN9; i++) { FW.B.push({ t: -1, d: [] }); } sc.add(FW); }
     FW.visible = on; if (!on) { FW.on = 0; return; } if (!FW.on) { FW.on = 1; FW.B.forEach(function (b, i) { b.t = t + i * .19; b.n = 0; }); }
     var P9 = FW.geometry.attributes.position.array, C9 = FW.geometry.attributes.color.array, q = BK.boardAt(), PAL = [[1, .35, .3], [1, .85, .3], [.45, .7, 1], [.5, 1, .55], [.85, .5, 1], [1, 1, 1]]; FW.B.forEach(function (b, i) {
