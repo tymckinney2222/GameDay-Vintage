@@ -1,6 +1,6 @@
 // GameDay: the list of stadiums built in 3D. A new stadium needs only its own file and this one.
 // file: what holds it, fn: the builder inside, sweep: the opening shots in GameDay Football ([seconds, from, to]; each is where the camera is, what it looks at, the lens)
-window.GD_STADIUMS = { v: 'bp156', NFL: {
+window.GD_STADIUMS = { v: 'bp160', NFL: {
   DEN: { name: 'Empower Field', title: 'Empower Field at Mile High', city: 'Denver, Colorado', club: 'Broncos', file: 'stadium-empower.js', fn: 'EMPOWER3D',
     sweep: [[3.4, [-300, 124, 90, 200, 56, 0, 62], [-190, 84, 44, 390, 104, 30, 52]], [3.4, [130, 13, -70, -40, 96, 230, 62], [-30, 16, -76, -120, 110, 230, 66]]] },
   ATL: { name: 'Mercedes-Benz Stadium', title: 'Mercedes-Benz Stadium', city: 'Atlanta, Georgia', club: 'Falcons', file: 'stadium-mercedes.js', fn: 'MBS3D',
@@ -18,6 +18,16 @@ window.GD_STADIUMS = { v: 'bp156', NFL: {
   DAL: { name: 'AT&T Stadium', title: 'AT&T Stadium', city: 'Arlington, Texas', club: 'Cowboys', file: 'stadium-att.js', fn: 'DALLAS3D',
     sweep: [[4.0, [-310, 150, 150, 60, 120, -10, 66], [-210, 120, 150, 40, 122, 0, 52]], [3.6, [170, 16, 60, -40, 150, -40, 74], [60, 22, 74, -60, 120, -150, 72]]] },
   CHI: { name: 'Soldier Field', title: 'Soldier Field', city: 'Chicago, Illinois', club: 'Bears', file: 'stadium-soldier.js', fn: 'SOLDIER3D',
-    sweep: [[4.0, [300, 150, -70, -330, 96, 60, 62], [180, 96, -30, -380, 116, -10, 48]], [3.4, [120, 14, -66, -60, 92, 210, 70], [20, 20, -72, -150, 104, 220, 68]]] }
+    sweep: [[4.0, [300, 150, -70, -330, 96, 60, 62], [180, 96, -30, -380, 116, -10, 48]], [3.4, [120, 14, -66, -60, 92, 210, 70], [20, 20, -72, -150, 104, 220, 68]]] },
+  BUF: { name: 'Highmark Stadium', title: 'Highmark Stadium', city: 'Orchard Park, New York', club: 'Bills', file: 'stadium-highmark.js', fn: 'BUFFALO3D',
+    sweep: [[4.0, [300, 150, 60, -330, 96, 0, 64], [170, 92, 30, -336, 104, 0, 46]], [3.4, [120, 14, 64, -60, 100, -210, 72], [20, 20, 70, -150, 112, -200, 70]]] },
+  MIN: { name: 'U.S. Bank Stadium', title: 'U.S. Bank Stadium', city: 'Minneapolis, Minnesota', club: 'Vikings', file: 'stadium-usbank.js', fn: 'USBANK3D',
+    sweep: [[4.0, [290, 140, 90, -330, 104, 0, 66], [120, 82, 40, -420, 116, 20, 52]], [3.4, [130, 14, 64, -60, 120, -150, 74], [20, 20, 70, -190, 126, -130, 70]]] },
+  TB: { name: 'Raymond James Stadium', title: 'Raymond James Stadium', city: 'Tampa, Florida', club: 'Buccaneers', file: 'stadium-rayjay.js', fn: 'RAYJAY3D',
+    sweep: [[4.0, [-270, 150, -120, 300, 60, 40, 60], [90, 70, 10, 316, 70, 58, 46]], [3.4, [120, 14, -64, -40, 104, 220, 70], [20, 20, -70, -140, 118, 210, 68]]] },
+  LAR: { name: 'SoFi Stadium', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Rams', file: 'stadium-sofi.js', fn: 'SOFIR3D',
+    sweep: [[4.0, [-320, 150, 60, 60, 128, 0, 66], [-230, 112, 40, 60, 134, 0, 58]], [3.4, [120, 14, 64, -40, 128, -60, 74], [20, 20, 70, -110, 122, -130, 72]]] },
+  LAC: { name: 'SoFi Stadium ', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Chargers', file: 'stadium-sofi.js', fn: 'SOFIC3D',   // the space at the end of the name tells the Chargers' dressing from the Rams'
+    sweep: [[4.0, [-320, 150, 60, 60, 128, 0, 66], [-230, 112, 40, 60, 134, 0, 58]], [3.4, [120, 14, 64, -40, 128, -60, 74], [20, 20, 70, -110, 122, -130, 72]]] }
 } };
 if (window._gdStadiums) { try { _gdStadiums(); } catch (e) {} }
