@@ -15754,8 +15754,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         apexAtWall = h.d > wall ? (h.d - wall) * Math.tan(rad) * 0.55 + 3 : 0;
       if (h.d > wall && apexAtWall > wh) {
         res = 'HR';
-        text = 'HOME RUN!';
-        sub = Math.round(h.d) + ' FEET TO ' + DIRN(h.a);
+        text = wetHR(h) ? 'SPLASH HIT!' : 'HOME RUN!';
+        sub = Math.round(h.d) + ' FEET ' + (wetHR(h) ? 'INTO MCCOVEY COVE' : 'TO ' + DIRN(h.a));
         segs.push({
           t0: 0,
           t1: hang0 + 0.3,
@@ -17402,6 +17402,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       moved: moved
     };
   }
+  // Oracle Park: over the wall, over the walk and into the water
+  function wetHR(h) { var r = ((h.a || 0) + 45) * Math.PI / 180, d = (h.d || 0) * 1.05, u = Math.sin(r) * d, v = Math.cos(r) * d; return !!(park && park.park === 'Oracle Park' && u > 374 + 0.2 * v && v < 330); }
   function applyPlay(res, h, text, pl) {
     var bt = batter();
     var sub2 = '';
@@ -17452,7 +17454,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         big: big,
         p: bt,
         Tm: batT(),
-        title: walk ? 'WALK-OFF!' : pl.runs === 4 ? 'GRAND SLAM' : 'HOME RUN',
+        title: walk ? 'WALK-OFF!' : pl.runs === 4 ? 'GRAND SLAM' : h && wetHR(h) ? 'SPLASH HIT' : 'HOME RUN',
         line: (sB ? 'No. ' + (sn0 + bt.hr) + ' of the season' : bt.hr > 1 ? 'His ' + nth(bt.hr) + ' of the game' : pl.runs + (pl.runs === 1 ? ' run scores' : ' runs score')) + (h && h.d ? ' · ' + Math.round(h.d) + ' ft' : ''),
         score: lbl(G.T[0].ab) + ' ' + (me === 0 ? us : them) + '   ' + lbl(G.T[1].ab) + ' ' + (me === 1 ? us : them)
       }, fin);
@@ -19802,6 +19804,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       b3Need();
       return false;
     }
+    if (!b3cv && W._pk3Hold) { var pn9 = ''; try { pn9 = b3Park().park.park; } catch (eP9) {} if (W._pk3Hold(pn9)) return false; }   // the park's own file first
     // 0 pictures still loading, 1 building, 2 ready
     var i, T;
     if (b3 && b3.g !== G && b3.pkk !== b3ParkAb() + '|' + !!G.omaha) b3End();
