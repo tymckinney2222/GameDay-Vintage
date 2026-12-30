@@ -1,6 +1,6 @@
 // GameDay: the list of stadiums built in 3D. A new stadium needs only its own file and this one.
 // file: what holds it, fn: the builder inside, sweep: the opening shots in GameDay Football ([seconds, from, to]; each is where the camera is, what it looks at, the lens)
-window.GD_STADIUMS = { v: 'bp174', NFL: {
+window.GD_STADIUMS = { v: 'bp178', NFL: {
   DEN: { name: 'Empower Field', title: 'Empower Field at Mile High', city: 'Denver, Colorado', club: 'Broncos', file: 'stadium-empower.js', fn: 'EMPOWER3D',
     sweep: [[3.4, [-300, 124, 90, 200, 56, 0, 62], [-190, 84, 44, 390, 104, 30, 52]], [3.4, [130, 13, -70, -40, 96, 230, 62], [-30, 16, -76, -120, 110, 230, 66]]] },
   ATL: { name: 'Mercedes-Benz Stadium', title: 'Mercedes-Benz Stadium', city: 'Atlanta, Georgia', club: 'Falcons', file: 'stadium-mercedes.js', fn: 'MBS3D',
@@ -53,9 +53,18 @@ window.GD_STADIUMS = { v: 'bp174', NFL: {
     sweep: [[4.0, [-300, 150, 80, 300, 76, 0, 68], [-130, 88, 40, 346, 104, 0, 60]], [3.4, [120, 14, 64, 40, 130, -190, 78], [20, 20, 70, -200, 130, -180, 72]]] },
   CIN: { name: 'Paycor Stadium', title: 'Paycor Stadium', city: 'Cincinnati, Ohio', club: 'Bengals', file: 'stadium-paycor.js', fn: 'CIN3D',
     sweep: [[4.0, [-300, 146, 80, 300, 84, -20, 68], [-120, 84, 50, 350, 120, -30, 56]], [3.4, [120, 14, 64, 40, 130, -190, 78], [20, 20, 70, 220, 112, -210, 72]]] },
+  CLE: { name: 'Huntington Bank Field', title: 'Huntington Bank Field', city: 'Cleveland, Ohio', club: 'Browns', file: 'stadium-huntington.js', fn: 'CLE3D',
+    sweep: [[4.0, [300, 146, 80, -300, 84, -20, 68], [120, 84, 50, -360, 108, 0, 56]], [3.4, [120, 14, 64, 40, 130, -190, 78], [20, 20, 70, -200, 128, -190, 72]]] },
+  HOU: { name: 'Reliant Stadium', title: 'Reliant Stadium', city: 'Houston, Texas', club: 'Texans', file: 'stadium-reliant.js', fn: 'HOU3D',
+    sweep: [[4.0, [-270, 122, 50, 300, 96, 0, 68], [-110, 78, 40, 330, 110, 0, 58]], [3.4, [130, 14, -64, -40, 130, 180, 78], [30, 20, -70, -170, 130, 170, 74]]] },
+  TEN: { name: 'Nissan Stadium', title: 'Nissan Stadium', city: 'Nashville, Tennessee', club: 'Titans', file: 'stadium-nissan.js', fn: 'TEN3D',
+    sweep: [[4.0, [-300, 146, 80, 300, 84, -20, 68], [-120, 84, 50, 360, 110, 0, 56]], [3.4, [120, 14, 64, 40, 134, -190, 78], [20, 20, 70, -200, 130, -190, 72]]] },
+  WSH: { name: 'Northwest Stadium', title: 'Northwest Stadium', city: 'Landover, Maryland', club: 'Commanders', file: 'stadium-northwest.js', fn: 'WSH3D',
+    sweep: [[4.0, [-300, 146, 80, 300, 84, -20, 68], [-120, 84, 50, 350, 120, -30, 56]], [3.4, [120, 14, 64, 40, 130, -190, 78], [20, 20, 70, 220, 112, -210, 72]]] },
   LAR: { name: 'SoFi Stadium', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Rams', file: 'stadium-sofi.js', fn: 'SOFIR3D',
     sweep: [[4.0, [-320, 150, 60, 60, 128, 0, 66], [-230, 112, 40, 60, 134, 0, 58]], [3.4, [120, 14, 64, -40, 128, -60, 74], [20, 20, 70, -110, 122, -130, 72]]] },
   LAC: { name: 'SoFi Stadium ', title: 'SoFi Stadium', city: 'Inglewood, California', club: 'Chargers', file: 'stadium-sofi.js', fn: 'SOFIC3D',   // the space at the end of the name tells the Chargers' dressing from the Rams'
     sweep: [[4.0, [-320, 150, 60, 60, 128, 0, 66], [-230, 112, 40, 60, 134, 0, 58]], [3.4, [120, 14, 64, -40, 128, -60, 74], [20, 20, 70, -110, 122, -130, 72]]] }
 } };
+GD_STADIUMS.NFL.WAS = GD_STADIUMS.NFL.WSH;   // the app's live views fold WSH into WAS
 if (window._gdStadiums) { try { _gdStadiums(); } catch (e) {} }
