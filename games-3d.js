@@ -3230,8 +3230,8 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
   var IX = {}, OFF = []; BN.forEach(function (n, i) { IX[n] = i; OFF.push(PAR[i] < 0 ? REST[i] : [REST[i][0] - REST[PAR[i]][0], REST[i][1] - REST[PAR[i]][1], REST[i][2] - REST[PAR[i]][2]]); }); OFF[IX.neck] = [OFF[IX.neck][0], OFF[IX.neck][1] - .045, OFF[IX.neck][2]]; OFF[IX.head] = [OFF[IX.head][0], OFF[IX.head][1], OFF[IX.head][2] + .012];
   var SEG = {}; [['thR', 'shR', 'ftR'], ['thL', 'shL', 'ftL'], ['uaR', 'faR', 'haR'], ['uaL', 'faL', 'haL']].forEach(function (q) { var a = REST[IX[q[0]]], b = REST[IX[q[1]]], c = REST[IX[q[2]]], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - b[0], c[1] - b[1], c[2] - b[2]], leg = q[0].charAt(0) === 't', rp = [0, 0, leg ? 1 : -1]; SEG[q[0]] = { a: len(u), b: len(v), qu: qc(qb(u, rp)).slice(0, 4), qv: qc(qb(v, rp)).slice(0, 4), l: q[1], e: q[2] }; });
   function fk(me, i, lq) { var p = PAR[i], P = me.WP[p], Qp = me.WQ[p], o = qv(Qp, OFF[i]), w = qm(Qp, lq), a = me.WP[i], b = me.WQ[i]; a[0] = P[0] + o[0]; a[1] = P[1] + o[1]; a[2] = P[2] + o[2]; b[0] = w[0]; b[1] = w[1]; b[2] = w[2]; b[3] = w[3]; me.B[BN[i]].quaternion.set(lq[0], lq[1], lq[2], lq[3]); }
-  function lk(me, u, tgt, pole, p2) {
-    var S = SEG[u], iu = IX[u], il = IX[S.l], ie = IX[S.e], p = PAR[iu], o = qv(me.WQ[p], OFF[iu]), A = A4(me.WP[p][0] + o[0], me.WP[p][1] + o[1], me.WP[p][2] + o[2], 1), D = sub(tgt, A), l = len(D), d = clamp(l, .16, (S.a + S.b) * .998); nrm(D); var c = (S.a * S.a + d * d - S.b * S.b) / (2 * S.a * d), h = S.a * Math.sqrt(Math.max(0, 1 - c * c)), P = nrm(add(pole, D, -dot(pole, D))), K = add(add(A, D, S.a * c), P, h), E = add(A, D, d);
+  function lk(me, u, tgt, pole, p2, rl) {
+    var S = SEG[u], iu = IX[u], il = IX[S.l], ie = IX[S.e], p = PAR[iu], o = qv(me.WQ[p], OFF[iu]), A = A4(me.WP[p][0] + o[0], me.WP[p][1] + o[1], me.WP[p][2] + o[2], 1), D = rl ? A4(tgt[0], tgt[1], tgt[2], 1) : sub(tgt, A), l = len(D), d = clamp(l, .16, (S.a + S.b) * .998); nrm(D); var c = (S.a * S.a + d * d - S.b * S.b) / (2 * S.a * d), h = S.a * Math.sqrt(Math.max(0, 1 - c * c)), P = nrm(add(pole, D, -dot(pole, D))), K = add(add(A, D, S.a * c), P, h), E = add(A, D, d);
     fk(me, iu, qm(qc(me.WQ[p]), qm(qb(sub(K, A), P), S.qu))); fk(me, il, qm(qc(me.WQ[iu]), qm(qb(sub(E, K), p2 || P), S.qv))); fk(me, ie, A4(0, 0, 0, 1)); return E;
   }
 
@@ -3298,7 +3298,7 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
     var s = k.s, e = k.e; fk(o, 1, qe(s[0] * .5 * D, s[1] * .5 * D, s[2] * .5 * D)); fk(o, 2, qe(s[0] * .5 * D, s[1] * .5 * D, s[2] * .5 * D)); fk(o, 3, qe(e[0] * .45 * D, e[1] * .5 * D, e[2] * .5 * D)); fk(o, 4, qe(e[0] * .55 * D, e[1] * .5 * D, e[2] * .5 * D));
     [['L', k.fl], ['R', k.fr]].forEach(function (f) { var a = f[1], pl = a.k || [Math.sin(a.y * D), .0, Math.cos(a.y * D)], fq = qe((a.t || 0) * D, a.y * D, 0), fi = IX['ft' + f[0]]; lk(o, 'th' + f[0], a.p, pl); fk(o, fi, qm(qc(o.WQ[PAR[fi]]), fq)); });
     if (k.bat && o.bat) { var kb = k.bat.k, d = nrm(A4(k.bat.d[0], k.bat.d[1], k.bat.d[2], 1)); [['L', k.lh ? .17 : .075], ['R', k.lh ? .075 : .17]].forEach(function (f) { var c = add(kb, d, f[1]), i = IX['ua' + f[0]], pr = PAR[i], o9 = qv(o.WQ[pr], OFF[i]), S = A4(o.WP[pr][0] + o9[0], o.WP[pr][1] + o9[1], o.WP[pr][2] + o9[2], 1), t = c, z; for (z = 0; z < 3; z++) { lk(o, 'ua' + f[0], t, k['p' + f[0]]); var fa = o.WP[IX['fa' + f[0]]], u = nrm(sub(c, fa)); t = add(c, u, -.078); } lk(o, 'ua' + f[0], t, k['p' + f[0]]); hand(o, f[0], d); }); o.bat.position.set(kb[0], kb[1], kb[2]); o.bat.quaternion.setFromUnitVectors(V(0, 1, 0), V(d[0], d[1], d[2])); }
-    else { [['L', k.L, k.pL, k.gL], ['R', k.R, k.pR, k.gR]].forEach(function (f) { lk(o, 'ua' + f[0], f[1], f[2]); if (f[3]) { hand(o, f[0], f[3]); } }); }
+    else { [['L', k.L, k.pL, k.gL], ['R', k.R, k.pR, k.gR]].forEach(function (f) { lk(o, 'ua' + f[0], f[1], f[2], null, k.rl); if (f[3]) { hand(o, f[0], f[3]); } }); }
   }
   var POSE = {
     stance: { p: [-.05, .885, -.02], h: [10, -8, 0], s: [16, -14, 3], e: [2, 82, 4], fl: { p: [.33, .095, .03], y: 28 }, fr: { p: [-.34, .095, -.02], y: -6 }, bat: { k: [-.30, 1.33, .20], d: [-.30, .86, -.36] }, pL: [.25, -1, .45], pR: [-1, -.25, -.35] },
@@ -3354,6 +3354,47 @@ C.signs = [{ a: 3.4, t: '347', w: 13, h: 7 }, { a: 27, t: '390', w: 13, h: 5.6 }
   };
   BK.size = function (w, h, r) { R3.setPixelRatio(r); R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   BK.look = function (p, t, f, sx) { cam.position.set(p[0], p[1], p[2]); cam.fov = f; cam.updateProjectionMatrix(); cam.lookAt(t[0], t[1], t[2]); cam.updateMatrixWorld(); };
+  // ---- the delivery. x runs to the plate, z to his throwing side once he has turned; arms are given bone by bone from the shoulder so they never fold into him
+  // each row: time, hips, hip turn, back, head, front foot, back foot, glove arm (upper, fore), throwing arm (upper, fore)
+  var DK = null, DN = 0, ft9 = function (x, y, z, w, t, a, b, c) { return [x, y, z, w, t, a, b, c]; };
+  function rows(S) {   // S: where his arms are when the hands are together
+    var L0 = S[0], L1 = S[1], R0 = S[2], R1 = S[3], bk = ft9(-.13, .095, 0, 0, 0, .1, 0, 1), sq = ft9(1.12, .095, -.10, 84, 0, 1, 0, 0), K = [
+      [0, [0, .955, 0], [0, -4, 0], [4, 0, 0], [4, 86, 0], ft9(.15, .095, .02, 4, 0, .1, 0, 1), bk, L0, L1, R0, R1],
+      [.24, [-.05, .950, 0], [0, -8, 0], [5, -4, 0], [4, 88, 0], ft9(.12, .36, .14, 4, 14, .2, .4, 1), bk, L0, L1, R0, R1],
+      [.42, [-.05, .950, 0], [-3, -16, 0], [9, -8, 0], [4, 92, 0], ft9(.10, .60, .24, 2, 26, .1, .6, 1), bk, L0, L1, R0, R1],
+      [.58, [.10, .885, 0], [2, -8, -3], [6, -8, 4], [2, 92, 0], ft9(.42, .34, .14, 24, 4, .5, .4, 1), ft9(-.13, .095, 0, 4, 0, .5, 0, 1), [.72, -.42, .48], [.62, .30, .45], [-.42, -.88, .14], [-.30, -.92, .20]],
+      [.69, [.34, .800, 0], [4, 12, -3], [2, -20, 8], [2, 88, 0], ft9(.86, .17, .02, 52, -10, .9, .3, .6), ft9(-.13, .105, 0, 14, 8, .7, 0, .8), [.92, .06, .18], [.90, .34, .05], [-.92, -.30, .10], [-.72, -.55, .30]],
+      [.77, [.50, .745, 0], [6, 40, -2], [-4, -14, 8], [4, 60, 0], ft9(1.12, .095, -.06, 80, 0, 1, 0, .1), ft9(-.10, .14, .02, 34, 32, .9, -.2, .5), [.86, .04, -.16], [.86, .30, .20], [-.80, .06, .56], [-.40, .86, .20]],
+      [.87, [.62, .735, 0], [10, 74, 0], [-6, 8, -8], [6, 10, 4], sq, ft9(-.02, .20, .04, 58, 52, 1, -.4, .1), [.36, -.62, -.50], [.60, .60, .34], [.02, .22, .96], [-.72, .60, .14]],
+      [.95, [.69, .745, 0], [18, 86, 0], [22, 10, -14], [-14, -4, 8], sq, ft9(.10, .27, .06, 70, 62, 1, -.6, 0), [-.02, -.84, -.42], [.72, .52, .42], [.58, .36, .72], [.80, .56, .20]],
+      [1.02, [.74, .755, 0], [28, 92, 0], [36, 14, -10], [-28, -6, 6], sq, ft9(.22, .36, .08, 76, 68, 1, -.6, 0), [-.24, -.80, -.46], [.66, .30, .52], [.80, -.12, .54], [.90, -.34, .10]],
+      [1.12, [.80, .765, -.01], [40, 98, 0], [42, 18, -4], [-44, -12, 2], sq, ft9(.40, .46, .14, 80, 72, 1, -.4, 0), [-.50, -.62, -.52], [.40, -.30, .62], [.76, -.60, .08], [.56, -.74, -.36]],
+      [1.28, [.86, .775, -.02], [42, 104, 0], [42, 20, 0], [-46, -18, 0], sq, ft9(.68, .42, .24, 84, 56, 1, -.1, .1), [-.52, -.62, -.50], [.34, -.50, .56], [.60, -.72, -.36], [.10, -.66, -.72]],
+      [1.50, [.94, .800, .03], [32, 98, 0], [32, 10, 0], [-40, -12, 0], sq, ft9(1.04, .20, .30, 88, 18, 1, .1, .1), [-.18, -.88, -.36], [.66, -.42, .30], [.48, -.84, -.18], [.42, -.76, -.46]],
+      [1.74, [1.00, .815, .08], [24, 90, 0], [24, 0, 0], [-32, 0, 0], sq, ft9(1.10, .095, .28, 92, 0, 1, 0, .1), [.14, -.94, -.22], [.88, -.18, .26], [.24, -.93, .16], [.86, -.24, -.26]],
+      [2.25, [1.06, .930, .09], [6, 90, 0], [8, 0, 0], [-10, 0, 0], sq, ft9(1.10, .095, .28, 92, 0, 1, 0, .1), [.08, -.97, -.18], [.72, -.55, .22], [.02, -.98, .16], [.46, -.86, -.06]],
+      [2.60, [.92, .945, .08], [2, 66, 0], [4, 0, 0], [-2, 22, 0], sq, ft9(.88, .20, .24, 66, 22, .9, .1, .4), [.10, -.97, -.10], [.62, -.66, .26], [-.12, -.98, .12], [.24, -.94, .10]],
+      [2.90, [.72, .945, .06], [2, 44, 0], [4, 0, 0], [-2, 42, 0], ft9(1.06, .15, -.08, 70, 30, .9, .1, .3), ft9(.52, .095, .14, 40, 0, .7, 0, .7), [.14, -.97, .04], [.52, -.72, .34], [-.14, -.98, .06], [.10, -.95, .24]],
+      [3.20, [.44, .950, .04], [1, 24, 0], [4, 0, 0], [0, 60, 0], ft9(.56, .20, .02, 30, 18, .6, .2, .8), ft9(.46, .12, .13, 34, 14, .6, 0, .8), [.18, -.96, .08], [.30, -.60, .60], [-.14, -.98, .04], [.10, -.90, .36]],
+      [3.50, [.18, .950, .01], [0, 8, 0], [4, 0, 0], [2, 78, 0], ft9(.34, .095, .02, 14, 0, .3, 0, 1), ft9(-.02, .17, .04, 8, 18, .2, .2, 1), [.22, -.94, .10], [-.10, -.30, .90], [-.16, -.96, .06], [.24, -.50, .78]],
+      [3.80, [.04, .955, 0], [0, -2, 0], [4, 0, 0], [4, 84, 0], ft9(.24, .15, .03, 8, 10, .1, .1, 1), bk, L0, L1, R0, R1],
+      [4.05, [0, .955, 0], [0, -4, 0], [4, 0, 0], [4, 86, 0], ft9(.15, .095, .02, 4, 0, .1, 0, 1), bk, L0, L1, R0, R1]], i, j, q, n, c;
+    for (i = 0; i < K.length; i++) { q = []; for (j = 1; j < K[i].length; j++) { q = q.concat(K[i][j]); } K[i] = { t: K[i][0], v: q }; }
+    n = K[0].v.length; for (i = 0; i < K.length; i++) { K[i].m = []; for (c = 0; c < n; c++) {   // slopes that never overshoot, so a planted foot stays planted
+      if (!i || i === K.length - 1) { K[i].m.push(0); continue; } var a = K[i - 1], b = K[i], d = K[i + 1], h0 = b.t - a.t, h1 = d.t - b.t, s0 = (b.v[c] - a.v[c]) / h0, s1 = (d.v[c] - b.v[c]) / h1; K[i].m.push(s0 * s1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / s0 + (h1 + 2 * h0) / s1)); } }
+    DN = n; return K;
+  }
+  function uf(m, n) { var a = m.WP[IX['ua' + n]], b = m.WP[IX['fa' + n]], c = m.WP[IX['ha' + n]]; return [nrm(sub(b, a)).slice(0, 3), nrm(sub(c, b)).slice(0, 3)]; }
+  function deliver(m, t, lh) {   // t: seconds since he began
+    if (!DK) { pose(m, POSE.pset); DK = rows(uf(m, 'L').concat(uf(m, 'R'))); }
+    var i = 0, c, q = [], e = DK[DK.length - 1].t; t = clamp(t, 0, e); while (i < DK.length - 2 && t > DK[i + 1].t) { i++; }
+    var A = DK[i], B = DK[i + 1], h = B.t - A.t, u = (t - A.t) / h, u2 = u * u, u3 = u2 * u; for (c = 0; c < DN; c++) { q.push((2 * u3 - 3 * u2 + 1) * A.v[c] + (u3 - 2 * u2 + u) * h * A.m[c] + (3 * u2 - 2 * u3) * B.v[c] + (u3 - u2) * h * B.m[c]); }
+    var V3 = function (j) { return [q[j], q[j + 1], q[j + 2]]; }, F8 = function (j) { return { p: V3(j), y: q[j + 3], t: q[j + 4], k: V3(j + 5) }; }, arm = function (n, j, base) { var U = nrm(V3(j).concat(1)), F = nrm(V3(j + 3).concat(1)), S = SEG['ua' + n], g = [0, 1, 2]; return [g.map(function (z) { return U[z] * S.a + F[z] * S.b; }), g.map(function (z) { return U[z] - F[z] + base[z] * .12; })]; }, l = arm('L', 28, [0, -1, -.2]), r = arm('R', 34, [0, -.6, .8]);
+    var k = { p: V3(0), h: V3(3), s: V3(6), e: V3(9), fl: F8(12), fr: F8(20), L: l[0], pL: l[1], R: r[0], pR: r[1] }; if (lh) { k = mir(k); } k.rl = 1; return k;
+  }
+  // the same, with his arms given as places so it can be eased into and out of the other stances; hand is where the ball sits, feet in the park
+  BK.pitch = function (m, t, lh) { var k = deliver(m, t, lh), q; pose(m, k); ['L', 'R'].forEach(function (z) { q = m.WP[IX['ha' + z]]; k[z] = [q[0], q[1], q[2]]; }); k.rl = 0; return k; };
+  BK.hand = function (m, lh) { var n = lh ? 'L' : 'R', a = m.WP[IX['fa' + n]], b = m.WP[IX['ha' + n]], u = nrm(sub(b, a)); return [b[0] + u[0] * .13, b[1] + u[1] * .13, b[2] + u[2] * .13]; };
   BK.man = function (K, T, gear, lo) { var m = man(K, T, gear, lo); sc.add(m.g); return m; }; BK.pose = pose; BK.POSE = POSE; BK.mir = mir; BK.mixP = mixP; BK.seq = seq; BK.runPose = runPose; BK.wear = wear; BK.detail = detail; BK.toss = toss; BK.dirty = dirty; BK.drop = drop; BK.edge = edge; BK.F = F; BK.ctex = ctex; BK.PK = function () { return PK; }; BK.glow = glow; 
   var PJ = V(); BK.proj = function (x, y, z) { PJ.set(x * F, z * F, -y * F).applyMatrix4(cam.matrixWorldInverse); var d = -PJ.z; PJ.applyMatrix4(cam.projectionMatrix); return { x: (PJ.x + 1) / 2, y: (1 - PJ.y) / 2, d: d }; };
   // the ball, the streak behind it, and the ring where it is coming down (feet)

@@ -19272,7 +19272,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           beard: false
         } : lookB(p),
         K = role === 'ump' ? b3.uk : b3.kit[T === G.T[0] ? 0 : 1],
-        lh = role !== 'ump' && armOf(p) === 'L';
+        lh = role !== 'ump' && role !== 'C' && armOf(p) === 'L';
       m = b3.men[id] = W.BK.man({
         nm: (p.sn || '').toUpperCase(),
         no: role === 'ump' ? '' : String(p.num),
@@ -19311,6 +19311,30 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     B.wear(m, wear);
     m.K9 = !rate || !m.K9 || fresh || !!m.K9.bat !== !!k.bat ? k : B.mixP(m.K9, k, 1 - Math.exp(-rate * dt));
     B.pose(m, m.K9);
+  }
+  // where the ball sits in a man's throwing hand, in feet on the field
+  function b3Hold(m) {
+    var c = Math.cos(m.yw),
+      s = Math.sin(m.yw),
+      h = W.BK.hand(m, m.lh),
+      q = 0.965 / 0.3048,
+      g = m.g.position;
+    return [g.x / 0.3048 + (h[0] * c + h[2] * s) * q, -g.z / 0.3048 - (h[2] * c - h[0] * s) * q, g.y / 0.3048 + h[1] * q];
+  }
+  // a throw: in his hand until he lets go, then eased onto its line
+  function b3Toss(m, tt, rel, thr, ball) {
+    if (!ball) return ball;
+    var h;
+    if (tt < rel) {
+      h = b3Hold(m);
+      thr.h9 = h;
+      return [h[0], h[1], h[2], ball[3], false];
+    }
+    if (!thr.h9) return ball;
+    if (!thr.d9) thr.d9 = [thr.h9[0] - ball[0], thr.h9[1] - ball[1], thr.h9[2] - ball[2]];
+    var e = Math.max(0, 1 - (tt - rel) / 0.22);
+    e *= e;
+    return [ball[0] + thr.d9[0] * e, ball[1] + thr.d9[1] * e, ball[2] + thr.d9[2] * e, ball[3], ball[4]];
   }
   function b3Face(x, y, tx, ty) {
     return Math.atan2(tx - x, -(ty - y));
@@ -20277,12 +20301,25 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       }
       b3Put(m, 0, 58, 0.25, lp ? B.mir(k) : k, 12, 'cap mitt', B.PK().mz * 0.9);
     }else if (onMd) {
-      var tf = ph === 'windup' ? G.pt : ph === 'flight' && G.ball ? 0.5 + G.ball.t : (ph === 'result' || pl) && b3.rel !== undefined ? 1.6 : 0,
-        SQ = [[0, 'pset'], [0.26, 'kick'], [0.41, 'cock'], [0.5, 'throw', 1], [0.74, 'follow']];
+      // pd: how far he is into the delivery, which lets go at .95 and leaves him square and ready to field at 1.74
+      var tf = ph === 'windup' ? G.pt : ph === 'flight' && G.ball ? 0.5 + G.ball.t : (ph === 'result' || pl) && b3.rel !== undefined ? 1.6 : 0;
       if (tf < 1) b3.rel = 1;
-      if (tf < 1.05) {
-        k = B.seq(SQ, tf);
-        b3Put(m, G.pit.x, 59.6, Math.PI / 2 * sd, lp ? B.mir(k) : k, tf ? 0 : 9, 'cap mitt', B.PK().mz);
+      if (tf < 0.5) b3.pd = tf * 1.9;else if (ph === 'flight') b3.pd = 0.45 + tf;else b3.pd = (b3.pd || 1.74) + dt;
+      b3.pd = Math.min(b3.pd, 1.74);
+      if (!(lv && lv.stl) && (tf < 1.05 || !lv || lv.t < 0.5)) {
+        k = B.pitch(m, b3.pd, lp);
+        b3Put(m, G.pit.x, 59.6, Math.PI / 2 * sd, k, tf ? 0 : 9, 'cap mitt', B.PK().mz);
+        // the ball is in his fingers until he lets go, and leaves from there
+        var hp9 = b3Hold(m);
+        if (ph === 'windup' && tf > 0.27) {
+          b3.hp = hp9;
+          ball = [hp9[0], hp9[1], hp9[2], 0.0045, false];
+        } else if (ph === 'flight' && b3.hp && G.ball && ball) {
+          if (!b3.hr || b3.hr[3] !== G.ball) b3.hr = [b3.hp[0], b3.hp[1], b3.hp[2], G.ball, ballX({ t: 0, T: G.ball.T, x0: G.ball.x0, tx: G.ball.tx, brk: G.ball.brk, steer: G.ball.steer }), ballZ(G.ball, 0)];
+          var ez9 = Math.max(0, 1 - G.ball.t / G.ball.T / 0.45);
+          ez9 *= ez9;
+          ball = [ball[0] + (b3.hr[0] - b3.hr[4]) * ez9, ball[1] + (b3.hr[1] - 54.2) * ez9, ball[2] + (b3.hr[2] - b3.hr[5]) * ez9, ball[3], ball[4]];
+        }
       } else if (lv && lv.stl) b3Put(m, G.pit.x + 7.5 * sd * -1, 56, Math.PI, P0.scoop, 9, 'cap mitt', B.PK().mz * 0.3);else b3Put(m, G.pit.x, 57.4, 0, lp ? B.mir(P0.ready) : P0.ready, 9, 'cap mitt', B.PK().mz * 0.8);
     }
     // ---- the fielders
@@ -20332,8 +20369,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         var tt = lv.t - lv.thr.t0,
           r9 = lv.thr.rel,
           yw = b3Face(fx, fy, lv.thr.p1[0], lv.thr.p1[1]);
-        k = B.seq([[0, 'hold'], [r9 * 0.55, 'cock'], [r9, 'throw', 1], [r9 + 0.3, 'follow']], tt);
-        b3Put(m, fx - Math.sin(yw) * 1.6, fy + Math.cos(yw) * 1.6, yw + (m.lh ? 1 : -1) * Math.PI / 2, m.lh ? B.mir(k) : k, 22, wr);
+        k = B.pitch(m, tt < r9 ? 0.60 + 0.35 * tt / r9 : 0.95 + (tt - r9) * 0.8, m.lh);
+        b3Put(m, fx - Math.sin(yw) * 1.6, fy + Math.cos(yw) * 1.6, yw + (m.lh ? 1 : -1) * Math.PI / 2, k, 22, wr);
+        ball = b3Toss(m, tt, r9, lv.thr, ball);
         continue;
       }
       if (mv && m.sp > 4) {
@@ -20393,9 +20431,14 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     if (lv && lv.stl === 'sb') {
       // up out of the crouch and throwing
       var ct9 = lv.thr && lv.thr.p0[1] < 0 ? lv.t - lv.thr.t0 : -1,
+        rc9 = lv.thr && lv.thr.rel || 0.24,
         kb = BASEP(lv.thr ? lv.thr.k : lv.k),
         yc = b3Face(0, -4.5, kb[0], kb[1]);
-      if (ct9 >= 0 && ct9 < 1.1) b3Put(m, 0, -4.2, yc - Math.PI / 2, B.seq([[0, 'hold'], [0.12, 'cock'], [0.24, 'throw', 1], [0.55, 'follow']], ct9), ct9 < 0.1 ? 14 : 0, 'mask pads cmitt');else b3Put(m, 0, -4.8, yc - (ct9 < 0 ? 0.9 : 0), P0.hold, 13, 'mask pads cmitt');
+      if (ct9 >= 0 && ct9 < rc9 + 0.86) {
+        k = B.pitch(m, ct9 < rc9 ? 0.60 + 0.35 * ct9 / rc9 : Math.min(1.74, 0.95 + (ct9 - rc9) * 0.9), false);
+        b3Put(m, 0, -4.2, yc - Math.PI / 2, k, ct9 < 0.1 ? 14 : 24, 'mask pads cmitt');
+        ball = b3Toss(m, ct9, rc9, lv.thr, ball);
+      } else b3Put(m, 0, -4.8, yc - (ct9 < 0 ? 0.9 : 0), P0.hold, 13, 'mask pads cmitt');
     } else if (lv && lv.t > 0.35 && !lv.stl) {
       var toH = lv.bs === 'throw' && lv.thr.k === 4;
       b3Put(m, 0.5, -1.4, Math.PI + (ball ? b3Face(0, 0, ball[0], ball[1]) - Math.PI : 0), toH ? P0.reach : lv.bs === 'held' && lv.holder === -2 ? P0.hold : P0.stand, 8, 'mask pads cmitt');
