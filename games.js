@@ -17504,6 +17504,14 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       v: (27.4 + G.bases[b].spd * 0.50) * (1 + (Math.random() + Math.random() - 1) * 0.075)
     };
   }
+  // how long the delivery takes: a full windup with nobody on, shorter from the stretch, and a slide step when somebody is off and running
+  function windT() {
+    return !v3On() || G.run9 ? 0.5 : G.bases[0] || G.bases[1] || G.bases[2] ? 0.85 : 1.25;
+  }
+  // how far through it he is, counted the old way: he lets go at a half
+  function windU() {
+    return G.pt / windT() * 0.5;
+  }
   function runStep(dt) {
     var r = G.run9;
     if (!r) return;
@@ -18472,7 +18480,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         G.bat.x = clamp(G.bat.x + I.dx * dt * 2.6, -0.9, 0.9);
         G.bat.bunt = I.c;
       } else aimMove(I, dt);
-      if (G.pt > 0.5) {
+      if (G.pt > windT()) {
         if (youBat()) cpuPitch();else {
           throwPitch(G.pend && G.pend.nm ? G.pend : arsOf(fldT().pit)[0], G.pit.x, G.aim.x, G.aim.z);
           cpuPlan();
@@ -19298,7 +19306,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
   }
   function b3Man(p, T, role) {
     var up = role === 'B' || role === 'R',
-      id = role === 'ump' ? 'ump' : (up ? 'b' : 'f') + (T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || ''),
+      id = role === 'ump' ? 'ump' + p.num : (up ? 'b' : 'f') + (T === G.T[0] ? 'a' : 'h') + '|' + p.num + '|' + (p.name || ''),
       m = b3.men[id];
     if (!m) {
       var lk = role === 'ump' ? {
@@ -19370,6 +19378,90 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     var e = Math.max(0, 1 - (tt - rel) / 0.22);
     e *= e;
     return [ball[0] + thr.d9[0] * e, ball[1] + thr.d9[1] * e, ball[2] + thr.d9[2] * e, ball[3], ball[4]];
+  }
+  function sm9(t) {
+    t = clamp(t, 0, 1);
+    return t * t * (3 - 2 * t);
+  }
+  // ---- the men in blue out on the bases. Whoever is nearest makes the call
+  var UMPS = [[74.5, 67], [-6, 110], [-74.5, 67], [-1.6, -9.5]];
+  function b3Umps(pl, lv, ball, dt) {
+    var B = W.BK,
+      P0 = B.POSE,
+      FT2 = fldT(),
+      n = pl && pl.live ? pl : null,
+      i,
+      m,
+      k,
+      c = b3.call;
+    if (!pl) b3.call = null;
+    if (n && n.pops.length && n.pops.length !== (n.nCall || 0)) {
+      for (i = n.nCall || 0; i < n.pops.length; i++) {
+        var q = n.pops[i];
+        if (q.s !== 'OUT' && q.s !== 'SAFE') continue;
+        var w = 1,
+          best = 1e9;
+        UMPS.forEach(function (u, j) {
+          var d = gap(u, q.p);
+          if (d < best) {
+            best = d;
+            w = j;
+          }
+        });
+        if (n.caught && q.s === 'OUT' && gap(q.p, [0, 0]) < 1) {
+          w = ball && ball[0] > 30 ? 0 : ball && ball[0] < -30 ? 2 : 1;
+        }
+        b3.call = c = {
+          w: w,
+          s: q.s,
+          t: 0,
+          p: q.p
+        };
+      }
+      n.nCall = n.pops.length;
+    }
+    if (pl && pl.res === 'HR' && pl.t > pl.T && (!c || c.s !== 'HR')) b3.call = c = {
+      w: 1,
+      s: 'HR',
+      t: 0,
+      p: [0, 0]
+    };
+    if (c) c.t += dt;
+    var on = !!pl || /play|cut|foul/.test(b3.md || '');
+    for (i = 0; i < 4; i++) {
+      m = b3Man({
+        num: i,
+        name: 'ump' + i
+      }, FT2, 'ump');
+      if (!on) continue;
+      B.detail(m, true);
+      var hot = lv && !lv.done && (lv.bs === 'throw' && lv.thr && gap(UMPS[i], BASEP(lv.thr.k)) < 26),
+        tx = lv && lv.thr ? BASEP(lv.thr.k) : ball ? ball : [0, 0];
+      k = i === 3 && !(c && c.w === 3) ? P0.ump : hot ? P0.ump : P0.stand;
+      if (c && c.w === i && c.t < (c.s === 'HR' ? 3 : 1.7)) {
+        var t = c.t,
+          o = sm9((t - 0.10) / 0.16);
+        k = B.mixP(P0.stand, P0.stand, 0);
+        if (c.s === 'SAFE') {
+          // down a little, hands crossed, then swept out flat
+          k.p = [0, 0.86, -0.04];
+          k.s = [14, 0, 0];
+          k.L = [-0.06 + 0.76 * o, 1.10 + 0.14 * o, 0.36 - 0.18 * o];
+          k.R = [0.06 - 0.76 * o, 1.14 + 0.10 * o, 0.38 - 0.20 * o];
+          k.pL = [0.6, -0.4, -0.8];
+          k.pR = [-0.6, -0.4, -0.8];
+        } else if (c.s === 'OUT') {
+          k.R = [-0.30, 1.05 + 0.82 * o, 0.10 + 0.20 * o - 0.12 * sm9((t - 0.3) / 0.2)];
+          k.pR = [-1, 0.1, -0.2];
+          k.p = [0, 0.92, 0.02];
+        } else {
+          k.R = [-0.24 + 0.09 * Math.sin(t * 11), 1.98, 0.10 + 0.09 * Math.cos(t * 11)];
+          k.pR = [-1, 0, -0.2];
+        }
+        tx = c.s === 'HR' ? [0, 0] : c.p[0] || c.p[1] ? c.p : [0, 0];
+      }
+      b3Put(m, UMPS[i][0], UMPS[i][1], i === 3 && k === P0.ump ? Math.PI : b3Face(UMPS[i][0], UMPS[i][1], tx[0], tx[1] === undefined ? 0 : tx[1]), k, 16, 'cap');
+    }
   }
   function b3Face(x, y, tx, ty) {
     return Math.atan2(tx - x, -(ty - y));
@@ -20337,16 +20429,22 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       b3Put(m, 0, 58, 0.25, lp ? B.mir(k) : k, 12, 'cap mitt', B.PK().mz * 0.9);
     }else if (onMd) {
       // pd: how far he is into the delivery, which lets go at .95 and leaves him square and ready to field at 1.74
-      var tf = ph === 'windup' ? G.pt : ph === 'flight' && G.ball ? 0.5 + G.ball.t : (ph === 'result' || pl) && b3.rel !== undefined ? 1.6 : 0;
+      var tf = ph === 'windup' ? windU() : ph === 'flight' && G.ball ? 0.5 + G.ball.t : (ph === 'result' || pl) && b3.rel !== undefined ? 1.6 : 0;
       if (tf < 1) b3.rel = 1;
-      if (tf < 0.5) b3.pd = tf * 1.9;else if (ph === 'flight') b3.pd = 0.45 + tf;else b3.pd = (b3.pd || 1.74) + dt;
+      if (ph === 'windup') {
+        // the leg comes up slowly; from there on it is quick
+        var wT = windT(),
+          qk = Math.min(0.53, wT * 0.55),
+          sl = wT - qk;
+        b3.pd = G.pt < sl ? 0.42 * (G.pt / sl) * (1.35 - 0.35 * G.pt / sl) : 0.42 + 0.53 * Math.min(1, (G.pt - sl) / qk);
+      } else if (tf < 0.5) b3.pd = tf * 1.9;else if (ph === 'flight') b3.pd = 0.45 + tf;else b3.pd = (b3.pd || 1.74) + dt;
       b3.pd = Math.min(b3.pd, 1.74);
       if (!(lv && lv.stl) && (tf < 1.05 || !lv || lv.t < 0.5)) {
         k = B.pitch(m, b3.pd, lp);
         b3Put(m, G.pit.x, 59.6, Math.PI / 2 * sd, k, tf ? 0 : 9, 'cap mitt', B.PK().mz);
         // the ball is in his fingers until he lets go, and leaves from there
         var hp9 = b3Hold(m);
-        if (ph === 'windup' && tf > 0.27) {
+        if (ph === 'windup' && b3.pd > 0.5) {
           b3.hp = hp9;
           ball = [hp9[0], hp9[1], hp9[2], 0.0045, false];
         } else if (ph === 'flight' && b3.hp && G.ball && ball) {
@@ -20360,7 +20458,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     // ---- the fielders
     for (i = onMd ? 1 : 0; i <= 7; i++) {
       var p = i ? atPos(FT2, i) : pit,
-        f = lv ? lv.F[i] : i === 1 && G.bases[0] && !G.bases[1] && !pl ? ph === 'flight' || ph === 'windup' && G.pt > 0.3 ? [61, 74] : [61, 66] : XY(POS9[i][1], POS9[i][2]),
+        f = lv ? lv.F[i] : i === 1 && G.bases[0] && !G.bases[1] && !pl ? ph === 'flight' || ph === 'windup' && windU() > 0.3 ? [61, 74] : [61, 66] : XY(POS9[i][1], POS9[i][2]),
         pose = i >= 5 ? P0.out : P0.ready,
         wr = 'cap mitt',
         hold = lv && lv.bs === 'held' && lv.holder === i,
@@ -20527,8 +20625,12 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       } else if (sw >= 0) {
         kp = B.seq([[0, 'bload', 1], [0.05, 'sw1', 1], [0.088, 'sw2', 1], [0.135, 'sw3', 1], [0.21, 'sw4', 1], [0.34, 'sw5']], sw);
       } else {
-        var ld = ph === 'windup' ? clamp((G.pt - 0.2) / 0.3, 0, 1) * 0.6 : ph === 'flight' ? 0.6 + 0.4 * clamp(u9 * 3, 0, 1) : ph === 'result' ? 1 - clamp(G.pt / 0.4, 0, 1) : 0;
+        var ld = ph === 'windup' ? clamp((windU() - 0.2) / 0.3, 0, 1) * 0.6 : ph === 'flight' ? 0.6 + 0.4 * clamp(u9 * 3, 0, 1) : ph === 'result' ? 1 - clamp(G.pt / 0.4, 0, 1) : 0;
         kp = B.mixP(P0.stance, P0.bload, ld * ld * (3 - 2 * ld));
+        // every hitter has his own: the big swingers bring the knee right up, others barely lift the heel
+        var lk9 = v3On() ? clamp(0.30 + (bt.pow || 5) * 0.055 + ((bt.num || 1) * 7 % 10 - 5) * 0.045, 0.25, 1) : 0,
+          up9 = ph === 'windup' ? sm9((windU() - 0.30) / 0.18) : ph === 'flight' ? 1 - sm9((G.ball.t - 0.05) / 0.22) : 0;
+        if (up9 > 0 && lk9) kp = B.mixP(kp, P0.bkick, up9 * lk9);
         var st9 = clamp((u9 - 0.05) / 0.55, 0, 1),
           wg = 1 - ld;
         kp.fl.p[1] += Math.sin(st9 * Math.PI) * 0.09;
@@ -20664,11 +20766,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
     B.fire(G.cut && G.cut.k === 'A' || pl && pl.res === 'HR' && pl.t > pl.T, tick);
     // ---- everyone else goes to the dugout
-    var ump = b3Man({
-      num: 0,
-      name: 'ump'
-    }, FT2, 'ump');
-    if (/play|cut|foul/.test(b3.md || '')) b3Put(ump, -1.6, -9.5, Math.PI, P0.ump, 0, 'cap');
+    b3Umps(pl, lv, ball, dt);
     for (i in b3.men) if (b3.men[i].seen !== b3.n) {
       b3.men[i].g.visible = false;
       if (b3.men[i].tx1 && b3.n - (b3.men[i].seen || 0) > 900 && ph !== 'inplay' && ph !== 'flight') {
