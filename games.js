@@ -4409,7 +4409,7 @@ function _gdPcTank(K, name, num) {   // the same for basketball
       var X = function X(c) {
         return c ? tvHex(hexRGB(c)) : '';
       };
-      return a ? { src: a.src, num: X(a.num || n), edge: X(a.edge), name: X(a.name || a.nmc || '#ffffff'), nx: a.nx || 0.5, uy: a.uy == null ? 0.62 : a.uy, ns: a.ns || 30, plain: h3Tee(T) } : { src: '', num: X(n), edge: '', name: X(n), nx: 0.5, uy: 0.66, ns: 30, plain: h3Tee(T) };
+      return a ? { src: a.src, bk: function () { try { var b = W._c3BackArt(a); return b && b.src || ''; } catch (e) { return ''; } }(), num: X(a.num || n), edge: X(a.edge), name: X(a.name || a.nmc || '#ffffff'), nx: a.nx || 0.5, uy: a.uy == null ? 0.62 : a.uy, ns: a.ns || 30, plain: h3Tee(T) } : { src: '', num: X(n), edge: '', name: X(n), nx: 0.5, uy: 0.66, ns: 30, plain: h3Tee(T) };
     };
     var h3Team = function h3Team(T, t) {
       // the roster in the shape the engine reads: a rating row for each of the five spots
@@ -15481,6 +15481,74 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     carry: 0.74
   };
   // contact: dt is how early (-) or late (+) the bat was, off is how far the ball was from the fat of the bat, in feet
+  // what the last swing looked like: how early or late, and once it is hit, how hard and how high
+  function swRep(e, off) {
+    G.sw9 = {
+      e: e,
+      off: off,
+      at: Date.now(),
+      ev: 0,
+      la: 0,
+      sq: 0
+    };
+  }
+  function swCard(y, left) {
+    var s = G.sw9,
+      a = s ? (Date.now() - s.at) / 1000 : 99;
+    if (!s || a > 3.4 || a < 0.05) return;
+    var w = 150,
+      h = s.ev ? 66 : 38,
+      x = left ? 4 : LW - w - 4,
+      al = Math.min(1, a / 0.12, (3.4 - a) / 0.4),
+      e = s.e,
+      m = Math.abs(e),
+      word = m > 1 ? e < 0 ? 'WAY EARLY' : 'WAY LATE' : m > 0.62 ? e < 0 ? 'EARLY' : 'LATE' : m > 0.28 ? e < 0 ? 'A HAIR EARLY' : 'A HAIR LATE' : 'RIGHT ON TIME',
+      col = m > 1 ? '#ff5a4d' : m > 0.62 ? '#ff9f43' : m > 0.28 ? '#ffd23f' : '#3ddc84',
+      bx = x + 10,
+      bw = w - 20,
+      by = y + 25,
+      i,
+      kx;
+    ctx.save();
+    ctx.globalAlpha = al;
+    ctx.fillStyle = 'rgba(9,12,20,.90)';
+    ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = col;
+    ctx.fillRect(x, y, 3, h);
+    BF(13, 1);
+    BT2(word, x + 10, y + 16, col, 13, 'left', 1);
+    if (Math.abs(s.off) > 0.62 && m <= 1) {
+      BF(9, 0, 700);
+      BT2(s.off > 0 ? 'END OF BAT' : 'ON THE HANDS', x + w - 8, y + 15, '#aeb8cc', 9, 'right', 0, 700);
+    }
+    var gr = ctx.createLinearGradient(bx, 0, bx + bw, 0);
+    gr.addColorStop(0, '#ff5a4d');
+    gr.addColorStop(0.28, '#ffb03f');
+    gr.addColorStop(0.42, '#3ddc84');
+    gr.addColorStop(0.58, '#3ddc84');
+    gr.addColorStop(0.72, '#ffb03f');
+    gr.addColorStop(1, '#ff5a4d');
+    ctx.fillStyle = gr;
+    ctx.fillRect(bx, by, bw, 5);
+    kx = bx + bw * (0.5 + clamp(e / 1.7, -1, 1) * 0.5 * Math.min(1, a / 0.25));
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.moveTo(kx, by - 3);
+    ctx.lineTo(kx + 4, by + 2.5);
+    ctx.lineTo(kx, by + 8);
+    ctx.lineTo(kx - 4, by + 2.5);
+    ctx.closePath();
+    ctx.fill();
+    if (s.ev) {
+      BF(16, 1);
+      BT2(s.ev + '', x + 10, y + 50, s.ev >= 95 ? '#ffd23f' : '#fff', 16, 'left', 1);
+      BT2(s.la + '\xB0', x + 84, y + 50, s.la >= 8 && s.la <= 32 ? '#ffd23f' : '#fff', 16, 'left', 1);
+      BF(9, 0, 700);
+      BT2('MPH EXIT', x + 10, y + 61, '#aeb8cc', 9, 'left', 0, 700);
+      BT2(s.la < 8 ? 'GROUNDER' : s.la < 19 ? 'LINE DRIVE' : s.la <= 48 ? 'FLY BALL' : 'POP UP', x + 84, y + 61, '#aeb8cc', 9, 'left', 0, 700);
+    }
+    ctx.restore();
+  }
   function contact(dt, off, o) {
     var p = batter(),
       hs = sgnOf(p),
@@ -15488,6 +15556,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       win = pf * (o.pow ? 0.052 : 0.082) * (youBat() ? LEVEL[level].win : 1) * (0.9 + p.con * 0.02),
       reach = 1.15,
       dz = G.ball && G.ball.tz !== undefined ? (G.ball.tz - 2.52) / 0.98 : 0;
+    if (youBat() && !o.bunt && !G.simAll) swRep(dt / (win * clamp(1 - Math.max(0, Math.abs(dz) - 0.55) * 0.42, 0.35, 1)), off * hs);
     // up in the zone gets lifted, down in it gets beaten into the ground, and off the plate he can barely reach it
     if (dz && Math.abs(dz) > 1) reach *= 0.85;
     win *= clamp(1 - Math.max(0, Math.abs(dz) - 0.55) * 0.42, 0.35, 1);
@@ -15545,6 +15614,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     a = clamp(a + g3() * 16, -44.5, 44.5);
     var ev = (HITK.ev0 + HITK.ev1 * Math.pow(sq, 0.75) + p.pow * 0.85) * (o.pow ? 1.05 : 1) + g3() * 4 + (sim && !G.col ? MEV : 0),
       la = clamp(HITK.la + (o.pow ? 6 : 0) + off * hs * -8 + dz * 9 + g3() * (HITK.sp1 - HITK.sp0 * sq), -30, 70);
+    if (G.sw9 && youBat()) {
+      G.sw9.ev = Math.round(ev);
+      G.sw9.la = Math.round(la);
+      G.sw9.sq = sq;
+    }
     G.lastHit = {
       sq: sq,
       e: e,
@@ -18531,7 +18605,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
             brk: b.brk,
             steer: b.steer
           });
-        if (Math.abs(dtc) > 0.2) {/* far too early: the bat is through before the ball is near */} else {
+        if (Math.abs(dtc) > 0.2) {
+          /* far too early or late: the bat is through before the ball is near */
+          if (youBat()) swRep(dtc < 0 ? -2.2 : 2.2, 0, 0);
+        } else {
           G.hitX = xAt;
           contact(dtc, xAt - (youBat() ? G.bat.x : G.cpu ? G.cpu.aim : 0), {
             pow: G.bat.pow
@@ -19274,6 +19351,18 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     TEX: ['#123f8c', '#123f8c', '#0b3a8a', '#12336f'],
     COL: ['#17171c', '#17171c', '#33157a', '#17171c']
   };
+  // the pants that go with that shirt: white with white, cream with cream, grey on the road, powder blue where the old uniform matched
+  function b3Pants(T, cl, grey, away) {
+    var h = parseInt(String(cl).slice(1), 16),
+      r = h >> 16,
+      gr = h >> 8 & 255,
+      b = h & 255,
+      lo = Math.min(r, gr, b);
+    if (grey) return '#b9babf';
+    if (lo > 205) return r - b > 14 ? '#f0ead9' : '#f1f1ee';
+    if (/^(PHI|MIL)$/.test(T.ab) && b > 200 && b - r > 50 && gr > 150) return cl;
+    return away ? '#bcbdc1' : '#f1f1ee';
+  }
   // what a club wears, read from the drawn jersey he picked
   function b3Kit(T) {
     var a = T.art,
@@ -19286,12 +19375,13 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     return {
       cloth: sl.b || a.col,
       front: ok(a.front) ? a.front : null,
+      back: ok(a.back) ? a.back : null,
       clean: ja.ar && ja.ar < 85 ? 1.245 : 0,
       name: bk.name || a.num,
       nedge: bk.nedge || bk.edge || '',
       num: bk.num || a.num,
       edge: bk.edge || a.edge || '',
-      pants: grey ? '#b9babf' : away ? '#bcbdc1' : '#f1f1ee',
+      pants: b3Pants(T, sl.b || a.col, grey, away),
       belt: cp[2],
       pipe: cp[2],
       shoe: cp[3],
@@ -20972,7 +21062,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       c.arc(s[0], s[1], clamp(120 / s[2], 1.6, 6) * (0.7 + e * 1.5), 0, 7);
       c.fill();
     });
-    if (lv && !lv.stl && !lv.done && lv.t < 2.4) {
+    if (lv && !lv.stl && !lv.done && lv.t < 2.4 && !(youBat() && G.sw9 && G.sw9.ev)) {
       var kd = lv.h.bunt ? 'BUNT' : lv.fly ? lv.la < 19 ? 'LINE DRIVE' : lv.la > 48 ? 'POP UP' : 'FLY BALL' : 'GROUND BALL';
       BF(17, 1);
       var kw = c.measureText(kd).width + 24;
@@ -22640,7 +22730,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       BT2('WATCH', 15, 51, '#3ddc84', 11, 'left', 0, 700);
       BT2(_s2, 50, 51, '#fff', 12, 'left', 0, 700);
     }
-    if (G.phase === 'inplay' && G.lastHit && G.play && !G.play.foul && !(G.crack > 0)) {
+    if (youBat() && G.sw9) swCard(G.fq && G.fq.length ? 77 : G.phase === 'result' && G.watch ? 62 : 37, G.phase === 'result');
+    if (G.phase === 'inplay' && G.lastHit && G.play && !G.play.foul && !(G.crack > 0) && !(youBat() && G.sw9 && G.sw9.ev)) {
       // how he hit it, so a hit or an out makes sense
       var y5 = G.fq && G.fq.length ? 77 : 37,
         s5 = G.lastHit.w + '  ' + Math.round(G.lastHit.ev) + ' MPH';
