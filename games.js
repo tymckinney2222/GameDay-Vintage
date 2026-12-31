@@ -21199,8 +21199,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       md = 'intro';
       var it = clamp(G.pt / 11.5, 0, 1),
         ia = 2.75 - 2.75 * (it * it * (3 - 2 * it)),
-        ir = 118 - 66 * it,
-        ih = 46 - 13 * it;
+        // where a roof, a board or a lamp mast stands in the way, come round inside the walls instead
+        in9 = /^(Tropicana Field|Rogers Centre|Progressive Field|Target Field|Daikin Park|Angel Stadium|Globe Life Field|loanDepot park|Wrigley Field|American Family Field|Petco Park)$/.test(b3.P9 && b3.P9.park && b3.P9.park.park || ''),
+        ir = in9 ? 76 - 24 * it : 118 - 66 * it,
+        ih = in9 ? 27 + 6 * it : 46 - 13 * it;
       P = [Math.sin(ia) * ir, ih, -34 + Math.cos(ia) * ir];
       T = [0, 2 + 3 * (1 - it), -34 + 8 * (1 - it)];
       f = 56 - 8 * it;
