@@ -13179,6 +13179,62 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       m[ab] = ix;
       store.set('sk_gdb_jsy', m);
     };
+  // clubs whose main shirt carries no number on the front
+  function nofn(ab) {
+    return /^(ARI|ATL|BOS|CHC|MIA|NYY|SEA|SD|SF|TEX|TOR)$/.test(lbl(ab));
+  }
+  // the number on the front of a shirt, as strokes to draw: measured on a drawing 100 wide
+  var fnMem = {};
+  function fnum(T, num) {
+    var ja = T.art.ja;
+    if (!ja || !W._jfNumSvg || typeof Path2D === 'undefined') return null;
+    var k = T.ab + '.' + (T.art.jx || 0) + '.' + num,
+      o = fnMem[k];
+    if (o !== undefined) return o;
+    o = null;
+    try {
+      var s = W._jfNumSvg(ja, 'MLB', num, W._jfH('MLB', ja)),
+        m = /translate\(([-\d.]+) ([-\d.]+)\) scale\(([\d.]+)/.exec(s),
+        re = /<path d="([^"]+)" stroke="([^"]+)" stroke-width="([\d.]+)"([^>]*)>/g,
+        q;
+      if (m) {
+        o = {
+          x: +m[1],
+          y: +m[2],
+          q: +m[3],
+          p: []
+        };
+        while (q = re.exec(s)) o.p.push({
+          d: new Path2D(q[1]),
+          c: q[2],
+          w: +q[3],
+          sh: /opacity/.test(q[4])
+        });
+      }
+    } catch (e) {}
+    fnMem[k] = o;
+    return o;
+  }
+  function fnDraw(c, o) {
+    c.save();
+    c.translate(o.x, o.y);
+    c.scale(o.q, 1);
+    c.lineJoin = 'miter';
+    c.lineCap = 'butt';
+    c.miterLimit = 2.6;
+    o.p.forEach(function (p) {
+      c.save();
+      if (p.sh) {
+        c.globalAlpha *= 0.32;
+        c.translate(0.25, 0.75);
+      }
+      c.strokeStyle = p.c;
+      c.lineWidth = p.w;
+      c.stroke(p.d);
+      c.restore();
+    });
+    c.restore();
+  }
   function artOf(ab, jx) {
     if (isC(ab) || isM(ab) && !jList(ab).length) return cArt(ab, 0);
     var o = {
@@ -13211,7 +13267,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       }
       if (bk && bk.src) { o.back = img(bk.src); jfin(o, 'back', bk.src); }
       if (fr) {
-        if (fr.f && ix === 0) { o.front = img(fr.f); jfin(o, 'front', fr.f); }
+        if (fr.f && ix === 0 && (!a || nofn(ab))) { o.front = img(fr.f); jfin(o, 'front', fr.f); }
         if (fr.c) o.cap = img(fr.c);
         if (fr.leg) o.pants = fr.leg;
       }
@@ -15405,7 +15461,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       x: b.tx,
       z: b.tz,
       r: r,
-      c: b.q && b.q.c
+      c: b.q && b.q.c,
+      n: G.lastKind,
+      m: G.lastMph
     });
   }
   function called(x) {
@@ -18398,10 +18456,23 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
         if (G.bases[q[2]] && hyp2(p.x - 184 - q[0] * 20.25, p.y - pm - q[1] * 19.5) < 19) pk9 = q[2];
       });
+      if (cardsOn) {
+        pk9 = -1;
+        pkAt().forEach(function (q) {
+          if (Math.abs(p.x - q.x) < 19 && Math.abs(p.y - q.y) < 21) pk9 = q.b;
+        });
+      }
       if (pk9 >= 0) {
         G.pk9 = pk9;
         return;
       }
+    }
+    if (G && cardsOn && !(G.play && G.play.live) && p.y > VH - 12 && p.y < VH + 78 && p.x > 70 && p.x < LW - 70) {
+      // the bar turns over: the situation, or every pitch of this at-bat
+      mbK = !mbK;
+      store.set('sk_gdb_trk', mbK);
+      tone(620, 0.03, 'square', 0.025);
+      return;
     }
     ptrs[e.pointerId] = zone(p);
     if (ptrs[e.pointerId]) taps9[ptrs[e.pointerId].k] = Date.now();
@@ -19375,6 +19446,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     return {
       cloth: sl.b || a.col,
       front: ok(a.front) ? a.front : null,
+      fno: isM(T.ab) || isC(T.ab) || isX(T.ab) || nofn(T.ab) ? null : function (x, no) {
+        var o = fnum(T, no);
+        if (o) fnDraw(x, o);
+      },
       back: ok(a.back) ? a.back : null,
       clean: ja.ar && ja.ar < 85 ? 1.245 : 0,
       name: bk.name || a.num,
@@ -21121,6 +21196,13 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     c.restore();
   }
   // ---- the score bug, laid out like a television one: who's up, who's throwing, the score, the inning, the bases, the count
+  function pauseB() {
+    // the pause button keeps its corner
+    ctx.fillStyle = 'rgba(9,12,20,.82)';
+    ctx.fillRect(4, 3, 32, 29);
+    R('#fff', 14, 11, 4, 13);
+    R('#fff', 22, 11, 4, 13);
+  }
   function bug3() {
     if (b3 && b3.rep) return;
     var w = 166,
@@ -21138,11 +21220,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       b3.bx = b3.bx === undefined ? want : b3.bx + (want - b3.bx) * 0.2;
       want = b3.bx;
     }
-    // the pause button keeps its corner
-    c.fillStyle = 'rgba(9,12,20,.82)';
-    c.fillRect(4, 3, 32, 29);
-    R('#fff', 14, 11, 4, 13);
-    R('#fff', 22, 11, 4, 13);
+    pauseB();
     if (G.cut || ph === 'change' || b3 && b3.rep) return;
     x = 5 + (LW - w - 10) * want;
     if (ph === 'inplay') y = VH - h - 5;
@@ -21242,7 +21320,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       return;
     }
     var L = G.pl || [];
-    if (L.length && (ph === 'wait' || ph === 'windup' || ph === 'flight' || ph === 'result')) {
+    if (L.length && !(cardsOn && mbK) && (ph === 'wait' || ph === 'windup' || ph === 'flight' || ph === 'result')) {
       // where each pitch of this at-bat crossed the plate
       var w = 62,
         h = 84,
@@ -22494,7 +22572,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     }
   }
   var cardsOn = store.get('sk_gdb_cards', true) !== false;
-  var CH = 66,
+  var CH = 81,
     midY = function midY() {
       return cardsOn ? VH + CH + 4 + (LH - VH - CH - 16) / 2 : VH + (LH - VH) * 0.5 - 2;
     };
@@ -22652,6 +22730,387 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     ctx.restore();
   }
   var fontB = 0;
+  // ---------- the matchup bar: the man throwing, the man hitting, and the score between them ----------
+  var mbK = store.get('sk_gdb_trk', false) === true,
+    mbE = mbK ? 1 : 0,
+    mbT = 0,
+    mbC = null,
+    mbS = null,
+    mbF = [0, 0];
+  function shirt(T, p, x, y, w, h) {
+    // his jersey with his own number, fitted in a box
+    var f = T.art.front;
+    if (!ok(f)) {
+      // no jersey picture for this club: a plain shirt in its colours
+      if (typeof Path2D === 'undefined') return;
+      var z = Math.min(w / 100, h / 84),
+        d = ctx;
+      d.save();
+      d.translate(x + (w - 100 * z) / 2, y + (h - 84 * z) / 2);
+      d.scale(z, z);
+      var sh = new Path2D('M30 6l-12 5L2 32l15 11 7-8v45h52V35l7 8 15-11-16-21-12-5q-20 9-40 0z');
+      d.fillStyle = T.art.col;
+      d.fill(sh);
+      d.lineWidth = 3;
+      d.lineJoin = 'round';
+      d.strokeStyle = 'rgba(255,255,255,.8)';
+      d.stroke(sh);
+      BT2(String(p.num), 50, 64, T.art.num || '#fff', 38, 'center');
+      d.restore();
+      return;
+    }
+    var r = f.naturalHeight / f.naturalWidth || 0.7,
+      ww = Math.min(w, h / r),
+      n = fnum(T, String(p.num)),
+      c = ctx;
+    c.save();
+    c.translate(x + (w - ww) / 2, y + (h - ww * r) / 2);
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.55)';
+    c.shadowBlur = 4 * kpx;
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(f, 0, 0, ww, ww * r);
+    c.restore();
+    if (n) {
+      c.scale(ww / 100, ww / 100);
+      fnDraw(c, n);
+    }
+    c.restore();
+  }
+  function mbSide(T, p, bat, x, w, e, on) {
+    // one man: his shirt on the outside, his name toward the score
+    var c = ctx,
+      k = okc(T.art.col),
+      L = !bat,
+      s = p.sea,
+      g = c.createLinearGradient(L ? x : x + w, 0, L ? x + w : x, 47),
+      ox = L ? x + 4 : x + w - 50,
+      inn = L ? x + w - 7 : x + 7,
+      al = L ? 'right' : 'left',
+      nm = whoB(p),
+      a = clamp(1 - e * 2.4, 0, 1),
+      b = clamp(e * 2.4 - 1.4, 0, 1);
+    c.save();
+    c.beginPath();
+    c.rect(x, 0, w, 80);
+    c.clip();
+    g.addColorStop(0, k);
+    g.addColorStop(1, shade(k, 0.5));
+    c.fillStyle = g;
+    c.fillRect(x, 0, w, 80);
+    c.fillStyle = 'rgba(7,10,18,.80)';
+    c.fillRect(x, 47, w, 33);
+    if (on) {
+      c.fillStyle = '#ffd23f';
+      c.fillRect(x, 0, w, 2.5);
+    }
+    shirt(T, p, ox, 6, 46, 37);
+    var hd = handOf(p).charAt(0) === 'S' ? 'SWITCH, ' + sideOf(p) : 'BATS ' + sideOf(p);
+    if (a > 0) {
+      c.globalAlpha = a;
+      BT2(nm, inn, 24, '#fff', fitB(nm, w - 60, 19, 7, 1), al, 1);
+      var tg = bat ? (p.pos ? p.pos + ' \u00b7 ' : '') + hd : (p.role === 'SP' ? '' : p.role === 'CL' ? 'CLOSER \u00b7 ' : 'RELIEF \u00b7 ') + armOf(p) + 'HP';
+      BT2(tg, inn, 37, 'rgba(255,255,255,.88)', 9.5, al, 0, 700);
+      var hl = hiB(p).slice(0, 2).join(' '),
+        l1 = bat ? s ? avL(p) + '  ' + cnL(p, 'hr') + ' HR  ' + cnL(p, 'rbi') + ' RBI' : p.h + '-' + p.ab + (hl ? '  ' + hl : '') : p.n + (p.n === 1 ? ' PITCH  ' : ' PITCHES  ') + p.k + ' K',
+        l2 = bat ? s ? p.h + '-' + p.ab + ' TODAY' + (hl ? ' \u00b7 ' + hl : '') : 'TODAY' : (s ? erL(p) + ' ERA \u00b7 ' : '') + ipOf(p.outs) + ' IP' + (p.r ? ' \u00b7 ' + p.r + ' R' : '');
+      BT2(l1, L ? x + 7 : x + w - 7, 62, '#fff', fitB(l1, w - 14, 13.5, 8, 0), L ? 'left' : 'right');
+      var z = 9.5;
+      BF(z, 0, 700);
+      while (z > 7 && c.measureText(l2).width > w - 14) {
+        z -= 0.5;
+        BF(z, 0, 700);
+      }
+      BT2(l2, L ? x + 7 : x + w - 7, 74, '#aab6cf', z, L ? 'left' : 'right', 0, 700);
+    }
+    if (b > 0) {
+      c.globalAlpha = b;
+      var bg = bat ? p.h + '-' + p.ab : String(p.n);
+      BT2(bg, inn, 25, '#fff', fitB(bg, w - 58, 20, 10, 1), al, 1);
+      BT2(bat ? 'TODAY' : 'PITCHES', inn, 37, 'rgba(255,255,255,.85)', 8.5, al, 0, 700);
+      BT2(nm, x + w / 2, 62, '#fff', fitB(nm, w - 10, 15, 8, 1), 'center', 1);
+      BT2(bat ? s ? avL(p) + ' AVG' : hd : s ? erL(p) + ' ERA' : p.k + ' K', x + w / 2, 74, '#aab6cf', 9.5, 'center', 0, 700);
+    }
+    c.restore();
+  }
+  function mbClub(i, x, w, hot) {
+    // half of the header: logo, letters, score, turned to face the other club
+    var T = G.T[i],
+      c = ctx,
+      s = lbl(T.ab),
+      n = String(G.sc[i]),
+      L = i === 0,
+      lg = ok(T.logo);
+    c.fillStyle = hot ? '#ffd23f' : okc(T.art.col);
+    c.fillRect(x, -8, w, 29);
+    if (i === G.half) {
+      c.fillStyle = hot ? '#0a0e18' : '#ffd23f';
+      c.fillRect(x, 18.6, w, 2.4);
+    }
+    var ink = hot ? '#0a0e18' : '#fff',
+      lw = lg ? 21 : 0,
+      z = fitB(s, w - lw - (n.length > 1 ? 34 : 25), 15, 8, 1),
+      ox = L ? x + 4 : x + w - 25;
+    if (lg) {
+      c.save();
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      c.shadowColor = 'rgba(255,255,255,.55)';
+      c.shadowBlur = 2.5 * kpx;
+      var r = T.logo.naturalHeight / T.logo.naturalWidth || 1,
+        lx = Math.min(21, 21 / r);
+      c.drawImage(T.logo, ox + (21 - lx) / 2, 5.3 - lx * r / 2, lx, lx * r);
+      c.restore();
+    }
+    BT2(s, L ? x + 7 + lw : x + w - 7 - lw, 11, ink, z, L ? 'left' : 'right', 1);
+    BT2(n, L ? x + w - 7 : x + 7, 13.2, ink, 22, L ? 'right' : 'left', 1);
+  }
+  var pcolB = function pcolB(r) {
+    return r === 'B' ? '#2fae66' : r === 'F' ? '#e0a020' : r === 'X' ? '#3d7be0' : '#d8353f';
+  };
+  function mbOuts(x, y, r) {
+    for (var i = 0; i < 2; i++) {
+      ctx.beginPath();
+      ctx.arc(x + (i ? 1 : -1) * (r + 1.7), y, r, 0, 7);
+      ctx.fillStyle = i < G.outs ? '#ff4d5e' : '#1a2236';
+      ctx.fill();
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = i < G.outs ? '#ff4d5e' : '#cfd8ea';
+      ctx.stroke();
+    }
+  }
+  function mbBases(x, y, r) {
+    [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
+      dia(x + q[0] * r * 1.3, y + q[1] * r * 1.3, r, G.bases[q[2]], 1.1);
+    });
+  }
+  function mbDraw(P, bt, bat, e, hot) {
+    var c = ctx,
+      cw = 150 + 66 * e,
+      x = (LW - cw) / 2,
+      i,
+      g;
+    mbSide(fldT(), P, false, 0, x, e, !bat);
+    mbSide(batT(), bt, true, LW - x, x, e, bat);
+    c.save();
+    c.shadowColor = 'rgba(0,0,0,.7)';
+    c.shadowBlur = 9 * kpx;
+    c.fillStyle = '#0e1422';
+    c.fillRect(x, -4, cw, 84);
+    c.restore();
+    c.save();
+    c.beginPath();
+    c.moveTo(x, 80);
+    c.lineTo(x, -8);
+    c.arcTo(x, -8, x + 7, -8, 7);
+    c.arcTo(x + cw, -8, x + cw, -1, 7);
+    c.lineTo(x + cw, 80);
+    c.closePath();
+    c.clip();
+    g = c.createLinearGradient(0, 21, 0, 80);
+    g.addColorStop(0, '#1b2338');
+    g.addColorStop(1, '#0a0e18');
+    c.fillStyle = g;
+    c.fillRect(x, -8, cw, 88);
+    mbClub(0, x, cw / 2, hot[0]);
+    mbClub(1, x + cw / 2, cw / 2, hot[1]);
+    c.fillStyle = 'rgba(255,255,255,.35)';
+    c.fillRect(LW / 2 - 0.5, -8, 1, 29);
+    var a = clamp(1 - e * 2.4, 0, 1),
+      b = clamp(e * 2.4 - 1.4, 0, 1),
+      up = G.half === 0;
+    if (a > 0) {
+      c.globalAlpha = a;
+      var ix = x + 22;
+      c.fillStyle = '#ff4d5e';
+      c.beginPath();
+      if (up) {
+        c.moveTo(ix - 5, 33);
+        c.lineTo(ix + 5, 33);
+        c.lineTo(ix, 27);
+      } else {
+        c.moveTo(ix - 5, 65);
+        c.lineTo(ix + 5, 65);
+        c.lineTo(ix, 71);
+      }
+      c.fill();
+      BT2(String(G.inn), ix, up ? 54 : 48, '#fff', 22, 'center', 1);
+      BT2(up ? 'TOP' : 'BOT', ix, up ? 66 : 60, '#aab6cf', 9, 'center', 0, 700);
+      mbBases(x + cw / 2 - 1, 53, 9.6);
+      BT2(G.b + '-' + G.s, x + cw - 29, 51, '#fff', 27, 'center', 1);
+      mbOuts(x + cw - 29, 64, 4.2);
+    }
+    if (b > 0) {
+      c.globalAlpha = b;
+      mbTrack(x, cw);
+    }
+    c.globalAlpha = 1;
+    // which side is up
+    for (i = 0; i < 2; i++) {
+      c.beginPath();
+      c.arc(LW / 2 - 4 + i * 8, 76.4, 1.7, 0, 7);
+      c.fillStyle = i === (e > 0.5 ? 1 : 0) ? '#ffd23f' : 'rgba(255,255,255,.32)';
+      c.fill();
+    }
+    c.restore();
+  }
+  function mbTrack(x, cw) {
+    // every pitch of this at-bat: where, what, how hard, and what became of it
+    var c = ctx,
+      L = G.pl || [],
+      k = 13.5,
+      zx = x + 28,
+      X = function X(v) {
+        return zx + clamp(v, -1.6, 1.6) * k;
+      },
+      Y = function Y(v) {
+        return 50 - (clamp(v, 0.85, 4.05) - 2.5) * k;
+      },
+      i,
+      p;
+    c.fillStyle = 'rgba(255,255,255,.07)';
+    c.fillRect(X(-0.83), Y(ZT), X(0.83) - X(-0.83), Y(ZB) - Y(ZT));
+    c.strokeStyle = '#fff';
+    c.lineWidth = 1.3;
+    c.strokeRect(X(-0.83), Y(ZT), X(0.83) - X(-0.83), Y(ZB) - Y(ZT));
+    for (i = Math.max(0, L.length - 9); i < L.length; i++) {
+      p = L[i];
+      var last = i === L.length - 1;
+      c.beginPath();
+      c.arc(X(p.x), Y(p.z), last ? 5 : 4.1, 0, 7);
+      c.fillStyle = pcolB(p.r);
+      c.fill();
+      c.lineWidth = last ? 1.4 : 0.7;
+      c.strokeStyle = last ? '#fff' : 'rgba(0,0,0,.6)';
+      c.stroke();
+      if (last) BT2(String(i + 1), X(p.x), Y(p.z) + 2.6, '#fff', 7.4, 'center', 0, 800);
+    }
+    var n0 = Math.max(0, L.length - 3),
+      tx = x + 57;
+    if (!L.length) {
+      BT2('FIRST PITCH', tx + 52, 47, '#fff', 14, 'center', 1);
+      BT2('OF THE AT-BAT', tx + 52, 58, '#8f9cb8', 9.5, 'center', 0, 700);
+    }
+    for (i = n0; i < L.length; i++) {
+      p = L[i];
+      var y = 32.5 + (i - n0) * 15.6,
+        nw = i === L.length - 1,
+        nm = p.n || 'PITCH',
+        r = {
+          B: 'BALL',
+          F: 'FOUL',
+          X: 'IN PLAY'
+        }[p.r] || 'STRIKE';
+      c.beginPath();
+      c.arc(tx, y, 5.6, 0, 7);
+      c.fillStyle = pcolB(p.r);
+      c.fill();
+      BT2(String(i + 1), tx, y + 3, '#fff', 8.6, 'center', 0, 800);
+      BT2(nm, tx + 9, y + 4, nw ? '#fff' : '#c4cde0', fitB(nm, 41, 11.5, 7, 1), 'left', 1);
+      BT2(String(p.m || ''), tx + 54, y + 4, '#ffd23f', 11, 'left', 0, 800);
+      BT2(r, tx + 69, y + 3.6, nw ? '#fff' : '#aab6cf', 8.6, 'left', 0, 700);
+    }
+    c.fillStyle = 'rgba(255,255,255,.14)';
+    c.fillRect(x + cw - 49, 27, 1, 44);
+    BT2(G.b + '-' + G.s, x + cw - 25, 42, '#fff', 20, 'center', 1);
+    mbOuts(x + cw - 25, 50, 3);
+    mbBases(x + cw - 25, 69, 5);
+  }
+  function mbar(P, bt, bat) {
+    var now = Date.now(),
+      dt = Math.min(0.05, (now - mbT) / 1000),
+      i,
+      hot = [0, 0];
+    mbT = now;
+    mbE = mbK ? Math.min(1, mbE + dt * 4.5) : Math.max(0, mbE - dt * 4.5);
+    // a run lights that club's half for a moment
+    if (!mbS || mbS.g !== G) mbS = {
+      g: G,
+      s: G.sc.slice()
+    };
+    for (i = 0; i < 2; i++) {
+      if (G.sc[i] > mbS.s[i]) mbF[i] = now;
+      mbS.s[i] = G.sc[i];
+      if (now - mbF[i] < 1500 && Math.floor((now - mbF[i]) / 250) % 2 === 0) hot[i] = 1;
+    }
+    var L = G.pl || [],
+      a = fldT(),
+      b = batT(),
+      key = [artK(a), artK(b), ok(G.T[0].logo), ok(G.T[1].logo), P.name, P.num, P.role, P.n, P.k, P.outs, P.r, bt.name, bt.num, bt.pos, sideOf(bt), bt.h, bt.ab, bt.hr, bt.d2, bt.d3, bt.rbi, bt.bb, bt.sb, bt.k, bat, G.sc.join(), G.inn, G.half, G.b, G.s, G.outs, G.bases.map(function (q) {
+        return q ? 1 : 0;
+      }).join(''), hot.join(''), L.length, mbE.toFixed(3), fontB, kpx].join('|');
+    if (!mbC || mbC.key !== key) {
+      var q = mbC && mbC.c || document.createElement('canvas'),
+        w = Math.ceil(LW * kpx),
+        h = Math.ceil(88 * kpx);
+      if (q.width !== w || q.height !== h) {
+        q.width = w;
+        q.height = h;
+      }
+      var keep = ctx;
+      ctx = q.getContext('2d');
+      if (!ctx) {
+        ctx = keep;
+        return;
+      }
+      ctx.setTransform(kpx, 0, 0, kpx, 0, 0);
+      ctx.clearRect(0, 0, LW + 1, 89);
+      ctx.translate(0, 8);
+      var e = mbE * mbE * (3 - 2 * mbE);
+      try {
+        mbDraw(P, bt, bat, e, hot);
+      } finally {
+        ctx = keep;
+      }
+      mbC = {
+        c: q,
+        key: key
+      };
+    }
+    ctx.drawImage(mbC.c, 0, VH - 8, mbC.c.width / kpx, mbC.c.height / kpx);
+  }
+  // the men on base while you pitch: tap one to throw over there
+  function pkAt() {
+    var o = [],
+      n = 0;
+    [2, 1, 0].forEach(function (b) {
+      if (G.bases[b]) o.push({
+        b: b,
+        y: midY() - 25
+      });
+    });
+    n = o.length;
+    o.forEach(function (q, i) {
+      q.x = 182 + (i - (n - 1) / 2) * 39;
+    });
+    return o;
+  }
+  function pkPills(lv, bat) {
+    if (bat || lv || !v3On()) return;
+    var L = pkAt(),
+      c = ctx,
+      on = G.phase === 'wait';
+    if (!L.length) return;
+    c.save();
+    c.globalAlpha = on ? 1 : 0.4;
+    BT2('PICK OFF', 182, midY() - 43, '#aab6cf', 9.5, 'center', 0, 700);
+    L.forEach(function (q) {
+      var x = q.x - 17,
+        y = q.y - 12;
+      c.beginPath();
+      c.moveTo(x + 6, y);
+      c.arcTo(x + 34, y, x + 34, y + 24, 6);
+      c.arcTo(x + 34, y + 24, x, y + 24, 6);
+      c.arcTo(x, y + 24, x, y, 6);
+      c.arcTo(x, y, x + 34, y, 6);
+      c.closePath();
+      c.fillStyle = '#ffd23f';
+      c.fill();
+      BT2(['1ST', '2ND', '3RD'][q.b], q.x, q.y + 5, '#0a0e18', 14, 'center', 1);
+    });
+    c.restore();
+  }
   var dia = function dia(px, py, r, on, lw) {
     ctx.beginPath();
     ctx.moveTo(px, py - r);
@@ -22677,7 +23136,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       bat = youBat(),
       lv = G.phase === 'inplay' && G.play && G.play.live;
     ctx.save();
-    if (v3On() && bugTV) bug3();else bug();
+    if (cardsOn) {
+      if (!(b3 && b3.rep)) pauseB();
+    } else if (v3On() && bugTV) bug3();else bug();
     if (G.banner) {
       var m = G.banner.m,
         sb = (G.banner.sub || '').toUpperCase();
@@ -22752,10 +23213,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     R('#0b0f18', 0, VH, LW, LH - VH);
     R('#ffffff30', 0, VH, LW, 1.5);
     if (cardsOn) {
-      var _w2 = 194,
-        _y4 = VH + 5;
-      cardU(0, 4, _y4, _w2, CH - 2, fldT(), P, false, !bat);
-      cardU(1, LW - 4 - _w2, _y4, _w2, CH - 2, batT(), bt, true, bat);
+      mbar(P, bt, bat);
     }
     var I = input(),
       s = STK(),
@@ -22819,15 +23277,15 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       my = midY(),
       r = 15,
       up2 = cardsOn ? 0 : 6;
-    [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
+    if (cardsOn) pkPills(lv, bat);else [[0, -1, 1], [-1, 0, 2], [1, 0, 0]].forEach(function (q) {
       return dia(mx + q[0] * r * 1.35, my - 18 + up2 + q[1] * r * 1.3, r * 0.9, G.bases[q[2]], 1.2);
     });
     var fat = P.n > P.stam,
       w = 88,
       k = clamp(P.n / (P.stam + 22), 0, 1),
-      py = my + 26 + (cardsOn ? 0 : 24);
+      py = my + (cardsOn ? 21 : 50);
     if (cardsOn) {
-      BT2(P.n + (P.n === 1 ? ' PITCH' : ' PITCHES'), mx, py - 7, fat ? '#ff8a8e' : '#aab6cf', 12, 'center', 0, 700);
+      BT2(fat ? 'WORN OUT' : P.n > P.stam * 0.75 ? 'TIRING' : P.n > P.stam * 0.35 ? 'STRONG' : 'FRESH', mx, py - 7, fat ? '#ff8a8e' : P.n > P.stam * 0.75 ? '#ffd23f' : '#fff', 14, 'center', 1);
     } else {
       var line = function line(a, b, y) {
         BT2(a, mx, y, '#fff', fitB(a, 104, 15, 9, 1), 'center', 1);
@@ -22840,8 +23298,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     R('#222b40', mx - w / 2, by, w, 6);
     R(fat ? '#ff4d5e' : P.n > P.stam * 0.75 ? '#ffd23f' : '#3ddc84', mx - w / 2, by, w * k, 6);
     R('#e8ecf6', mx - w / 2 + w * P.stam / (P.stam + 22), by - 2, 1, 10);
-    if (cardsOn || by + 20 < LH - 20) BT2(fat ? bat ? 'HE IS WORN OUT' : 'TIRED · SEE THE BULLPEN' : bat ? 'THEIR ARM' : 'YOUR ARM', mx, by + 19, fat ? '#ff8a8e' : '#7d8aa6', 10, 'center', 0, 700);
-    BT2(lv && G.play.stl ? G.play.stl === 'sb' ? userFields() ? "He's going! Tap the base to throw him out" : 'Your man is off' : youBat() ? 'Pickoff! Tap BACK' : 'Throwing over' : lv ? userFields() ? G.play.bs === 'held' ? 'Tap a base to throw there' : v3On() ? 'Stick runs him · DIVE to lay out · tap a base early' : 'Stick runs him · tap a base early to throw there' : userRuns() ? 'GO sends your runners, BACK calls them back' : 'Ball in play' : bat ? 'Stick moves you in the box' : v3On() && (G.bases[0] || G.bases[1] || G.bases[2]) && G.phase === 'wait' ? 'Stick aims, pick a pitch · tap a lit base to pick off' : 'Stick moves the target, then pick a pitch', 200, LH - 5, '#8390ac', 11.5, 'center', 0, 600);
+    if (cardsOn || by + 20 < LH - 20) BT2(fat ? bat ? cardsOn ? 'THEIR ARM' : 'HE IS WORN OUT' : cardsOn ? 'SEE THE BULLPEN' : 'TIRED · SEE THE BULLPEN' : bat ? 'THEIR ARM' : 'YOUR ARM', mx, by + 19, fat ? '#ff8a8e' : '#7d8aa6', 10, 'center', 0, 700);
+    BT2(lv && G.play.stl ? G.play.stl === 'sb' ? userFields() ? "He's going! Tap the base to throw him out" : 'Your man is off' : youBat() ? 'Pickoff! Tap BACK' : 'Throwing over' : lv ? userFields() ? G.play.bs === 'held' ? 'Tap a base to throw there' : v3On() ? 'Stick runs him · DIVE to lay out · tap a base early' : 'Stick runs him · tap a base early to throw there' : userRuns() ? 'GO sends your runners, BACK calls them back' : 'Ball in play' : bat ? 'Stick moves you in the box' : v3On() && (G.bases[0] || G.bases[1] || G.bases[2]) && G.phase === 'wait' ? cardsOn ? 'Stick aims, pick a pitch · tap a base to pick off' : 'Stick aims, pick a pitch · tap a lit base to pick off' : 'Stick moves the target, then pick a pitch', 200, LH - 5, '#8390ac', 11.5, 'center', 0, 600);
     ctx.restore();
   }
 
@@ -22949,7 +23407,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       ix = jx === undefined ? jSaved(ab) : jx,
       it = l[clamp(ix, 0, Math.max(0, l.length - 1))],
       fr = (W.MLB_FRONT_ART || {})[ab];
-    return ix === 0 && fr && fr.f ? fr.f : it && it.art ? it.art.src || '' : '';
+    return ix === 0 && fr && fr.f && nofn(ab) ? fr.f : it && it.art ? it.art.src || '' : '';
   };
   var jsy = function jsy(ab, h, st, jx) {
     if (isC(ab) || isM(ab) && !jList(ab).length) return cJsy(ab, h, st);
@@ -24420,7 +24878,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     var between = G.phase === 'wait' || G.phase === 'change',
       off = between ? '' : 'disabled';
     scr(function () {
-      return Bann(NowL()) + '<div class="gbb-bd">' + Cd('', lineScore()) + '<div class="gbb-pt">PAUSED</div>' + Bt('go', 'RESUME') + '<div class="gbb-2">' + (youBat() ? Bt('ph', 'PINCH HIT', 1, off) : Bt('bp', 'BULLPEN', 1, off)) + Bt('box', 'BOX SCORE', 1) + Bt('later', 'SAVE FOR LATER', 1) + Bt('quit', 'QUIT GAME', 1) + '</div><div class="gbb-n" style="text-align:center;font-size:12.5px">' + (between ? '' : 'Changes can be made between pitches. ') + 'Saving keeps the game from the start of this half inning. Quitting ends it for good.</div>' + Cd('Game options', '<div class="gbb-st" style="grid-template-columns:104px 1fr"><span>Fielding</span>' + Sg('af', [[0, 'You'], [1, 'Auto']], autoF ? 1 : 0) + '<span>Running</span>' + Sg('ar', [[0, 'You'], [1, 'Auto']], autoR ? 1 : 0) + '<span>Player cards</span>' + Sg('pc', [[1, 'On'], [0, 'Off']], cardsOn ? 1 : 0) + '<span>Look</span>' + Sg('v3', [[1, '3D park'], [0, 'Classic']], v3 && !v3Bad ? 1 : 0) + (v3On() ? '<span>Time of day</span>' + Sg('td', [['dusk', 'Dusk'], ['night', 'Night'], ['day', 'Day']], b3Tod) + '<span>Replays</span>' + Sg('rp', [[1, 'On'], [0, 'Off']], repOn ? 1 : 0) + '<span>Pitching view</span>' + Sg('cv', [[1, "Catcher's"], [0, 'Behind plate']], catV ? 1 : 0) + '<span>Score bug</span>' + Sg('bg', [[1, 'TV style'], [0, 'Top strip']], bugTV ? 1 : 0) : '') + '<span>Cut scenes</span>' + Sg('cs', [[1, 'On'], [0, 'Off']], cutsOn ? 1 : 0) + '</div>') + dueUp() + '</div>';
+      return Bann(NowL()) + '<div class="gbb-bd">' + Cd('', lineScore()) + '<div class="gbb-pt">PAUSED</div>' + Bt('go', 'RESUME') + '<div class="gbb-2">' + (youBat() ? Bt('ph', 'PINCH HIT', 1, off) : Bt('bp', 'BULLPEN', 1, off)) + Bt('box', 'BOX SCORE', 1) + Bt('later', 'SAVE FOR LATER', 1) + Bt('quit', 'QUIT GAME', 1) + '</div><div class="gbb-n" style="text-align:center;font-size:12.5px">' + (between ? '' : 'Changes can be made between pitches. ') + 'Saving keeps the game from the start of this half inning. Quitting ends it for good.</div>' + Cd('Game options', '<div class="gbb-st" style="grid-template-columns:104px 1fr"><span>Fielding</span>' + Sg('af', [[0, 'You'], [1, 'Auto']], autoF ? 1 : 0) + '<span>Running</span>' + Sg('ar', [[0, 'You'], [1, 'Auto']], autoR ? 1 : 0) + '<span>Score area</span>' + Sg('pc', [[1, 'Matchup bar'], [0, 'On the field']], cardsOn ? 1 : 0) + '<span>Look</span>' + Sg('v3', [[1, '3D park'], [0, 'Classic']], v3 && !v3Bad ? 1 : 0) + (v3On() ? '<span>Time of day</span>' + Sg('td', [['dusk', 'Dusk'], ['night', 'Night'], ['day', 'Day']], b3Tod) + '<span>Replays</span>' + Sg('rp', [[1, 'On'], [0, 'Off']], repOn ? 1 : 0) + '<span>Pitching view</span>' + Sg('cv', [[1, "Catcher's"], [0, 'Behind plate']], catV ? 1 : 0) + (cardsOn ? '' : '<span>Score bug</span>' + Sg('bg', [[1, 'TV style'], [0, 'Top strip']], bugTV ? 1 : 0)) : '') + '<span>Cut scenes</span>' + Sg('cs', [[1, 'On'], [0, 'Off']], cutsOn ? 1 : 0) + '</div>') + dueUp() + '</div>';
     }, function (k, a, el) {
       var on = a.dataset.v === '1';
       if (k === 'pc') {
