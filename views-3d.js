@@ -1,4 +1,4 @@
-/* GameDay Vintage: the live players for the pitch camera and the bullpens (bp213). Keep this file beside index.html. ES5. */
+/* GameDay Vintage: the live players for the pitch camera and the bullpens (bp215). Keep this file beside index.html. ES5. */
 if (!window.THREE) { (function () { // threejs.org/license
 (function(k,Aa){"object"===typeof exports&&"undefined"!==typeof module?Aa(exports):"function"===typeof define&&define.amd?define(["exports"],Aa):(k=k||self,Aa(k.THREE={}))})(this,function(k){function Aa(){}function B(a,b){this.x=a||0;this.y=b||0}function wa(a,b,c,d){this._x=a||0;this._y=b||0;this._z=c||0;this._w=void 0!==d?d:1}function n(a,b,c){this.x=a||0;this.y=b||0;this.z=c||0}function Z(){this.elements=[1,0,0,0,1,0,0,0,1];0<arguments.length&&console.error("THREE.Matrix3: the constructor no longer reads arguments. use .set() instead.")}
 function Y(a,b,c,d,e,f,g,h,l,m){Object.defineProperty(this,"id",{value:Si++});this.uuid=P.generateUUID();this.name="";this.image=void 0!==a?a:Y.DEFAULT_IMAGE;this.mipmaps=[];this.mapping=void 0!==b?b:Y.DEFAULT_MAPPING;this.wrapS=void 0!==c?c:1001;this.wrapT=void 0!==d?d:1001;this.magFilter=void 0!==e?e:1006;this.minFilter=void 0!==f?f:1008;this.anisotropy=void 0!==l?l:1;this.format=void 0!==g?g:1023;this.type=void 0!==h?h:1009;this.offset=new B(0,0);this.repeat=new B(1,1);this.center=new B(0,0);this.rotation=
@@ -1185,7 +1185,7 @@ window._v3dBoot = function () {
   function gl() {
     if (R3) { return R3; }
     var c = document.createElement('canvas'); R3 = new T3.WebGLRenderer({ canvas: c, antialias: true, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }); R3.setClearColor(0, 0); R3.outputEncoding = T3.sRGBEncoding; R3.toneMapping = T3.ACESFilmicToneMapping; R3.shadowMap.enabled = true; R3.shadowMap.type = T3.PCFSoftShadowMap; R3.setPixelRatio(1);
-    c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R3 = null; var k; for (k in VW) { if (VW.hasOwnProperty(k)) { VW[k].sc = null; VW[k].men = {}; } } GEO = {}; }); return R3;
+    c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); if (!R3 || R3.domElement !== c) { return; } R3 = null; var k; for (k in VW) { if (VW.hasOwnProperty(k)) { VW[k].sc = null; VW[k].men = {}; } } GEO = {}; }); return R3;
   }
   function stage(v) {   // the light the picture was taken in, and something to catch their shadows
     var L = v.s.lt, sc = v.sc = new T3.Scene(), c, s, z = L.z || 9; v.men = {}; v.ltk = v.s.ltk;
@@ -1270,8 +1270,12 @@ window._v3dBoot = function () {
     for (i = 0; i < L.length && j < G.bench.length; i++) { if (up && L[i].name === s.arm.name) { continue; } m = man1(v, 'S' + L[i].name, L[i], q); put(m, G.bench[j], G.bench[j][3], breathe(G.sit ? POSE.sit : POSE.stand, tk * (.8 + j * .07) + j * 2.1, 1), 'cap'); j++; }
     var B = v.ball, H0; B.visible = false; if (up && t > .5 && t < REL) { inHand(v.men.T, lh, B); } if (up && t >= REL && t < REL + dur + .5) { H0 = letGo(v.men.T, lh); var w = Math.min(1, (t - REL) / dur), fx = dx / l, fz = dz / l, X0 = H0[0], Z0 = H0[2], X1 = C[0] - fx * .55 - fz * ox * -1, Z1 = C[2] - fz * .55 + fx * ox * -1; B.visible = true; B.position.set(mix(X0, X1, w), mix(H0[1], C[1] + oz, w) + Math.sin(w * PI) * .3, mix(Z0, Z1, w)); B.scale.setScalar(.045); }
   }
+  var drew = 0;
+  function covered(c, b) {   // true when something else is lying over the whole of it, such as a game
+    var i, x, y, e, p = c.parentNode, n = 0, t = 0, W = window.innerWidth, H = window.innerHeight; for (i = 0; i < 5; i++) { x = b.left + b.width * [.5, .15, .85, .15, .85][i]; y = b.top + b.height * [.5, .15, .15, .85, .85][i]; if (x < 0 || y < 0 || x >= W || y >= H) { continue; } n++; e = document.elementFromPoint(x, y); if (e && (p.contains(e) || e.contains(p))) { t++; } } return n > 0 && t === 0;
+  }
   function one(v, now) {
-    var c = v.cv, w = c.clientWidth, h = c.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2), k, id, g = gl(); if (!w || !h) { return; } var b = c.getBoundingClientRect(); if (b.bottom < -20 || b.top > window.innerHeight + 20) { return; }
+    var c = v.cv, w = c.clientWidth, h = c.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2), k, id, g; if (!w || !h) { return; } var b = c.getBoundingClientRect(); if (b.bottom < -20 || b.top > window.innerHeight + 20) { return; } if (!v.on || now - (v.oc || 0) > 500 || now < v.oc) { v.oc = now; v.cov = covered(c, b); } if (v.cov && v.on) { return; } drew = now; g = gl();
     if (!v.sc || v.ltk !== v.s.ltk) { if (v.sc) { for (id in v.men) { if (v.men.hasOwnProperty(id)) { bye(v, id); } } } stage(v); }
     k = Math.min(r, 1000 / w); w = Math.round(w * k); h = Math.round(h * k); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } if (RW !== w || RH !== h) { g.setSize(w, h, false); RW = w; RH = h; }
     v.n++; for (id in v.men) { if (v.men.hasOwnProperty(id)) { v.men[id].g.visible = false; } }
@@ -1281,8 +1285,9 @@ window._v3dBoot = function () {
   function frame(now) {
     raf = 0; var i, any = false, L = live.slice(); if (document.hidden) { setTimeout(kick, 400); return; }
     if (now - lastT > 30) { lastT = now; for (i = 0; i < L.length; i++) { if (!document.documentElement.contains(L[i].cv)) { if (Date.now() - L[i].at > 1500) { end(L[i]); } any = true; continue; } any = true; try { one(L[i], now); } catch (e) { window._v3dErr = String(e && e.stack || e); dead = true; try { console.error('3D view:', e); } catch (e2) {} for (i = 0; i < L.length; i++) { L[i].cv.style.display = 'none'; } live = []; return; } } } else { any = L.length > 0; }
-    if (any) { kick(); } else if (R3) { try { R3.dispose(); R3.forceContextLoss(); } catch (e3) {} R3 = null; GEO = {}; RW = RH = 0; }
+    if (any && now - drew > 3000 && R3 && now >= drew) { rest(); } if (any && now - drew > 600) { setTimeout(kick, 250); } else if (any) { kick(); } else if (R3) { try { R3.dispose(); R3.forceContextLoss(); } catch (e3) {} R3 = null; GEO = {}; RW = RH = 0; }
   }
+  function rest() { try { R3.dispose(); R3.forceContextLoss(); } catch (e) {} var k; R3 = null; RW = RH = 0; GEO = {}; for (k in VW) { if (VW.hasOwnProperty(k)) { VW[k].sc = null; VW[k].men = {}; VW[k].on = 0; } } }   // nobody has seen it for a while: hand the graphics memory back, and start again when he returns
   function kick() { if (!raf && !dead) { raf = requestAnimationFrame(frame); } }
   function end(v) { var id, i; for (id in v.men) { if (v.men.hasOwnProperty(id)) { bye(v, id); } } delete VW[v.slot]; for (i = 0; i < live.length; i++) { if (live[i] === v) { live.splice(i, 1); break; } } }
   window._v3d = { TA: TA, REL: REL, on: function (cv, slot, s) { if (dead) { return false; } var v = VW[slot]; if (!v) { v = VW[slot] = { slot: slot, n: 0, men: {}, sc: null }; live.push(v); } if (v.cv !== cv) { v.on = 0; } v.cv = cv; v.s = s; v.at = Date.now(); if (v.sc && v.ltk === s.ltk) { try { one(v, performance.now()); } catch (e) {} } kick(); return true; }, views: VW, kitOf: kitOf, clear: function () { kits = {}; } };

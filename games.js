@@ -17800,6 +17800,41 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       dy = -I.dy;
       g = 11;
     }
+    // he goes to the side the ball will cross him on, not to where it will be once it is past him
+    var u9, b9, g0 = 1e9, q9 = null, p9, up9 = B.air || L.fly && L.t < L.fly.hang;
+    if (!(B.h > 8 && g < 9)) {
+      for (u9 = 0.02; u9 < 1.3; u9 += 0.03) {
+        L.t = o + u9;
+        b9 = ballNow(L);
+        if ((!up9 || b9.h < 6.5) && gap(A, [b9.x, b9.y]) < g0) {
+          g0 = gap(A, [b9.x, b9.y]);
+          q9 = [b9.x, b9.y, u9];
+        }
+      }
+      L.t = o + 0.02;
+      b9 = ballNow(L);
+      L.t = Math.max(0, o - 0.12);
+      p9 = ballNow(L);
+      L.t = o;
+      if (!up9 && q9[2] < 0.05) {
+        // it is level with him or by him already: straight across to its line
+        var lx = b9.x - p9.x, ly = b9.y - p9.y, ll = lx * lx + ly * ly || 1, k9 = ((A[0] - p9.x) * lx + (A[1] - p9.y) * ly) / ll;
+        q9 = [p9.x + lx * k9, p9.y + ly * k9, 0];
+        g0 = gap(A, q9);
+      }
+      if (up9 && (!q9 || g0 > 26 || I && hyp2(I.dx || 0, I.dy || 0) > 0.3 && g0 > 14)) {
+        // too high or too far for that: he goes the way he was going
+      } else if (g0 > 1.2) {
+        dx = q9[0] - A[0];
+        dy = q9[1] - A[1];
+        g = Math.max(3, g0 - 1);
+      } else {
+        // right at him: he drops on it
+        dx = -A[0];
+        dy = -A[1];
+        g = 2;
+      }
+    }
     n = hyp2(dx, dy) || 1;
     L.dive = {
       i: i,
