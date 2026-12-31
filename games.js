@@ -15124,7 +15124,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
     G.ton = o && o.ton || null;
     G.col = !!(o && o.col);
     G.omaha = !!(o && o.col && o.col.omaha);
-    G.cpark = o && o.col && o.col.park || '';
+    G.cpark = o && o.col && o.col.park || !G.col && o && o.pk && oldPk(o.pk) && o.pk || '';
     G.quiet = !!(o && o.quiet);
     G.batch = !!(o && o.batch);
     G.mode = G.col ? 'college' : o && o.mode ? o.mode : o && o.season ? S && S.mil ? 'minors' : 'season' : o && o.ton ? 'ton' : o && o.yrs ? 'classic' : 'ex';
@@ -17962,6 +17962,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         omaha: G.omaha ? 1 : 0,
         park: G.cpark || ''
       } : 0,
+      pk: G.col ? '' : G.cpark || '',
       lvl: level,
       innings: innings,
       inn: G.inn,
@@ -18012,6 +18013,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         meAway: mi === 0,
         season: sv.col ? true : !!sv.season && !!S,
         mode: sv.mode || '',
+        pk: sv.pk || '',
         col: sv.col || null
       });
     }
@@ -19662,7 +19664,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       ab = b3.P9 && b3.P9.big ? b3.P9.ab : '',
       out = '',
       cls = 'gen';
-    S.g.home.abbr = ab || S.g.home.abbr;
+    var old9 = b3.P9 && b3.P9.park && b3.P9.park.y1 ? b3.P9.park : null;   // a park of the past: its own plain green board
+    S.g.home.abbr = old9 ? S.g.home.abbr : ab || S.g.home.abbr;
     try {
       W.fenwayGame = S.g;
       W.fenwayLiveData = S.L;
@@ -19695,6 +19698,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         h = W._sbxBuild(d, ab === 'BOS');
       }
       if (cls === 'gen' && b3.P9) h = h.replace('>SCOREBOARD<', '>' + String(b3.P9.park.name || b3.P9.city + ' ' + b3.P9.name).replace(/[<&]/g, '').toUpperCase() + '<');
+      if (old9) {   // the board says where we really are, not where the club plays today
+        var now9 = String((W._bpPark(S.g.home.abbr) || {}).park || '').toUpperCase();
+        if (now9) h = h.split(now9).join(String(old9.name || old9.park).toUpperCase());
+      }
       t.innerHTML = h;
       d = W._sbxData();
       m = W._sbxSlots(d);
@@ -19711,7 +19718,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         } else if (m.hasOwnProperty(id)) e[i].textContent = m[id];
         e[i].removeAttribute('id');
       }
-      out = '<div class="sbg-th"><div class="sbx-board ' + cls + '"' + (cls === 'gen' ? ' style="--sbx:' + (b3.P9 ? b3.P9.col : '#1b2c44') + '"' : '') + '>' + t.innerHTML + '</div></div>';
+      out = '<div class="sbg-th"><div class="sbx-board ' + cls + '"' + (cls === 'gen' ? ' style="--sbx:' + (old9 ? old9.col : b3.P9 ? b3.P9.col : '#1b2c44') + '"' : '') + '>' + t.innerHTML + '</div></div>';
     } catch (e2) {
       W._b3berr = String(e2 && e2.stack || e2);
       out = '';
@@ -22995,6 +23002,40 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       x: 0
     }) + '<div class="gbb-bd" style="padding-top:60px;align-items:center;gap:16px"><div class="gbb-wl">' + (a ? lgo(a, 96) + (b ? '<b>VS</b>' + lgo(b, 96) : '') : CUP('#ffd23f', 84)) + '</div><div class="gbb-pt"' + (id ? ' id="' + id + '"' : '') + '></div><div class="gbb-n" style="font-size:15px;text-align:center">' + sub + '</div>';
   };
+  // ballparks of the past (index.html keeps the list): pick one the way you pick a jersey
+  function oldPk(ab) {
+    return ab && W._BP_OLD && W._BP_OLD[ab] || null;
+  }
+  function pkList(home) {
+    var L = [{
+        ab: '',
+        nm: (parkOf(home) || {}).park || tInfo(home).city
+      }],
+      k,
+      O9 = W._BP_OLD || {};
+    for (k in O9) if (O9.hasOwnProperty(k)) L.push({
+      ab: k,
+      nm: O9[k].park,
+      of: O9[k].of
+    });
+    L.sort(function (a, b) {   // today's park, then the club's own old ones, then everybody else's
+      var x = a.ab ? a.of === home ? 1 : 2 : 0,
+        y = b.ab ? b.of === home ? 1 : 2 : 0;
+      return x - y || (O9[b.ab] ? O9[b.ab].y0 : 0) - (O9[a.ab] ? O9[a.ab].y0 : 0);
+    });
+    return L;
+  }
+  function pkFirst(home, yr) {   // a classic club opens the park it really played in; otherwise what was picked last
+    var L = pkList(home),
+      i,
+      q,
+      m = store.get('sk_gdb_prk', {}) || {};
+    for (i = 1; i < L.length; i++) {
+      q = oldPk(L[i].ab);
+      if (q.of === home && (yr ? yr >= q.y0 && yr <= q.y1 : m[home] === L[i].ab)) return L[i].ab;
+    }
+    return '';
+  }
   function lineupCard(mine, opp, opt) {
     opt = opt || {};
     var wait = scr(Wait(opt.sim ? 'Playing it out' : 'Lineups', opt.sim ? 'Playing the whole game out' : 'Getting the batting orders', '', opt.away ? mine : opp, opt.away ? opp : mine) + '</div>', function () {}, clubC(mine)),
@@ -23034,8 +23075,12 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       jx[opp] = jSaved(opp);
       var sp = opt.col ? cArmIx(mine, opt.col, me.d) : opt.ton && me.d ? me.spIx || 0 : opt.season && me.d && S ? S.rot % me.d.rot.length : 0;
       var osp = opt.col ? cArmIx(opp, opt.col, them.d) : them.d ? opt.ton ? them.spIx || 0 : opt.season && S ? (S.day + S.log.length + abN(opp)) % them.d.rot.length : Math.floor(Math.random() * Math.min(3, them.d.rot.length)) : 0,
+        hm9 = opt.away ? opp : mine,
+        pkOn = !opt.col && !isM(hm9) && !isX(hm9),
+        pkS = pkOn ? pkFirst(hm9, opt.classic ? opt.away ? opt.classic.op : opt.classic.me : 0) : '',
         go = function go() {
           newGame(mine, opp, {
+            pk: pkS,
             real: [them.d || null, me.d || null],
             sp: [osp, sp],
             jsy: [jx[opp], jx[mine]],
@@ -23087,6 +23132,19 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           return '<button class="' + (i === jx[ab] ? 'on' : '') + '" data-a="jsy" data-t="' + ab + '" data-v="' + i + '" aria-label="' + esc(q.label || 'PRIMARY') + '">' + (jsrc(ab, i) ? '<img alt="" src="' + _jfAttr(jsrc(ab, i), 'MLB') + '">' : '') + '</button>';
         }).join('') + '</div>') : '';
       };
+      var prow = function prow() {
+        if (!pkOn) return '';
+        var L = pkList(hm9),
+          TH = W.GD_PARKS && W.GD_PARKS.th || {},
+          sel = 0;
+        if (L.length < 2) return '';
+        L.forEach(function (q, i) {
+          if (q.ab === pkS) sel = i;
+        });
+        return Cd('<span>Ballpark</span><span style="color:#fff">' + esc(L[sel].nm) + '</span>', '<div class="gbb-pkr" style="display:flex;gap:10px;padding:10px;overflow-x:auto">' + L.map(function (q, i) {
+          return '<button data-a="prk" data-v="' + q.ab + '" aria-pressed="' + (i === sel) + '" style="flex:0 0 auto;width:112px;padding:0;border:2px solid ' + (i === sel ? '#ffd23f' : '#ffffff22') + ';border-radius:9px;background:#0f1626;color:#fff;overflow:hidden;text-align:center;font:700 13px/15px TrvBC,\'Barlow Condensed\',sans-serif">' + (TH[q.nm] ? '<img alt="" src="' + TH[q.nm] + '" style="display:block;width:100%;height:62px;object-fit:cover">' : '<span style="display:flex;height:80px;align-items:center;justify-content:center">' + lgo(hm9, 52) + '</span>') + '<span style="display:block;padding:6px 6px 7px">' + esc(q.nm) + '</span></button>';
+        }).join('') + '</div>');
+      };
       var src = function src(r) {
         return !r.d ? '' : opt.col ? [me, them].map(function (q, i) {
           return tInfo(i ? opp : mine).city + ': ' + (q.d.made ? 'made-up players, the real ones would not load' : 'the batting order from ' + nice(q.d) + ', with ' + q.d.yr + ' averages');
@@ -23098,16 +23156,36 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       } catch (e) {
         pn = '';
       }
+      var pkSee = function pkSee() {   // slide the ballpark row to the one that is picked
+        setTimeout(function () {
+          var R9 = document.querySelectorAll('.gbb-pkr'),
+            r9 = R9[R9.length - 1],
+            b9 = r9 && r9.querySelector('[aria-pressed=true]');
+          if (b9) r9.scrollLeft = Math.max(0, b9.offsetLeft - r9.offsetLeft - (r9.clientWidth - b9.offsetWidth) / 2);
+        }, 0);
+      };
+      pkSee();
       scr(function () {
         return Hd('Lineups', {
-          r: '<span class="gbb-n">' + esc(pn || 'At ' + tInfo(home).city) + '</span>'
+          r: '<span class="gbb-n">' + esc(pkS ? 'At ' + oldPk(pkS).park : pn || 'At ' + tInfo(home).city) + '</span>'
         }) + '<div class="gbb-bd">' + Split(away, home, 104, '<div class="gbb-as">' + arm(away) + '<i>VS</i>' + arm(home, 1) + '</div>') + '<div class="gbb-2">' + tab(away) + tab(home) + '</div>' + (src(me) || src(them) ? '<div class="gbb-n" style="font-size:12px">' + esc(src(me) || src(them)) + '</div>' : '') + (me.d ? Cd(opt.season && me.d.yr ? '<span>Your starter</span><span>' + me.d.yr + ' ERA</span>' : 'Your starter', '<div class="gbb-rt2">' + me.d.rot.map(function (p, i) {
           return '<button class="' + (i === sp ? 'on' : '') + '" data-a="sp" data-v="' + i + '"><b>' + esc(p.sn) + '</b><small>' + esc(p.era) + '</small></button>';
-        }).join('') + '</div>') : '') + jrow(mine, 'Your jersey') + jrow(opp, 'Their jersey') + '</div><div class="gbb-ft">' + Bt('back', 'BACK', 1) + Bt('go', 'PLAY BALL', 0, 'style="flex:2"') + '</div>';
+        }).join('') + '</div>') : '') + prow() + jrow(mine, 'Your jersey') + jrow(opp, 'Their jersey') + '</div><div class="gbb-ft">' + Bt('back', 'BACK', 1) + Bt('go', 'PLAY BALL', 0, 'style="flex:2"') + '</div>';
       }, function (k, a, el) {
         if (k === 'sp') {
           sp = +a.dataset.v;
           el.show();
+          return;
+        }
+        if (k === 'prk') {
+          pkS = a.dataset.v || '';
+          if (!opt.classic && (!pkS || oldPk(pkS).of === hm9)) {
+            var m9 = store.get('sk_gdb_prk', {}) || {};
+            m9[hm9] = pkS;
+            store.set('sk_gdb_prk', m9);
+          }
+          el.show();
+          pkSee();
           return;
         }
         if (k === 'jsy') {
@@ -23546,7 +23624,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         return mine && mine.ab === ab || yr < from(ab);
       }, '', function (ab) {
         return yr < from(ab) ? 'from ' + from(ab) : yr + ' season';
-      }) + '<div class="gbb-n" style="text-align:center">Clubs wear today\'s names, jerseys and parks.</div></div>';
+      }) + '<div class="gbb-n" style="text-align:center">Clubs wear today\'s names, jerseys and parks. Yankees of 1923 to 1973 and Rangers of 1972 to 2019 open at the ballpark they really played in. You can change the ballpark on the next screen.</div></div>';
     }, function (k, a, e2) {
       if (k === 'y') {
         yr = clamp(yr + +a.dataset.v, CLMIN, mx);
