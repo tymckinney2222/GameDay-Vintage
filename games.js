@@ -89369,7 +89369,7 @@ function openGdVolleyball() {
         c = q.getContext('2d');
         c.drawImage(im, 0, 0, q.width, q.height);
         c.getImageData(0, 0, 1, 1);
-        if (t.pro) {
+        if (t.pro && !W.VK.v3h) {
           c.globalCompositeOperation = 'source-in';
           c.fillStyle = '#fff';
           c.fillRect(0, 0, q.width, q.height);
@@ -89409,7 +89409,95 @@ function openGdVolleyball() {
     };
     document.head.appendChild(s);
   }
+  // the shared 3D hall, dressed for whoever is at home
+  function vHall3(T) {
+    if (!W.GDVHALL) return null;
+    var hc = T.col,
+      neut = T.key === 'neutral',
+      pro = !!T.pro && !neut,
+      lgn = pro ? /^lovb/.test(T.key) ? 'LOVB' : 'MLV' : '',
+      nm = String(T.name).toUpperCase(),
+      ab = String(T.ab || (neut ? 'NCAA' : nm.slice(0, 4))),
+      alt = T.alt && cDist(T.alt, hc) > 90 ? T.alt : lum(hc) > 0.72 ? '#20242e' : '#f4f5f8',
+      n = parseInt(alt.slice(1), 16),
+      sat = Math.max(n >> 16, n >> 8 & 255, n & 255) - Math.min(n >> 16, n >> 8 & 255, n & 255),
+      ink = lum(hc) > 0.6 ? '#16181f' : '#ffffff',
+      led = sat > 70 ? alt : hc,
+      sh = pro ? nm.replace(/^LOVB /, '') : nm;
+    if (lum(hc) < 0.06) hc = '#1b1c21';
+    var c = document.createElement('canvas'),
+      x = c.getContext('2d');
+    c.width = 1640;
+    c.height = 924;
+    x.fillStyle = '#0a0f1c';
+    x.fillRect(0, 0, 1640, 924);
+    x.fillStyle = hc;
+    x.fillRect(0, 0, 1640, 170);
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    x.fillStyle = ink;
+    x.font = '800 118px TrvBC, Arial';
+    x.fillText(nm, 820, 92, 1500);
+    x.fillStyle = '#fff';
+    x.font = 'italic 800 330px TrvBC, Arial';
+    x.fillText(ab, 820, 540, 1400);
+    return {
+      col: hc,
+      col2: alt,
+      ink: ink,
+      wall: pro ? '#3b4150' : '#5a5f69',
+      serif: !pro,
+      word: ab,
+      stain: pro || neut ? 0 : 1,
+      low: 1,
+      floorName: nm,
+      conf: lgn,
+      confCol: lum(hc) > 0.6 ? '#20242e' : hc,
+      boards: [[sh, 'VOLLEYBALL', ab], ['GAMEDAY', sh, 'VOLLEYBALL']],
+      led: led,
+      ledInk: lum(led) > 0.6 ? '#16181f' : '#ffffff',
+      mural: nm,
+      board: c,
+      banners: [{
+        t: [sh],
+        w: ab
+      }, {
+        t: ['VOLLEYBALL'],
+        a: led !== hc && lum(led) < 0.55 ? led : undefined,
+        w: ab
+      }, {
+        t: [lgn || sh],
+        w: lgn || ab
+      }, {
+        t: ['VOLLEYBALL'],
+        w: ab
+      }],
+      crowd: [hc, hc, hc, shd(hc, 0.82), mix(hc, '#ffffff', 0.16), '#f1f2f5', '#f1f2f5', alt, '#c9ccd6', '#4a5060', '#8d93a3', '#6d7690']
+    };
+  }
+  // its file is asked for once; a game never waits more than a few seconds for it
+  var vHn = 0,
+    vHt = 0;
+  function vHallIn() {
+    if (W.GDVHALL || vHn === 3) return true;
+    if (!vHn) {
+      vHn = 1;
+      vHt = Date.now();
+      var s = document.createElement('script');
+      s.src = 'volley-3d.js';
+      s.async = true;
+      s.onload = function () {
+        vHn = 2;
+      };
+      s.onerror = function () {
+        vHn = 3;
+      };
+      document.head.appendChild(s);
+    }
+    return Date.now() - vHt > 9000;
+  }
   function v3Boot() {
+    if (!vHallIn()) return false;
     if (!W._v3kBoot) {
       v3Need();
       return false;
@@ -89450,6 +89538,7 @@ function openGdVolleyball() {
         if (this === v3cv) v3End();
       });
       W.VK.hall(v3cv, {
+        v3h: vHall3(T),
         wood: wood,
         court: wood ? '#b08a55' : '#1d7b74',
         court2: wood ? '#b58f5a' : '#2f938a',
@@ -89502,7 +89591,7 @@ function openGdVolleyball() {
   function vSub(t, ros, i) {
     var m = vMake(t, ros, vK(t, false), true),
       s = t ? -1 : 1;
-    m.g.position.set(s * 8.8, 0, s * (2.3 + i * 0.95));
+    m.g.position.set(s * (W.VK.v3h ? 8.5 : 8.8), 0, s * ((W.VK.v3h ? 6.6 : 2.3) + i * 0.95));
     m.g.rotation.y = -s * Math.PI / 2;
     m.sub = 1;
     W.VK.thin(m);
