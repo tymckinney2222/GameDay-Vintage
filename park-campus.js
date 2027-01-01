@@ -3,7 +3,7 @@
 window.PARK3D = window.PARK3D || { v: 1, parks: {} };
 PARK3D.mk = PARK3D.mk || {};
 PARK3D.genV = 1;
-PARK3D.gen = function (Z) { var ZSD = Z.sd; return function (tod, IM, op) {
+PARK3D.gen = function (Z) { var ZSD = Z.sd; if (!Z.hs) { Z.hs = function (q) { var h = 8, i; for (i = 0; i < Z.seg.length; i++) { if (q >= Z.seg[i][0]) { h = Z.seg[i][1]; } } return h; }; } return function (tod, IM, op) {
   var K = window.B3KIT(), T3 = K.T3, PI = Math.PI, D2 = PI / 180, F = K.F, U = K.U, NOI = K.NOI, PK = null, GL0 = Z.gl, SEAT = Z.seat, V = K.V, lin = K.lin, cvs = K.cvs, ctex = K.ctex, Geo = K.Geo, clamp = K.clamp, mix = K.mix, smooth = K.smooth, hyp = K.hyp, seed = K.seed, rnd = K.rnd, at = K.at, ribbon = K.ribbon, mats = K.mats, glow = K.glow;
   op = op || {}; var S = window.COORS(tod === 'sunset' ? 'dusk' : tod), C = S.C, D = [], H = [], a;
   // corner by corner, from the left-field pole round to right
