@@ -39328,33 +39328,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     return 0;
   };
   // cpu: skating speed, think: seconds between decisions, chk: how well it strips you, gk: its goalie, ug: your goalie, err: how wild its shots are, shy: how often it shoots
+  // aim: how true your shots fly (1 is average, less is better). see / mv / sz: how late the other goalie reacts, how fast he moves, how big he plays; u...: your own goalie. aid: help finding the open side when the stick is left alone. gap: how tightly they stand you up
   var LEVEL = [{
-    nm: 'Rookie',
-    cpu: 0.9,
-    think: 0.42,
-    chk: 0.3,
-    gk: 0.55,
-    ug: 1.1,
-    err: 1.5,
-    aim: 0.6
+    nm: 'Rookie', cpu: 0.90, think: 0.46, chk: 0.34, err: 1.35, aim: 0.80, see: 0.26, mv: 0.86, sz: 0.98, usee: 0.15, umv: 1.15, usz: 1.15, aid: 0.75, set: 1.25, gap: 0.5
   }, {
-    nm: 'Pro',
-    cpu: 0.92,
-    think: 0.4,
-    chk: 0.34,
-    gk: 0.7,
-    ug: 1.08,
-    err: 1.42,
-    aim: 0.8
+    nm: 'Pro', cpu: 0.95, think: 0.42, chk: 0.44, err: 1.20, aim: 0.95, see: 0.21, mv: 0.98, sz: 1.04, usee: 0.17, umv: 1.12, usz: 1.12, aid: 0.3, set: 1.15, gap: 0.8
   }, {
-    nm: 'All-Star',
-    cpu: 0.95,
-    think: 0.36,
-    chk: 0.4,
-    gk: 0.86,
-    ug: 1.05,
-    err: 1.3,
-    aim: 1
+    nm: 'All-Star', cpu: 1.0, think: 0.34, chk: 0.60, err: 1.0, aim: 1.05, see: 0.16, mv: 1.08, sz: 1.07, usee: 0.18, umv: 1.1, usz: 1.12, aid: 0, set: 1.1, gap: 1
   }];
   var ROLES = ['F0', 'F1', 'F2', 'D0', 'D1', 'G'],
     SKR = ['F0', 'F1', 'F2', 'D0', 'D1'],
@@ -40157,8 +40137,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     p.gk = q.gk;
     p.line = q.line || '';
     var cpuK = usr(p.tm) ? 1 : LEVEL[level].cpu;
-    p.top = (rl() ? 35.5 * RP.top : 35.5) * T.spd * (0.96 + 0.08 * (q.off || 0.5)) * cpuK;
-    p.acc = 125 * T.acc;
+    p.top = SK.top * T.spd * (0.96 + 0.08 * (q.off || 0.5)) * cpuK;
+    p.acc = T.acc;
     p.mass = T.mass;
     p.shotK = T.shot * (0.94 + 0.12 * (q.shot || 0.5));
   }
@@ -40428,7 +40408,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function benchGo(p, dt) {
     var bx = benX(p.tm);
-    steer(p, clamp(p.x, bx + 3 + +p.role.charAt(1) * 3, bx + 27 - +p.role.charAt(1) * 3), 86, p.top * 1.1, dt);
+    steer(p, clamp(p.x, bx + 3 + +p.role.charAt(1) * 3, bx + 27 - +p.role.charAt(1) * 3), 86, p.top * 1.05, dt);
     if (p.y > 81.6 && p.x > bx + 1 && p.x < bx + 29) {
       p.hop = HOP;
       p.down = HOP;
@@ -40659,6 +40639,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     k.ice = null;
     if (G.one !== p) G.one = null;
     k.own = p;
+    p.pw = 0;
     k.last = p;
     k.shot = null;
     k.z = 0;
@@ -40670,6 +40651,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var k = G.puck;
     if (k.own) k.last = k.own;
     k.own = null;
+    k.sau = 0;
     k.vx = vx;
     k.vy = vy;
     k.free = 0.22;
@@ -40740,7 +40722,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     return best;
   }
-  function pass(p, tx, ty) {
+  function pass(p, tx, ty, up) {
     var k = G.puck;
     if (k.own !== p) return;
     var best = passTarget(p, tx, ty);
@@ -40754,6 +40736,15 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     k.x = p.x + Math.cos(a) * 3;
     k.y = p.y + Math.sin(a) * 3;
     loose(Math.cos(a) * sp, Math.sin(a) * sp, p);
+    if (up) {
+      // a saucer: off the ice until just before it gets there
+      k.z = 0.2;
+      k.vx *= 0.76;
+      k.vy *= 0.76;
+      k.vz = clamp(15 * tt / 0.76 * 0.92, 6, 15);
+      k.sau = 1;
+      if (human(p.tm)) say('SAUCER PASS', '', 0.7);
+    }
     k.to = best;
     k.toT = 1.6;
     best.safe = 0;
@@ -40763,33 +40754,75 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     p.poseT = 0.22;
     sfx.stick();
   }
-  function shoot(p, power, aim) {
+  // while SHOOT is held the stick moves the target: across for the side, toward the net for the top shelf, back for along the ice. Left alone it drifts to the middle (or, on the easier levels, toward the open side)
+  function aimStep(p, v, dt) {
+    var a = p.am = p.am || { y: 0, z: 0 },
+      m = hyp(v.x, v.y),
+      g = getP(1 - p.tm, 'G'),
+      ty = 0,
+      tz = 0;
+    if (m > 0.28) {
+      ty = clamp(v.y * 1.45, -1, 1);
+      tz = clamp(v.x * dirOf(p.tm) * 1.45, -1, 1);
+    } else if (LEVEL[level].aid) {
+      ty = (g.y > MIDY + 0.25 ? -1 : g.y < MIDY - 0.25 ? 1 : p.y > MIDY ? -1 : 1) * LEVEL[level].aid;
+      tz = -0.55;
+    }
+    var r = Math.min(1, dt * 15);
+    a.y += (ty - a.y) * r;
+    a.z += (tz - a.z) * r;
+  }
+  // the swing: a tap is a wrist shot; holding winds up a slap shot. The green part of the bar is the sweet spot, past it he has overcooked it
+  var SW0 = 0.52,
+    SW1 = 0.74;
+  function shoot(p, power, aim, high) {
     var k = G.puck;
     if (k.own !== p) return;
     var gx = goalX(p.tm),
       d = dirOf(p.tm),
       dist = hyp(gx - p.x, MIDY - p.y),
-      slap = power > 0.35,
-      sp = (slap ? 84 + 26 * clamp((power - 0.35) / 0.55, 0, 1) : 74) * p.shotK;
-    var ty = MIDY + clamp(aim, -1, 1) * 2.55;
-    var err = (0.5 + (slap ? 0.9 : 0.35) + dist * 0.012) * (1.25 - 0.5 * (p.shotR || 0.5)) * (usr(p.tm) ? LEVEL[level].aim : LEVEL[level].err) * (rl() ? usr(p.tm) ? RP.uerr : RP.err : 1);
-    ty += rnd(-err, err);
+      slap = power > 0.3,
+      sweet = power >= SW0 && power <= SW1,
+      late = power > 0.9,
+      L = LEVEL[level],
+      me = usr(p.tm),
+      sp = (slap ? 88 + 30 * clamp((power - 0.3) / 0.35, 0, 1) - (late ? 10 : 0) : 82) * p.shotK,
+      no = nearestOpp(p, p.x, p.y);
+    if (high === undefined) {
+      // the computer picks a spot: along the ice, off the pads, or under the bar
+      high = Math.random();
+      high = high < 0.46 ? -0.85 : high < 0.66 ? 0 : 0.8;
+    }
+    var ty = MIDY + clamp(aim, -1, 1) * 2.5,
+      tz = high < 0 ? mix1(1.5, 0.15, -high) : mix1(1.5, 3.4, high),
+      er = (0.28 + Math.min(dist, 70) * 0.021) * (1.3 - 0.5 * (p.shotR || 0.5)) * (me ? L.aim : L.err) * (slap ? sweet ? 0.85 : late ? 1.9 : 1.25 : 0.9) * (1 + 0.012 * hyp(p.vx, p.vy)) * (no.d < 4.5 ? 1.35 : 1) * (G.one === p ? 1.15 : 1);
+    ty += (rnd(-er, er) + rnd(-er, er)) * 0.62;
+    tz = Math.max(0, tz + (rnd(-er, er) + rnd(-er, er)) * 0.38);
     var a = Math.atan2(ty - p.y, gx - p.x);
     k.x = p.x + Math.cos(a) * 3;
     k.y = p.y + Math.sin(a) * 3;
     loose(Math.cos(a) * sp, Math.sin(a) * sp, p);
     k.to = null;
-    k.z = 0.3;
-    k.vz = slap ? rnd(5, 11) : rnd(2, 7);
+    // the lift that carries it to that height at the goal line
+    var tt = Math.max(0.03, (gx - k.x) / (Math.cos(a) * sp || 1));
+    k.z = 0.1;
+    k.vz = tz < 0.35 && dist > 6 ? 0 : clamp((tz - 0.1) / tt + 15 * tt, 0, 34);
+    if (k.vz === 0) k.z = 0;
     k.shot = {
       by: p,
       sp: sp,
       slap: slap,
+      sweet: sweet && slap,
       t: G.t,
       d: dist,
-      one: G.one === p
+      one: G.one === p,
+      ty: ty,
+      tz: tz,
+      // what he sees late: bodies in the way, a fake just before, a one-timer
+      hid: screens(p, gx, MIDY) * 0.07 + (p.dkT != null && G.t - p.dkT < 0.9 ? 0.1 : 0) + (G.one === p ? 0.06 : 0) - (slap ? 0.03 : 0)
     };
     G.one = null;
+    p.am = null;
     p.face = sgn(gx - p.x) || d;
     p.pose = 6;
     p.poseT = 0.32;
@@ -40797,6 +40830,54 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     h3An(p, 'shot', { slap: slap });
     slap ? sfx.slap() : sfx.stick();
     spray(p.x + d * 2, p.y, slap ? 8 : 3, d);
+  }
+  function mix1(a, b, t) {
+    return a + (b - a) * t;
+  }
+  // men standing between the shooter and the goalie
+  function screens(p, gx, gy) {
+    var n = 0,
+      dx = gx - p.x,
+      dy = gy - p.y,
+      L2 = dx * dx + dy * dy || 1;
+    G.P.forEach(function (o) {
+      if (o === p || o.role === 'G' || o.down > 0 || o.box > 0 || o.hop > 0) return;
+      var u = ((o.x - p.x) * dx + (o.y - p.y) * dy) / L2;
+      if (u > 0.25 && u < 0.97 && hyp(p.x + dx * u - o.x, p.y + dy * u - o.y) < 2) n++;
+    });
+    return Math.min(2, n);
+  }
+  // a team-mate at the edge of the crease gets a piece of it
+  function tipStep(k, ox, oy) {
+    var sh = k.shot;
+    if (!sh || sh.done || sh.tip || k.z > 3.4) return;
+    G.P.forEach(function (m) {
+      if (sh.tip || m === sh.by || m.tm !== sh.by.tm || m.role === 'G' || m.down > 0 || m.hop > 0 || m.box > 0) return;
+      var gx = goalX(m.tm);
+      if (Math.abs(gx - m.x) > 17) return;
+      var dx = k.x - ox,
+        dy = k.y - oy,
+        u = clamp(((m.x - ox) * dx + (m.y - oy) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+      if (hyp(ox + dx * u - m.x, oy + dy * u - m.y) > 2.6) return;
+      sh.tip = m;
+      if (Math.random() > 0.3) return;
+      var s = hyp(k.vx, k.vy) * 0.86,
+        tt = Math.max(0.04, hyp(gx - k.x, MIDY - k.y) / s),
+        a = Math.atan2(MIDY + rnd(-3.6, 3.6) - k.y, gx - k.x),
+        z = rnd(0, 4.4);
+      k.vx = Math.cos(a) * s;
+      k.vy = Math.sin(a) * s;
+      k.vz = clamp((z - k.z) / tt + 15 * tt, -8, 24);
+      sh.first = sh.by;
+      sh.by = m;
+      sh.tipd = true;
+      sh.d = hyp(gx - m.x, MIDY - m.y);
+      sh.hid = 0.16;
+      sh.t = G.t;
+      if (k.chain && k.chain[k.chain.length - 1] !== m) k.chain.push(m);
+      sfx.stick();
+      h3An(m, 'poke');
+    });
   }
   // body check and poke check
   // body check: a lunge at the nearest opponent (the puck carrier first). It always shows, and when your man connects with the carrier the puck always comes loose
@@ -40827,7 +40908,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       ay = (tg.y + tg.vy * 0.12 - p.y) / h;
       p.face = sgn(ax) || p.face;
     }
-    var burst = hu ? 20 : 11;
+    var burst = hu ? 14 : 9;
     p.vx += ax * burst;
     p.vy += ay * burst;
     p.lx = ax;
@@ -40949,7 +41030,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       hx: hx,
       hy: hy,
       s: s,
-      f: Math.max(sp * 0.97, 11)
+      f: Math.max(sp * 0.97, 9)
     };
     spray(p.x, p.y, 7, p.face);
     if (human(p.tm)) sfx.stick();
@@ -40974,7 +41055,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   function dekeStep(p) {
     var d = p.dk,
       t = 0.5 - p.deke,
-      l = t < 0.12 ? -7 : 27 * Math.pow(1 - (t - 0.12) / 0.38, 0.7);
+      l = t < 0.12 ? -6 : 21 * Math.pow(1 - (t - 0.12) / 0.38, 0.7);
     if (G.puck.own !== p) {
       p.dk = null;
       return;
@@ -40991,31 +41072,46 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       thrust(p, 0, 0, speed, dt);
       return;
     }
-    var k = Math.min(1, h / 6);
+    var k = Math.min(1, h / 9);
     thrust(p, dx / h * k, dy / h * k, speed, dt);
   }
+  // ---------- skating. Feet a second, and feet a second a second: 27 is 18 mph, a hard shift; flat out is about 23 mph
+  var SK = W._ghkSK = {
+    top: 26.5,
+    turbo: 1.25,
+    go: 40, // pushing off from a stand
+    stop: 50, // both blades sideways
+    turn: 56, // the edge holding in a turn
+    roll: 0.55 // a glide with no push dies this slowly
+  };
   function thrust(p, ix, iy, speed, dt) {
     var m = hyp(ix, iy),
-      top = speed * (G.puck.own === p ? 0.97 : 1) * (p.role === 'G' ? 1 : 0.87 + 0.13 * G.en[p.tm][p.ln || 0]);
-    if (m > 0.08) {
-      var tvx = ix / Math.max(1, m) * top,
-        tvy = iy / Math.max(1, m) * top,
-        a = p.acc * dt,
-        dvx = tvx - p.vx,
-        dvy = tvy - p.vy,
-        dh = hyp(dvx, dvy);
-      if (dh <= a) {
-        p.vx = tvx;
-        p.vy = tvy;
-      } else {
-        p.vx += dvx / dh * a;
-        p.vy += dvy / dh * a;
-      }
-    } else {
-      var f = Math.exp(-1.7 * dt);
+      top = speed * (G.puck.own === p ? 0.96 : 1) * (p.role === 'G' ? 1 : 0.87 + 0.13 * G.en[p.tm][p.ln || 0]),
+      v = hyp(p.vx, p.vy),
+      g = p.acc || 1;
+    p.ef = Math.min(1, m);
+    if (m <= 0.08) {
+      var f = Math.max(0, 1 - (SK.roll * v + 2.2) * dt / Math.max(v, 0.01));
       p.vx *= f;
       p.vy *= f;
+      return;
     }
+    var ux = ix / m,
+      uy = iy / m,
+      want = top * Math.min(1, m),
+      hx = v > 0.6 ? p.vx / v : ux,
+      hy = v > 0.6 ? p.vy / v : uy,
+      dx = ux * want - p.vx,
+      dy = uy * want - p.vy,
+      al = dx * hx + dy * hy,
+      ac = -dx * hy + dy * hx,
+      // the faster he already goes the less each push adds
+      a = (al > 0 ? SK.go * g * Math.max(0.24, 1 - 0.74 * v / SK.top) : SK.stop * (0.7 + 0.3 * g)) * dt,
+      b = SK.turn * (0.75 + 0.25 * g) * (p.tm === 0 && G.P[G.me] === p ? 1.12 : 1) * dt;
+    al = clamp(al, -a, a);
+    ac = clamp(ac, -b, b);
+    p.vx += al * hx - ac * hy;
+    p.vy += al * hy + ac * hx;
   }
 
   // ---------- computer players ----------
@@ -41048,13 +41144,14 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     return ok;
   }
+  // one game at every period length: short periods used to skip the blocked shots, the patient play and the better goalies
   function rl() {
-    return perLen >= 5;
+    return true;
   }
   // a shot that hits a man in front of it
   function blockStep(k, ox, oy) {
     var sh = k.shot;
-    if (!sh || sh.done || k.z > 3.6) return;
+    if (!sh || sh.done || k.z > 2.9) return;
     var hit = null;
     G.P.forEach(function (m) {
       if (hit || m.tm === sh.by.tm || m.role === 'G' || m.down > 0 || m.hop > 0 || m.box > 0) return;
@@ -41066,7 +41163,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       sh.seen = sh.seen || [];
       if (sh.seen.indexOf(m) >= 0) return;
       sh.seen.push(m);
-      if (Math.random() < (usr(sh.by.tm) ? RP.blockU : RP.block)) hit = m;
+      if (Math.random() < 0.4) hit = m;
     });
     if (!hit) return;
     G.st[hit.tm].blk = (G.st[hit.tm].blk || 0) + 1;
@@ -41127,7 +41224,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       // in their end they work it round the outside until something opens up
       var inz = (gx - p.x) * d < 62,
         z9 = G.setZ = G.setZ || [0, 0];
-      if (!inz) z9[p.tm] = 0;else if (!z9[p.tm]) z9[p.tm] = G.t + rnd(RP.set0, RP.set1);
+      if (!inz) z9[p.tm] = 0;else if (!z9[p.tm]) z9[p.tm] = G.t + rnd(RP.set0, RP.set1) * (usr(p.tm) ? 1 : LEVEL[level].set);
       wait9 = inz && G.t < z9[p.tm] - (human(1 - p.tm) ? 2.5 : 0) && dist > 11;
       if (wait9) {
         tx = gx - d * (30 + 14 * Math.sin(G.t * 0.55));
@@ -41145,7 +41242,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         ty = p.y + (p.y > MIDY ? -6 : 6);
       }
     }
-    steer(p, tx, ty, p.top * (no.d < 14 ? 1.18 : 1), dt);
+    steer(p, tx, ty, p.top * (no.d < 14 ? 1.08 : 0.94), dt);
     if (p.wind > 0) {
       p.wind += dt;
       if (p.wind > p.windT) {
@@ -41184,7 +41281,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     if (best && (no.d < 9 || bs > 13 || Math.random() < (wait9 ? 0.4 : 0.18))) {
       if (rl() && G.setZ[p.tm] && !wait9) G.setZ[p.tm] = Math.max(G.setZ[p.tm], G.t + rnd(0.3, 1.6));
-      pass(p, best.x - p.x, best.y - p.y);
+      pass(p, best.x - p.x, best.y - p.y, no.d < 7 && hyp(best.x - p.x, best.y - p.y) > 22 && Math.random() < 0.5);
       return;
     }
     if (no.d < 5.5 && Math.random() < 0.3 + 0.1 * level) deke(p, p.y >= no.o.y ? 1 : -1);
@@ -41225,8 +41322,11 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (!isF) {
       var side = p.role === 'D0' ? -1 : 1,
         near = (py - MIDY) * side > -4,
+        gp = clamp((px - ox) * d * 0.28, 7, 24) / (usr(t) ? 0.85 : LEVEL[level].gap),
+        nl = hyp(ox - px, MIDY - py) || 1,
         back = clamp((px - ox) * d * 0.45, 12, 60);
-      return [ox + d * (near ? back : Math.min(back, 20)), clamp(MIDY + side * 9 + (py - MIDY) * 0.35, 12, 73)];
+      if (near && c && (px - ox) * d > 14 && (px - ox) * d < 120) return [px + (ox - px) / nl * Math.min(gp, nl - 9), py + (MIDY - py) / nl * Math.min(gp, nl - 9)];
+      return [ox + d * (near ? back : Math.min(back, 20)), clamp(MIDY + side * (c ? 6 : 9) + (py - MIDY) * 0.35, 12, 73)];
     }
     var ri = +p.role.charAt(1);
     return [clamp(ox + d * clamp((px - ox) * d * 0.72 + (ri ? 6 : 0), 26, 150), 20, 180), clamp(MIDY + (py - MIDY) * 0.5 + [0, -15, 15][ri], 9, 76)];
@@ -41254,7 +41354,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       });
       if (k.to === p) {
         var tt = clamp(hyp(p.x - k.x, p.y - k.y) / 60, 0, 0.5);
-        steer(p, k.x + k.vx * tt, k.y + k.vy * tt, p.top * 1.1, dt);
+        steer(p, k.x + k.vx * tt, k.y + k.vy * tt, p.top * 1.05, dt);
         return;
       }
       if (near === p) {
@@ -41264,7 +41364,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
             y: k.y + k.vy * _tt * 0.7
           };
         wall(o, 2);
-        steer(p, o.x, o.y, p.top * 1.12, dt);
+        steer(p, o.x, o.y, p.top * 1.06, dt);
         return;
       }
     } else if (c.tm !== t && c.role !== 'G') {
@@ -41281,7 +41381,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       });
       if (_near === p) {
         var lead = 0.25;
-        steer(p, c.x + c.vx * lead, c.y + c.vy * lead, p.top * (usr(c.tm) ? 0.97 + 0.03 * level : 1.1), dt);
+        steer(p, c.x + c.vx * lead, c.y + c.vy * lead, p.top * (usr(c.tm) ? 1.0 + 0.04 * level : 1.06), dt);
         var h = hyp(c.x - p.x, c.y - p.y);
         p.aiT = (p.aiT || 0) - dt;
         if (p.cd <= 0 && h < 5 && p.aiT <= 0) {
@@ -41299,9 +41399,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     var k = G.puck,
       t = g.tm,
       d = dirOf(t),
-      ox = ownX(t),
-      R = (0.45 + 0.55 * g.gk) * (usr(t) ? LEVEL[level].ug : LEVEL[level].gk);
-    var ty = MIDY;
+      ox = ownX(t);
     if (k.own === g) {
       g.hold -= dt;
       if (g.hold <= 0 && g.frz) {
@@ -41325,25 +41423,46 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
       return;
     }
-    var toward = (ox - k.x) * k.vx > 0 && Math.abs(k.vx) > 12;
-    if (toward) {
-      var tt = (g.x - k.x) / k.vx;
-      ty = k.y + k.vy * tt;
-    } else {
-      var a = clamp((k.y - MIDY) * 0.42, -2.6, 2.6);
-      ty = MIDY + a;
+    // he stands on the line from the puck to the middle of his net, further out the further away it is
+    var L = LEVEL[level],
+      me = usr(t),
+      mv = (me ? L.umv : L.mv) * (0.86 + 0.28 * g.gk),
+      sh = k.shot,
+      at = sh && sh.by.tm !== t && !sh.done,
+      out = 2.6 + clamp((hyp(k.x - ox, k.y - MIDY) - 10) * 0.07, 0, 2.6),
+      far = Math.max(1, (k.x - ox) * d),
+      ty = MIDY + clamp((k.y - MIDY) * out / Math.max(far, out + 1.5), -2.5, 2.5),
+      sp = 9.5 * mv,
+      see = 0;
+    if (at) {
+      see = (me ? L.usee : L.see) * (1.25 - 0.45 * g.gk) + (sh.hid || 0);
+      if (G.t - sh.t > see) {
+        // now he has read it: across, and down
+        var tt = (g.x - k.x) / (k.vx || 1);
+        if (tt > 0) ty = clamp(k.y + k.vy * tt, MIDY - 2.9, MIDY + 2.9);
+        sp *= 1.35;
+        if (!sh.rd) {
+          sh.rd = true;
+          g.pose = 9;
+          g.poseT = 0.55;
+          if (v3On() && W.H3 && W.H3.ready) {
+            var t9 = Math.max(0, tt);
+            W.H3.save(g, { y: k.y + k.vy * t9, z: Math.max(0, k.z + k.vz * t9 - 15 * t9 * t9) });
+          }
+        }
+      } else ty = g.y + (sh.by.dkT != null && sh.t - sh.by.dkT < 0.9 ? sgn(g.y - MIDY) * 0.6 : 0);
     }
-    ty = clamp(ty, PY0 + 0.4, PY1 - 0.4);
-    var sp = (11 + 9 * R) * (toward ? 1.3 : 1),
-      dy = ty - g.y;
-    g.y += clamp(dy, -sp * dt, sp * dt);
-    g.x = ox + d * (3 + clamp((Math.abs(k.x - ox) - 20) * 0.02, 0, 1.2));
+    g.gv = clamp((ty - g.y) * 9, -sp, sp);
+    g.y += clamp(ty - g.y, -sp * dt, sp * dt);
+    out = ox + d * out;
+    g.x += clamp(out - g.x, -7 * dt, 7 * dt);
     g.face = d;
     if (g.poseT <= 0) g.pose = 8;
     // a slow puck in the crease is smothered
     if (!k.own && k.free <= 0 && hyp(k.x - g.x, k.y - g.y) < 3.4 && hyp(k.vx, k.vy) < 26 && k.z < 2) {
       own(g);
       g.hold = rnd(0.5, 1);
+      g.frz = nearestOpp(g, g.x, g.y).d < 14;
       g.pose = 9;
       g.poseT = 0.6;
     }
@@ -41430,6 +41549,41 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     say('OFFSIDE', off.full + ' was in the zone ahead of the puck', 1.6);
     sfx.whistle();
   }
+  // does he get it? His body, pads, glove and blocker each cover a real piece of the net. How far they have moved depends on how long he has seen the puck
+  function stop9(g, sh, y, z, d) {
+    var L = LEVEL[level],
+      me = usr(g.tm),
+      sz = (me ? L.usz : L.sz) * (0.93 + 0.14 * g.gk),
+      see = (me ? L.usee : L.see) * (1.25 - 0.45 * g.gk) + (sh.hid || 0),
+      up = clamp((G.t - sh.t - see) / 0.2, 0, 1), // how far his limbs have got
+      dn = Math.max(up, sh.d < 20 ? 0.55 : 0.15), // pads down: early when it comes from close
+      k = G.puck,
+      o = (y - g.y) * d * Math.abs(k.vx) / (hyp(k.vx, k.vy) || 1), // how far off the middle of him, square to the shot; plus is his glove side
+      a = Math.abs(o),
+      hole = '',
+      w,
+      cov;
+    if (z < 1.05) {
+      // the pads, and the gap between them while he is moving or still standing
+      var gap = clamp(0.02 + (Math.abs(g.gv || 0) > 3.5 ? 0.16 : 0) + (1 - dn) * 0.10, 0, 0.3) / sz;
+      cov = mix1(1.55, 2.6, dn) * sz;
+      w = 'pad';
+      if (a < 0.5 && Math.random() < gap) return { ok: false, hole: 'FIVE HOLE' };
+      hole = o > 0 ? 'LOW, GLOVE SIDE' : 'LOW, BLOCKER SIDE';
+    } else if (a < (z > 3.3 ? 0.95 : 1.3) * sz) {
+      w = 'chest';
+      cov = 1.9 * sz;
+      hole = z > 3 ? 'OVER HIS SHOULDER' : 'THROUGH HIM';
+    } else {
+      w = o > 0 ? 'glove' : 'blocker';
+      cov = (1.75 + up * (o > 0 ? 1.1 : 0.95) - (z > 3.2 ? 0.15 : 0)) * sz;
+      hole = (z > 2.7 ? 'TOP SHELF' : 'MIDDLE') + (o > 0 ? ', GLOVE SIDE' : ', BLOCKER SIDE');
+    }
+    // well inside his reach he nearly always has it; at the fingertips it is a coin flip
+    var pr = 1 / (1 + Math.exp((a - cov) * 5.2));
+    pr = Math.min(pr, 0.985 - Math.max(0, sh.sp - 95) * 0.0016 - (sh.tipd ? 0.05 : 0));
+    return { ok: Math.random() < pr, w: w, hole: hole };
+  }
   function whistle(x, y, why) {
     if (state !== 'live') return;
     state = 'dead';
@@ -41485,7 +41639,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       nm: sc.full,
       n: ps(sc).g,
       as: asTxt,
-      pp: pp
+      pp: pp,
+      w: sh && sh.hole || ''
     });
     state = 'goal';
     G.wait = 3.2;
@@ -41501,14 +41656,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         p.down = 0;
       }
     });
-    k.vx = 0;
-    k.vy = 0;
-    k.vz = 0;
-    k.z = 0;
     k.own = null;
     k.shot = null;
-    k.x = t === 0 ? GR + 2.2 : GL - 2.2;
-    k.y = clamp(k.y, PY0 + 0.8, PY1 - 0.8);
+    k.vx *= 0.8;
+    k.z = Math.min(k.z, 3.6);
     k.inNet = true;
     G.gc = goalInfo(t, sc, as, sh, pp);
     G.wait = 4.6;
@@ -41517,7 +41668,40 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   }
   function puckStep(dt) {
     var k = G.puck;
-    if (k.inNet) return;
+    if (k.inNet) {
+      // it bulges the netting, drops and dies there
+      var sd = k.x > 100 ? 1 : -1,
+        bk = (sd > 0 ? GR : GL) + sd * (3.3 - clamp(k.z, 0, 4) * 0.42),
+        q9 = Math.exp(-2.4 * dt);
+      k.x += k.vx * dt;
+      k.y += k.vy * dt;
+      k.z = Math.max(0.0, k.z + k.vz * dt);
+      k.vz -= 32 * dt;
+      if (k.z <= 0) {
+        k.vz = 0;
+        k.vx *= q9;
+        k.vy *= q9;
+      }
+      if ((k.x - bk) * sd > 0) {
+        k.x = bk;
+        k.vx *= -0.05;
+        k.vy *= 0.3;
+        k.vz = Math.min(k.vz, 0);
+      }
+      if (k.z > 3.6) {
+        k.z = 3.6;
+        k.vz = Math.min(k.vz, 0);
+      }
+      if ((k.x - (sd > 0 ? GR : GL)) * sd < 0.7) {
+        k.x = (sd > 0 ? GR : GL) + sd * 0.7;
+        k.vx = Math.max(0, k.vx * sd) * sd;
+      }
+      if (k.y < PY0 + 0.35 || k.y > PY1 - 0.35) {
+        k.y = clamp(k.y, PY0 + 0.35, PY1 - 0.35);
+        k.vy *= -0.2;
+      }
+      return;
+    }
     if (k.own) {
       var p = k.own;
       if (v3On() && p.yw !== undefined && p.role !== 'G') {
@@ -41555,7 +41739,10 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     k.x += k.vx * dt;
     k.y += k.vy * dt;
     var f = Math.exp(-(k.z > 0.1 ? 0.12 : 0.42) * dt);
-    if (rl() && state === 'live') blockStep(k, ox, oy9);
+    if (state === 'live') {
+      tipStep(k, ox, oy9);
+      blockStep(k, ox, oy9);
+    }
     k.vx *= f;
     k.vy *= f;
     if (k.z > 0 || k.vz > 0) {
@@ -41572,15 +41759,18 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         back = line + s * 4,
         t = s < 0 ? 1 : 0,
         cross = s < 0 ? ox > line && k.x <= line : ox < line && k.x >= line;
-      if (cross && k.y > PY0 && k.y < PY1 && k.z < 4) {
-        if (Math.abs(k.y - PY0) < 0.3 || Math.abs(k.y - PY1) < 0.3) {
-          k.vx *= -0.55;
-          k.x = line - s * 0.2;
+      if (cross && k.y > PY0 - 0.22 && k.y < PY1 + 0.22 && k.z < 4.18) {
+        var bar = k.z > 3.84;
+        if (bar || Math.abs(k.y - PY0) < 0.22 || Math.abs(k.y - PY1) < 0.22) {
+          k.vx *= -0.5;
+          k.vy += rnd(-14, 14);
+          k.x = line - s * 0.25;
+          if (bar) k.vz = Math.random() < 0.5 ? rnd(4, 10) : -2;
+          if (k.shot) k.shot.done = true;
           sfx.post();
-          say('OFF THE POST', '', 1);
+          say(bar ? 'OFF THE CROSSBAR' : 'OFF THE POST', '', 1);
           continue;
         }
-        k.x = line + s * 1.5;
         goal(t);
         return;
       }
@@ -41604,37 +41794,49 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var passed = d > 0 ? ox > g.x && k.x <= g.x + 0.6 : ox < g.x && k.x >= g.x - 0.6;
       if (!passed) return;
       sh.done = true;
-      var onNet = k.y + k.vy * (Math.abs(g.x - ownX(g.tm)) / Math.max(20, Math.abs(k.vx)));
-      if (onNet < PY0 - 0.2 || onNet > PY1 + 0.2 || k.z > 4.2) return;
-      var R = (0.45 + 0.55 * g.gk) * (usr(g.tm) ? LEVEL[level].ug : LEVEL[level].gk),
-        reach = 1.8 + 0.8 * R,
-        off = Math.abs(k.y - g.y);
-      var pr = off < reach ? clamp(0.93 - (sh.sp - 70) * 0.003 - (1 - Math.min(1, R)) * 0.25 - off * 0.07 + (usr(g.tm) ? (LEVEL[level].ug - 1) * 0.9 + 0.03 : 0) - (sh.by.dkT != null && sh.t - sh.by.dkT < 0.8 ? 0.12 : 0), 0.45, 0.985) : clamp(0.4 * R - (off - reach) * 0.3, 0, 0.4);
-      if (rl()) pr = 1 - (1 - pr) * (usr(g.tm) ? RP.ug : RP.gk[level]) * (perLen > 5 ? 0.6 : 1);
-      if (Math.random() < pr) {
+      // where it crosses him, and where it would have gone
+      var tg = Math.abs(ownX(g.tm) - g.x) / Math.max(20, Math.abs(k.vx)),
+        u9 = clamp((g.x - ox) / (k.x - ox || 1), 0, 1),
+        yy = oy9 + (k.y - oy9) * u9,
+        zz = k.z,
+        ly = yy + k.vy * tg,
+        lz = zz + k.vz * tg - 15 * tg * tg;
+      if (ly < PY0 - 0.15 || ly > PY1 + 0.15 || lz > 4.15) {
+        sh.wide = lz > 4.15 && ly > PY0 && ly < PY1 ? 'OVER THE NET' : 'WIDE';
+        if (human(sh.by.tm) && hyp(ly - MIDY, 0) < 9) say(sh.wide, '', 0.7);
+        return;
+      }
+      var hit = stop9(g, sh, yy, zz, d);
+      sh.hole = hit.hole;
+      if (hit.ok) {
         sh.counted = true;
         ps(sh.by).sog++;
         G.st[sh.by.tm].sog++;
         ps(g).sv++;
         sfx.save();
-        if (v3On() && W.H3 && W.H3.ready) W.H3.save(g, k);
+        if (v3On() && W.H3 && W.H3.ready) W.H3.save(g, k, hit.w);
         g.pose = 9;
-        g.poseT = 0.5;
+        g.poseT = 0.6;
         k.shot = null;
-        if (Math.random() < 0.42 + 0.2 * R && sh.sp < 100) {
+        k.x = g.x + d * 0.9;
+        k.y = yy;
+        var hot = sh.sp > 104;
+        if (hit.w === 'glove' || hit.w === 'chest' && Math.random() < (hot ? 0.6 : 0.85)) {
           own(g);
-          g.hold = rnd(0.5, 1.1);
-          g.frz = rl() && Math.random() < (usr(g.tm) ? RP.frz : 0.85);
-          say('SAVE', g.full, 1);
+          g.hold = rnd(0.5, 1.0);
+          g.frz = Math.random() < (nearestOpp(g, g.x, g.y).d < 16 ? 0.9 : 0.45);
+          say(hit.w === 'glove' ? 'GLOVE SAVE' : 'SAVE', g.full, 1);
         } else {
-          var a = rnd(-1.1, 1.1);
-          k.x = g.x + d * 1.2;
-          k.vx = d * Math.cos(a) * rnd(14, 30);
-          k.vy = Math.sin(a) * rnd(14, 30);
-          k.vz = rnd(0, 6);
-          k.free = 0.15;
+          // off the pads it kicks out to the side it came to, off the blocker into the corner, off the chest it drops in front
+          var s9 = sgn(yy - g.y) || 1,
+            a = hit.w === 'chest' ? rnd(-0.7, 0.7) : s9 * (hit.w === 'blocker' ? rnd(0.9, 1.45) : rnd(0.35, 1.35)),
+            v9 = hit.w === 'chest' ? rnd(8, 15) : rnd(16, 32) * (hot ? 1.2 : 1);
+          k.vx = d * Math.cos(a) * v9;
+          k.vy = Math.sin(a) * v9;
+          k.vz = hit.w === 'blocker' ? rnd(3, 9) : rnd(0, 4);
+          k.free = 0.16;
           k.last = g;
-          say('SAVE', g.full + " \xB7 rebound", 1);
+          say({ pad: 'PAD SAVE', blocker: 'BLOCKER SAVE', chest: 'SAVE' }[hit.w], g.full + " \xB7 rebound", 1);
         }
       }
     });
@@ -41673,7 +41875,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         if (Math.abs(dot) > 12) sfx.board();
         if (Math.abs(dot) > 48 && !(G.shk > 0)) shake(k.x, 0.22);
       }
-      if (rl() && k.shot && state === 'live' && k.shot.sp > 60 && Math.random() < RP.out) {
+      if (rl() && k.shot && state === 'live' && k.shot.sp > 60 && k.z > 3.4 && Math.random() < 0.4) {
         whistle(k.x, k.y, 'Out of play');
       }
       if (k.shot) k.shot = null;
@@ -41689,7 +41891,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var mine = human(p.tm) && G.P[G.me] === p,
         h = Math.min(hyp(p.x + p.face * 1.6 - k.x, p.y - k.y), hyp(p.x - k.x, p.y - k.y)),
         reach = k.to === p ? 5.6 : mine ? 4.6 : k.to && k.to.tm !== p.tm ? 2.5 : 3.3;
-      if (k.z > 2.6 || h > reach) return;
+      if (k.z > (k.to && k.to !== p ? k.sau ? 0.45 : 0.9 : 2.6) || h > reach) return;
       if (sp > 66 && k.to !== p && Math.random() < 0.8) return;
       if (h < bd) {
         bd = h;
@@ -41704,7 +41906,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (oneT && human(best.tm) && press.held[0]) {
         var v = inputVec();
         G.one = best;
-        shoot(best, 0.6, v3On() ? v.y : -v.y);
+        aimStep(best, v, 1);
+        shoot(best, 0.6, best.am.y, best.am.z);
         say('ONE-TIMER', '', 0.8);
         return;
       }
@@ -41942,11 +42145,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         c.fillStyle = p.st > 0.25 ? '#3ddc84' : '#ff5b5b';
         c.fillRect(x - 17, y - 2, 34 * p.st, 2.4);
         if (p.wind > 0) {
-          var f = Math.min(1, p.wind / 0.9);
-          c.fillStyle = 'rgba(8,14,26,.8)';
-          c.fillRect(x - 26, y + 4, 52, 6);
-          c.fillStyle = f < 0.38 ? '#cfe2ff' : '#ffb020';
-          c.fillRect(x - 25, y + 5, 50 * f, 4);
+          var f = Math.min(1, p.wind / 0.95);
+          c.fillStyle = 'rgba(8,14,26,.85)';
+          c.fillRect(x - 31, y + 3, 62, 8);
+          c.fillStyle = '#1f7a47';
+          c.fillRect(x - 30 + 60 * SW0 / 0.95, y + 4, 60 * (SW1 - SW0) / 0.95, 6);
+          c.fillStyle = p.wind > 0.9 ? '#ff5b5b' : p.wind >= SW0 && p.wind <= SW1 ? '#3ddc84' : '#cfe2ff';
+          c.fillRect(x - 30, y + 5.5, 60 * f, 3);
         }
       }
     });
@@ -41962,8 +42167,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         c.fill();
       }
     }
-    drawCard(c, dt);
+    if (!(human(0) && G.P[G.me] && G.P[G.me].wind > 0 && state === 'live')) drawCard(c, dt);
     drawHud(c);
+    drawAim(c);
     drawMsg(c);
     if (state === 'goal' && G.gc) {
       drawGoal(c);
@@ -41973,6 +42179,123 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       G.wp -= dt;
       wipe3(c, 1 - Math.max(0, G.wp) / 0.24, 1);
     }
+  }
+  // the net as your shooter sees it: the goalie where he really is, and the spot you are aiming at
+  function drawAim(c) {
+    var p = human(0) ? G.P[G.me] : null;
+    if (!p || state !== 'live' || !(p.wind > 0) || !p.am) return;
+    var g = getP(1, 'G'),
+      w = 126,
+      h = 84,
+      x0 = 20,
+      y0 = SH + 16,
+      up = v3On() && cam3 !== 'side',
+      X = function (y) {
+        return x0 + w / 2 + (up ? -1 : -1) * (y - MIDY) * w / 6;
+      },
+      Y = function (z) {
+        return y0 + h - z * h / 4;
+      },
+      i,
+      // what he covers from here
+      k = (GR - p.x) / Math.max(1, g.x - p.x),
+      gy = p.y + (g.y - p.y) * k,
+      s = k;
+    c.save();
+    c.fillStyle = 'rgba(8,12,22,.9)';
+    c.fillRect(x0 - 10, y0 - 10, w + 20, h + 16);
+    c.strokeStyle = 'rgba(255,255,255,.20)';
+    c.lineWidth = 1;
+    c.beginPath();
+    for (i = 1; i < 12; i++) {
+      c.moveTo(x0 + i * w / 12, y0);
+      c.lineTo(x0 + i * w / 12, y0 + h);
+    }
+    for (i = 1; i < 8; i++) {
+      c.moveTo(x0, y0 + i * h / 8);
+      c.lineTo(x0 + w, y0 + i * h / 8);
+    }
+    c.stroke();
+    // him: pads, pants, body, arms, blocker, glove, mask
+    var gx = X(gy),
+      u = w / 6 * Math.min(1.25, s) * LEVEL[level].sz,
+      K9 = G.kits[1] || {},
+      cl = K9.j || '#8899b5',
+      c2 = K9.club || '#223',
+      P9 = function (pt, col) {
+        c.beginPath();
+        pt.forEach(function (q, n) {
+          if (n) c.lineTo(gx + q[0] * u, y0 + h - q[1] * u * 0.86);else c.moveTo(gx + q[0] * u, y0 + h - q[1] * u * 0.86);
+        });
+        c.closePath();
+        c.fillStyle = col;
+        c.fill();
+        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(8,12,22,.55)';
+        c.stroke();
+      },
+      rr = function (a, b9, w9, h9, r9, rot, col) {
+        // a soft-cornered box, turned a little
+        c.save();
+        c.translate(gx + a * u, y0 + h - b9 * u * 0.86);
+        c.scale(1, 0.9);
+        c.rotate(rot);
+        var A = w9 * u / 2,
+          B = h9 * u / 2,
+          q = r9 * u;
+        c.beginPath();
+        c.moveTo(-A + q, -B);
+        c.arcTo(A, -B, A, B, q);
+        c.arcTo(A, B, -A, B, q);
+        c.arcTo(-A, B, -A, -B, q);
+        c.arcTo(-A, -B, A, -B, q);
+        c.closePath();
+        c.fillStyle = col;
+        c.fill();
+        c.lineWidth = 1;
+        c.strokeStyle = 'rgba(8,12,22,.55)';
+        c.stroke();
+        c.restore();
+      };
+    c.save();
+    c.beginPath();
+    c.rect(x0, y0, w, h);
+    c.clip();
+    P9([[-0.75, 1.0], [0.75, 1.0], [0.62, 1.75], [-0.62, 1.75]], '#151a26');
+    P9([[-0.7, 1.55], [0.7, 1.55], [0.98, 2.75], [0.45, 3.08], [-0.45, 3.08], [-0.98, 2.75]], cl);
+    P9([[-0.95, 2.8], [-1.38, 2.05], [-1.12, 1.8], [-0.66, 2.4]], cl);
+    P9([[0.95, 2.8], [1.38, 2.05], [1.12, 1.8], [0.66, 2.4]], cl);
+    rr(-0.52, 0.78, 0.7, 1.6, 0.18, -0.12, '#f3f5f9');
+    rr(0.52, 0.78, 0.7, 1.6, 0.18, 0.12, '#f3f5f9');
+    rr(-0.52, 1.02, 0.7, 0.16, 0.05, -0.12, c2);
+    rr(0.52, 1.02, 0.7, 0.16, 0.05, 0.12, c2);
+    rr(-1.34, 1.72, 0.52, 0.8, 0.08, -0.1, '#f3f5f9');
+    rr(1.36, 1.74, 0.66, 0.72, 0.3, 0.1, '#7d879c');
+    rr(0, 3.28, 0.62, 0.74, 0.28, 0, '#f3f5f9');
+    rr(0, 3.2, 0.36, 0.34, 0.1, 0, '#39415a');
+    c.restore();
+    c.strokeStyle = '#e0303a';
+    c.lineWidth = 4;
+    c.lineJoin = 'round';
+    c.beginPath();
+    c.moveTo(x0, y0 + h);
+    c.lineTo(x0, y0);
+    c.lineTo(x0 + w, y0);
+    c.lineTo(x0 + w, y0 + h);
+    c.stroke();
+    var ax = X(MIDY + p.am.y * 2.5),
+      ay = Y(p.am.z < 0 ? mix1(1.5, 0.3, -p.am.z) : mix1(1.5, 3.4, p.am.z)),
+      ok = p.wind >= SW0 && p.wind <= SW1;
+    c.lineWidth = 2.5;
+    c.strokeStyle = ok ? '#3ddc84' : p.wind > 0.9 ? '#ff5b5b' : '#ffd21e';
+    c.beginPath();
+    c.arc(ax, ay, ok ? 7 : 10, 0, 7);
+    c.stroke();
+    c.fillStyle = c.strokeStyle;
+    c.beginPath();
+    c.arc(ax, ay, 2.5, 0, 7);
+    c.fill();
+    c.restore();
   }
   // the line that will be next: its sweaters are painted while play is stopped
   function h3Soon() {
@@ -42061,20 +42384,30 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     if (turbo) p.st = Math.max(0, p.st - 0.36 * dt);else p.st = Math.min(1, p.st + 0.16 * dt);
     if (p.wind > 0) {
       p.wind += dt;
-      thrust(p, v.x * 0.35, v.y * 0.35, p.top, dt);
+      aimStep(p, v, dt);
+      thrust(p, 0, 0, p.top, dt);
       if (press.rel[0] || p.wind > 1.1) {
-        shoot(p, p.wind, v3On() ? v.y : -v.y);
+        shoot(p, p.wind, p.am ? p.am.y : 0, p.am ? p.am.z : 0);
       }
       return;
     }
-    thrust(p, v.x, v.y, p.top * (turbo ? 1.3 : 1.04), dt);
+    thrust(p, v.x, v.y, p.top * (turbo ? SK.turbo : 1), dt);
     if (k.own === p) {
       G.want = null;
       if (press.b[0]) {
         p.wind = 0.01;
+        p.am = { y: 0, z: 0 };
         p.pose = 5;
         p.poseT = 1.2;
-      } else if (press.b[1]) pass(p, v.x, v.y);else if (press.b[2]) deke(p, v.y, v.x);
+      } else if (press.b[1]) {
+        p.pw = 0.001;
+      } else if (p.pw > 0) {
+        p.pw += dt;
+        if (press.rel[1] || !press.held[1] || p.pw > 0.2) {
+          pass(p, v.x, v.y, p.pw > 0.2);
+          p.pw = 0;
+        }
+      } else if (press.b[2]) deke(p, v.y, v.x);
     } else {
       if (press.b[0]) G.want = {
         a: 0,
@@ -42242,8 +42575,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (p.bit > 0) {
         // he went for the fake
         p.bit -= dt;
-        p.vx = p.bx * 12;
-        p.vy = p.by * 12;
+        p.vx = p.bx * 9;
+        p.vy = p.by * 9;
       }
       if (p.role !== 'G') {
         p.x += p.vx * dt;
@@ -43500,8 +43833,8 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       s = hyp(ox, oy);
     p.ovx = vx;
     p.ovy = vy;
-    if (s < 15 || p.sn > 0 || p.down > 0) return;
-    if ((vx - ox) * ox + (vy - oy) * oy > -88 * dt * s) return;
+    if (s < 12 || p.sn > 0 || p.down > 0) return;
+    if ((vx - ox) * ox + (vy - oy) * oy > -33 * dt * s) return;
     p.sn = 0.3;
     for (var i = 0; i < (lite ? 6 : 13); i++) G.fx.push({
       x: p.x + ox / s * 1.4,
@@ -43681,7 +44014,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var wy = y - 96 * f;
       c.fillStyle = 'rgba(8,14,26,.8)';
       c.fillRect(x - 21, wy, 42, 6.4);
-      c.fillStyle = p.wind > 0.35 ? '#ff5a4d' : '#ffd21e';
+      c.fillStyle = p.wind > 0.9 ? '#ff5a4d' : p.wind >= SW0 && p.wind <= SW1 ? '#3ddc84' : '#ffd21e';
       c.fillRect(x - 20, wy + 1, 40 * clamp(p.wind / 0.9, 0, 1), 4.4);
     }
   }
@@ -44031,7 +44364,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         var v = tot(m, 'a');
         return (m.full || m.nm) + (v ? ' (' + v + ')' : '');
       }),
-      shot: good ? (sh.one ? 'One-timer' : sh.slap ? 'Slap shot' : 'Wrist shot') + ', ' + ft + ' feet' : 'Off a loose puck',
+      shot: good ? (sh.tipd ? 'Tipped in' : sh.one ? 'One-timer' : sh.slap ? 'Slap shot' : 'Wrist shot') + ', ' + (sh.hole ? sh.hole.charAt(0) + sh.hole.slice(1).toLowerCase() : ft + ' feet') : 'Off a loose puck',
       when: (pp ? "Power play \xB7 " : '') + (G.ot ? 'Overtime' : ['1st', '2nd', '3rd'][G.per - 1] + ', ' + clkTxt(G.clk)),
       pp: pp
     };
@@ -44328,8 +44661,9 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (!(_me.box > 0)) drawTag(c, _me);
     }
     nearV(c);
-    drawCard(c, dt);
+    if (!(human(0) && G.P[G.me] && G.P[G.me].wind > 0 && state === 'live')) drawCard(c, dt);
     drawHud(c);
+    drawAim(c);
     drawMsg(c);
     if (state === 'goal' && G.gc) drawGoal(c);
   }
@@ -44845,7 +45179,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
     });
     el.appendChild(g);
   }
-  var HOWH = '<p><b>Skating:</b> slide your left thumb anywhere on the left half. In 3D you skate up the screen toward their goal; in Classic you attack the right-hand goal. The pause screen changes the 3D camera, and the menu switches between 3D and Classic.</p><p><b>With the puck:</b> SHOOT is a quick wrist shot when you tap it and a slap shot when you hold it and let go; push the stick up or down as you let go to pick a corner. PASS goes to the team-mate with the green ring; point the stick at another man to move the ring. Hold SHOOT while a pass is on its way for a one-timer. DEKE fakes one way and steps the other: point the stick to the side you want, or straight ahead to go round the nearest man. A checker who bites is left behind. Hold TURBO to sprint until the green bar runs out.</p><p><b>Without it:</b> CHECK lunges at the puck carrier and knocks the puck loose if you reach him. POKE sweeps your stick at the puck and works best in close. SWITCH moves you to the man nearest the puck.</p><p><b>Face-offs:</b> tap any button just as the puck drops. Too early and you lose it.</p><p><b>Lines:</b> each club has three lines of five and two goalies. A line tires as it plays and skates slower when it is spent. A fresher line comes on at a whistle, or over the boards during play when the puck is safe. Tap the yellow LINE box at the top to send the next line on right away; if play is stopped they come on at the face-off. Change your lines and pick your goalie before a game; the pause screen can swap goalies during one.</p><p><b>Players come in three builds.</b> Quick ones are fast and easy to knock down. Heavy ones are slower, hit hard and shoot hard.</p><p><b>Rules:</b> a hit on a man nowhere near the puck, a rough hit or a clumsy poke can draw a two-minute penalty and a power play. Offside is called when a team-mate is in the zone ahead of the puck; your wingers wait at the blue line for you. Icing is called when a puck shot from your own half crosses the far goal line untouched, unless you are short-handed. Three periods, then sudden death if it is tied.</p><p><b>Period length:</b> 2 and 3 minutes play fast. 5 minutes plays at an NHL pace: more setting up, blocked shots, sharper goalies, and totals close to a real game. 10 minutes plays the same way with about twice the totals.</p><p><b>Keyboard:</b> arrows or WASD to skate, I shoots, L passes, J dekes, K is turbo.</p>';
+  var HOWH = '<p><b>Skating:</b> slide your left thumb anywhere on the left half. In 3D you skate up the screen toward their goal; in Classic you attack the right-hand goal. The pause screen changes the 3D camera, and the menu switches between 3D and Classic.</p><p><b>With the puck:</b> tap SHOOT for a quick wrist shot, or hold it for a slap shot and let go in the green part of the bar, where it is hardest and truest. Hold too long and it sprays. While you hold SHOOT the stick aims: left or right for the side, up for the top shelf, down for along the ice. The little net shows your target and where the goalie is. Straight at him is a save; get him moving with a pass or a deke, shoot through a crowd, or pick a corner. Tap PASS to send it to the team-mate with the green ring; point the stick at another man to move the ring. Hold PASS to lift it over the sticks. Hold SHOOT while a pass is on its way for a one-timer. DEKE fakes one way and steps the other: point the stick to the side you want, or straight ahead to go round the nearest man. A checker who bites is left behind. Hold TURBO to sprint until the green bar runs out.</p><p><b>Without it:</b> CHECK lunges at the puck carrier and knocks the puck loose if you reach him. POKE sweeps your stick at the puck and works best in close. SWITCH moves you to the man nearest the puck.</p><p><b>Face-offs:</b> tap any button just as the puck drops. Too early and you lose it.</p><p><b>Lines:</b> each club has three lines of five and two goalies. A line tires as it plays and skates slower when it is spent. A fresher line comes on at a whistle, or over the boards during play when the puck is safe. Tap the yellow LINE box at the top to send the next line on right away; if play is stopped they come on at the face-off. Change your lines and pick your goalie before a game; the pause screen can swap goalies during one.</p><p><b>Players come in three builds.</b> Quick ones are fast and easy to knock down. Heavy ones are slower, hit hard and shoot hard.</p><p><b>Rules:</b> a hit on a man nowhere near the puck, a rough hit or a clumsy poke can draw a two-minute penalty and a power play. Offside is called when a team-mate is in the zone ahead of the puck; your wingers wait at the blue line for you. Icing is called when a puck shot from your own half crosses the far goal line untouched, unless you are short-handed. Three periods, then sudden death if it is tied.</p><p><b>Period length:</b> 2 and 3 minutes play fast. 5 minutes plays at an NHL pace: more setting up, blocked shots, sharper goalies, and totals close to a real game. 10 minutes plays the same way with about twice the totals.</p><p><b>Keyboard:</b> arrows or WASD to skate, I shoots, L passes, J dekes, K is turbo.</p>';
   function how() {
     var g = document.createElement('div');
     g.className = 'gbm ghk';
