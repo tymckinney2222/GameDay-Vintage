@@ -6,7 +6,7 @@
   function add(n) { var k, j; if (!n || n === cur) { return; } if (!cur) { cur = n; return; } for (k in n) { if (n.hasOwnProperty(k)) { if ((k === 'parks' || k === 'mk') && cur[k]) { for (j in n[k]) { if (n[k].hasOwnProperty(j)) { cur[k][j] = n[k][j]; } } } else if (cur[k] === undefined) { cur[k] = n[k]; } } } }
   try { Object.defineProperty(window, 'PARK3D', { configurable: true, enumerable: true, get: function () { return cur; }, set: add }); } catch (e) {}
 })();
-window.GD_PARKS = { v: 'bp224', list: {
+window.GD_PARKS = { v: 'bp225', list: {
   'Oracle Park': { ab: 'SF', city: 'San Francisco, California', club: 'Giants', file: 'park-oracle.js', far: 1700, bc: ['#17181b', '#3a2a20'],
     d: [339, 0, 364, 378, 399, 391, 398, 0, 382, 0, 309], h: [8, 8, 8, 20.4, 24], seg: [[0, 8], [61, 20.4], [77, 24]],
     wall: [[0, 339.0],[2, 339.6],[4, 340.6],[6, 342.0],[8, 343.9],[10, 346.2],[12, 349.0],[14, 352.2],[15.06, 354.2],[16, 355.4],[18, 358.5],[20, 362.1],[22, 366.1],[24, 370.8],[26, 376.0],[28, 381.8],[30, 388.3],[32, 395.5],[32.93, 399.1],[34, 397.7],[36, 395.4],[38, 393.6],[40, 392.2],[42, 391.4],[44, 391.0],[45, 391.0],[46, 391.6],[48, 393.0],[50, 394.9],[52, 397.3],[54, 400.2],[56, 403.7],[58, 407.7],[60, 412.3],[61.03, 414.9],[62, 410.5],[64, 402.2],[66, 394.6],[68, 387.8],[70, 381.6],[72, 376.1],[74, 371.2],[76, 366.9],[77.01, 364.9],[78, 359.3],[80, 348.7],[82, 339.1],[84, 330.4],[86, 322.6],[88, 315.4],[90, 309.0]],
@@ -279,4 +279,32 @@ GD_PARKS.gal = {"m":{"f":["park-thumbs-minors.js"],"g":[{"n":"Triple-A","lv":11,
     } catch (e) { try { console.error('gallery parks:', e); } catch (e2) {} }
     return r;
   };
+})(0);
+
+// Same letters, different club: a minor league or college team can share its letters with a big league one (Columbia, Columbus and the Rockies are all COL).
+// Whatever a live game looks up by letters alone -- the field, the big scoreboard, the skyline behind the title -- is the big league club's only in a big league game
+(function f(n) {
+  var W = window, k, need = ['_bpPark', '_bpBuild', '_sbxRich', '_sbxOpen', '_sbxBuild', '_fwApplyLandmark', '_gpRender', 'stTheme'], off = '', oP, oB, oS, oO, oU, oL, oG, oT;
+  for (k = 0; k < need.length; k++) { if (!W[need[k]]) { if (n < 80) { setTimeout(function () { f(n + 1); }, 250); } return; } }
+  if (!W.stTheme.byName) { if (n < 80) { setTimeout(function () { f(n + 1); }, 250); } return; }
+  if (W._bpPark.own) { return; }
+  function up(s) { return String(s || '').toUpperCase(); }
+  function minor(g) { return !!(g && g.home && g.league && g.league !== 'MLB'); }
+  oP = W._bpPark; W._bpPark = function (ab) { if (off && up(ab) === off) { return null; } return oP(ab); }; W._bpPark.own = 1;
+  function quiet(g, fn, self, args) { var was = off; off = minor(g) ? up(g.home.abbr) : ''; try { return fn.apply(self, args); } finally { off = was; } }
+  oB = W._bpBuild; W._bpBuild = function (g) { return quiet(g, oB, this, arguments); };
+  oS = W._sbxRich; W._sbxRich = function (ab, which) { if (!which && minor(W.fenwayGame) && !W.fenwayGame._sample && up(ab) === up(W.fenwayGame.home.abbr)) { return null; } return oS(ab, which); };
+  oU = W._sbxBuild; W._sbxBuild = function () {
+    var g = W.fenwayGame, h = quiet(g, oU, this, arguments);
+    if (minor(g) && !g._sample && typeof h === 'string') { h = h.replace('<div class="sbx-hd">SCOREBOARD</div>', '<div class="sbx-hd">' + W.skEscapeMaybe(up(g.venue || 'Scoreboard')) + '</div>'); }
+    return h;
+  };
+  oL = W._fwApplyLandmark; W._fwApplyLandmark = function (ov, th, ab) { return oL(ov, th, minor(W.fenwayGame) ? '' : ab); };
+  oG = W._gpRender; W._gpRender = function () { return quiet(W.fenwayGame && W._gp && up(W._gp.home) === up(W.fenwayGame.home && W.fenwayGame.home.abbr) ? { league: W.fenwayGame.league, home: { abbr: '' } } : null, function () { var g = W.fenwayGame, was = W._gp && W._gp.home; if (minor(g) && up(was) === up(g.home.abbr)) { W._gp.home = ''; } try { return oG(); } finally { if (W._gp) { W._gp.home = was; } } }, this, []); };
+  // a player card opened from a live minor league game knows only the letters: take the club from the game that is open
+  oT = W.stTheme; W.stTheme = function (ab, name) {
+    var g = W.fenwayGame, o, s; if (ab && !name && minor(g)) { o = document.getElementById('fwOverlay'); if (o && /(^|\s)open(\s|$)/.test(o.className)) { s = up(g.home.abbr) === up(ab) ? g.home : (g.away && up(g.away.abbr) === up(ab) ? g.away : null); if (s) { return oT(ab, s.fullName || s.name); } } }
+    return oT(ab, name);
+  };
+  W.stTheme.byName = 1;
 })(0);
