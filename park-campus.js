@@ -657,3 +657,140 @@ PARK3D.gen = function (Z) { var ZSD = Z.sd; if (!Z.hs) { Z.hs = function (q) { v
       m.onBeforeCompile = function (s, r) { if (was) { was(s, r); } s.fragmentShader = s.fragmentShader.replace('#include <tonemapping_fragment>', '#include <tonemapping_fragment>\nfloat lm9 = dot(gl_FragColor.rgb, vec3(.2126, .7152, .0722)); gl_FragColor.rgb = mix(vec3(lm9), gl_FragColor.rgb, .80);'); if (nt9) { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vW9;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvW9 = (modelMatrix * vec4(transformed, 1.)).xz;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vW9;').replace('#include <fog_fragment>', 'gl_FragColor.rgb *= mix(vec3(.30, .32, .42), vec3(1.), 1. - smoothstep(150., 270., length(vW9 - vec2(0., -60.))));\n#include <fog_fragment>'); } }; }); 
   }
 }; };
+// the same descriptions GameDay Baseball works out, for the Gallery
+PARK3D.make = (function () {
+  var h32 = function h32(s) {
+      var h = 2166136261;
+      s = String(s);
+      for (var i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = h * 16777619 >>> 0;
+      }
+      return h;
+    };
+  // ==================== the park builder's descriptions (bp221) ====================
+  // A park of its own for every college and minor league club: where it stands (GPS), then a stand, a fence, a board and an outfield drawn by lot from the
+  // club's own name, so it is the same park every time. parks-campus.js builds what this describes.
+  var GPN = { p: 'pines', f: 'farm', t: 'downtown', d: 'desert', w: 'woods', r: 'river', c: 'corn', s: 'coast', b: 'coast', l: 'coast', g: 'palms', k: 'rockies', h: 'rockies', u: 'campus', m: 'mill', e: 'mesa' },
+    GPS = {
+      p: 'ORST ORE GONZ SFA SHSU LT GRAM NWST USM UWF AAMU CAMP',
+      f: 'TTU KU KSU WICH NDSU SDST OKST OU ACU TAR MOST WSU ORU TXST',
+      c: 'PUR ILL IOWA ILST INST BALL BGSU NIU CMU EIU WIU NEB OMA MIZ SIU SEMO MOH VALP ARST UAPB MVSU',
+      t: 'GT VAN BEL LIP CLMB UIC CIN PENN JOES LAS PITT VCU RICE HOU HCU TXSO UAB GAST MINN STMN BUT CLT QUC SJU FOR MAN IONA BC NEU GW TEX UTSA UIW OSU SAC TULN SLU COPP UMBC NJIT SPU HALL SEAU TCU UTA CREI UNCG JKST',
+      d: 'ASU ARIZ GCU UNM NMSU UTRGV',
+      e: 'UTU UNLV',
+      k: 'BYU UTAH UVU AF UNCO NEV',
+      w: 'WVU APP WCU UNCA ETSU MRSH MORE TNTC VT RAD VMI LIB EKU OHIO UVA JMU MSM PSU BING COR GWEB WOF ARK DART',
+      s: 'STBK MONM URI FAIR SHU WAG LIU NHVN YALE UMES',
+      b: 'MIA LBSU UCSB PEPP UCI UCSD CPOL HAW CCU UNCW COFC LMU JAX TAMCC BCU FAU',
+      g: 'FGCU USF UCF FLA FSU FAMU STET UNF FIU NICH ULL SELA LAM MCNS LSU USA ULM CHSO SOU',
+      l: 'MILW NU CAN NIAG OAK LEM MERC CLEM UNO WASH EMU',
+      r: 'LOU MEM EVAN USI DAY MRST ARMY NKU BELL ALB SIE HARV GTWN NAVY PORT ALCN SC BRAD UNA UALR RICH ODU NORF CIT WASH TENN USC2',
+      m: 'YSU AKR KENT LEH LAF UML HC TOL DEL BRWN STO CCSU WRST MASS',
+      h: 'STAN SCU SJSU SMC CAL SF FRES CSUB PAC UCD UCR CBU CSUF CSUN USC UCLA SDSU USD'
+    },
+    GPM = {
+      p: 'Gwinnett|Tacoma|Eugene|Everett|Hillsboro|Spokane|Vancouver|Delmarva',
+      f: 'Round Rock|Midland|Frisco|Wichita',
+      c: 'Omaha|Cedar Rapids|Wisconsin|Beloit',
+      t: 'Charlotte|Columbus Clippers|Indianapolis|Memphis|Nashville|Rochester|St. Paul|Toledo|Tulsa|Birmingham|Hartford|Knoxville|Richmond|San Antonio|Dayton|Fort Wayne|Greensboro|Lansing|Peoria|Winston-Salem|Columbia|Fresno',
+      d: 'Albuquerque|El Paso', e: 'Las Vegas', k: 'Reno|Salt Lake',
+      w: 'Scranton/Wilkes-Barre|Binghamton|Northwest Arkansas|Ozarks|Rocket City|Altoona|Asheville|Frederick|Hudson Valley|Rome|Hickory|Salem|Hill City',
+      s: 'Portland|Brooklyn|Jersey Shore', b: 'Biloxi|Corpus Christi|Pensacola|Myrtle Beach|Daytona',
+      g: 'Sugar Land|Bradenton|Clearwater|Dunedin|Fort Myers|Jupiter|Lakeland|Palm Beach|St. Lucie|Tampa',
+      l: 'Syracuse|Erie|Lake County',
+      r: 'Iowa|Jacksonville|Louisville|Norfolk|Sacramento|Arkansas|Chattanooga|Columbus Clingstones|Harrisburg|Montgomery|New Hampshire|West Michigan|Wilmington|Augusta|Charleston|Quad Cities|Stockton',
+      m: 'Buffalo|Durham|Lehigh Valley|Worcester|Reading|Akron|Greenville|Hub City|South Bend|Kannapolis|Fayetteville',
+      h: 'Tri-City|Inland Empire|Lake Elsinore|Ontario|Rancho Cucamonga|San Jose|Visalia'
+    },
+    GPX = {   // the six he picked from the samples, just as he saw them
+      ORST: {'name':'Corvallis Ballpark','nick':'Beavers','short':'Oregon State','city':'Corvallis, Oregon','ab':'ORST','c1':'#d73f09','c2':'#22201f','grand':'roof','gx':118,'rows':20,'ur':190,'ul':190,'side':'bench','gl':11,'conc':9,'seat':'#2b2a2a','wall':'#33664f','wall2':'#12261e','roof':'#3a4a40','roof2':'#2a3830','steel':'#2b2f2e','brick':['#8a7a64','#7c6d58','#98876f','#70624e'],'m':['#6a5a48','#4a3f34'],'trim':'#e8e2d2','poles':96,'set':'pines','pts':[[330,0],[366,20],[375,33],[400,45],[375,57],[366,70],[330,90]],'board':[27,466,76,34,26,'video','','#1b1d1e'],'art':['#1a1512','#5a2410'],'flag':52,'of':[['trees',0.5,40,34,1],['trees',50,89.5,30,1],['bank',4,17,14],['deck',52,62,9.4],['pen',74,88]],'grass':['#3a7a34','#4f9646'],'dirt':'#a8704c','track':'#8f5a40','reach':120,'seg':[[0,8]]}, TTU: {'name':'Lubbock Field','nick':'Red Raiders','short':'Texas Tech','city':'Lubbock, Texas','ab':'TTU','c1':'#cc0000','c2':'#22201f','grand':'modern','gx':92,'rows':22,'ur':214,'ul':214,'side':'bank','gl':13,'conc':12,'seat':'#3a3d40','wall':'#1c1e20','wall2':'#101214','roof':'#e6e8e8','roof2':'#c4c8ca','steel':'#c9ced2','brick':['#c2ae8a','#b5a07c','#cdb996','#a8936e'],'m':['#b5a07c','#8a7858'],'poles':112,'set':'farm','pts':[[330,0],[376,22],[404,45],[376,68],[330,90]],'board':[64,484,88,38,30,'video','','#17191b'],'art':['#1a0c0c','#7a1410'],'flag':38,'of':[['tallwall',1,24,'ads','#1c1e20'],['deck',26,38,9.4],['seats',50,58,7,8],['bank',60,86,15],['flags',26,39]],'grass':['#4a7a36','#6a9a4c'],'dirt':'#a85a38','track':'#a85a38','seg':[[0,16],[24,8]]}, VAN: {'name':'Nashville Collegiate Field','nick':'Commodores','short':'Vanderbilt','city':'Nashville, Tennessee','ab':'VAN','c1':'#1c1c1c','c2':'#cfae70','grand':'stone','gx':104,'rows':24,'ur':176,'ul':176,'side':'bench','gl':14,'conc':13,'seat':'#2a2a2c','wall':'#337058','wall2':'#122a20','roof':'#5a6066','roof2':'#454a50','steel':'#2c2e30','brick':['#b9ac94','#a89a80','#c9bca4','#9a8c74'],'m':['#b9ac94','#8f8268'],'poles':104,'set':'downtown','pts':[[310,0],[330,14],[375,32],[400,46],[375,62],[340,80],[330,90]],'board':[57,466,62,30,28,'video','','#17191b'],'art':['#141414','#6a5630'],'flag':39,'of':[['tallwall',1,26,'ivy','#1f4434'],['hall',9,24,44,58],['seats',62,78,7,9],['deck',29,39,9.4],['trees',51,60,28,0]],'grass':['#3a7434','#529048'],'seg':[[0,35],[26,8]]}, Albuquerque: {'name':'Albuquerque Ballpark','nick':'Isotopes','short':'Albuquerque','city':'Albuquerque, New Mexico','ab':'ABQ','c1':'#8a1f2c','c2':'#e0a030','grand':'adobe','gx':100,'rows':27,'ur':206,'ul':206,'side':'bank','gl':16,'conc':15,'seat':'#3a4a5a','wall':'#2f7470','wall2':'#12302e','roof':'#c99a6c','roof2':'#b58858','steel':'#5a4636','brick':['#c99a6c','#c4946a','#cfa276','#bd8c60'],'m':['#c99a6c','#a87a50'],'trim':'#e6c99a','poles':116,'set':'desert','pts':[[340,0],[382,20],[410,36],[400,45],[410,54],[382,70],[340,90]],'board':[24,500,76,36,30,'video','','#4a3626'],'art':['#2a0f14','#c8742c'],'flag':60,'of':[['bank',56,80,17],['deck',30,39,10],['seats',8,20,7,8],['pen',81,89.4],['flags',57,80]],'grass':['#4a7a36','#6f9c4e'],'dirt':'#b0683e','track':'#b0683e','seg':[[0,8],[35,12],[56,8]]}, Asheville: {'name':'Asheville Park','nick':'Tourists','short':'Asheville','city':'Asheville, North Carolina','ab':'ASH','c1':'#1f3f7a','c2':'#e07a2c','grand':'box','gx':60,'rows':17,'ur':128,'ul':128,'side':'bench','gl':4,'conc':3,'seat':'#2f5a8a','wall':'#33755a','wall2':'#122e20','roof':'#2f5a44','roof2':'#234434','steel':'#2f4a3c','brick':['#a8573c','#9a4c33','#b56448','#8d432c'],'m':['#7a5a40','#5a4230'],'poles':88,'set':'woods','pts':[[326,0],[362,20],[373,45],[340,64],[312,78],[297,90]],'board':[26,436,84,42,24,'hand','#1f5a40','#1f4a34'],'art':['#1f3f7a','#1f3f7a'],'flag':54,'of':[['tallwall',61,89.6,'ads','#1f4a34'],['trees',0.5,41,18,0],['trees',49,89.5,30,0],['deck',4,14,9.4]],'grass':['#3f7a34','#58964a'],'reach':90,'seg':[[0,9],[61,36]]}, 'Quad Cities': {'name':'Quad Cities Riverfront Park','nick':'River Bandits','short':'Quad Cities','city':'Davenport, Iowa','ab':'QC','c1':'#14284f','c2':'#c8283c','grand':'brick','gx':110,'rows':24,'ur':196,'ul':196,'side':'bank','gl':13,'conc':12,'seat':'#1f3a5a','wall':'#2f5f94','wall2':'#10243a','roof':'#e6e8e6','roof2':'#c4c8c8','steel':'#24344a','brick':['#a8573c','#9a4c33','#b56448','#8d432c'],'m':['#a8573c','#7e3e2a'],'poles':110,'set':'river','pts':[[343,0],[370,22],[400,45],[370,66],[330,80],[318,90]],'board':[34,478,70,34,28,'video','','#17202c'],'art':['#0c1830','#8a1f30'],'flag':51,'of':[['wheel',14,86,50],['deck',18,28,9.4],['bank',52,76,15],['seats',77,89,7,6],['flags',53,75]],'grass':['#3f7a34','#5c984a'],'su':430,'seg':[[0,8]]}
+    },
+    GPC = {   // the minor league clubs: letters, colours -- kept here so a park comes out the same wherever it is drawn
+      'Tulsa Drillers': 'TUL #005a9c #ef3e42', 'Amarillo Sod Poodles': 'AMA #243d69 #c0282f', 'Salt Lake Bees': 'SL #141414 #f7b718', 'Arkansas Travelers': 'ARK #151517 #b8182c', 'Biloxi Shuckers': 'BLX #1558c0 #ffffff', 'Binghamton Rumble Ponies': 'BNG #1a2438 #c8142a', 'Birmingham Barons': 'BIR #17171a #9b9ea5', 'Chattanooga Lookouts': 'CHA #c8101e #1a1516', 'Chesapeake Baysox': 'CHE #17171a #e0471c', 'Columbus Clingstones': 'CLG #157a38 #ec8a6a', 'Corpus Christi Hooks': 'CC #16274e #6cb0dc', 'Erie SeaWolves': 'ERI #17171a #c41634', 'Frisco RoughRiders': 'FRI #1d4a7c #efe6c8', 'Harrisburg Senators': 'HBG #141c34 #d8141e', 'Hartford Yard Goats': 'HFD #124a8c #17a35c', 'Knoxville Smokies': 'KNX #1d55a6 #c81f2a', 'Midland RockHounds': 'MID #1a2038 #f0922a', 'Montgomery Biscuits': 'MTG #1a3264 #eab31a', 'New Hampshire Fisher Cats': 'NH #122a50 #d01f34', 'Northwest Arkansas Naturals': 'NWA #14202e #f2b02a', 'Ozarks Springbirds': 'OZK #cf2048 #1b2c58', 'Pensacola Blue Wahoos': 'PNS #1b3f78 #ec1c86', 'Portland Sea Dogs': 'POR #141416 #08a3b6', 'Reading Fightin Phils': 'REA #c8142a #ffffff', 'Richmond Flying Squirrels': 'RIC #17171a #cc2438', 'Rocket City Trash Pandas': 'RCT #17171a #1c7cd4', 'Somerset Patriots': 'SOM #17171a #1ba3ae', 'Wichita Turbo Tubs': 'WCH #40247c #f4581c', 'Akron RubberDucks': 'AKR #16264e #f09a3c', 'Altoona Curve': 'ALT #b8181e #b8863c', 'San Antonio Missions': 'SA #1b3a6c #d8322e', 'Albuquerque Isotopes': 'ABQ #c8203c #141416', 'Buffalo Bisons': 'BUF #17479e #c0202a', 'Charlotte Knights': 'CLT #1a1b1e #23a3bb', 'Columbus Clippers': 'CLB #16224a #7dbbe0', 'Durham Bulls': 'DUR #1c4694 #b5622a', 'El Paso Chihuahuas': 'ELP #2f201c #f5a02a', 'Gwinnett Stripers': 'GWN #3a9a1c #1b2347', 'Indianapolis Indians': 'IND #14283c #c8202c', 'Iowa Cubs': 'IOW #0e3386 #cc3433', 'Jacksonville Jumbo Shrimp': 'JAX #c8202e #1c2038', 'Las Vegas Aviators': 'LV #1a1c48 #f05a1e', 'Lehigh Valley IronPigs': 'LHV #1c2c60 #c0202e', 'Louisville Bats': 'LOU #d8141e #1c2238', 'Nashville Sounds': 'NAS #1c2338 #c8203a', 'Oklahoma City Comets': 'OKC #005aa8 #8cc8ee', 'Omaha Storm Chasers': 'OMA #1c2f80 #7ab4dc', 'Reno Aces': 'RNO #1a2358 #c8202e', 'Round Rock Express': 'RR #1c3364 #c8203a', 'Sacramento River Cats': 'SAC #8c1c24 #d8c49a', 'Scranton/Wilkes-Barre Highlanders': 'SWB #1a2140 #ffffff', 'Sugar Land Space Cowboys': 'SUG #1a1b20 #e8641e', 'Syracuse Mets': 'SYR #1f4e8c #f08030', 'Tacoma Rainiers': 'TAC #c81c30 #1a2448', 'Toledo Mud Hens': 'TOL #1c3050 #d0142c', 'Asheville Tourists': 'ASH #17305f #78c4ac', 'Beloit Sky Carp': 'BEL #17171a #2297cf', 'Bowling Green Hot Rods': 'BG #14182c #f0431f', 'Brooklyn Cyclones': 'BRK #1b2444 #dcb24a', 'Cedar Rapids Kernels': 'CR #1c3166 #d51f3a', 'Dayton Dragons': 'DAY #12854a #15161a', 'Eugene Emeralds': 'EUG #131315 #20dc2c', 'Everett AquaSox': 'EVE #0c2f68 #06b1e5', 'Fort Wayne TinCaps': 'FW #125a3a #abd03e', 'Frederick Keys': 'FDK #17171a #ee5a22', 'Great Lakes Loons': 'GL #066b4b #141416', 'Greensboro Grasshoppers': 'GBO #1d1e1f #3fb95a', 'Greenville Drive': 'GVL #cb2032 #1c2a5a', 'Hillsboro Hops': 'HIL #10274a #3aa0e0', 'Hub City Spartanburgers': 'HUB #1b2a63 #5aab2a', 'Hudson Valley Renegades': 'HV #17294f #8f939f', 'Jersey Shore BlueClaws': 'JS #2a6cac #c42a3a', 'Lake County Captains': 'LC #1d3c7c #d01a34', 'Lansing Lugnuts': 'LAN #17171a #c4262b', 'Peoria Chiefs': 'PEO #1c2450 #d91a3c', 'Quad Cities River Bandits': 'QC #1d56a8 #c8962c', 'Rome Emperors': 'ROM #18181a #c9983a', 'South Bend Cubs': 'SB #04489c #e2233f', 'Spokane Indians': 'SPO #14172b #c1121f', 'Tri-City Dust Devils': 'TRI #18203f #cda65a', 'Vancouver Canadians': 'VAN #d3202a #cfae72', 'West Michigan Whitecaps': 'WM #1d4a7c #6db3e6', 'Wilmington Blue Rocks': 'WLM #2c4fa8 #4f8fdd', 'Winston-Salem Dash': 'WS #3b2087 #1b1b1e', 'Wisconsin Timber Rattlers': 'WIS #141f3f #f2ad2a', 'Augusta GreenJackets': 'AUG #1f6b35 #1a1a20', 'Bradenton Marauders': 'BRD #19191b #f5c01c', 'Charleston RiverDogs': 'CHS #1f3a63 #efc665', 'Clearwater Threshers': 'CLR #1d3357 #c72c3a', 'Columbia Fireflies': 'CMB #103f7c #d3f51a', 'Daytona Tortugas': 'DBT #0d5645 #74b3de', 'Delmarva Shorebirds': 'DEL #17171a #f15a29', 'Dunedin Blue Jays': 'DUN #1b3f9c #5f8fca', 'Fayetteville Woodpeckers': 'FAY #c6151a #0f0f11', 'Fort Myers Mighty Mussels': 'FTM #38297a #f3c868', 'Fredericksburg Nationals': 'FBG #c5203a #1c2040', 'Fresno Grizzlies': 'FNO #c4101c #17171a', 'Hickory Crawdads': 'HIC #c8202f #17171a', 'Hill City Howlers': 'HCH #1b3868 #66b0e2', 'Inland Empire 66ers': 'IE #ea4116 #4ea6dc', 'Jupiter Hammerheads': 'JUP #e82058 #1e88d6', 'Kannapolis Cannon Ballers': 'KAN #24408f #d5202e', 'Lake Elsinore Storm': 'LE #1a1a1c #dd1f3a', 'Lakeland Flying Tigers': 'LAK #0c2549 #dc720e', 'Myrtle Beach Pelicans': 'MYR #1f74c1 #f3b620', 'Ontario Tower Buzzers': 'ONT #1c2f7c #e9ac20', 'Palm Beach Cardinals': 'PMB #c41424 #17264a', 'Rancho Cucamonga Quakes': 'RC #dd1431 #2b3265', 'Salem RidgeYaks': 'SAL #171d3d #1f63b2', 'San Jose Giants': 'SJ #17171a #ee7623', 'St. Lucie Mets': 'SLU #1c4a9c #f17d2b', 'Stockton Ports': 'STK #1f2c55 #878d90', 'Tampa Tarpons': 'TAM #121830 #2a669e', 'Visalia Rawhide': 'VIS #d2202a #161618', 'Wilson Warbirds': 'WLW #1d3566 #a3202c', 'Memphis Redbirds': 'MEM #343538 #d0262c', 'Norfolk Tides': 'NOR #1c7c4c #f0641e', 'Rochester Red Wings': 'ROC #d0241e #1c1c1e', 'St. Paul Saints': 'STP #1c2c60 #d8241e', 'Worcester Red Sox': 'WOR #0e2240 #d0202e'
+    },
+    GPB = { br: ['#a8573c', '#9a4c33', '#b56448', '#8d432c'], st: ['#b9ac94', '#a89a80', '#c9bca4', '#9a8c74'], ad: ['#c99a6c', '#c4946a', '#cfa276', '#bd8c60'], wd: ['#8a7a64', '#7c6d58', '#98876f', '#70624e'], tn: ['#c2ae8a', '#b5a07c', '#cdb996', '#a8936e'], gy: ['#9a9c9c', '#8c8f90', '#a8aaaa', '#7f8284'], db: ['#7e4234', '#723a2e', '#8c4c3c', '#663228'], cr: ['#d8cdb4', '#cdc1a6', '#e2d8c2', '#c2b69a'] },
+    GPBM = { br: ['#a8573c', '#7e3e2a'], st: ['#b9ac94', '#8f8268'], ad: ['#c99a6c', '#a87a50'], wd: ['#6a5a48', '#4a3f34'], tn: ['#b5a07c', '#8a7858'], gy: ['#9a9c9c', '#6f7375'], db: ['#7e4234', '#5a2c22'], cr: ['#d8cdb4', '#ac9f84'] };
+  function gpWr(pts, a) {   // how far the fence is at an angle, straight from corner to corner
+    var D2 = Math.PI / 180, su = Math.sin((a - 45) * D2), sv = Math.cos((a - 45) * D2), k, r = a < 45 ? pts[0][0] : pts[pts.length - 1][0];
+    for (k = 0; k < pts.length - 1; k++) {
+      var p = pts[k], q = pts[k + 1], x0 = p[0] * Math.sin((p[1] - 45) * D2), y0 = p[0] * Math.cos((p[1] - 45) * D2), ex = q[0] * Math.sin((q[1] - 45) * D2) - x0, ey = q[0] * Math.cos((q[1] - 45) * D2) - y0;
+      if (a >= p[1] - 1e-6 && a <= q[1] + 1e-6) { r = (x0 * ey - y0 * ex) / (su * ey - sv * ex); break; }
+    }
+    return r;
+  }
+  function gpHs(l) { return function (a) { var h = 8, i; for (i = 0; i < l.length; i++) { if (a >= l[i][0]) h = l[i][1]; } return h; }; }
+  function gpDark(c, k) { var n = parseInt(String(c).slice(1), 16); return '#' + (16777216 + (Math.round((n >> 16 & 255) * k) << 16) + (Math.round((n >> 8 & 255) * k) << 8) + Math.round((n & 255) * k)).toString(16).slice(1); }
+  function gpLum(c) { var n = parseInt(String(c).slice(1), 16); return ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 255; }
+  function gpSet(t) {
+    var T = t.m ? GPM : GPS, k, q = t.m ? '|' : ' ', full = t.city + ' ' + t.name;
+    for (k in T) { if (T.hasOwnProperty(k) && ((q + T[k] + q).indexOf(q + (t.m ? t.city : t.k) + q) >= 0 || t.m && (q + T[k] + q).indexOf(q + full + q) >= 0)) return k; }
+    return 'u';
+  }
+  function gpClub(t) {   // a club that has just changed its name keeps its ballpark
+    var n = t.city + ' ' + t.name, c = t.city, k, q = { 'Springfield Cardinals': 'Ozarks Springbirds', 'Lynchburg Hillcats': 'Hill City Howlers', 'Aberdeen IronBirds': 'Frederick Keys', 'Carolina Mudcats': 'Wilson Warbirds', 'Modesto Nuts': 'Inland Empire 66ers' }[n] || n, h = '', m = 0;
+    if (!GPC[q]) { for (k in GPC) { if (GPC.hasOwnProperty(k) && k.indexOf(c + ' ') === 0) { h = k; m++; } } q = m === 1 ? h : ''; }
+    return q;
+  }
+  function gpZ(t) {
+    if (t.m) { var cn = gpClub(t), cv = cn && GPC[cn].split(' '); if (cv) t = { m: 1, k: cv[0], city: t.city, name: t.name, lv: t.lv, col: cv[1], alt: cv[2] }; }
+    var ex = GPX[t.m ? t.city : t.k], Z, k, i, a;
+    var hs = h32('park ' + t.k + (t.m && cn || t.city + t.name)), rnd = (function (x) { return function () { x = x * 16807 % 2147483647; return x / 2147483647; }; })(hs % 2147483646 + 1), pick = function (l) { return l[rnd() * l.length | 0]; }, R = function (a, b) { return a + rnd() * (b - a); };
+    for (i = 0; i < 4; i++) rnd();
+    if (ex) { Z = JSON.parse(JSON.stringify(ex)); Z.sd = Z.turn = Z.v = 0; Z.sk = 1; }
+    else {
+      var s = gpSet(t), big = t.m ? { 11: 3, 12: 2, 13: 1, 14: 0 }[t.lv] || 0 : /^(SEC|ACC|BIG 12|BIG TEN|PAC-12)$/.test(t.div) ? 2.4 : /^(SUN BELT|AMERICAN|MW|BIG WEST|C-USA|WCC|BIG EAST|MVC)$/.test(t.div) ? 1.1 : 0,
+        hx = function (c, d) { return /^#[0-9a-f]{6}$/i.test(c || '') ? c.toLowerCase() : d; }, c1 = hx(t.col, '#22406a'), c2 = hx(t.alt, '#d8b04a'), o;
+      if (gpLum(c1) > .62) { o = c1; c1 = gpLum(c2) < .5 ? c2 : '#22262c'; c2 = o; }
+      if (gpLum(c1) < .02) c1 = '#1c1c1e';
+      if (c2 === c1 || Math.abs(gpLum(c2) - gpLum(c1)) < .06) c2 = '#e8e8e6';
+      var bk = pick({ p: ['wd', 'st', 'db'], f: ['tn', 'br', 'cr'], c: ['br', 'tn', 'wd'], t: ['br', 'st', 'db', 'gy', 'tn'], d: ['ad', 'tn', 'ad'], e: ['ad', 'br', 'tn'], k: ['st', 'wd', 'br'], w: ['br', 'st', 'wd'], s: ['br', 'cr', 'gy'], b: ['cr', 'tn', 'st'], l: ['br', 'gy', 'st'], g: ['cr', 'tn', 'br'], r: ['br', 'st', 'db'], m: ['db', 'br', 'br'], h: ['tn', 'cr', 'ad'], u: ['br', 'br', 'st', 'db', 'tn'] }[s]),
+        gr = pick({ p: ['roof', 'box', 'roof'], f: ['modern', 'brick', 'box'], c: ['roof', 'brick', 'box'], t: ['stone', 'brick', 'modern'], d: ['adobe', 'adobe', 'modern'], e: ['adobe', 'modern'], k: ['roof', 'modern', 'stone'], w: ['box', 'roof', 'brick'], s: ['roof', 'brick', 'modern'], b: ['modern', 'roof', 'stone'], l: ['brick', 'roof', 'modern'], g: ['adobe', 'modern', 'roof'], r: ['brick', 'stone', 'roof'], m: ['brick', 'box', 'brick'], h: ['adobe', 'modern', 'roof'], u: ['brick', 'stone', 'roof', 'box'] }[s]),
+        rows = Math.round(16 + big * 3.4 + R(-1.5, 1.5)), len = Math.round(rows * 7.8 + R(-6, 20)), conc = Math.max(3, Math.min(16, Math.round(rows * .5 + R(-2, 2)))), mir = rnd() < .5,
+        wl = pick([['#33664f', '#12261e'], ['#33755a', '#122e20'], ['#2f6a48', '#10281a'], ['#2c4f86', '#0f1e3a'], ['#2a2d32', '#101215'], [gpLum(c1) < .1 ? '#34506e' : gpDark(c1, .85), gpDark(c1, .32)]]),
+        rf = pick([['#3a4a40', '#2a3830'], ['#5a6066', '#454a50'], ['#e6e8e6', '#c4c8c8'], ['#2f5a44', '#234434'], [gpDark(c1, .8), gpDark(c1, .55)], ['#7a4434', '#5c3226']]);
+      if (gr === 'adobe') rf = [GPBM[bk][0], GPBM[bk][1]];
+      Z = { nick: t.name, short: t.city, ab: t.k || 'GD', c1: c1, c2: c2, grand: gr, gx: Math.round({ box: 58, roof: 112, brick: 106, stone: 104, adobe: 100, modern: 94 }[gr] + R(-6, 6)), rows: rows, ur: len, ul: rnd() < .7 ? len : Math.max(124, len - Math.round(R(14, 40))), side: pick(['bench', 'bank', 'bench']), gl: conc + 1, conc: conc,
+        seat: gpLum(c1) < .45 && rnd() < .5 ? c1 : pick(['#2f5a44', '#1f3a5a', '#2a2b2d', '#6a2430', '#3a4a5a']), wall: wl[0], wall2: wl[1], roof: rf[0], roof2: rf[1], steel: pick(['#2b2f2e', '#24344a', '#c9ced2', '#2f4a3c', '#5a4636']), brick: GPB[bk], m: GPBM[bk], trim: pick(['#e8e2d2', '#efece2', '#f4f2ea']), poles: Math.round(88 + big * 8 + R(0, 10)), set: GPN[s], sd: 1 + hs % 9973, turn: Math.round(R(-22, 22)), v: 1 + (hs >>> 8) % 23, sk: +(.45 + big * .2 + R(0, .25)).toFixed(2) };
+      if (s === 'l' || s === 's') Z.shore = 1; if (s === 'b') Z.palm = 1; if (s === 's') Z.shore = rnd() < .5 ? 1 : 0;
+      if (s === 'h') Z.dry = 1; if (s === 'p' && !/^(ORE|GONZ|AAMU|EUG|EVE|HIL|SPO|VAN|TAC)$/.test(t.k)) Z.flat = 1;
+      // the fence
+      var cf = Math.round(R(390, 412)), gl = Math.round(R(360, 384)), gr9 = rnd() < .5 ? gl : Math.round(R(360, 384)), lf = Math.round(R(322, 345)), rt = rnd() < .5 ? lf : Math.round(R(322, 345)), ag = Math.round(R(20, 25)), sh = rnd() * 4 | 0,
+        H = [[0, 8]], quirk = rnd(), pts;
+      pts = sh === 0 ? [[lf, 0], [gl, ag], [cf, 45], [gr9, 90 - ag], [rt, 90]] : sh === 1 ? [[lf, 0], [gl - 8, 17], [gl + 7, 32], [cf, 45], [gr9 + 7, 58], [gr9 - 8, 73], [rt, 90]] : sh === 2 ? [[lf, 0], [gl, ag], [cf - 4, 37], [cf - 4, 53], [gr9, 90 - ag], [rt, 90]] : [[lf, 0], [gl - 4, 19], [cf + 4, 38], [gr9, 66], [rt, 90]];
+      var tw = 0; if (quirk < .3) { tw = pick([18, 20, 24, 28, 32]); if (tw > 23) pts[0][0] = Math.round(R(302, 316)); H = [[0, tw], [pts[1][1] + 1, 8]]; } else if (quirk < .5) { H = [[0, 8], [36, pick([12, 14])], [54, 8]]; } else if (quirk < .6) { H = [[0, 10]]; }
+      // what stands past it; every plan has the board on one side, and half of them are turned round
+      var ba = Math.round(R(26, 33)), cn = s === 'p' || s === 'w' && rnd() < .5 || s === 'k' ? 1 : 0, bh = Math.round(9 + R(0, 7)), tall = tw ? ['tallwall', 1, pts[1][1] + 1, pick(['ads', 'ads', 'ivy']), wl[1]] : null, L, tree = s !== 'd' && s !== 'e' && s !== 'f' && s !== 'b' && s !== 'g';
+      L = pick([
+        [['bank', 4, ba - 9, bh + 2], ['deck', 52, 62, 9.4], ['pen', 74, 88]],
+        [['seats', 5, ba - 9, 7, 7], ['bank', 56, 80, bh + 3], ['pen', 81, 89.4], ['flags', 57, 80]],
+        [['deck', 4, 15, 9.4], ['bank', 52, 74, bh + 1], ['seats', 76, 88, 7, 6]],
+        [['bank', 3, ba - 8, bh + 2], ['bank', 52, 72, bh + 2], ['pen', 75, 88]],
+        [['deck', 7, 18, 9.4], ['seats', 54, 72, 7, 8], ['deck', 74, 86, 9.4], ['flags', 7, 18]],
+        [['pen', 3, 16], ['bank', 54, 87, bh + 3], ['flags', 55, 86]],
+        [['bank', 5, 18, bh + 2], ['seats', 51, 62, 7, 9], ['bank', 64, 86, bh + 1]]
+      ]);
+      if (tall) { L = L.filter(function (q) { return q[1] > 45; }); L.unshift(tall); if ((s === 't' || s === 'm' || s === 'u') && rnd() < .6) L.push(['hall', 3, 15, 44, Math.round(R(38, 60))]); else if (tree) L.push(['trees', 1, 20, 24, cn]); }
+      if (tree && rnd() < .75) L.push(['trees', .5, ba - 8, 36, cn], ['trees', 50, 89.5, 33, cn]);
+      if ((s === 's' || s === 'l' || s === 'r') && rnd() < .3 && !tall) L.push(['wheel', 10, 104, Math.round(R(34, 50))]);
+      var bw = Math.round(62 + big * 9 + R(0, 10)), bht = Math.round(bw * R(.42, .5)), hand = rnd() < .16;
+      Z.board = [ba, 0, hand ? 84 : bw, hand ? 42 : bht, Math.round(24 + R(0, 6)), hand ? 'hand' : 'video', '', pick(['#17191b', '#1b1d1e', '#17202c', GPBM[bk][1]])];
+      Z.art = [gpDark(c1, .3), gpDark(c1, .75)]; Z.flag = 52;
+      if (mir) { pts = pts.map(function (q) { return [q[0], 90 - q[1]]; }).reverse(); H = H.map(function (q, i) { return [q, i]; }); H = (function (l) { var o = [], i, e; for (i = l.length - 1; i >= 0; i--) { e = i + 1 < l.length ? 90 - l[i + 1][0][0] : 0; o.push([e, l[i][0][1]]); } return o; })(H); L.forEach(function (q) { if (q[0] === 'wheel') { q[1] = 90 - q[1]; return; } var x = q[1]; q[1] = 90 - q[2]; q[2] = 90 - x; }); Z.board[0] = 90 - ba; Z.flag = 38; a = Z.ur; Z.ur = Z.ul; Z.ul = a; }
+      Z.pts = pts; Z.seg = H; Z.of = L; Z.board[1] = Math.round(gpWr(pts, Z.board[0]) + 96);
+      Z.grass = pick([['#3a7a34', '#4f9646'], ['#3f7a34', '#5c984a'], ['#4a7a36', '#6a9a4c'], ['#36752f', '#549044']]); o = { d: '#b0683e', e: '#b0603c', f: '#a85a38', h: '#a86a44', g: '#b0683e' }[s] || pick(['#a8704c', '#b07a52', '#a06242', '#b0683e']); Z.dirt = o; Z.track = gpDark(o, .9);
+    }
+    Z.name = ex ? ex.name : t.city + (t.m ? ' Ballpark' : ' Field'); Z.city = ex ? ex.city : 'Home of the ' + t.name;
+    Z.NM = Z.name.toUpperCase(); Z.CT = Z.city.toUpperCase(); Z.nick = Z.nick.toUpperCase(); Z.short = Z.short.toUpperCase(); Z.bd = Z.board[0];
+    Z.dirt = Z.dirt || '#b07a52'; Z.track = Z.track || '#9a5f40'; Z.trim = Z.trim || '#efece2'; Z.sv = Z.sv || 560; Z.su = Z.su || (Z.set === 'river' ? 430 : 560); Z.reach = Z.reach || 150;
+    if (Z.set === 'coast') Z.su = 380;
+    Z.hs = gpHs(Z.seg);
+    return Z;
+  }
+  // the places to look from, in the viewer
+  function gpV(Z) {
+    var b = Z.board, t = (b[0] - 45) * Math.PI / 180, x = Math.round(Math.sin(t) * b[1]), y = Math.round(Math.cos(t) * b[1]), s = x < 0 ? 1 : -1;
+    return { card: ['Behind home', [0, 30, 200], 470, 0, 17, 50, [0, 40, 200], 520, 0, 18, 54], bd: ['Scoreboard', [Math.round(x * .75), 42, Math.round(y * .85)], 290, s * 14, 4, 52, [Math.round(x * .9), 44, Math.round(y * .9)], 330, s * 14, 4, 56], lf: ['Left field', [-190, 50, 330], 320, 16, 6, 60, [-190, 60, 330], 330, 14, 6, 66], rf: ['Right field', [190, 50, 330], 320, -16, 6, 60, [190, 60, 330], 330, -14, 6, 66], st: ['The stands', [0, 34, -20], 330, 172, 12, 58, [0, 34, -20], 350, 172, 12, 62], gate: ['Front gate', [0, 34, -190], 270, 2, 10, 58, [0, 36, -190], 330, 4, 11, 62], top: ['Over the outfield', [0, 30, 120], 900, 170, 20, 50, [0, 30, 120], 1000, 170, 22, 54], air: ['From the air', [0, 30, 150], 1400, 24, 26, 46, [0, 30, 150], 1600, 24, 28, 50] };
+  }
+  return { Z: gpZ, V: gpV };
+})();
