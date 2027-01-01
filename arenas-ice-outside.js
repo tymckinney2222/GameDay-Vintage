@@ -14,7 +14,7 @@
     // a parking deck: pale slabs, dark gaps between; and metal boards laid flat, joints only
     k.deck = function (n, c, o) { o = o || {}; var N = o.n || 5; return k.def(n, 512, 512, o.us || 60, o.vs || 50, function (x) { var q, a, s = 512 / N; x.fillStyle = '#1d2024'; x.fillRect(0, 0, 512, 512); for (q = 0; q < N; q++) { x.fillStyle = c; x.fillRect(0, q * s + s * .42, 512, s * .58); x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(0, q * s + s * .94, 512, s * .06); } x.fillStyle = k.shade(c, .82); for (a = 0; a < 4; a++) { x.fillRect(a * 128, 0, 12, 512); } }); };
     k.metal = function (n, c, o) { o = o || {}; var N = o.n || 9; return k.def(n, 512, 512, o.us || 60, o.vs || 50, function (x) { var q, a, s = 512 / N; for (q = 0; q < N; q++) { for (a = 0; a < 5; a++) { x.fillStyle = k.shade(c, .90 + k.rnd() * .20); x.fillRect(a * 102.4, q * s, 103, s + 1); } x.fillStyle = 'rgba(0,0,0,.34)'; x.fillRect(0, q * s, 512, 2.5); x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(0, q * s + 2.5, 512, 2); } x.fillStyle = 'rgba(0,0,0,.18)'; for (a = 0; a < 5; a++) { x.fillRect(a * 102.4, 0, 1.6, 512); } }); };
-    k.club = function () { return window.GDICEFG && ARENAOUT.night ? GDICEFG(ARENAOUT.night) : { c1: '#22304a', c2: '#ffffff', city: '', nick: '', s: ['', '', '', ''] }; };
+    k.club = function () { return ARENAOUT.night && ARENAOUT.night.nick ? ARENAOUT.night : window.GDICEFG && ARENAOUT.night ? GDICEFG(ARENAOUT.night) : { c1: '#22304a', c2: '#ffffff', city: '', nick: '', s: ['', '', '', ''] }; };
   };
 })();
 
