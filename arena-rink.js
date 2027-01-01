@@ -74,16 +74,64 @@ window.GDICE = {
   PHI: { b: 'Wells Fargo Center', sign: 'XFINITY MOBILE ARENA', c1: '#f74902', c2: '#17171a', helm: '#17171a', city: 'PHILADELPHIA', nick: 'FLYERS', s: ['LET\u2019S GO FLYERS', 'BROAD STREET', 'PENNSYLVANIA', 'ORANGE AND BLACK'] },
   TOR: { b: 'Scotiabank Arena', c1: '#00205b', c2: '#e9edf3', ink2: '#00205b', city: 'TORONTO', nick: 'MAPLE LEAFS', s: ['GO LEAFS GO', 'LEAFS NATION', 'ONTARIO', 'BAY STREET'] },
   UTA: { b: 'Delta Center', c1: '#14161c', c2: '#69b3e7', ink2: '#10141c', city: 'UTAH', nick: 'MAMMOTH', s: ['TUSKS UP', 'SALT LAKE CITY', 'BEEHIVE STATE', 'ROCKY MOUNTAIN HOCKEY'], iw: '#14161c' },
-  WSH: { b: 'Capital One Arena', c1: '#c8102e', c2: '#041e42', city: 'WASHINGTON', nick: 'CAPITALS', s: ['LET\u2019S GO CAPS', 'ROCK THE RED', 'THE DISTRICT', 'D.C.'] }
+  WSH: { b: 'Capital One Arena', c1: '#c8102e', c2: '#041e42', city: 'WASHINGTON', nick: 'CAPITALS', s: ['LET\u2019S GO CAPS', 'ROCK THE RED', 'THE DISTRICT', 'D.C.'] },
+  // ---- the buildings that only ever had a hockey club. b: the building's own row in GDARK, below
+  ANA: { b: 'Honda Center', c1: '#cf4520', c2: '#1b1b1d', helm: '#1b1b1d', city: 'ANAHEIM', nick: 'DUCKS', s: ['LET\u2019S GO DUCKS', 'ORANGE COUNTY', 'CALIFORNIA', 'FLY TOGETHER'] },
+  BUF: { b: 'KeyBank Center', c1: '#003087', c2: '#ffb81c', ink2: '#0a1a44', city: 'BUFFALO', nick: 'SABRES', s: ['LET\u2019S GO BUFFALO', 'QUEEN CITY', 'WESTERN NEW YORK', 'BLUE AND GOLD'] },
+  CAR: { b: 'Lenovo Center', c1: '#ce1126', c2: '#17181c', helm: '#17181c', city: 'CAROLINA', nick: 'HURRICANES', s: ['LET\u2019S GO CANES', 'TOBACCO ROAD', 'NORTH CAROLINA', 'RALEIGH'] },
+  CBJ: { b: 'Nationwide Arena', c1: '#002654', c2: '#ce1126', city: 'COLUMBUS', nick: 'BLUE JACKETS', s: ['CARRY THE FLAG', 'ARENA DISTRICT', 'OHIO', 'LET\u2019S GO JACKETS'] },
+  CGY: { b: 'Scotiabank Saddledome', c1: '#c8102e', c2: '#f1be48', ink2: '#6a0d18', city: 'CALGARY', nick: 'FLAMES', s: ['GO FLAMES GO', 'C OF RED', 'ALBERTA', 'THE DOME'] },
+  EDM: { b: 'Rogers Place', c1: '#00205b', c2: '#ff4c00', city: 'EDMONTON', nick: 'OILERS', s: ['LET\u2019S GO OILERS', 'OIL COUNTRY', 'ALBERTA', 'ICE DISTRICT'] },
+  FLA: { b: 'Amerant Bank Arena', c1: '#c8102e', c2: '#041e42', city: 'FLORIDA', nick: 'PANTHERS', s: ['LET\u2019S GO PANTHERS', 'SOUTH FLORIDA', 'SUNRISE', 'TIME TO HUNT'] },
+  MIN: { b: 'Grand Casino Arena', c1: '#154734', c2: '#a6192e', city: 'MINNESOTA', nick: 'WILD', s: ['LET\u2019S GO WILD', 'STATE OF HOCKEY', 'SAINT PAUL', 'THIS IS OUR ICE'] },
+  MTL: { b: 'Centre Bell', c1: '#af1e2d', c2: '#192168', helm: '#192168', city: 'MONTR\u00c9AL', nick: 'CANADIENS', s: ['GO HABS GO', 'LA VILLE EST HOCKEY', 'QU\u00c9BEC', 'BLEU BLANC ROUGE'], cup: ['STANLEY CUP', 'COUPE STANLEY'] },
+  NSH: { b: 'Bridgestone Arena', c1: '#041e42', c2: '#ffb81c', ink2: '#041e42', home: '#ffb81c', helm: '#ffb81c', city: 'NASHVILLE', nick: 'PREDATORS', s: ['LET\u2019S GO PREDS', 'SMASHVILLE', 'TENNESSEE', 'MUSIC CITY'], fan: ['#ffb81c', '#f2ac12', '#ffc53a', '#e09a0c'] },
+  NJ: { b: 'Prudential Center', c1: '#ce1126', c2: '#17181c', helm: '#17181c', city: 'NEW JERSEY', nick: 'DEVILS', s: ['LET\u2019S GO DEVILS', 'THE ROCK', 'NEWARK', 'GARDEN STATE'] },
+  NYI: { b: 'UBS Arena', c1: '#00468b', c2: '#f47d30', city: 'NEW YORK', nick: 'ISLANDERS', s: ['LET\u2019S GO ISLANDERS', 'LONG ISLAND', 'ELMONT', 'BELMONT PARK'] },
+  OTT: { b: 'Canadian Tire Centre', c1: '#c8102e', c2: '#17181c', helm: '#17181c', city: 'OTTAWA', nick: 'SENATORS', s: ['GO SENS GO', 'SENS ARMY', 'ONTARIO', 'KANATA'] },
+  PIT: { b: 'PPG Paints Arena', c1: '#17181b', c2: '#fcb514', ink2: '#111111', city: 'PITTSBURGH', nick: 'PENGUINS', s: ['LET\u2019S GO PENS', 'STEEL CITY', 'PENNSYLVANIA', 'UPTOWN'], iw: '#17181b', fan: ['#1b1c20', '#26272c', '#fcb514', '#17181b'] },
+  SJ: { b: 'SAP Center', c1: '#006272', c2: '#17181c', helm: '#006272', city: 'SAN JOSE', nick: 'SHARKS', s: ['LET\u2019S GO SHARKS', 'THE TANK', 'CALIFORNIA', 'TEAL TOWN'] },
+  SEA: { b: 'Climate Pledge Arena', c1: '#0b2a3c', c2: '#99d9d9', ink2: '#001628', helm: '#0b2a3c', city: 'SEATTLE', nick: 'KRAKEN', s: ['LET\u2019S GO KRAKEN', 'THE DEEP', 'WASHINGTON', 'EMERALD CITY'], iw: '#001628' },
+  STL: { b: 'Enterprise Center', c1: '#002f87', c2: '#fcb514', ink2: '#002f87', city: 'ST. LOUIS', nick: 'BLUES', s: ['LET\u2019S GO BLUES', 'GATEWAY CITY', 'MISSOURI', 'WE BLEED BLUE'] },
+  TB: { b: 'Benchmark International Arena', c1: '#002868', c2: '#e9edf3', ink2: '#002868', city: 'TAMPA BAY', nick: 'LIGHTNING', s: ['LET\u2019S GO BOLTS', 'CHAMPA BAY', 'FLORIDA', 'DISTANT THUNDER'] },
+  VAN: { b: 'Rogers Arena', c1: '#00205b', c2: '#00843d', city: 'VANCOUVER', nick: 'CANUCKS', s: ['GO CANUCKS GO', 'WEST COAST HOCKEY', 'BRITISH COLUMBIA', 'WE ARE ALL CANUCKS'] },
+  VGK: { b: 'T-Mobile Arena', c1: '#2b3237', c2: '#b4975a', ink2: '#14181b', home: '#b4975a', helm: '#2b3237', city: 'VEGAS', nick: 'GOLDEN KNIGHTS', s: ['GO KNIGHTS GO', 'VEGAS BORN', 'NEVADA', 'THE FORTRESS'], iw: '#2b3237', fan: ['#b4975a', '#a3874c', '#c4a86c', '#2b3237'] },
+  WPG: { b: 'Canada Life Centre', c1: '#041e42', c2: '#ac162c', city: 'WINNIPEG', nick: 'JETS', s: ['GO JETS GO', 'THE WHITEOUT', 'MANITOBA', 'TRUE NORTH'], fan: ['#f4f5f8', '#e9ebf0', '#ffffff', '#041e42'] }
+};
+// the 21 buildings themselves, in the shared builder's own table. nL nC nU: rows low, club, up; sc: the seats; bd and jb: the big board
+window.GDICEROWS = function () {   // put in the table when one is opened: the shared builder may have been fetched after this file
+  var D = window.GDARK; if (!D || D.hANA) { return; } var r = function (ab, place, club, shape, seat, x) { var q = window.GDICE[ab]; x.nU = x.nU || 19; D['h' + ab] = [q.b, place, club, q.city, shape, q.c1, '#ffffff', q.iw || q.c1, seat, seat, q.c1, '#ffffff', q.c1, '#ffffff', q.s.slice(0, 3), x]; x.sc = x.sc || [seat, seat, seat]; };
+  r('ANA', 'Anaheim, California', 'Ducks', 'oval', '#1e1f23', { nL: 25, nU: 18, jb: [46, 36, 26], bd: 'cube', tc: '#1f5a48', tc2: '#2c7059', rfc: '#0d2a22', fas: '#b9b4a8' });
+  r('BUF', 'Buffalo, New York', 'Sabres', 'oval', '#18213c', { nU: 21, jb: [44, 36, 22], bd: 'cube', br: [[26, 20, 15.6, 4, 4]], tc: '#2a2c33', fas: '#c98a1c' });
+  r('CAR', 'Raleigh, North Carolina', 'Hurricanes', 'oval', '#a8141f', { nU: 20, jb: [62, 38, 26], bd: 'wrap', bp: 3, tc: '#a9adb5', tc2: '#bcc0c7', rfc: '#4a4d55', r3: 1, rl: ['#ff3a3a', '#3a5cff'] });
+  r('CBJ', 'Columbus, Ohio', 'Blue Jackets', 'oval', '#16203a', { nU: 19, jb: [52, 38, 26], bd: 'wrap', bp: 3.2, tc: '#23252c' });
+  r('CGY', 'Calgary, Alberta', 'Flames', 'round', '#8f1620', { nL: 33, nC: 0, s2: false, nU: 20, rU: 1.5, jb: [44, 36, 24], bd: 'cube', roof: 'saddle', rfc: '#3a3c42', tc: '#4a4c54' });
+  r('EDM', 'Edmonton, Alberta', 'Oilers', 'oval', '#2b2d33', { nU: 20, jb: [76, 46, 30], bd: 'cube', br: [[50, 33, -6, 3.6, 4]], tc: '#26282f', r3: 0 });
+  r('FLA', 'Sunrise, Florida', 'Panthers', 'oval', '#711821', { nU: 19, jb: [58, 42, 27], bd: 'cube', br: [[38, 28, -6, 4, 4]], tc: '#2a2b31', r3: 1, fas: '#4a1a22' });
+  r('MIN', 'Saint Paul, Minnesota', 'Wild', 'oval', '#1b2a24', { nU: 18, jb: [66, 40, 28], bd: 'cube', br: [[44, 30, 15.6, 5, 5]], tc: '#33363c', fas: '#b9a98a', tow: 1 });
+  r('MTL', 'Montr\u00e9al, Qu\u00e9bec', 'Canadiens', 'oval', '#a3141f', { nL: 24, nU: 25, rU: 1.75, jb: [68, 42, 27], bd: 'wrap', bp: 3.4, sc: ['#a3141f', '#8b929c', '#274284'], tc: '#26282e' });
+  r('NSH', 'Nashville, Tennessee', 'Predators', 'oval', '#1c1e24', { nU: 19, jb: [50, 40, 27], bd: 'wrap', bp: 3.4, br: [[52, 40, 20, 2.4, 2.2]], tc: '#1e2026', fas: '#a67a1c' });
+  r('NJ', 'Newark, New Jersey', 'Devils', 'box', '#6d1220', { nU: 18, jb: [54, 40, 26], bd: 'wrap', bp: 2.6, br: [[34, 27, -6, 3.4, 4]], tc: '#8b9098', rfc: '#24262b', sc: ['#5a1320', '#6d1220', '#6d1220'] });
+  r('NYI', 'Elmont, New York', 'Islanders', 'oval', '#15244a', { nU: 18, rU: 1.85, jb: [56, 42, 28], bd: 'cube', tc: '#7d828a', tc2: '#8d929a', rfc: '#1c1e22', fas: '#8b8f96' });
+  r('OTT', 'Ottawa, Ontario', 'Senators', 'oval', '#2a1a1e', { nU: 21, jb: [56, 42, 26], bd: 'cube', br: [[36, 28, -6, 4, 4], [36, 28, 15.6, 4, 4]], tc: '#1d1e23', r3: 1 });
+  r('PIT', 'Pittsburgh, Pennsylvania', 'Penguins', 'oval', '#1c1d21', { nU: 20, rU: 1.8, jb: [54, 40, 26], bd: 'wrap', bp: 2.6, br: [[36, 28, 16, 4.4, 4]], tc: '#4b4f57', rfc: '#1a1c20', r3: 0 });
+  r('SJ', 'San Jose, California', 'Sharks', 'box', '#1d464c', { nL: 27, nC: 0, s2: false, nU: 21, rU: 1.6, jb: [52, 38, 25], bd: 'cube', br: [[34, 26, -6, 4, 4]], tc: '#c3c8ce', tc2: '#d3d7dc', rfc: '#33373d' });
+  r('SEA', 'Seattle, Washington', 'Kraken', 'box', '#17191d', { nL: 24, nU: 16, rU: 1.7, s3: 1, jb: [46, 30, 27], bd: 'cube', twin: 62, tc: '#3a3d44', win: [[.18, .32, 8, 24], [.68, .82, 8, 24]] });
+  r('STL', 'St. Louis, Missouri', 'Blues', 'oval', '#162650', { nU: 21, jb: [58, 42, 28], bd: 'wrap', bp: 3, br: [[38, 30, -6, 3.6, 4]], tc: '#8d9299', rfc: '#2a2c31', fas: '#b9bcc2' });
+  r('TB', 'Tampa, Florida', 'Lightning', 'oval', '#13203f', { nU: 20, jb: [62, 42, 28], bd: 'wrap', bp: 3.4, br: [[42, 32, 16, 4, 4]], tc: '#33363e', rl: ['#3a7cff', '#a9c8ff'] });
+  r('VAN', 'Vancouver, British Columbia', 'Canucks', 'oval', '#2d1c2c', { nU: 20, jb: [66, 46, 21], bd: 'wrap', bp: 2.4, br: [[44, 34, 16, 4.4, 4], [44, 34, -6, 4, 4]], tc: '#24262c', stp: '#1f8a5a' });
+  r('VGK', 'Las Vegas, Nevada', 'Golden Knights', 'oval', '#24262b', { nU: 18, rU: 1.9, jb: [60, 40, 27], bd: 'cube', br: [[40, 28, -6, 3.6, 4]], tc: '#1b1c20', r3: 1, cor: [[.155, 34, 19, 2], [.845, 34, 19, 2], [.345, 34, 19, 2], [.655, 34, 19, 2]] });
+  r('WPG', 'Winnipeg, Manitoba', 'Jets', 'oval', '#17223e', { nL: 24, nC: 7, nU: 16, jb: [50, 36, 24], bd: 'cube', br: [[33, 25, 15.6, 4, 4]], tc: '#3c4048' });
 };
 window.GDICEFG = function (ab) {   // everything a rink needs to know about its club
   var q = window.GDICE[ab], I = {}, k, w = window, al = { LA: 'LAK' }[ab] || ab, R = null, H = null; for (k in q) { if (q.hasOwnProperty(k)) { I[k] = q[k]; } } var i2 = q.ink2 || '#ffffff', sg = q.sign || q.b.toUpperCase(), T = q.nick;
   try { R = w.RETIRED_NUMS.NHL[al]; } catch (e) {} try { H = w.CHAMPIONSHIPS.NHL[al].years; } catch (e1) {}
-  I.sign = sg; I.home = q.c1; I.helm = q.helm || q.c1; I.cap = q.c2; I.retired = (R || []).map(function (z) { return [z.n, z.who, z.a, z.b]; }); I.cups = (H || []).slice().sort();
+  I.sign = sg; I.home = q.home || q.c1; I.helm = q.helm || q.c1; I.cap = q.c2; I.retired = (R || []).map(function (z) { return [z.n, z.who, z.a, z.b]; }); I.cups = (H || []).slice().sort();
   I.ribbon = [[q.city + ' ' + T, q.c1, '#ffffff'], [q.s[0], '#f1f4fa', q.iw || q.c1], [q.s[1], q.c2, i2], [sg, q.c1, '#ffffff'], [q.city + ' ' + T, '#14161b', '#d5dbe2'], [I.cups.length ? I.cups.length + ' STANLEY CUP' + (I.cups.length > 1 ? 'S' : '') : q.s[3], '#f1f4fa', q.iw || q.c1], [q.s[0], q.c2, i2], [q.s[2], q.c1, '#ffffff']];
   I.boards = [[sg, '#f2f5f8', '#1a2436'], [T, q.c1, '#ffffff'], [q.s[0], '#f2f5f8', q.iw || q.c1], [q.city, q.c2, i2], [q.s[1], '#f2f5f8', q.iw || q.c1], ['GAMEDAY', '#14161b', '#ffffff'], [q.s[2], '#f2f5f8', '#1a2436'], [q.s[3], q.c1, '#ffffff']];
-  I.iceWords = [[q.city, 62, 42.5, q.city.length > 10 ? 4 : 5, q.iw || q.c1], [T, 138, 42.5, T.length > 9 ? 4.2 : 5, q.iw || q.c1]];
+  I.iceWords = [[q.city, 62, 42.5, q.city.length > 10 ? 4 : 5, q.iw || q.c1], [T, T.length > 12 ? 142 : 138, 42.5, T.length > 9 ? 4.2 : 5, q.iw || q.c1]];
   I.crowd = [q.c1, q.c1, q.c1, q.c2, q.c2, '#e9e9ec', '#f2f2f4', '#22242b', '#3a3d46', '#8d929c', '#1b1d23', q.c1, '#4b5060', '#c9ccd2', q.c1, q.c2, '#2b2e36'];
+  if (q.fan) { I.crowd = I.crowd.map(function (c, z) { return c === q.c1 || c === q.c2 || z % 5 === 4 ? q.fan[z % q.fan.length] : c; }); }
   return I;
 };
 window.GDICEK = function (key, I) {   // the shared builder's settings for that building, on a hockey night
@@ -96,10 +144,11 @@ window.ARENA3D = window.ARENA3D || { v: 1, arenas: {} };
 (function () {
   var IN9 = { seat: ['Upper deck', 1, [24, 98, 148], [-4, 18, -18], 58, [16, 98, 150], [-2, 26, -10], 68], glass: ['On the glass', 1, [-50, 15, 51], [22, 8, -20], 70, [-46, 17, 53], [14, 7, -18], 82], bench: ['The benches', 1, [6, 13, 4], [15, 3, -46], 58, [12, 14, 14], [16, 5, -46], 66], net: ['Behind the net', 1, [-128, 24, 8], [10, 10, -2], 64, [-128, 30, 6], [0, 18, -2], 76], roof: ['Board and roof', 1, [-96, 70, 16], [36, 44, -6], 70, [-104, 70, 30], [14, 50, -6], 84], deck: ['Corner', 1, [150, 110, 110], [-20, 20, -14], 60, [160, 112, 112], [0, 26, -6], 64] };
   function one(ab) {
-    var q = window.GDICE[ab], n = 'ICE ' + ab, a = ARENA3D.arenas[n] = ARENA3D.arenas[n] || {}, key = { LA: 'LAL', WSH: 'WAS', NYR: 'NY', COL: 'DEN' }[ab] || ab, B = function () { return ARENA3D.arenas[q.b]; };
+    var q = window.GDICE[ab], n = 'ICE ' + ab, a = ARENA3D.arenas[n] = ARENA3D.arenas[n] || {}, key = { LA: 'LAL', WSH: 'WAS', NYR: 'NY', COL: 'DEN' }[ab] || (/^(BOS|CHI|DAL|DET|PHI|TOR|UTA)$/.test(ab) ? ab : 'h' + ab), own = key === 'h' + ab, B = function () { return own ? { views: { air: ['From the air', 0], front: ['Front door', 0], sky: ['Skyline', 0] } } : ARENA3D.arenas[q.b]; };
+    a.outs = own ? 'arenas-ice-outside.js' : null;
     a.ice = ab; a.key = key; a.logo = function (cb) { var im = new Image(), dn = 0, fin = function (m) { if (!dn) { dn = 1; cb(m); } }, u = window._nhlParentLogoUrl ? window._nhlParentLogoUrl(ab) : ''; im.crossOrigin = 'anonymous'; im.onload = function () { fin(im); }; im.onerror = function () { fin(null); }; setTimeout(function () { fin(null); }, 6000); if (u) { im.src = u + '?g3'; } else { fin(null); } };
-    a.make = function (T, OP) { OP.ice = window.GDICEFG(ab); if (q.f === 'arena-ball.js') { return window.BALLA(T, OP); } if (q.f === 'arena-msg.js') { return window.GARDEN3D(T, OP); } OP.K = window.GDICEK(key, OP.ice); return window.GDARENA(T, OP); };
-    a.open = function (nm, el, fid) { var V = {}, b = B(), k, o = b.views; V.seat = IN9.seat; for (k in o) { if (o.hasOwnProperty(k) && !o[k][1]) { V[k] = o[k]; } } for (k in IN9) { if (IN9.hasOwnProperty(k)) { V[k] = IN9[k]; } } if (ab === 'LA') { V.seat = ['Upper deck', 1, [24, 118, 158], [-4, 8, -18], 58, [16, 120, 160], [-2, 18, -10], 68]; } if (ab === 'NYR') { V.seat = ['200 level', 1, [26, 70, 150], [-6, 22, -18], 62, [16, 72, 150], [-2, 30, -10], 74]; V.deck = o.bridge; } a.views = V; a.mtn = b.mtn; (q.f === 'arena-ball.js' ? ARENA3D.open : q.f === 'arena-msg.js' ? ARENA3D.openG : ARENA3D.openS)(nm, el, fid); };
+    a.make = function (T, OP) { OP.ice = window.GDICEFG(ab); if (q.f === 'arena-ball.js') { return window.BALLA(T, OP); } if (q.f === 'arena-msg.js') { return window.GARDEN3D(T, OP); } window.GDICEROWS(); OP.K = window.GDICEK(key, OP.ice); return window.GDARENA(T, OP); };
+    a.open = function (nm, el, fid) { var V = {}, b = B(), k, o = b.views; V.seat = IN9.seat; for (k in o) { if (o.hasOwnProperty(k) && !o[k][1]) { V[k] = o[k]; } } for (k in IN9) { if (IN9.hasOwnProperty(k)) { V[k] = IN9[k]; } } if (ab === 'LA') { V.seat = ['Upper deck', 1, [24, 118, 158], [-4, 8, -18], 58, [16, 120, 160], [-2, 18, -10], 68]; } if (ab === 'SEA') { V.seat = ['Upper deck', 1, [24, 118, 158], [-4, 8, -18], 58, [16, 120, 160], [-2, 18, -10], 84]; V.roof = ['Boards and roof', 1, [-8, 46, 92], [6, 52, -20], 78, [-62, 58, 96], [-30, 52, -20], 84]; } if (ab === 'NYR') { V.seat = ['200 level', 1, [26, 70, 150], [-6, 22, -18], 62, [16, 72, 150], [-2, 30, -10], 74]; V.deck = o.bridge; } a.views = V; a.mtn = b.mtn; (q.f === 'arena-ball.js' ? ARENA3D.open : q.f === 'arena-msg.js' ? ARENA3D.openG : ARENA3D.openS)(nm, el, fid); };
   }
   for (var k in window.GDICE) { if (window.GDICE.hasOwnProperty(k)) { one(k); } }
 })();
