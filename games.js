@@ -40567,7 +40567,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       c0 = centre(0),
       c1 = centre(1);
     var p0 = 0.5 + 0.12 * (c0.off - c1.off);
-    if (human(0)) p0 = f.tap > 0 ? rl() ? RP.fo : 0.84 : f.tap < 0 ? 0.2 : 0.42 - 0.06 * (level - 1);
+    if (human(0)) p0 = f.tap > 0 ? (f.q < 0.36 ? 0.8 : 0.66) - 0.05 * level : f.tap < 0 ? 0.2 : 0.42 - 0.06 * (level - 1);
     var w = Math.random() < p0 ? 0 : 1,
       d = dirOf(w),
       backs = skaters(w).filter(function (m) {
@@ -41163,7 +41163,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       sh.seen = sh.seen || [];
       if (sh.seen.indexOf(m) >= 0) return;
       sh.seen.push(m);
-      if (Math.random() < 0.4) hit = m;
+      if (Math.random() < 0.2) hit = m;
     });
     if (!hit) return;
     G.st[hit.tm].blk = (G.st[hit.tm].blk || 0) + 1;
@@ -42470,9 +42470,12 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       var _f = G.fo;
       _f.t -= dt;
       if (human(0) && (press.b[0] || press.b[1] || press.b[2] || press.b[3])) {
-        if (_f.t > 0.02) _f.tap = -1;else if (_f.tap === 0) _f.tap = 1;
+        if (_f.t > 0.06) _f.tap = -1;else if (_f.tap === 0) {
+          _f.tap = 1;
+          _f.q = -_f.t;
+        }
       }
-      if (_f.t <= -0.28 || _f.t <= 0 && !human(0)) dropPuck();
+      if (_f.t <= -0.6 || _f.tap === 1 && _f.t <= -0.1 || _f.t <= 0 && !human(0)) dropPuck();
       press.clear();
       camStep(dt);
       return;
