@@ -170,7 +170,7 @@ GD_PARKS.minors = {"Albuquerque Isotopes":{"n":"Albuquerque Ballpark","c":"Albuq
   var op = W._pk3Open; W._pk3Open = function (name) {
     var i = W._PK3[name], go, s; if (!i || !i.mn) { return op(name); }
     go = function () { var d = W.PARK3D && PARK3D.parks && PARK3D.parks[name]; PARK3D.mk = PARK3D.mk || {}; if (d && d.Z) { PARK3D.mk[name] = PARK3D.gen ? PARK3D.gen(d.Z) : function () { throw new Error('park-campus.js did not load. Check that it was uploaded.'); }; } op(name); };
-    W._pk3Load(name, function () { if (!W.PARK3D) { op(name); return; } if (PARK3D.gen) { go(); return; } s = document.createElement('script'); s.src = 'park-campus.js'; s.async = true; s.onload = go; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } go(); }; document.head.appendChild(s); });
+    W._pk3Load(name, function () { if (!W.PARK3D) { op(name); return; } if (PARK3D.gen) { go(); return; } s = document.createElement('script'); s.src = _gdF('park-campus.js'); s.async = true; s.onload = go; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } go(); }; document.head.appendChild(s); });
   };
 })(0);
 
@@ -239,7 +239,7 @@ GD_PARKS.gal = {"m":{"f":["park-thumbs-minors.js"],"g":[{"n":"Triple-A","lv":11,
     obs = new IntersectionObserver(function (es) { for (var q = 0; q < es.length; q++) { var t = es[q].target, p; if (es[q].isIntersecting) { pic(t); } else { p = t.querySelector('.p'); if (p && p.firstChild && t.offsetHeight) { p.innerHTML = ''; } } } }, { root: document.getElementById('vgScroll'), rootMargin: '120% 0px 120% 0px' });
     for (i = 0; i < a.length; i++) { obs.observe(a[i]); }
   }
-  function pics(kd) { D[kd].f.forEach(function (fn) { if (asked[fn]) { return; } asked[fn] = 1; var s = document.createElement('script'); s.src = fn; s.async = true; s.onload = function () { var b = document.querySelector('#vgScroll .gpb'); if (b) { watch(b); } }; s.onerror = function () { asked[fn] = 0; if (s.parentNode) { s.parentNode.removeChild(s); } }; document.head.appendChild(s); }); }
+  function pics(kd) { D[kd].f.forEach(function (fn) { if (asked[fn]) { return; } asked[fn] = 1; var s = document.createElement('script'); s.src = _gdF(fn); s.async = true; s.onload = function () { var b = document.querySelector('#vgScroll .gpb'); if (b) { watch(b); } }; s.onerror = function () { asked[fn] = 0; if (s.parentNode) { s.parentNode.removeChild(s); } }; document.head.appendChild(s); }); }
   function open(id, el) {
     var q = K[id], c = q && q.c, key = 'gal:' + id, B = { m: q && q.m ? 1 : 0, k: c && c[0], city: c && c[1], name: c && c[2], col: c && c[3], alt: c && c[4] }, go, s; if (!q || busy) { return; }
     if (c[6]) { W._pk3Open(c[6]); return; }
@@ -252,7 +252,7 @@ GD_PARKS.gal = {"m":{"f":["park-thumbs-minors.js"],"g":[{"n":"Triple-A","lv":11,
       W._pk3Open(key); v = document.getElementById('pk3v'); h = v && v.querySelector('.hd b'); t = v && v.querySelector('.hd span'); if (h) { h.textContent = z ? z.name : c[1]; } if (t) { t.textContent = c[2] + ' \u00b7 ' + q.g.n; }
     };
     if (W.PARK3D && PARK3D.gen && PARK3D.make) { go(); return; }
-    busy = 1; if (el) { el.className = 'gpc wait'; } s = document.createElement('script'); s.src = 'park-campus.js'; s.async = true; s.onload = go; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } go(); }; document.head.appendChild(s);
+    busy = 1; if (el) { el.className = 'gpc wait'; } s = document.createElement('script'); s.src = _gdF('park-campus.js'); s.async = true; s.onload = go; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } go(); }; document.head.appendChild(s);
   }
   function wire(box) {
     box.addEventListener('click', function (e) { var t = e.target, g, s; while (t && t !== box && !(t.getAttribute && (t.getAttribute('data-gp') || t.getAttribute('data-go')))) { t = t.parentNode; } if (!t || t === box) { return; } g = t.getAttribute('data-go'); if (g) { s = box.querySelector('[data-gs="' + g + '"]'); if (s) { s.scrollIntoView({ block: 'start' }); } return; } open(t.getAttribute('data-gp'), t); });

@@ -4499,7 +4499,7 @@ function _gdPcTank(K, name, num) {   // the same for basketball
       }
       var tok = h3Tok,
         s = document.createElement('script');
-      s.src = 'games-3d.js';
+      s.src = _gdF('games-3d.js');
       s.onload = function () {
         dn();
       };
@@ -19647,7 +19647,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         b3Fail(why);
         if (G && state !== 'menu') setMsg('PLAYING CLASSIC', why, 3.5);
       };
-    s.src = 'games-3d.js';
+    s.src = _gdF('games-3d.js');
     s.onload = function () {
       if (W._b3kBoot) b3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
     };
@@ -32770,7 +32770,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   var G3P = { DEN: { name: 'Empower Field', file: 'stadium-empower.js', fn: 'EMPOWER3D' }, ATL: { name: 'Mercedes-Benz Stadium', file: 'stadium-mercedes.js', fn: 'MBS3D' } }, g3Park = function (alt) { var L = W.GD_STADIUMS && W.GD_STADIUMS.NFL || G3P, h = G && !alt ? G.tm[G.home].ab : 'DEN', k = L[h] ? h : 'DEN', q = L[k] || G3P.DEN; return { k: k, name: q.name, fn: q.fn, file: q.file, city: q.city || '', sweep: q.sweep || null }; };
   var g3 = null, g3Tok = 0, g3Bad = '', g3Ld = null, g3Tod = store.get('sk_gdf_tod', 'day'), g3Pen = store.get('sk_gdf_pen', 1);
   function g3Load(cb, bad) {
-    var js = function (f, has, nx) { if (has()) { nx(); return; } var s = document.createElement('script'); s.src = f; s.async = true; s.onload = function () { if (has()) { nx(); } else { bad(f + ' is out of date. Upload the newest one'); } }; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } bad(f + ' did not load'); }; document.head.appendChild(s); };
+    var js = function (f, has, nx) { if (has()) { nx(); return; } var s = document.createElement('script'); s.src = _gdF(f); s.async = true; s.onload = function () { if (has()) { nx(); } else { bad(f + ' is out of date. Upload the newest one'); } }; s.onerror = function () { if (s.parentNode) { s.parentNode.removeChild(s); } bad(f + ' did not load'); }; document.head.appendChild(s); };
     js('games-3d.js', function () { return !!W.THREE; }, function () {
       var nx = function () { js('football-3d.js', function () { return !!W.GDF3D; }, cb); };
       if (!W._ar3Need) { bad('index.html is out of date. Upload the newest one'); return; } var P = g3Park(), get = function (q, no) { if (W[q.fn]) { nx(); return; } W._ar3Need(q.name, function (ok) { if (ok && W[q.fn]) { nx(); } else { no(q); } }); }; get(P, function () { if (P.k === 'DEN') { bad('stadium-empower.js did not load'); } else { get(g3Park(1), function () { bad(P.file + ' did not load'); }); } });
@@ -41978,7 +41978,7 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
         G.sub = why;
         G.msgT = 3.5;
       };
-    s.src = 'games-3d.js';
+    s.src = _gdF('games-3d.js');
     s.onload = function () {
       if (!W._h3kBoot) bad('games-3d.js is out of date. Upload the newest one');else if (G === g && mounted) cb();
     };
@@ -59250,7 +59250,7 @@ function openGdGolf() {
           G.msgT = 3.5;
         }
       };
-    s.src = 'games-3d.js';
+    s.src = _gdF('games-3d.js');
     s.onload = function () {
       if (W._g3kBoot) g3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
     };
@@ -90441,7 +90441,7 @@ function openGdVolleyball() {
           until: G.t + 3.5
         };
       };
-    s.src = 'games-3d.js';
+    s.src = _gdF('games-3d.js');
     s.onload = function () {
       if (W._v3kBoot) v3Net = 0;else bad('games-3d.js is out of date. Upload the newest one');
     };
@@ -90525,7 +90525,7 @@ function openGdVolleyball() {
       vHn = 1;
       vHt = Date.now();
       var s = document.createElement('script');
-      s.src = 'volley-3d.js';
+      s.src = _gdF('volley-3d.js');
       s.async = true;
       s.onload = function () {
         vHn = 2;
@@ -94485,4 +94485,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp136';
+window._gdGamesV = 'bp236';
