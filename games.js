@@ -41817,12 +41817,69 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       W.H3.cam = cam3;
       h3Size();
       var g = G;
-      W.H3.match(g, { logo: W._nhlParentLogoUrl ? W._nhlParentLogoUrl(g.tm[g.home].ab) : '' }, function () {
-        if (G !== g) return;
-        W.H3.snap();
-      });
+      var ar = W._ar3Can ? W._ar3Can('NHL', g.tm[g.home].ab) : null, // ARENA3D: the home club's own building
+        gone = 0,
+        go = function () {
+          if (gone++) return;
+          if (G !== g || !W.H3 || !h3cv) return;
+          try {
+            W.H3.match(g, { bld: ar ? ar.name : '', logo: W._nhlParentLogoUrl ? W._nhlParentLogoUrl(g.tm[g.home].ab) : '' }, function () {
+              if (G !== g) return;
+              W.H3.snap();
+              if (ar && !g.opn && g.per === 1 && g.clk >= perLen * 60 && state === 'face' && W.H3.house()) g.op = {
+                t: 0,
+                n: ar.title,
+                c: ar.city
+              };
+              g.opn = 1;
+            });
+          } catch (e9) {
+            h3Fail(e9);
+          }
+        };
+      W.H3.ready = false;
+      if (ar && W._ar3Need) {
+        setTimeout(go, 9000);
+        W._ar3Need(ar.name, go);
+      } else go();
     } catch (e) {
       h3Fail(e);
+    }
+  }
+  // the name of the building while the camera goes round it
+  var OPT = 6;
+  function drawOp(c) {
+    var o = G.op,
+      a = Math.min(1, o.t / 0.5, (OPT - o.t) / 0.35),
+      H = G.kits[G.home],
+      s = o.n.toUpperCase(),
+      w;
+    c.save();
+    c.globalAlpha = Math.max(0, a);
+    c.font = '800 30px TrvBC, Arial, sans-serif';
+    w = Math.max(210, c.measureText(s).width + 44);
+    c.fillStyle = 'rgba(8,12,22,.86)';
+    c.fillRect(34, VH - 96, w, 62);
+    c.fillStyle = H.club;
+    c.fillRect(34, VH - 96, 7, 62);
+    c.textAlign = 'left';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = '#fff';
+    c.fillText(s, 54, VH - 64);
+    c.font = '600 15px TrvBC, Arial, sans-serif';
+    c.fillStyle = '#b9c6de';
+    c.fillText(o.c, 54, VH - 44);
+    c.textAlign = 'right';
+    c.font = '600 13px TrvBC, Arial, sans-serif';
+    w = c.measureText('Any button skips').width;
+    c.fillStyle = 'rgba(8,12,22,.72)';
+    c.fillRect(LW - 46 - w, VH - 57, w + 20, 23);
+    c.fillStyle = '#e6ecf7';
+    c.fillText('Any button skips', LW - 36, VH - 41);
+    c.restore();
+    if (o.t < 0.35 || OPT - o.t < 0.2) {
+      c.fillStyle = 'rgba(5,7,12,' + (o.t < 0.35 ? 1 - o.t / 0.35 : 1 - (OPT - o.t) / 0.2).toFixed(2) + ')';
+      c.fillRect(0, 0, LW, VH);
     }
   }
   function draw3(c, dt) {
@@ -41844,6 +41901,16 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
       drawHud(c);
       drawRep(c);
+      return;
+    }
+    if (G.op) {
+      try {
+        W.H3.tour(G, Math.min(1, G.op.t / OPT), dt || 0.016);
+      } catch (e) {
+        h3Fail(e);
+        return;
+      }
+      drawOp(c);
       return;
     }
     if (state !== 'live' && !(G.rpN = (G.rpN || 0) + 1 & 7)) h3Soon();
@@ -42059,6 +42126,13 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       if (p.deke > 0) p.deke -= dt;
       if (p.safe > 0) p.safe -= dt;
     });
+    if (state === 'face' && G.op) {
+      // the look round the building; any button goes straight to the face-off
+      G.op.t += dt;
+      if (G.op.t > OPT || G.op.t > 0.4 && (press.b[0] || press.b[1] || press.b[2] || press.b[3]) || !v3On()) G.op = null;
+      press.clear();
+      return;
+    }
     if (state === 'face') {
       var _f = G.fo;
       _f.t -= dt;
