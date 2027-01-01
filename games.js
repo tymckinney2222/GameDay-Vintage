@@ -23872,6 +23872,18 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           return '<button data-a="prk" data-v="' + q.ab + '" aria-pressed="' + (i === sel) + '" style="flex:0 0 auto;width:112px;padding:0;border:2px solid ' + (i === sel ? '#ffd23f' : '#ffffff22') + ';border-radius:9px;background:#0f1626;color:#fff;overflow:hidden;text-align:center;font:700 13px/15px TrvBC,\'Barlow Condensed\',sans-serif">' + (TH[q.nm] ? '<img alt="" src="' + TH[q.nm] + '" style="display:block;width:100%;height:62px;object-fit:cover">' : '<span style="display:flex;height:80px;align-items:center;justify-content:center">' + lgo(hm9, 52) + '</span>') + '<span style="display:block;padding:6px 6px 7px">' + esc(q.nm) + '</span></button>';
         }).join('') + '</div>');
       };
+      var lkN = function lkN() {   // the 3D park this game is in, if there is one
+        try {
+          var q = opt.col ? cPark(opt.col.park || home, !!opt.col.omaha) : isM(home) ? mPark(home) : pkS ? oldPk(pkS) : W._bpPark(home);
+          return q && W._PK3 && W._PK3[q.park] ? q.park : '';
+        } catch (e) {
+          return '';
+        }
+      };
+      var lrow = function lrow() {
+        var n = lkN();
+        return n ? '<div style="margin:10px 0 0">' + Bt('look', 'LOOK AROUND THE BALLPARK', 1, 'style="width:100%"') + '</div>' : '';
+      };
       var src = function src(r) {
         return !r.d ? '' : opt.col ? [me, them].map(function (q, i) {
           return tInfo(i ? opp : mine).city + ': ' + (q.d.made ? 'made-up players, the real ones would not load' : 'the batting order from ' + nice(q.d) + ', with ' + q.d.yr + ' averages');
@@ -23897,11 +23909,15 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
           r: '<span class="gbb-n">' + esc(pkS ? 'At ' + oldPk(pkS).park : pn || 'At ' + tInfo(home).city) + '</span>'
         }) + '<div class="gbb-bd">' + Split(away, home, 104, '<div class="gbb-as">' + arm(away) + '<i>VS</i>' + arm(home, 1) + '</div>') + '<div class="gbb-2">' + tab(away) + tab(home) + '</div>' + (src(me) || src(them) ? '<div class="gbb-n" style="font-size:12px">' + esc(src(me) || src(them)) + '</div>' : '') + (me.d ? Cd(opt.season && me.d.yr ? '<span>Your starter</span><span>' + me.d.yr + ' ERA</span>' : 'Your starter', '<div class="gbb-rt2">' + me.d.rot.map(function (p, i) {
           return '<button class="' + (i === sp ? 'on' : '') + '" data-a="sp" data-v="' + i + '"><b>' + esc(p.sn) + '</b><small>' + esc(p.era) + '</small></button>';
-        }).join('') + '</div>') : '') + prow() + jrow(mine, 'Your jersey') + jrow(opp, 'Their jersey') + '</div><div class="gbb-ft">' + Bt('back', 'BACK', 1) + Bt('go', 'PLAY BALL', 0, 'style="flex:2"') + '</div>';
+        }).join('') + '</div>') : '') + prow() + lrow() + jrow(mine, 'Your jersey') + jrow(opp, 'Their jersey') + '</div><div class="gbb-ft">' + Bt('back', 'BACK', 1) + Bt('go', 'PLAY BALL', 0, 'style="flex:2"') + '</div>';
       }, function (k, a, el) {
         if (k === 'sp') {
           sp = +a.dataset.v;
           el.show();
+          return;
+        }
+        if (k === 'look') {
+          gpLook(lkN());
           return;
         }
         if (k === 'prk') {
@@ -26754,6 +26770,148 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       k = lbl(ab);
     return '<svg class="gbb-jy" viewBox="0 0 100 84" style="height:' + h + 'px;' + (st || '') + '"><path d="M30 6l-12 5L2 32l15 11 7-8v45h52V35l7 8 15-11-16-21-12-5q-20 13-40 0z" fill="' + c + '" stroke="rgba(255,255,255,.75)" stroke-width="2.4" stroke-linejoin="round"/><path d="M50 13v67" stroke="rgba(0,0,0,.25)" stroke-width="1.6"/><text x="50" y="43" text-anchor="middle" font-family="TrvBC,Arial" font-style="italic" font-weight="800" font-size="' + (k.length > 4 ? 15 : k.length > 3 ? 18 : 22) + '" fill="' + n + '">' + esc(k) + '</text></svg>';
   };
+  // ==================== the park builder's descriptions (bp221) ====================
+  // A park of its own for every college and minor league club: where it stands (GPS), then a stand, a fence, a board and an outfield drawn by lot from the
+  // club's own name, so it is the same park every time. parks-campus.js builds what this describes.
+  var GPN = { p: 'pines', f: 'farm', t: 'downtown', d: 'desert', w: 'woods', r: 'river', c: 'corn', s: 'coast', b: 'coast', l: 'coast', g: 'palms', k: 'rockies', h: 'rockies', u: 'campus', m: 'mill', e: 'mesa' },
+    GPS = {
+      p: 'ORST ORE GONZ SFA SHSU LT GRAM NWST USM UWF AAMU CAMP',
+      f: 'TTU KU KSU WICH NDSU SDST OKST OU ACU TAR MOST WSU ORU TXST',
+      c: 'PUR ILL IOWA ILST INST BALL BGSU NIU CMU EIU WIU NEB OMA MIZ SIU SEMO MOH VALP ARST UAPB MVSU',
+      t: 'GT VAN BEL LIP CLMB UIC CIN PENN JOES LAS PITT VCU RICE HOU HCU TXSO UAB GAST MINN STMN BUT CLT QUC SJU FOR MAN IONA BC NEU GW TEX UTSA UIW OSU SAC TULN SLU COPP UMBC NJIT SPU HALL SEAU TCU UTA CREI UNCG JKST',
+      d: 'ASU ARIZ GCU UNM NMSU UTRGV',
+      e: 'UTU UNLV',
+      k: 'BYU UTAH UVU AF UNCO NEV',
+      w: 'WVU APP WCU UNCA ETSU MRSH MORE TNTC VT RAD VMI LIB EKU OHIO UVA JMU MSM PSU BING COR GWEB WOF ARK DART',
+      s: 'STBK MONM URI FAIR SHU WAG LIU NHVN YALE UMES',
+      b: 'MIA LBSU UCSB PEPP UCI UCSD CPOL HAW CCU UNCW COFC LMU JAX TAMCC BCU FAU',
+      g: 'FGCU USF UCF FLA FSU FAMU STET UNF FIU NICH ULL SELA LAM MCNS LSU USA ULM CHSO SOU',
+      l: 'MILW NU CAN NIAG OAK LEM MERC CLEM UNO WASH EMU',
+      r: 'LOU MEM EVAN USI DAY MRST ARMY NKU BELL ALB SIE HARV GTWN NAVY PORT ALCN SC BRAD UNA UALR RICH ODU NORF CIT WASH TENN USC2',
+      m: 'YSU AKR KENT LEH LAF UML HC TOL DEL BRWN STO CCSU WRST MASS',
+      h: 'STAN SCU SJSU SMC CAL SF FRES CSUB PAC UCD UCR CBU CSUF CSUN USC UCLA SDSU USD'
+    },
+    GPM = {
+      p: 'Gwinnett|Tacoma|Eugene|Everett|Hillsboro|Spokane|Vancouver|Delmarva',
+      f: 'Round Rock|Midland|Frisco|Wichita',
+      c: 'Omaha|Cedar Rapids|Wisconsin|Beloit',
+      t: 'Charlotte|Columbus Clippers|Indianapolis|Memphis|Nashville|Rochester|St. Paul|Toledo|Tulsa|Birmingham|Hartford|Knoxville|Richmond|San Antonio|Dayton|Fort Wayne|Greensboro|Lansing|Peoria|Winston-Salem|Columbia|Fresno',
+      d: 'Albuquerque|El Paso', e: 'Las Vegas', k: 'Reno|Salt Lake|Hill City',
+      w: 'Scranton/Wilkes-Barre|Binghamton|Northwest Arkansas|Ozarks|Rocket City|Altoona|Asheville|Frederick|Hudson Valley|Rome|Hickory|Salem',
+      s: 'Portland|Brooklyn|Jersey Shore', b: 'Biloxi|Corpus Christi|Pensacola|Myrtle Beach|Daytona',
+      g: 'Sugar Land|Bradenton|Clearwater|Dunedin|Fort Myers|Jupiter|Lakeland|Palm Beach|St. Lucie|Tampa',
+      l: 'Syracuse|Erie|Lake County',
+      r: 'Iowa|Jacksonville|Louisville|Norfolk|Sacramento|Arkansas|Chattanooga|Columbus Clingstones|Harrisburg|Montgomery|New Hampshire|West Michigan|Wilmington|Augusta|Charleston|Quad Cities|Stockton',
+      m: 'Buffalo|Durham|Lehigh Valley|Worcester|Reading|Akron|Greenville|Hub City|South Bend|Kannapolis|Fayetteville',
+      h: 'Tri-City|Inland Empire|Lake Elsinore|Ontario|Rancho Cucamonga|San Jose|Visalia'
+    },
+    GPX = {   // the six he picked from the samples, just as he saw them
+      ORST: {'name':'Corvallis Ballpark','nick':'Beavers','short':'Oregon State','city':'Corvallis, Oregon','ab':'ORST','c1':'#d73f09','c2':'#22201f','grand':'roof','gx':118,'rows':20,'ur':190,'ul':190,'side':'bench','gl':11,'conc':9,'seat':'#2b2a2a','wall':'#33664f','wall2':'#12261e','roof':'#3a4a40','roof2':'#2a3830','steel':'#2b2f2e','brick':['#8a7a64','#7c6d58','#98876f','#70624e'],'m':['#6a5a48','#4a3f34'],'trim':'#e8e2d2','poles':96,'set':'pines','pts':[[330,0],[366,20],[375,33],[400,45],[375,57],[366,70],[330,90]],'board':[27,466,76,34,26,'video','','#1b1d1e'],'art':['#1a1512','#5a2410'],'flag':52,'of':[['trees',0.5,40,34,1],['trees',50,89.5,30,1],['bank',4,17,14],['deck',52,62,9.4],['pen',74,88]],'grass':['#3a7a34','#4f9646'],'dirt':'#a8704c','track':'#8f5a40','reach':120,'seg':[[0,8]]}, TTU: {'name':'Lubbock Field','nick':'Red Raiders','short':'Texas Tech','city':'Lubbock, Texas','ab':'TTU','c1':'#cc0000','c2':'#22201f','grand':'modern','gx':92,'rows':22,'ur':214,'ul':214,'side':'bank','gl':13,'conc':12,'seat':'#3a3d40','wall':'#1c1e20','wall2':'#101214','roof':'#e6e8e8','roof2':'#c4c8ca','steel':'#c9ced2','brick':['#c2ae8a','#b5a07c','#cdb996','#a8936e'],'m':['#b5a07c','#8a7858'],'poles':112,'set':'farm','pts':[[330,0],[376,22],[404,45],[376,68],[330,90]],'board':[64,484,88,38,30,'video','','#17191b'],'art':['#1a0c0c','#7a1410'],'flag':38,'of':[['tallwall',1,24,'ads','#1c1e20'],['deck',26,38,9.4],['seats',50,58,7,8],['bank',60,86,15],['flags',26,39]],'grass':['#4a7a36','#6a9a4c'],'dirt':'#a85a38','track':'#a85a38','seg':[[0,16],[24,8]]}, VAN: {'name':'Nashville Collegiate Field','nick':'Commodores','short':'Vanderbilt','city':'Nashville, Tennessee','ab':'VAN','c1':'#1c1c1c','c2':'#cfae70','grand':'stone','gx':104,'rows':24,'ur':176,'ul':176,'side':'bench','gl':14,'conc':13,'seat':'#2a2a2c','wall':'#337058','wall2':'#122a20','roof':'#5a6066','roof2':'#454a50','steel':'#2c2e30','brick':['#b9ac94','#a89a80','#c9bca4','#9a8c74'],'m':['#b9ac94','#8f8268'],'poles':104,'set':'downtown','pts':[[310,0],[330,14],[375,32],[400,46],[375,62],[340,80],[330,90]],'board':[57,466,62,30,28,'video','','#17191b'],'art':['#141414','#6a5630'],'flag':39,'of':[['tallwall',1,26,'ivy','#1f4434'],['hall',9,24,44,58],['seats',62,78,7,9],['deck',29,39,9.4],['trees',51,60,28,0]],'grass':['#3a7434','#529048'],'seg':[[0,35],[26,8]]}, Albuquerque: {'name':'Albuquerque Ballpark','nick':'Isotopes','short':'Albuquerque','city':'Albuquerque, New Mexico','ab':'ABQ','c1':'#8a1f2c','c2':'#e0a030','grand':'adobe','gx':100,'rows':27,'ur':206,'ul':206,'side':'bank','gl':16,'conc':15,'seat':'#3a4a5a','wall':'#2f7470','wall2':'#12302e','roof':'#c99a6c','roof2':'#b58858','steel':'#5a4636','brick':['#c99a6c','#c4946a','#cfa276','#bd8c60'],'m':['#c99a6c','#a87a50'],'trim':'#e6c99a','poles':116,'set':'desert','pts':[[340,0],[382,20],[410,36],[400,45],[410,54],[382,70],[340,90]],'board':[24,500,76,36,30,'video','','#4a3626'],'art':['#2a0f14','#c8742c'],'flag':60,'of':[['bank',56,80,17],['deck',30,39,10],['seats',8,20,7,8],['pen',81,89.4],['flags',57,80]],'grass':['#4a7a36','#6f9c4e'],'dirt':'#b0683e','track':'#b0683e','seg':[[0,8],[35,12],[56,8]]}, Asheville: {'name':'Asheville Park','nick':'Tourists','short':'Asheville','city':'Asheville, North Carolina','ab':'ASH','c1':'#1f3f7a','c2':'#e07a2c','grand':'box','gx':60,'rows':17,'ur':128,'ul':128,'side':'bench','gl':4,'conc':3,'seat':'#2f5a8a','wall':'#33755a','wall2':'#122e20','roof':'#2f5a44','roof2':'#234434','steel':'#2f4a3c','brick':['#a8573c','#9a4c33','#b56448','#8d432c'],'m':['#7a5a40','#5a4230'],'poles':88,'set':'woods','pts':[[326,0],[362,20],[373,45],[340,64],[312,78],[297,90]],'board':[26,436,84,42,24,'hand','#1f5a40','#1f4a34'],'art':['#1f3f7a','#1f3f7a'],'flag':54,'of':[['tallwall',61,89.6,'ads','#1f4a34'],['trees',0.5,41,18,0],['trees',49,89.5,30,0],['deck',4,14,9.4]],'grass':['#3f7a34','#58964a'],'reach':90,'seg':[[0,9],[61,36]]}, 'Quad Cities': {'name':'Quad Cities Riverfront Park','nick':'River Bandits','short':'Quad Cities','city':'Davenport, Iowa','ab':'QC','c1':'#14284f','c2':'#c8283c','grand':'brick','gx':110,'rows':24,'ur':196,'ul':196,'side':'bank','gl':13,'conc':12,'seat':'#1f3a5a','wall':'#2f5f94','wall2':'#10243a','roof':'#e6e8e6','roof2':'#c4c8c8','steel':'#24344a','brick':['#a8573c','#9a4c33','#b56448','#8d432c'],'m':['#a8573c','#7e3e2a'],'poles':110,'set':'river','pts':[[343,0],[370,22],[400,45],[370,66],[330,80],[318,90]],'board':[34,478,70,34,28,'video','','#17202c'],'art':['#0c1830','#8a1f30'],'flag':51,'of':[['wheel',14,86,50],['deck',18,28,9.4],['bank',52,76,15],['seats',77,89,7,6],['flags',53,75]],'grass':['#3f7a34','#5c984a'],'su':430,'seg':[[0,8]]}
+    },
+    GPB = { br: ['#a8573c', '#9a4c33', '#b56448', '#8d432c'], st: ['#b9ac94', '#a89a80', '#c9bca4', '#9a8c74'], ad: ['#c99a6c', '#c4946a', '#cfa276', '#bd8c60'], wd: ['#8a7a64', '#7c6d58', '#98876f', '#70624e'], tn: ['#c2ae8a', '#b5a07c', '#cdb996', '#a8936e'], gy: ['#9a9c9c', '#8c8f90', '#a8aaaa', '#7f8284'], db: ['#7e4234', '#723a2e', '#8c4c3c', '#663228'], cr: ['#d8cdb4', '#cdc1a6', '#e2d8c2', '#c2b69a'] },
+    GPBM = { br: ['#a8573c', '#7e3e2a'], st: ['#b9ac94', '#8f8268'], ad: ['#c99a6c', '#a87a50'], wd: ['#6a5a48', '#4a3f34'], tn: ['#b5a07c', '#8a7858'], gy: ['#9a9c9c', '#6f7375'], db: ['#7e4234', '#5a2c22'], cr: ['#d8cdb4', '#ac9f84'] };
+  function gpWr(pts, a) {   // how far the fence is at an angle, straight from corner to corner
+    var D2 = Math.PI / 180, su = Math.sin((a - 45) * D2), sv = Math.cos((a - 45) * D2), k, r = a < 45 ? pts[0][0] : pts[pts.length - 1][0];
+    for (k = 0; k < pts.length - 1; k++) {
+      var p = pts[k], q = pts[k + 1], x0 = p[0] * Math.sin((p[1] - 45) * D2), y0 = p[0] * Math.cos((p[1] - 45) * D2), ex = q[0] * Math.sin((q[1] - 45) * D2) - x0, ey = q[0] * Math.cos((q[1] - 45) * D2) - y0;
+      if (a >= p[1] - 1e-6 && a <= q[1] + 1e-6) { r = (x0 * ey - y0 * ex) / (su * ey - sv * ex); break; }
+    }
+    return r;
+  }
+  function gpHs(l) { return function (a) { var h = 8, i; for (i = 0; i < l.length; i++) { if (a >= l[i][0]) h = l[i][1]; } return h; }; }
+  function gpDark(c, k) { var n = parseInt(String(c).slice(1), 16); return '#' + (16777216 + (Math.round((n >> 16 & 255) * k) << 16) + (Math.round((n >> 8 & 255) * k) << 8) + Math.round((n & 255) * k)).toString(16).slice(1); }
+  function gpLum(c) { var n = parseInt(String(c).slice(1), 16); return ((n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11) / 255; }
+  function gpSet(t) {
+    var T = t.m ? GPM : GPS, k, q = t.m ? '|' : ' ', full = t.city + ' ' + t.name;
+    for (k in T) { if (T.hasOwnProperty(k) && ((q + T[k] + q).indexOf(q + (t.m ? t.city : t.k) + q) >= 0 || t.m && (q + T[k] + q).indexOf(q + full + q) >= 0)) return k; }
+    return 'u';
+  }
+  function gpZ(t) {
+    var ex = GPX[t.m ? t.city : t.k], Z, k, i, a;
+    var hs = h32('park ' + t.k + t.city + t.name), rnd = (function (x) { return function () { x = x * 16807 % 2147483647; return x / 2147483647; }; })(hs % 2147483646 + 1), pick = function (l) { return l[rnd() * l.length | 0]; }, R = function (a, b) { return a + rnd() * (b - a); };
+    for (i = 0; i < 4; i++) rnd();
+    if (ex) { Z = JSON.parse(JSON.stringify(ex)); Z.sd = Z.turn = Z.v = 0; Z.sk = 1; }
+    else {
+      var s = gpSet(t), big = t.m ? { 11: 3, 12: 2, 13: 1, 14: 0 }[t.lv] || 0 : /^(SEC|ACC|BIG 12|BIG TEN|PAC-12)$/.test(t.div) ? 2.4 : /^(SUN BELT|AMERICAN|MW|BIG WEST|C-USA|WCC|BIG EAST|MVC)$/.test(t.div) ? 1.1 : 0,
+        hx = function (c, d) { return /^#[0-9a-f]{6}$/i.test(c || '') ? c.toLowerCase() : d; }, c1 = hx(t.col, '#22406a'), c2 = hx(t.alt, '#d8b04a'), o;
+      if (gpLum(c1) > .62) { o = c1; c1 = gpLum(c2) < .5 ? c2 : '#22262c'; c2 = o; }
+      if (gpLum(c1) < .02) c1 = '#1c1c1e';
+      if (c2 === c1 || Math.abs(gpLum(c2) - gpLum(c1)) < .06) c2 = '#e8e8e6';
+      var bk = pick({ p: ['wd', 'st', 'db'], f: ['tn', 'br', 'cr'], c: ['br', 'tn', 'wd'], t: ['br', 'st', 'db', 'gy', 'tn'], d: ['ad', 'tn', 'ad'], e: ['ad', 'br', 'tn'], k: ['st', 'wd', 'br'], w: ['br', 'st', 'wd'], s: ['br', 'cr', 'gy'], b: ['cr', 'tn', 'st'], l: ['br', 'gy', 'st'], g: ['cr', 'tn', 'br'], r: ['br', 'st', 'db'], m: ['db', 'br', 'br'], h: ['tn', 'cr', 'ad'], u: ['br', 'br', 'st', 'db', 'tn'] }[s]),
+        gr = pick({ p: ['roof', 'box', 'roof'], f: ['modern', 'brick', 'box'], c: ['roof', 'brick', 'box'], t: ['stone', 'brick', 'modern'], d: ['adobe', 'adobe', 'modern'], e: ['adobe', 'modern'], k: ['roof', 'modern', 'stone'], w: ['box', 'roof', 'brick'], s: ['roof', 'brick', 'modern'], b: ['modern', 'roof', 'stone'], l: ['brick', 'roof', 'modern'], g: ['adobe', 'modern', 'roof'], r: ['brick', 'stone', 'roof'], m: ['brick', 'box', 'brick'], h: ['adobe', 'modern', 'roof'], u: ['brick', 'stone', 'roof', 'box'] }[s]),
+        rows = Math.round(16 + big * 3.4 + R(-1.5, 1.5)), len = Math.round(rows * 7.8 + R(-6, 20)), conc = Math.max(3, Math.min(16, Math.round(rows * .5 + R(-2, 2)))), mir = rnd() < .5,
+        wl = pick([['#33664f', '#12261e'], ['#33755a', '#122e20'], ['#2f6a48', '#10281a'], ['#2c4f86', '#0f1e3a'], ['#2a2d32', '#101215'], [gpLum(c1) < .1 ? '#34506e' : gpDark(c1, .85), gpDark(c1, .32)]]),
+        rf = pick([['#3a4a40', '#2a3830'], ['#5a6066', '#454a50'], ['#e6e8e6', '#c4c8c8'], ['#2f5a44', '#234434'], [gpDark(c1, .8), gpDark(c1, .55)], ['#7a4434', '#5c3226']]);
+      if (gr === 'adobe') rf = [GPBM[bk][0], GPBM[bk][1]];
+      Z = { nick: t.name, short: t.city, ab: t.k || 'GD', c1: c1, c2: c2, grand: gr, gx: Math.round({ box: 58, roof: 112, brick: 106, stone: 104, adobe: 100, modern: 94 }[gr] + R(-6, 6)), rows: rows, ur: len, ul: rnd() < .7 ? len : Math.max(124, len - Math.round(R(14, 40))), side: pick(['bench', 'bank', 'bench']), gl: conc + 1, conc: conc,
+        seat: gpLum(c1) < .45 && rnd() < .5 ? c1 : pick(['#2f5a44', '#1f3a5a', '#2a2b2d', '#6a2430', '#3a4a5a']), wall: wl[0], wall2: wl[1], roof: rf[0], roof2: rf[1], steel: pick(['#2b2f2e', '#24344a', '#c9ced2', '#2f4a3c', '#5a4636']), brick: GPB[bk], m: GPBM[bk], trim: pick(['#e8e2d2', '#efece2', '#f4f2ea']), poles: Math.round(88 + big * 8 + R(0, 10)), set: GPN[s], sd: 1 + hs % 9973, turn: Math.round(R(-22, 22)), v: 1 + (hs >>> 8) % 23, sk: +(.45 + big * .2 + R(0, .25)).toFixed(2) };
+      if (s === 'l' || s === 's') Z.shore = 1; if (s === 'b') Z.palm = 1; if (s === 's') Z.shore = rnd() < .5 ? 1 : 0;
+      if (s === 'h') Z.dry = 1; if (s === 'p' && !/^(ORE|GONZ|AAMU|EUG|EVE|HIL|SPO|VAN|TAC)$/.test(t.k)) Z.flat = 1;
+      // the fence
+      var cf = Math.round(R(390, 412)), gl = Math.round(R(360, 384)), gr9 = rnd() < .5 ? gl : Math.round(R(360, 384)), lf = Math.round(R(322, 345)), rt = rnd() < .5 ? lf : Math.round(R(322, 345)), ag = Math.round(R(20, 25)), sh = rnd() * 4 | 0,
+        H = [[0, 8]], quirk = rnd(), pts;
+      pts = sh === 0 ? [[lf, 0], [gl, ag], [cf, 45], [gr9, 90 - ag], [rt, 90]] : sh === 1 ? [[lf, 0], [gl - 8, 17], [gl + 7, 32], [cf, 45], [gr9 + 7, 58], [gr9 - 8, 73], [rt, 90]] : sh === 2 ? [[lf, 0], [gl, ag], [cf - 4, 37], [cf - 4, 53], [gr9, 90 - ag], [rt, 90]] : [[lf, 0], [gl - 4, 19], [cf + 4, 38], [gr9, 66], [rt, 90]];
+      var tw = 0; if (quirk < .3) { tw = pick([18, 20, 24, 28, 32]); if (tw > 23) pts[0][0] = Math.round(R(302, 316)); H = [[0, tw], [pts[1][1] + 1, 8]]; } else if (quirk < .5) { H = [[0, 8], [36, pick([12, 14])], [54, 8]]; } else if (quirk < .6) { H = [[0, 10]]; }
+      // what stands past it; every plan has the board on one side, and half of them are turned round
+      var ba = Math.round(R(26, 33)), cn = s === 'p' || s === 'w' && rnd() < .5 || s === 'k' ? 1 : 0, bh = Math.round(9 + R(0, 7)), tall = tw ? ['tallwall', 1, pts[1][1] + 1, pick(['ads', 'ads', 'ivy']), wl[1]] : null, L, tree = s !== 'd' && s !== 'e' && s !== 'f' && s !== 'b' && s !== 'g';
+      L = pick([
+        [['bank', 4, ba - 9, bh + 2], ['deck', 52, 62, 9.4], ['pen', 74, 88]],
+        [['seats', 5, ba - 9, 7, 7], ['bank', 56, 80, bh + 3], ['pen', 81, 89.4], ['flags', 57, 80]],
+        [['deck', 4, 15, 9.4], ['bank', 52, 74, bh + 1], ['seats', 76, 88, 7, 6]],
+        [['bank', 3, ba - 8, bh + 2], ['bank', 52, 72, bh + 2], ['pen', 75, 88]],
+        [['deck', 7, 18, 9.4], ['seats', 54, 72, 7, 8], ['deck', 74, 86, 9.4], ['flags', 7, 18]],
+        [['pen', 3, 16], ['bank', 54, 87, bh + 3], ['flags', 55, 86]],
+        [['bank', 5, 18, bh + 2], ['seats', 51, 62, 7, 9], ['bank', 64, 86, bh + 1]]
+      ]);
+      if (tall) { L = L.filter(function (q) { return q[1] > 45; }); L.unshift(tall); if ((s === 't' || s === 'm' || s === 'u') && rnd() < .6) L.push(['hall', 3, 15, 44, Math.round(R(38, 60))]); else if (tree) L.push(['trees', 1, 20, 24, cn]); }
+      if (tree && rnd() < .75) L.push(['trees', .5, ba - 8, 36, cn], ['trees', 50, 89.5, 33, cn]);
+      if ((s === 's' || s === 'l' || s === 'r') && rnd() < .3 && !tall) L.push(['wheel', 10, 104, Math.round(R(34, 50))]);
+      var bw = Math.round(62 + big * 9 + R(0, 10)), bht = Math.round(bw * R(.42, .5)), hand = rnd() < .16;
+      Z.board = [ba, 0, hand ? 84 : bw, hand ? 42 : bht, Math.round(24 + R(0, 6)), hand ? 'hand' : 'video', '', pick(['#17191b', '#1b1d1e', '#17202c', GPBM[bk][1]])];
+      Z.art = [gpDark(c1, .3), gpDark(c1, .75)]; Z.flag = 52;
+      if (mir) { pts = pts.map(function (q) { return [q[0], 90 - q[1]]; }).reverse(); H = H.map(function (q, i) { return [q, i]; }); H = (function (l) { var o = [], i, e; for (i = l.length - 1; i >= 0; i--) { e = i + 1 < l.length ? 90 - l[i + 1][0][0] : 0; o.push([e, l[i][0][1]]); } return o; })(H); L.forEach(function (q) { if (q[0] === 'wheel') { q[1] = 90 - q[1]; return; } var x = q[1]; q[1] = 90 - q[2]; q[2] = 90 - x; }); Z.board[0] = 90 - ba; Z.flag = 38; a = Z.ur; Z.ur = Z.ul; Z.ul = a; }
+      Z.pts = pts; Z.seg = H; Z.of = L; Z.board[1] = Math.round(gpWr(pts, Z.board[0]) + 96);
+      Z.grass = pick([['#3a7a34', '#4f9646'], ['#3f7a34', '#5c984a'], ['#4a7a36', '#6a9a4c'], ['#36752f', '#549044']]); o = { d: '#b0683e', e: '#b0603c', f: '#a85a38', h: '#a86a44', g: '#b0683e' }[s] || pick(['#a8704c', '#b07a52', '#a06242', '#b0683e']); Z.dirt = o; Z.track = gpDark(o, .9);
+    }
+    Z.name = ex ? ex.name : t.city + (t.m ? ' Ballpark' : ' Field'); Z.city = ex ? ex.city : 'Home of the ' + t.name;
+    Z.NM = Z.name.toUpperCase(); Z.CT = Z.city.toUpperCase(); Z.nick = Z.nick.toUpperCase(); Z.short = Z.short.toUpperCase(); Z.bd = Z.board[0];
+    Z.dirt = Z.dirt || '#b07a52'; Z.track = Z.track || '#9a5f40'; Z.trim = Z.trim || '#efece2'; Z.sv = Z.sv || 560; Z.su = Z.su || (Z.set === 'river' ? 430 : 560); Z.reach = Z.reach || 150;
+    if (Z.set === 'coast') Z.su = 380;
+    Z.hs = gpHs(Z.seg);
+    return Z;
+  }
+  // the places to look from, in the viewer
+  function gpV(Z) {
+    var b = Z.board, t = (b[0] - 45) * Math.PI / 180, x = Math.round(Math.sin(t) * b[1]), y = Math.round(Math.cos(t) * b[1]), s = x < 0 ? 1 : -1;
+    return { card: ['Behind home', [0, 30, 200], 470, 0, 17, 50, [0, 40, 200], 520, 0, 18, 54], bd: ['Scoreboard', [Math.round(x * .75), 42, Math.round(y * .85)], 290, s * 14, 4, 52, [Math.round(x * .9), 44, Math.round(y * .9)], 330, s * 14, 4, 56], lf: ['Left field', [-190, 50, 330], 320, 16, 6, 60, [-190, 60, 330], 330, 14, 6, 66], rf: ['Right field', [190, 50, 330], 320, -16, 6, 60, [190, 60, 330], 330, -14, 6, 66], st: ['The stands', [0, 34, -20], 330, 172, 12, 58, [0, 34, -20], 350, 172, 12, 62], gate: ['Front gate', [0, 34, -190], 270, 2, 10, 58, [0, 36, -190], 330, 4, 11, 62], top: ['Over the outfield', [0, 30, 120], 900, 170, 20, 50, [0, 30, 120], 1000, 170, 22, 54], air: ['From the air', [0, 30, 150], 1400, 24, 26, 46, [0, 30, 150], 1600, 24, 28, 50] };
+  }
+  // put a made park on the app's list of 3D parks. Its builder is one file for all of them, so it counts as here once that file is, and it has no still picture
+  function gpReg(p, t) {
+    try {
+      var Z = gpZ(t), i, h = 0, L = W._PK3, oG, oO;
+      p.d = []; for (i = 0; i < 11; i++) p.d.push(Math.round(gpWr(Z.pts, i * 9)));
+      p.wall = []; for (i = 0; i <= 90; i++) p.wall.push([i, Math.round(gpWr(Z.pts, i) * 10) / 10]);
+      p.h = [Z.hs(0), Z.hs(27), Z.hs(45), Z.hs(63), Z.hs(90)]; if (Z.seg.length > 1) p.seg = Z.seg; else delete p.seg;
+      delete p.generic;
+      if (!L || !W._pk3Got || !W._pk3Of) return;
+      if (!W._pk3Got.gp) {
+        oG = W._pk3Got; oO = W._pk3Of;
+        W._pk3Got = function (n) { var q = W._PK3[n]; if (!q || !q.gp) return oG(n); if (!W.PARK3D || !W.PARK3D.gen) return false; if (!W.PARK3D.mk[n]) W.PARK3D.mk[n] = W.PARK3D.gen(q.gp); W._pk3.P[n] = W._pk3.P[n] || { board: 'data:,' }; return true; };
+        W._pk3Of = function (o) { var q = o && o.park && W._PK3[o.park.park]; return q && q.gp ? null : oO(o); };
+        W._pk3Got.gp = 1;
+      }
+      L[p.park] = { city: t.city, club: t.name, file: 'park-campus.js', far: 3200, bc: [Z.art[0], Z.art[1]], V: gpV(Z), own: 1, gp: Z, title: Z.name };
+    } catch (e) {}
+  }
+  function gpLook(n) {   // walk round the park before the game
+    try {
+      if (!n || !W._pk3Open || !W._PK3[n]) return;
+      if (b3) b3End();
+      W._pk3Open(n);
+      var v = document.getElementById('pk3v'), q = v && v.querySelector('.hd b'); if (q && W._PK3[n].title) q.textContent = W._PK3[n].title;
+      if (v) v.style.zIndex = 2147483000;
+    } catch (e) {}
+  }
   // the park: one of the small grounds GameDay already draws, dressed in the school's colours; Omaha has its own
   function cPark(ab, omaha) {
     try {
@@ -26764,15 +26922,18 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       var l = t && CPK[t.div] || ['AA1', 'HA1', 'HA4', 'A2', 'AA5', 'A3', 'HA2'],
         src = M[omaha ? 'AAA1' : l[h32(ab) % l.length]] || M.HA1,
         nm = omaha ? 'Omaha' : t.city,
+        pn9 = omaha ? 'Omaha Ballpark' : nm + ' park',
+        L9 = omaha && W.GD_PARKS && W.GD_PARKS.list['Omaha Ballpark'],
         p = {};
-      if (A && A[nm + ' park']) return A[nm + ' park'].pk;
+      if (A && A[pn9] && A[pn9].pk) return A[pn9].pk;
       for (var k in src) p[k] = src[k];
-      p.park = nm + ' park';
+      p.park = pn9;
       p.name = omaha ? 'College World Series, Omaha' : 'At ' + t.city;
       if (omaha) {
         p.d = [335, 0, 375, 0, 0, 408, 0, 0, 375, 0, 335];
         p.h = [8, 8, 8, 8, 8];
-      }
+        if (L9) { p.d = L9.d; p.h = L9.h; p.wall = L9.wall; }
+      } else gpReg(p, t);
       if (A && A[src.park]) {
         var c = safeB(omaha ? '#0f2f6b' : t.col),
           a = JSON.parse(JSON.stringify(A[src.park]));
@@ -27665,7 +27826,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
         M = W.MILB_PARKS,
         A = W.WALLART;
       if (!M || !t) return null;
-      if (M[t.k] && M[t.k].team) return M[t.k];
+      if (M[t.k] && M[t.k].team && !M[t.k].generic && String(M[t.k].team).indexOf(t.city) === 0) return M[t.k];
+      if (t.city === 'Sacramento' && W._PK3 && W._PK3['Sutter Health Park'] && W.BALLPARKS) { for (var s9 in W.BALLPARKS) { if (W.BALLPARKS[s9].park === 'Sutter Health Park') return W.BALLPARKS[s9]; } }   // the River Cats' own park is already built
       var src = M[{
           11: 'AAA',
           12: 'AA',
@@ -27678,6 +27840,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof
       for (var k in src) p[k] = src[k];
       p.park = nm;
       p.name = t.venue || 'At ' + t.city;
+      gpReg(p, t);
       if (A && A[src.park]) {
         var c = safeB(t.col),
           a = JSON.parse(JSON.stringify(A[src.park]));
