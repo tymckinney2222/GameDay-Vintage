@@ -48672,6 +48672,8 @@ function openGdGolf() {
       tc: 'the fairways, sand, lakes and cottonwoods are where they really are. At 5,000 feet the ball flies about 8% farther'
     };
   var CL = [['DRIVER', 255, 13], ['3 WOOD', 232, 15], ['5 WOOD', 212, 17], ['4 IRON', 198, 19], ['5 IRON', 186, 21], ['6 IRON', 174, 23], ['7 IRON', 162, 26], ['8 IRON', 150, 29], ['9 IRON', 137, 33], ['P WEDGE', 122, 38], ['SAND WEDGE', 98, 46], ['LOB WEDGE', 72, 54], ['CHIP', 34, 30]];
+  // how steeply each club's ball really comes down, in degrees: it slows through the air, so a drop or a climb changes the carry by about what it does on a real course
+  var DSC = [38, 43, 45, 46, 47, 48, 49, 50, 51, 52, 54, 56, 0];
   var RANGE = [10, 20, 40, 80, 130],
     SPIN = ['NORMAL', 'BACKSPIN', 'TOPSPIN'];
 
@@ -58661,6 +58663,7 @@ function openGdGolf() {
         b.vx *= -0.3;
         b.vy *= -0.3;
         b.vz *= 0.3;
+        b.dk = null;
         G.curve = 0;
         say('OFF THE TRUNK', '', 1.3);
         sfx.land();
@@ -58674,12 +58677,17 @@ function openGdGolf() {
           b.vx = b.vx * 0.12 + Math.cos(a) * sp;
           b.vy = b.vy * 0.12 + Math.sin(a) * sp;
           b.vz = Math.min(b.vz, 0) * 0.4 - 1.5;
+          b.dk = null;
           G.curve = 0;
           say('IN THE TREES', 'It dropped straight down', 1.5);
           sfx.sand();
         } else {
           b.vx *= 0.8;
           b.vy *= 0.8;
+          if (b.dk) {
+            b.dk.ax *= 0.8;
+            b.dk.ay *= 0.8;
+          }
           sfx.land();
         }
       }
@@ -58826,6 +58834,7 @@ function openGdGolf() {
     var H = G.H,
       b = G.ball;
     b.vx = b.vy = b.vz = 0;
+    b.dk = null;
     spot();
     G.lie = G.strokes === 0 ? 'tee' : surfAt(H, b.x, b.y);
     b.z = hAt(H, b.x, b.y);
@@ -58899,6 +58908,26 @@ function openGdGolf() {
     }
     G.camAng = G.aim;
     predict();
+    if (G.strokes && d > carry() + 12) layUp();
+  }
+  // the green is out of reach and the long club comes down in water: suggest the longest one that stays short of it, or clears it
+  function layUp() {
+    var c0 = G.club,
+      i,
+      k,
+      p,
+      w;
+    for (i = c0; i < 12; i++) {
+      if (!allowed(i)) continue;
+      G.club = i;
+      predict();
+      p = G.pred;
+      w = 0;
+      for (k = -12; k <= 24; k += 6) if (HAZ[surfAt(G.H, p.x + Math.sin(G.aim) * k, p.y + Math.cos(G.aim) * k)]) w = 1;
+      if (!w) return;
+    }
+    G.club = c0;
+    predict();
   }
   // the suggested line, turned just enough to land on dry ground when the lake runs beside the hole
   function dryAim() {
@@ -58935,13 +58964,51 @@ function openGdGolf() {
     var c = CL[G.club],
       th = c[2] * D2R,
       R = c[1] * pw * SURF[G.lie].lie * (G.H.alt || 1),
-      v = Math.sqrt(Math.max(1, R) * GR / Math.sin(2 * th)),
-      d = dirOf(ang);
+      d = dirOf(ang),
+      sl = Math.tan(th),
+      q = Math.tan(DSC[G.club] * D2R) / sl,
+      k = q > 1 ? (q - 1) / (q + 1) : 0;
+    R = Math.max(1, R);
+    // same start and same flat carry as a plain arc, but the ball gives up speed on the way: T is the time back to level ground, V the average speed over it
+    var T = Math.sqrt(2 * R * sl * (1 + k) / GR),
+      V = R / T;
     return {
-      vx: v * Math.cos(th) * d[0],
-      vy: v * Math.cos(th) * d[1],
-      vz: v * Math.sin(th)
+      vx: V * (1 + k) * d[0],
+      vy: V * (1 + k) * d[1],
+      vz: GR * T / 2,
+      dk: {
+        k: k,
+        T: T,
+        V: V,
+        t: 0,
+        ax: -2 * k * V / T * d[0],
+        ay: -2 * k * V / T * d[1]
+      }
     };
+  }
+  function slow(b, h) {
+    var a = b.dk;
+    if (!a || a.t >= a.T) return;
+    h = Math.min(h, a.T - a.t);
+    a.t += h;
+    b.vx += a.ax * h;
+    b.vy += a.ay * h;
+  }
+  // wind and curve work on the ball for a little longer now, so each push is that much lighter and the drift stays the same
+  function push(b) {
+    return b.dk ? 1 / (1 + b.dk.k) : 1;
+  }
+  // the first bounce and the run-out are worked out from the speed they always were
+  function landed(b) {
+    var a = b.dk;
+    b.dk = null;
+    if (!a || !a.k) return;
+    var u = a.V * (1 + a.k - 2 * a.k * a.t / a.T),
+      q = Math.sqrt(1 + a.k),
+      f = a.V * q / u;
+    b.vx *= f;
+    b.vy *= f;
+    b.vz /= q;
   }
   function predict() {
     var v = shotV(1, G.aim),
@@ -58953,6 +59020,7 @@ function openGdGolf() {
       pts = [];
     var n = 0;
     while (n++ < 600) {
+      slow(v, 0.03);
       p.x += v.vx * 0.03;
       p.y += v.vy * 0.03;
       p.z += v.vz * 0.03;
@@ -58999,6 +59067,7 @@ function openGdGolf() {
       z = b.z,
       h = 0.4 / Math.max(10, hyp(v.vx, v.vy));
     for (var n = 0; n < 2400; n++) {
+      slow(v, h);
       x += v.vx * h;
       y += v.vy * h;
       z += v.vz * h;
@@ -59034,6 +59103,7 @@ function openGdGolf() {
     b.vx = v.vx;
     b.vy = v.vy;
     b.vz = v.vz;
+    b.dk = v.dk;
     G.curve = e * 4.5;
     G.cdir = [Math.cos(G.aim), -Math.sin(G.aim)];
     G.bounces = 0;
@@ -59075,7 +59145,7 @@ function openGdGolf() {
     if (D < 62) return;
     G.lcam = landCam(S2);
     var b = G.ball,
-      sp = hyp(b.vx, b.vy) || 1,
+      sp = S2.P.v || hyp(b.vx, b.vy) || 1,
       bk = (S2.P.x - G.lcam.x) * G.lcam.s + (S2.P.y - G.lcam.y) * G.lcam.c;
     G.lcAt = (G.air || 0) + Math.max(0.35, S2.t - clamp(bk / sp + 0.3, 0.55, 1.25));
     prepWorld(G.lcam);
@@ -59234,8 +59304,10 @@ function openGdGolf() {
         wy = Math.cos(wv.to) * wv.mph * 0.055;
       for (var i = 0; i < n && state === 'fly'; i++) {
         G.air += h;
-        b.vx += (wx + G.cdir[0] * G.curve) * h;
-        b.vy += (wy + G.cdir[1] * G.curve) * h;
+        slow(b, h);
+        var _ps = push(b);
+        b.vx += (wx + G.cdir[0] * G.curve) * h * _ps;
+        b.vy += (wy + G.cdir[1] * G.curve) * h * _ps;
         b.vz -= GR * h;
         b.x += b.vx * h;
         b.y += b.vy * h;
@@ -59258,6 +59330,7 @@ function openGdGolf() {
             hazard('ob');
             break;
           }
+          landed(b);
           var S2 = SURF[s],
             first = G.bounces === 0;
           G.bounces++;
@@ -61951,7 +62024,15 @@ function openGdGolf() {
         z: o.z,
         vx: o.vx,
         vy: o.vy,
-        vz: o.vz
+        vz: o.vz,
+        dk: o.dk ? {
+          k: o.dk.k,
+          T: o.dk.T,
+          V: o.dk.V,
+          t: o.dk.t,
+          ax: o.dk.ax,
+          ay: o.dk.ay
+        } : null
       },
       wv = H.wind,
       wx = Math.sin(wv.to) * wv.mph * 0.055,
@@ -61963,8 +62044,10 @@ function openGdGolf() {
       P = null;
     for (var n = 0; n < 700; n++) {
       t += h;
-      b.vx += (wx + G.cdir[0] * cv2) * h;
-      b.vy += (wy + G.cdir[1] * cv2) * h;
+      slow(b, h);
+      var ps = push(b);
+      b.vx += (wx + G.cdir[0] * cv2) * h * ps;
+      b.vy += (wy + G.cdir[1] * cv2) * h * ps;
       b.vz -= GR * h;
       b.x += b.vx * h;
       b.y += b.vy * h;
@@ -61976,7 +62059,8 @@ function openGdGolf() {
         if (!P) P = {
           x: b.x,
           y: b.y,
-          t: t
+          t: t,
+          v: hyp(b.vx, b.vy)
         };
         if (!s) return {
           P: P,
@@ -61984,6 +62068,7 @@ function openGdGolf() {
           t: P.t
         };
         b.z = gz;
+        landed(b);
         var f = bn === 0 ? s.h * (G.spin === 1 ? 0.6 : G.spin === 2 ? 1.3 : 1) : 0.7;
         bn++;
         cv2 = 0;
@@ -94875,4 +94960,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp242';
+window._gdGamesV = 'bp243';
