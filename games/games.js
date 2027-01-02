@@ -58837,7 +58837,7 @@ function openGdGolf() {
     G.sc = null;
     G.in = false;
     G.grid = store.get('sk_gdg_grid', true) !== false;
-    G.aid = G.tour ? !!(SE && SE.lv === 'am') : aidOn();
+    G.aid = G.tour && !(SE && SE.lv === 'am') ? 0 : aidN();
     G.ball = {
       x: 0,
       y: 0,
@@ -62069,6 +62069,28 @@ function openGdGolf() {
       ok: best.md < 0.13
     };
   }
+  // a caddie's read: a patch the right line runs through somewhere, and a rough pace. Never the exact spot, and
+  // vaguer the longer the putt. The same ball always gets the same read, so asking twice tells you nothing new.
+  function hintOf(R) {
+    if (R.h) return R.h;
+    var b = G.ball,
+      rn = function rn(k) {
+        var v = Math.sin(b.x * 12.9898 + b.y * 78.233 + G.H.no * 37.7 + k * 91.17) * 43758.5453;
+        return v - Math.floor(v);
+      },
+      dd = pinDist(),
+      w = 0.07 + dd * 0.06,
+      off = (rn(1) < 0.5 ? -1 : 1) * (0.2 + 0.55 * rn(2)) * w,
+      ft = R.d * 3,
+      pw = Math.max(1, ft * 0.09),
+      pc = ft + (rn(3) - 0.5) * 1.3 * pw;
+    return R.h = {
+      a: R.a + off / Math.max(1, dd),
+      w: w,
+      lo: Math.max(0.5, pc - pw),
+      hi: pc + pw
+    };
+  }
   // ---------- cameras: one behind the ball, and a second one waiting where a long shot comes down ----------
   var BK = 8.6,
     UP = 3.7,
@@ -62453,7 +62475,7 @@ function openGdGolf() {
       var d = dirOf(G.aim),
         len = RANGE[G.rg] / 3,
         R = G.read;
-      if (R && G.aid) {
+      if (R && G.aid === 2) {
         c.strokeStyle = 'rgba(255,190,20,.35)';
         c.lineWidth = 7;
         c.lineCap = 'round';
@@ -62493,7 +62515,44 @@ function openGdGolf() {
       });
       c.stroke();
       c.setLineDash([]);
-      if (R && G.aid) {
+      if (R && G.aid === 1) {
+        var hh = hintOf(R),
+          hd = dirOf(hh.a),
+          hp = proj(b.x + hd[0] * pinDist(), b.y + hd[1] * pinDist(), b.z),
+          hw = Math.max(12, hp.k * hh.w),
+          ht = Math.max(5, hw * 0.4);
+        if (hp.z > 1.5) {
+          c.save();
+          c.translate(hp.x, hp.y);
+          c.scale(1, ht / hw);
+          var hg = c.createRadialGradient(0, 0, 0, 0, 0, hw);
+          hg.addColorStop(0, 'rgba(255,196,0,.78)');
+          hg.addColorStop(0.72, 'rgba(255,196,0,.62)');
+          hg.addColorStop(1, 'rgba(255,196,0,.12)');
+          c.fillStyle = hg;
+          c.beginPath();
+          c.arc(0, 0, hw, 0, 7);
+          c.fill();
+          c.restore();
+          c.strokeStyle = 'rgba(20,24,16,.45)';
+          c.lineWidth = 1.2;
+          c.setLineDash([4, 4]);
+          c.beginPath();
+          c.ellipse(hp.x, hp.y, hw, ht, 0, 0, 7);
+          c.stroke();
+          c.setLineDash([]);
+          if (state === 'putt') {
+            c.font = 'italic 800 13px TrvBC, Arial';
+            var hs = 'AROUND HERE',
+              hm = c.measureText(hs).width + 14,
+              hy = hp.y - 8,
+              hx = hp.x + hw + 10;
+            plq(c, hx, hy, hm, 17, 3, 'rgba(11,15,24,.85)');
+            tx2(c, hs, hx + hm / 2, hy + 13, '#ffd21e', 13, 'center', 1);
+          }
+        }
+      }
+      if (R && G.aid === 2) {
         var dd = pinDist(),
           off = Math.abs(G.aim - R.a) / D2R,
           ok = off < 0.45,
@@ -62829,12 +62888,21 @@ function openGdGolf() {
         tx2(c, Math.round(fl * 100) + '%', bx + bw, cy + 17, '#fff', 15, 'right');
       }
       if (put) {
-        var R = G.aid ? G.read : null,
+        var hP = G.aid === 1 && G.read ? hintOf(G.read) : null,
+          R = G.aid === 2 ? G.read : null,
           need = clamp((R ? R.d * 3 : d * 3) / RANGE[G.rg], 0, 1),
           col = R ? '#ffd21e' : '#fff';
-        if (fl <= 0) lab2(c, Math.round(R ? R.d * 3 : d * 3) + ' ft', clamp(bx + bw * need, bx + (nar ? 70 : 128), bx + bw - 4), cy + 16, col, 12.5, 'center');
-        c.fillStyle = col;
-        c.fillRect(bx + bw * need - 1.4, cy + 19, 2.8, 17);
+        if (hP) {
+          var h0 = clamp(hP.lo / RANGE[G.rg], 0, 1),
+            h1 = clamp(hP.hi / RANGE[G.rg], 0, 1);
+          c.fillStyle = 'rgba(255,210,30,.55)';
+          c.fillRect(bx + bw * h0, cy + 20, Math.max(3, bw * (h1 - h0)), 16);
+          if (fl <= 0) lab2(c, Math.round(hP.lo) + '\u2013' + Math.round(hP.hi) + ' ft', clamp(bx + bw * (h0 + h1) / 2, bx + (nar ? 70 : 128), bx + bw - 14), cy + 16, '#ffd21e', 12.5, 'center');
+        } else if (fl <= 0) lab2(c, Math.round(R ? R.d * 3 : d * 3) + ' ft', clamp(bx + bw * need, bx + (nar ? 70 : 128), bx + bw - 4), cy + 16, col, 12.5, 'center');
+        if (!hP) {
+          c.fillStyle = col;
+          c.fillRect(bx + bw * need - 1.4, cy + 19, 2.8, 17);
+        }
       } else {
         c.fillStyle = '#fff';
         c.fillRect(bx + bw * 0.09 - 7, cy + 21, 14, 14);
@@ -63352,7 +63420,7 @@ function openGdGolf() {
       ws: ["Whistling Straits \xB7 Straits Course", 'Haven, Wisconsin', '#183f5c'],
       mb: ['Mariana Butte Golf Course', 'Loveland, Colorado', '#4f2c1f'],
       fi: ['Fishers Island Club', 'Fishers Island, New York', '#143f47'],
-      ic: ['Île aux Cerfs Golf Club', 'Trou d\u2019Eau Douce, Mauritius', '#0d5350']
+      ic: ['Île aux Cerfs Golf Club', 'Mauritius, Indian Ocean', '#0d5350']
     },
     RKEY = 'sk_gdg_round';
   function roundSave() {
@@ -63980,7 +64048,7 @@ function openGdGolf() {
   var CUPG = function CUPG(h) {
     return '<svg style="height:' + h + 'px;flex:none" viewBox="0 0 40 44"><path d="M11 3h18v12a9 9 0 0 1-18 0z" fill="#ffd23f"/><path d="M11 6H5c0 8 3 11 7 12M29 6h6c0 8-3 11-7 12" fill="none" stroke="#ffd23f" stroke-width="3"/><path d="M18 23h4v7h-4zM12 30h16l2 5H10z" fill="#ffd23f"/><rect x="8" y="35" width="24" height="6" rx="1" fill="#3a2a1c"/></svg>';
   };
-  var HOW = "<p><b>Aim:</b> tap the left or right arrow to turn one degree, or hold one to keep turning. The dotted line and the ring show where a full shot with this club lands in no wind.</p><p><b>Swing, three taps:</b> tap SWING to start the bar, tap again to set the power, then once more as the marker comes back to the white mark. Early slices it right, late hooks it left.</p><p><b>Club and spin:</b> CLUB + is a longer club, CLUB \u2212 a shorter one, or tap either side of the club box. BACKSPIN stops the ball sooner, TOPSPIN lets it run.</p><p><b>Zoom</b> looks down on where a full shot lands. The arrows turn a quarter of a degree there. In 3D, inside 300 yards, a second tap goes to the green: the round pad turns the camera around it and lifts or lowers it, the grid is on, and the note says which way it falls from where you are looking.</p><p><b>Red aim line:</b> a tree is in the way of a full shot. The note says how far out it is.</p><p><b>3D or Classic:</b> LOOK on the main menu switches. The pause screen changes the 3D camera.</p><p><b>After every shot</b> a card shows how far it went, how much was carry and roll, where it finished and what is left. It fades on its own.</p><p><b>Reading the green:</b> the grid is blue where it is flat, white where it leans a little, yellow for more and red for the steepest. The dots run downhill, faster on steeper ground. GRID turns it off and on.</p><p><b>Putting:</b> aim, pick how far a full bar rolls with LONGER and SHORTER, then tap PUTT twice. The white tick is the power for a flat putt of that length.</p><p><b>The aim line:</b> on the Amateur level a gold line shows the path that goes in. Turn until the target goes green, then stop the bar on the gold tick. In quick rounds and practice you switch it on or off yourself, on the Tee Time or pause screen. Pro and Tour do not have it.</p><p><b>Practice one hole:</b> pick any hole on any course from the Tee Time screen. It never touches a saved round, your season or the record book.</p><p><b>Trouble:</b> rough and sand take distance off and make misses bigger. A ball in the branches usually drops straight down. Water and rocks cost a stroke and you play again from the same spot.</p><p><b>Tour season:</b> one four-round event at each course against 60 computer pros. The top 35 and ties make the cut after round two, and a tie for first goes to sudden death on the 18th. Every shot is saved, so you can quit and come back.</p><p>The hole shapes come from overhead pictures of the real courses. The hills are from general knowledge, not a survey, and the green slopes are made up.</p>";
+  var HOW = "<p><b>Aim:</b> tap the left or right arrow to turn one degree, or hold one to keep turning. The dotted line and the ring show where a full shot with this club lands in no wind.</p><p><b>Swing, three taps:</b> tap SWING to start the bar, tap again to set the power, then once more as the marker comes back to the white mark. Early slices it right, late hooks it left.</p><p><b>Club and spin:</b> CLUB + is a longer club, CLUB \u2212 a shorter one, or tap either side of the club box. BACKSPIN stops the ball sooner, TOPSPIN lets it run.</p><p><b>Zoom</b> looks down on where a full shot lands. The arrows turn a quarter of a degree there. In 3D, inside 300 yards, a second tap goes to the green: the round pad turns the camera around it and lifts or lowers it, the grid is on, and the note says which way it falls from where you are looking.</p><p><b>Red aim line:</b> a tree is in the way of a full shot. The note says how far out it is.</p><p><b>3D or Classic:</b> LOOK on the main menu switches. The pause screen changes the 3D camera.</p><p><b>After every shot</b> a card shows how far it went, how much was carry and roll, where it finished and what is left. It fades on its own.</p><p><b>Reading the green:</b> the grid is blue where it is flat, white where it leans a little, yellow for more and red for the steepest. The dots run downhill, faster on steeper ground. GRID turns it off and on.</p><p><b>Putting:</b> aim, pick how far a full bar rolls with LONGER and SHORTER, then tap PUTT twice. The white tick is the power for a flat putt of that length.</p><p><b>Putting help:</b> Hint is your caddie's read: the right line runs somewhere through the gold patch, and the right pace is somewhere in the gold band. The longer the putt, the vaguer he gets, so use the grid to work out the rest. Exact draws the line that goes in and the spot to aim at. Pick Off, Hint or Exact on the Tee Time or pause screen. The Amateur tour gives you whichever you picked; Pro and Tour give you nothing.</p><p><b>Practice one hole:</b> pick any hole on any course from the Tee Time screen. It never touches a saved round, your season or the record book.</p><p><b>Trouble:</b> rough and sand take distance off and make misses bigger. A ball in the branches usually drops straight down. Water and rocks cost a stroke and you play again from the same spot.</p><p><b>Tour season:</b> one four-round event at each course against 60 computer pros. The top 35 and ties make the cut after round two, and a tie for first goes to sudden death on the 18th. Every shot is saved, so you can quit and come back.</p><p>The hole shapes come from overhead pictures of the real courses. The hills are from general knowledge, not a survey, and the green slopes are made up.</p>";
   function how() {
     var g = document.createElement('div');
     g.className = 'gbm ggk';
@@ -64001,8 +64069,9 @@ function openGdGolf() {
       return q;
     },
     HKEY = 'sk_gdg_hole_best',
-    aidOn = function aidOn() {
-      return store.get('sk_gdg_aid', true) !== false;
+    aidN = function aidN() {
+      var v = store.get('sk_gdg_aid', true);
+      return v === false || v === 0 ? 0 : v === 2 ? 2 : 1;
     },
     setCK = function setCK(k) {
       CK = k;
@@ -64157,7 +64226,7 @@ function openGdGolf() {
         };
       return Hd(one ? 'Play one hole' : 'Tee time', {
         k: CK,
-        r: '<span style="font-size:13.5px">Putting aim line</span><div style="width:112px">' + Sg('aid', [['1', 'On'], ['0', 'Off']], aidOn() ? '1' : '0') + '</div>'
+        r: '<span style="font-size:13.5px">Putting help</span><div style="width:172px">' + Sg('aid', [['0', 'Off'], ['1', 'Hint'], ['2', 'Exact']], String(aidN())) + '</div>'
       }) + '<div class="gbm-bd" style="top:54px;bottom:57px"><div class="col" style="flex:1.45">' + Pan(CK, 'flex:1', "<button class=\"pb\" data-a=\"c-\" style=\"position:absolute;right:52px;top:12px;z-index:3\" aria-label=\"Previous course\">\u2039</button><button class=\"pb\" data-a=\"c+\" style=\"position:absolute;right:12px;top:12px;z-index:3\" aria-label=\"Next course\">\u203A</button><div style=\"position:absolute;left:14px;right:10px;bottom:8px;z-index:3\"><b class=\"big\" style=\"font-size:25px;line-height:25px;display:block\">" + (one ? 'Hole ' + no + ', par ' + H.par + ', ' + H.yds + ' yards' : NM[CK]) + '</b><small style="font-size:13.5px">' + (one ? NM[CK] + " \xB7 " + (hb ? 'your best ' + hb.b + ', played ' + hb.n + (hb.n === 1 ? ' time' : ' times') + (hb.c ? ', closest tee shot ' + hb.c + ' ft' : '') : 'not practiced yet') : CINFO[CK][1] + " \xB7 par " + CTOT[CK][0] + " \xB7 " + cm3(CTOT[CK][1]) + ' yards' + (b === null ? '' : " \xB7 your best " + frR(b))) + '</small></div>', 1, one ? no : 0) + Cd('<span>' + (one ? 'Tap a hole to pick it' : "The holes \xB7 tap one to play just that hole") + '</span><span style="color:#fff">par 3 in blue, par 5 in gold</span>', '<div class="ht">' + HO.map(function (h, i) {
         return '<button data-a="h" data-v="' + h.no + '" class="' + (one && h.no === no ? 'on' : '') + '" style="border-bottom-color:' + (h.par === 3 ? '#47a0ff' : h.par === 5 ? '#ffd21e' : '#39455e') + (inR(i) || one ? '' : ';opacity:.4') + '"><small>' + h.no + " \xB7 par " + h.par + '</small><b>' + h.yds + '</b></button>';
       }).join('') + '</div>', 'flex:none') + '</div><div class="gbm-c" style="flex:1"><h4><span>Outfit</span><span>' + (fitN + 1) + ' of ' + FITS.length + '</span></h4><div class="fr">' + "<button class=\"pb\" data-a=\"f-\" style=\"left:8px\" aria-label=\"Previous outfit\">\u2039</button><button class=\"pb\" data-a=\"f+\" style=\"right:8px\" aria-label=\"Next outfit\">\u203A</button><div>" + fig({
@@ -64182,7 +64251,7 @@ function openGdGolf() {
         }
         m = 'one';
         no = +v;
-      } else if (k === 'aid') store.set('sk_gdg_aid', v === '1');else if (k === 'f+' || k === 'f-') setFit(fitN + (k === 'f+' ? 1 : -1));else if (k === 'c+' || k === 'c-') {
+      } else if (k === 'aid') store.set('sk_gdg_aid', +v);else if (k === 'f+' || k === 'f-') setFit(fitN + (k === 'f+' ? 1 : -1));else if (k === 'c+' || k === 'c-') {
         setCK(CKS[(CKS.indexOf(CK) + (k === 'c+' ? 1 : CKS.length - 1)) % CKS.length]);
         paintF(e2, MCOL[CK]);
         if (m === 'one') no = SIG[CK];
@@ -64247,7 +64316,7 @@ function openGdGolf() {
       }
       var box = G.prac ? [['SHOT', G.strokes + 1]] : tour && !TR.po ? [['TODAY', frR(tot)], ['TOTAL', frR(m ? m.tot : tot)], ['PLACE', m ? m.ps : '-']] : [['ROUND', frR(tot)], ['THRU', G.card.length]];
       var HBs = (store.get(HKEY, null) || {})[CK + H.no];
-      return Hd2(CK, (TR && tour ? (TR.po ? 'Playoff' : 'Round ' + (TR.rd + 1)) + " \xB7 hole " : G.prac ? "Practice \xB7 hole " : 'Hole ') + H.no + ', par ' + H.par + ', ' + H.yds + ' yards', NM[CK], box, G.prac ? H.no : 0) + '<div class="gbm-bd" style="top:101px"><div class="gbm-pc" style="flex:0 0 206px;gap:6px"><div class="gbm-pt" style="margin:0">PAUSED</div>' + Bt('res', 'RESUME', 0, 'line-height:36px') + (G.prac ? Bt('again', 'RESTART THE HOLE', 1, sm) + Bt('pick', 'PICK ANOTHER HOLE', 1, sm) : Bt('sc', 'SCORECARD', 1, sm)) + (tour ? TR.po ? '' : Bt('lb', 'LEADERBOARD', 1, sm) : Bt('aid', 'AIM LINE: ' + (aidOn() ? 'ON' : 'OFF'), 1, sm)) + '<div class="fx">' + (v3On() ? Bt('cam3', { high: 'HIGH CAM', low: 'LOW CAM', tower: 'TOWER' }[cam3], 1, h3f) + Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, h3f) + Bt('how', 'HOW TO', 1, h3f) : Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, hf) + Bt('how', 'HOW TO', 1, hf)) + '</div>' + (G.prac ? Bt('quit', 'QUIT', 1, 'font-size:14.5px;line-height:27px') : '<div class="fx">' + Bt('quit', 'SAVE AND QUIT', 1, hf) + (tour ? '' : Bt('end', endT ? 'TAP TO ERASE' : 'END ROUND', 1, hf + (endT ? ';background:#7d1a27' : ''))) + '</div>') + '</div><div class="col" style="flex:1">' + (G.prac ? Cd('<span>This hole so far</span><span>' + (HBs ? 'your best ' + HBs.b : '') + '</span>', shotsT(G.shots), 'flex:1') : Cd('<span>Your round</span><span class="gbm-n">' + (G.po ? 'The playoff starts over when you come back' : 'Saved shot by shot') + '</span>', HLs(G.seq, G.card), 'flex:none') + '<div class="row" style="flex:1">' + Cd('Today', Kv([['Fairways hit', S2.fh + ' of ' + S2.fn], ['Greens hit', S2.g + ' of ' + S2.n], ['Putts', S2.p], ['Longest drive', S2.dd ? Math.round(S2.dd) + ' yds' : '-']]), 'flex:1') + (near ? Cd('Leaderboard', lbT(near, 1), 'flex:1.15') : Cd('This hole', shotsT(G.shots.slice(-4)), 'flex:1.15')) + '</div>') + '</div></div>';
+      return Hd2(CK, (TR && tour ? (TR.po ? 'Playoff' : 'Round ' + (TR.rd + 1)) + " \xB7 hole " : G.prac ? "Practice \xB7 hole " : 'Hole ') + H.no + ', par ' + H.par + ', ' + H.yds + ' yards', NM[CK], box, G.prac ? H.no : 0) + '<div class="gbm-bd" style="top:101px"><div class="gbm-pc" style="flex:0 0 206px;gap:6px"><div class="gbm-pt" style="margin:0">PAUSED</div>' + Bt('res', 'RESUME', 0, 'line-height:36px') + (G.prac ? Bt('again', 'RESTART THE HOLE', 1, sm) + Bt('pick', 'PICK ANOTHER HOLE', 1, sm) : Bt('sc', 'SCORECARD', 1, sm)) + (tour ? TR.po ? '' : Bt('lb', 'LEADERBOARD', 1, sm) : Bt('aid', 'PUTT HELP: ' + ['OFF', 'HINT', 'EXACT'][aidN()], 1, sm)) + '<div class="fx">' + (v3On() ? Bt('cam3', { high: 'HIGH CAM', low: 'LOW CAM', tower: 'TOWER' }[cam3], 1, h3f) + Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, h3f) + Bt('how', 'HOW TO', 1, h3f) : Bt('snd', muted ? 'SOUND OFF' : 'SOUND ON', 1, hf) + Bt('how', 'HOW TO', 1, hf)) + '</div>' + (G.prac ? Bt('quit', 'QUIT', 1, 'font-size:14.5px;line-height:27px') : '<div class="fx">' + Bt('quit', 'SAVE AND QUIT', 1, hf) + (tour ? '' : Bt('end', endT ? 'TAP TO ERASE' : 'END ROUND', 1, hf + (endT ? ';background:#7d1a27' : ''))) + '</div>') + '</div><div class="col" style="flex:1">' + (G.prac ? Cd('<span>This hole so far</span><span>' + (HBs ? 'your best ' + HBs.b : '') + '</span>', shotsT(G.shots), 'flex:1') : Cd('<span>Your round</span><span class="gbm-n">' + (G.po ? 'The playoff starts over when you come back' : 'Saved shot by shot') + '</span>', HLs(G.seq, G.card), 'flex:none') + '<div class="row" style="flex:1">' + Cd('Today', Kv([['Fairways hit', S2.fh + ' of ' + S2.fn], ['Greens hit', S2.g + ' of ' + S2.n], ['Putts', S2.p], ['Longest drive', S2.dd ? Math.round(S2.dd) + ' yds' : '-']]), 'flex:1') + (near ? Cd('Leaderboard', lbT(near, 1), 'flex:1.15') : Cd('This hole', shotsT(G.shots.slice(-4)), 'flex:1.15')) + '</div>') + '</div></div>';
     };
     ov = scr(build, function (k, v, a, e2) {
       if (k === 'cam3') {
@@ -64267,8 +64336,8 @@ function openGdGolf() {
         return;
       }
       if (k === 'aid') {
-        store.set('sk_gdg_aid', !aidOn());
-        G.aid = aidOn();
+        store.set('sk_gdg_aid', [1, 2, 0][aidN()]);
+        G.aid = aidN();
         G.read = G.aid && G.lie === 'green' ? readPutt() : null;
         e2.show();
         return;
@@ -65101,7 +65170,7 @@ function openGdGolf() {
           k: 'ag',
           x: 'menu',
           r: '<span class="gbm-n">' + (['', '', '', '', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen'][SCHED.length] || SCHED.length) + ' events, 60 tour pros, four rounds each with a cut after two</span>'
-        }) + '<div class="gbm-bd" style="top:54px;bottom:9px;gap:9px">' + [['am', 'pb', 'Amateur', 'The putting aim line is on'], ['pro', 'ag', 'Pro', 'You read the greens yourself'], ['tour', 'sg', 'Tour', 'The best in the world']].map(function (q) {
+        }) + '<div class="gbm-bd" style="top:54px;bottom:9px;gap:9px">' + [['am', 'pb', 'Amateur', 'Your caddie helps on the greens'], ['pro', 'ag', 'Pro', 'You read the greens yourself'], ['tour', 'sg', 'Tour', 'The best in the world']].map(function (q) {
           return '<button class="crs" style="flex:1;--k:' + MCOL[q[1]] + '" data-a="lv" data-v="' + q[0] + '">' + ph(q[1], 1) + '<div class="t"><b style="font-size:32px;line-height:34px">' + q[2] + '</b><small style="font-size:14.5px;line-height:18px">' + q[3] + '<br>' + LVS[q[0]][2].charAt(0).toUpperCase() + LVS[q[0]][2].slice(1) + '</small></div></button>';
         }).join('') + '</div>';
       }, function (k, v) {
@@ -65445,6 +65514,8 @@ function openGdGolf() {
       tFinish: tFinish,
       rows: rows,
       readPutt: readPutt,
+      hintOf: hintOf,
+      slopeAt: slopeAt,
       camNow: camNow,
       seen2: seen2,
       paintWorld: paintWorld,
@@ -95066,4 +95137,4 @@ function openGdVolleyball() {
     };
   };
 })();
-window._gdGamesV = 'bp246';
+window._gdGamesV = 'bp249';
